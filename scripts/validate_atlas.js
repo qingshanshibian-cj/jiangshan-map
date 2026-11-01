@@ -453,17 +453,17 @@ function main() {
   const sitemapXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   assert(
-    indexHtml.includes('href="https://deanchen.me/jiangshan-map/"') &&
+    indexHtml.includes('href="https://map.cj-online.uk/"') &&
       indexHtml.includes('"@type": "FAQPage"') &&
-      sitemapXml.includes('<loc>https://deanchen.me/jiangshan-map/</loc>') &&
+      sitemapXml.includes('<loc>https://map.cj-online.uk/</loc>') &&
       robotsTxt.includes('User-agent: Baiduspider') &&
       robotsTxt.includes('User-agent: Bytespider') &&
-      robotsTxt.includes('Sitemap: https://deanchen.me/jiangshan-map/sitemap.xml') &&
+      robotsTxt.includes('Sitemap: https://map.cj-online.uk/sitemap.xml') &&
       !indexHtml.toLowerCase().includes('deanchensj.github.io') &&
       !sitemapXml.toLowerCase().includes('deanchensj.github.io') &&
       !robotsTxt.toLowerCase().includes('deanchensj.github.io') &&
       !appCode.toLowerCase().includes('deanchensj.github.io'),
-    'SEO/GEO files (index.html, sitemap.xml, robots.txt, app.js) must canonicalize to https://deanchen.me/jiangshan-map/ and allow Baiduspider/Bytespider'
+    'SEO/GEO files (index.html, sitemap.xml, robots.txt, app.js) must canonicalize to https://map.cj-online.uk/ and allow Baiduspider/Bytespider'
   );
   const topicsDir = path.join(ROOT, 'topics');
   assert(
@@ -488,7 +488,7 @@ function main() {
     const tfPath = path.join(topicsDir, tf);
     assert(fs.existsSync(tfPath), `Missing static SEO topic page: topics/${tf}`);
     const tfHtml = fs.readFileSync(tfPath, 'utf8');
-    const expectedCanon = `https://deanchen.me/jiangshan-map/topics/${tf}`;
+    const expectedCanon = `https://map.cj-online.uk/topics/${tf}`;
     assert(
       tfHtml.includes(`rel="canonical" href="${expectedCanon}"`) &&
         tfHtml.includes('application/ld+json') &&
@@ -1058,7 +1058,7 @@ function main() {
     ).trim();
     const decodedCliOut = decodeURIComponent(cliOut);
     assert(
-      decodedCliOut.includes('URL: https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州'),
+      decodedCliOut.includes('URL: https://map.cj-online.uk/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州'),
       `Unexpected jiangshan.py CLI output: ${decodedCliOut}`
     );
   }
