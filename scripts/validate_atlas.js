@@ -553,8 +553,8 @@ function main() {
   sandbox.clearTimeout = clearTimeout;
   sandbox.location = {
     search: '',
-    origin: 'https://deanchen.me',
-    pathname: '/jiangshan-map/',
+    origin: 'https://map.cj-online.uk',
+    pathname: '/',
   };
   sandbox.window.location = sandbox.location;
   for (const b of controllerBundles) {

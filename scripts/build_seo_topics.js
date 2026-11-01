@@ -20,7 +20,7 @@ const { CONTROLLER_SCRIPTS } = require('./sync_version');
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'js');
 const TOPICS_DIR = path.join(ROOT, 'topics');
-const BASE_URL = 'https://deanchen.me/jiangshan-map';
+const BASE_URL = 'https://map.cj-online.uk';
 const LASTMOD = '2026-10-21';
 
 function escHtml(str) {
@@ -64,8 +64,8 @@ function loadAtlasRuntime() {
     clearTimeout,
     location: {
       search: '',
-      origin: 'https://deanchen.me',
-      pathname: '/jiangshan-map/',
+      origin: 'https://map.cj-online.uk',
+      pathname: '/',
     },
   };
   sandbox.window.location = sandbox.location;

@@ -32,8 +32,8 @@ function createMcpRuntime() {
     localStorage: { getItem: () => null, setItem: () => {} },
     history: { replaceState: () => {} },
     location: {
-      origin: 'https://deanchen.me',
-      pathname: '/jiangshan-map/',
+      origin: 'https://map.cj-online.uk',
+      pathname: '/',
       search: '',
       hash: '',
     },
