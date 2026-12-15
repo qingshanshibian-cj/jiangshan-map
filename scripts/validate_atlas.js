@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated Integrity & Topology Validation Suite for Jiangshan Atlas (江山时序)
+ * Automated Integrity & Topology Validation Suite for Jiangshan Atlas (青衫舆图)
  * Zero external dependencies — runs in standard Node.js.
  */
 'use strict';
@@ -2740,7 +2740,7 @@ function main() {
     'index.html, style.css, and app.js must include autoplay aria-pressed state, accessible timeline band buttons, SEO directory locale sync, and quick search cleanup'
   );
   const mockSeoNav = {
-    innerHTML: '<h2>江山时序</h2>',
+    innerHTML: '<h2>青衫舆图</h2>',
     dataset: {},
     setAttribute(k, v) {
       this[k] = v;
@@ -2770,7 +2770,7 @@ function main() {
   );
   ctrl.locale = 'zh';
   ctrl._syncSeoDirectoryLocale();
-  assert.strictEqual(mockSeoNav.innerHTML, '<h2>江山时序</h2>', '_syncSeoDirectoryLocale() must restore Chinese HTML when switching back to zh');
+  assert.strictEqual(mockSeoNav.innerHTML, '<h2>青衫舆图</h2>', '_syncSeoDirectoryLocale() must restore Chinese HTML when switching back to zh');
   ctrl._clearQuickSearchInput();
   assert.strictEqual(mockSearchInp.value, '', '_clearQuickSearchInput() must clear #inp-map-search value');
   ctrl._id = origId23e;
@@ -3987,7 +3987,7 @@ function main() {
     assert(maShanLinkMatch, 'Expected synchronous subsetted Ma Shan Zheng stylesheet <link> in index.html');
     const subsetChars = new Set(decodeURIComponent(maShanLinkMatch[2]));
     const requiredCalligraphyChars = [
-      '江山时序',
+      '青衫舆图',
       ...dynasties.map((d) => d.title || ''),
       ...dynasties.map((d) => (enLocale.dynasties[d.key] && enLocale.dynasties[d.key].name) || ''),
     ].join('');

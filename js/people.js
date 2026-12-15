@@ -114,8 +114,8 @@
     };
     ctx.fillStyle='#f6fbff'; ctx.fillRect(0,0,900,1100);
     ctx.fillStyle=navy; ctx.fillRect(0,0,900,104);
-    text(t(a,'江山时序   /   人物行迹','JIANGSHAN   /   PEOPLE'),60,65,34,'white');
-    text('CJ ONLINE',660,65,28,'#a1d4ff');
+    text(t(a,'青衫舆图   /   人物行迹','QINGSHAN ATLAS   /   PEOPLE'),60,65,34,'white',560);
+    text('CJ-ONLINE.UK',645,65,25,'#a1d4ff');
     ctx.save();
     ctx.beginPath(); ctx.arc(185,287,130,0,2*Math.PI); ctx.clip();
     const i=art.indexOf(p.key);

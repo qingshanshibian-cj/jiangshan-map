@@ -1,9 +1,9 @@
-// Auto-generated English localization dictionary for Jiangshan Atlas
+// Auto-generated English localization dictionary for Qingshan Atlas
 window.EN_LOCALE = {
   "strings": {
-    "title": "Chronicles of the Realm · Historical Atlas of China",
-    "brand_seal": "江山时序",
-    "brand_sub": "Atlas of China · 403 BCE → Present",
+    "title": "Qingshan Atlas · Historical Atlas of China",
+    "brand_seal": "Qingshan Atlas",
+    "brand_sub": "MAP.CJ-ONLINE.UK",
     "btn_layers": "Layers",
     "layer_grp_hist": "Historical Atlas Layers",
     "layer_grp_mod": "Terrain & Modern Reference",

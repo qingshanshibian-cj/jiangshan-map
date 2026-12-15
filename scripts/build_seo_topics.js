@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Programmatic Static SEO/GEO Topic Page Generator for Jiangshan Historical Atlas (江山时序)
+ * Programmatic Static SEO/GEO Topic Page Generator for Qingshan Atlas (青衫舆图)
  *
  * Generates zero-query-string static HTML landing pages under `topics/*.html` for:
  *   1. All 18 historical eras (`topics/<dynasty.key>.html`)
@@ -139,7 +139,7 @@ const FEATURED_TOPICS = [
       '杜甫归乡路线地图',
       '剑外巴峡巫峡襄阳洛阳古今地名',
       '唐代历史地图763年',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -163,7 +163,7 @@ const FEATURED_TOPICS = [
       '自题金山画像历史地图',
       '乌台诗案湖州黄州惠州儋州古今地名',
       '北宋路州历史地图',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -187,7 +187,7 @@ const FEATURED_TOPICS = [
       '文天祥抗元路线图',
       '惶恐滩零丁洋崖山古今地名',
       '南宋末年崖山海战地图',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -212,7 +212,7 @@ const FEATURED_TOPICS = [
       '蓝关古今地名对照',
       '秦岭蓝田关地图位置',
       '韩愈贬潮州路线地图',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -237,7 +237,7 @@ const FEATURED_TOPICS = [
       '古代江州是重庆还是九江',
       '江州司马青衫湿是哪里',
       '北宋江南西路江州地图',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -262,7 +262,7 @@ const FEATURED_TOPICS = [
       '1205年南宋与金朝疆域地图',
       '元嘉草草封狼居胥历史背景地图',
       '镇江京口古今政区沿革',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -287,7 +287,7 @@ const FEATURED_TOPICS = [
       '公元前260年战国七雄地图',
       '上党郡长平古今地名对照',
       '白起赵括长平之战地理位置',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -312,7 +312,7 @@ const FEATURED_TOPICS = [
       '赤壁乌林柴桑夏口江陵地理位置',
       '三国赤壁是湖北黄冈还是咸宁赤壁',
       '赤壁之战古今地名对照',
-      '江山时序',
+      '青衫舆图',
     ],
   },
   {
@@ -337,7 +337,7 @@ const FEATURED_TOPICS = [
       '淝水寿春八公山是现在的哪里',
       '风声鹤唳草木皆兵历史地图',
       '东晋十六国历史地图',
-      '江山时序',
+      '青衫舆图',
     ],
   },
 ];
@@ -357,16 +357,16 @@ function renderSharedHead({
   <title>${escHtml(title)}</title>
   <meta name="description" content="${escHtml(description)}" />
   <meta name="keywords" content="${escHtml(keywords.join(', '))}" />
-  <meta name="author" content="Jiangshan Atlas (江山时序)" />
+  <meta name="author" content="Jiangshan Atlas Contributors" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="applicable-device" content="pc,mobile" />
   <meta name="mobile-agent" content="format=html5;url=${escHtml(canonicalUrl)}" />
   <meta http-equiv="Cache-Control" content="no-transform" />
   <meta http-equiv="Cache-Control" content="no-siteapp" />
-  <meta name="theme-color" content="#f5efe2" />
+  <meta name="theme-color" content="#07365f" />
   <link rel="canonical" href="${escHtml(canonicalUrl)}" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="江山时序 · Jiangshan Historical Atlas" />
+  <meta property="og:site_name" content="青衫舆图 · Qingshan Atlas" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="${escHtml(title)}" />
@@ -385,14 +385,14 @@ ${JSON.stringify(jsonLdObj, null, 2)}
   </script>
   <style>
     :root {
-      --bg-paper: #f5efe2;
-      --bg-card: #fbf7ee;
-      --ink-main: #221d17;
-      --ink-muted: #5e5346;
-      --cinnabar: #9e2a22;
-      --cinnabar-hover: #7d1e17;
-      --gold-border: #d5c7ae;
-      --accent-teal: #275d52;
+      --bg-paper: #f7fafc;
+      --bg-card: #ffffff;
+      --ink-main: #14212f;
+      --ink-muted: #52718c;
+      --cinnabar: #0a5ca8;
+      --cinnabar-hover: #07365f;
+      --gold-border: #dbe5ee;
+      --accent-teal: #07365f;
     }
     * { box-sizing: border-box; }
     body {
@@ -404,7 +404,8 @@ ${JSON.stringify(jsonLdObj, null, 2)}
       line-height: 1.72;
     }
     .top-bar {
-      background: #ece3d0;
+      background: white;
+      border-top: 5px solid #07365f;
       border-bottom: 1px solid var(--gold-border);
       padding: 0.75rem 1.25rem;
       display: flex;
@@ -422,14 +423,10 @@ ${JSON.stringify(jsonLdObj, null, 2)}
       font-weight: 700;
       font-size: 1.08rem;
     }
-    .seal-badge {
-      background: var(--cinnabar);
-      color: #fff8ee;
-      padding: 0.18rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.92rem;
-      letter-spacing: 0.06em;
-    }
+    .brand-icon { width:44px; height:44px; overflow:hidden; }
+    .brand-icon img { height:100%; margin-left:-27%; max-width:none; }
+    .brand-title { font:700 20px/1.25 Arial,"Microsoft YaHei","PingFang SC",sans-serif; color:#07365f; }
+    .brand-title small { display:block; font-size:12px; color:#52718c; }
     .top-nav {
       display: flex;
       flex-wrap: wrap;
@@ -591,7 +588,7 @@ ${JSON.stringify(jsonLdObj, null, 2)}
       vertical-align: top;
     }
     table.data-table th {
-      background: #ece3d0;
+      background: #e6f3ff;
       font-weight: 600;
     }
     table.data-table tr:nth-child(even) td {
@@ -671,8 +668,8 @@ ${JSON.stringify(jsonLdObj, null, 2)}
 function renderTopHeader() {
   return `  <header class="top-bar">
     <a class="brand-link" href="${BASE_URL}/">
-      <span class="seal-badge">江山时序</span>
-      <span>中国历史地图 · 战国 → 今</span>
+      <span class="brand-icon"><img src="../assets/cj.png" alt=""></span>
+      <span class="brand-title">青衫舆图<small>MAP.CJ-ONLINE.UK</small></span>
     </a>
     <nav class="top-nav" aria-label="专题图志导航">
       <a href="${BASE_URL}/">进入交互式主地图</a>
@@ -696,7 +693,7 @@ function renderFooter(allDynasties) {
       </div>
     </section>
     <footer class="page-footer">
-      <div>© 江山时序（Jiangshan Historical Atlas）· <a href="${BASE_URL}/">deanchen.me/jiangshan-map</a> · 历史疆域与政区为示意性近似</div>
+      <div><a href="${BASE_URL}/">青衫舆图 · map.cj-online.uk</a> · 开源原作 <a href="https://github.com/DeanChensj/jiangshan-map">江山时序</a> · 历史疆域与政区为示意性近似</div>
       <div><a href="${BASE_URL}/topics/index.html">专题图志总览</a> · <a href="${BASE_URL}/sitemap.xml">Sitemap</a> · <a href="${BASE_URL}/llms.txt">LLMs.txt</a></div>
     </footer>`;
 }
@@ -714,7 +711,7 @@ function buildDynastyPage(d, idx, allDynasties, snapshots, enLocale, ctrl, provi
   const canonicalUrl = `${BASE_URL}/topics/${d.key}.html`;
   const mapUrl = `${BASE_URL}/?year=${focusY}`;
 
-  const pageTitle = `${d.title}历史地图（${spanZh} · ${titleEn}）· 疆域演变、州郡政区、古今地名对照与重大事件 | 江山时序`;
+  const pageTitle = `${d.title}历史地图（${spanZh} · ${titleEn}）· 疆域演变、州郡政区、古今地名对照与重大事件 | 青衫舆图`;
   const spanFullZh = d.key === 'prc' ? `${fmtYearZh(d.fromYear)}至今` : `${fmtYearZh(d.fromYear)}至${fmtYearZh(d.toYear)}`;
   const pageDesc = `${d.title}历史地图（${spanFullZh}，都城：${d.seat}）：${d.summary} 收录${(d.phases || []).length || 1}幅多阶段版图快照、${(d.settlements || []).length}座城池古今地名对照与${(d.milestones || []).length}项编年重大历史事件。`;
 
@@ -743,7 +740,7 @@ function buildDynastyPage(d, idx, allDynasties, snapshots, enLocale, ctrl, provi
           .filter(Boolean);
       }
       const overviewText = ph.overview
-        ? `<br/><small style="color:#5e5346;">${escHtml(ph.overview)}</small>`
+        ? `<br/><small style="color:#52718c;">${escHtml(ph.overview)}</small>`
         : '';
       const phaseSpanStr =
         d.key === 'prc' && pIdx === phases.length - 1
@@ -806,19 +803,19 @@ function buildDynastyPage(d, idx, allDynasties, snapshots, enLocale, ctrl, provi
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: '青衫舆图 (Qingshan Atlas)',
           url: `${BASE_URL}/`,
         },
         isPartOf: {
           '@type': 'WebSite',
-          name: '江山时序 · 中国历史地图',
+          name: '青衫舆图 · 中国历史地图',
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: '青衫舆图首页', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: `${d.title}历史地图（${spanZh}）`, item: canonicalUrl },
         ],
@@ -834,7 +831,7 @@ function buildDynastyPage(d, idx, allDynasties, snapshots, enLocale, ctrl, provi
     `${d.title}都城${d.seat}`,
     `${titleEn} historical map`,
     '中国历史地图时间轴',
-    '江山时序',
+    '青衫舆图',
   ];
 
   const html = `${renderSharedHead({
@@ -848,7 +845,7 @@ function buildDynastyPage(d, idx, allDynasties, snapshots, enLocale, ctrl, provi
 ${renderTopHeader()}
   <main>
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="${BASE_URL}/">江山时序首页</a> &rsaquo;
+      <a href="${BASE_URL}/">青衫舆图首页</a> &rsaquo;
       <a href="${BASE_URL}/topics/index.html">专题图志总目录</a> &rsaquo;
       <span>${escHtml(d.title)}历史地图（${escHtml(spanZh)}）</span>
     </nav>
@@ -876,7 +873,7 @@ ${renderTopHeader()}
 
     <section class="section-card">
       <h2>一、${escHtml(d.title)}版图演变阶段与政权州郡格局（${phases.length} 阶段快照）</h2>
-      <p>在「江山时序」交互式舆图中拖动底部时间轴滑块，或点击下方各阶段链接，即可查看${escHtml(d.title)}不同年份的政权疆域消长、州道郡县边界及黄河改道水系：</p>
+      <p>在「青衫舆图」交互式舆图中拖动底部时间轴滑块，或点击下方各阶段链接，即可查看${escHtml(d.title)}不同年份的政权疆域消长、州道郡县边界及黄河改道水系：</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -963,7 +960,7 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
   const cleanSpanZh = j.spanZh.replace(/[（）()]/g, ' · ').replace(/\s*·\s*$/, '');
   const cleanSpanEn = j.spanEn.replace(/[（）()]/g, ' · ').replace(/\s*·\s*$/, '');
 
-  const pageTitle = `${j.titleZh}路线图（${cleanSpanZh}）· ${stops.length}站古今地名对照与诗词纪事 | 江山时序`;
+  const pageTitle = `${j.titleZh}路线图（${cleanSpanZh}）· ${stops.length}站古今地名对照与诗词纪事 | 青衫舆图`;
   const pageDesc = `${j.titleZh}（${j.titleEn}，${cleanSpanZh}）历史地图时空轨迹，全线共 ${stops.length} 站：${stopsChainZh}。提供逐站帝王年号、古今政区对照、经典史料诗词与交互式路线回放。`;
 
   const stopCardsHtml = stops
@@ -974,11 +971,11 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
           <div>
             <span class="stop-badge">第 ${sIdx + 1} 站</span>
             <strong>${escHtml(s.ancientZh)}（今${escHtml(s.modernZh)}）· ${escHtml(s.titleZh)}</strong>
-            <small style="color:#5e5346; margin-left:0.4rem;">${escHtml(s.ancientEn)} (${escHtml(s.modernEn)}) — ${escHtml(s.titleEn)}</small>
+            <small style="color:#52718c; margin-left:0.4rem;">${escHtml(s.ancientEn)} (${escHtml(s.modernEn)}) — ${escHtml(s.titleEn)}</small>
           </div>
           <div>
             <strong>${fmtYearShortZh(s.year)}年（${escHtml(s.eraZh)}）</strong> ·
-            <a href="${escHtml(stopMapUrl)}" style="color:#9e2a22; text-decoration:none; font-weight:600;">在地图定位此站 &rarr;</a>
+            <a href="${escHtml(stopMapUrl)}" style="color:#0a5ca8; text-decoration:none; font-weight:600;">在地图定位此站 &rarr;</a>
           </div>
         </div>
         <p style="margin:0.4rem 0;">${escHtml(s.descZh)}</p>
@@ -1005,14 +1002,14 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: '青衫舆图 (Qingshan Atlas)',
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: '青衫舆图首页', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: j.titleZh, item: canonicalUrl },
         ],
@@ -1027,7 +1024,7 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
     `${j.titleEn} map`,
     ...stops.map((s) => s.ancientZh),
     '点人溯事',
-    '江山时序',
+    '青衫舆图',
   ];
 
   const html = `${renderSharedHead({
@@ -1041,7 +1038,7 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
 ${renderTopHeader()}
   <main>
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="${BASE_URL}/">江山时序首页</a> &rsaquo;
+      <a href="${BASE_URL}/">青衫舆图首页</a> &rsaquo;
       <a href="${BASE_URL}/topics/index.html">专题图志总目录</a> &rsaquo;
       <span>${escHtml(j.titleZh)}</span>
     </nav>
@@ -1090,7 +1087,7 @@ function buildFeaturedTopicPage(topic, allDynasties, ctrl) {
   const info = ctrl.inspect(topic.inspectQuery);
   const isRoute = Array.isArray(info.route) && info.route.length > 1;
 
-  const pageTitle = `${topic.titleZh} · 古今地名政区沿革 | 江山时序`;
+  const pageTitle = `${topic.titleZh} · 古今地名政区沿革 | 青衫舆图`;
   const pageDesc = `${topic.titleZh}：${topic.summaryZh.slice(0, 140)}… 交互式历史地图定位、帝王年号与两千四百年古今政区沿革。`;
 
   let detailSectionHtml = '';
@@ -1132,7 +1129,7 @@ function buildFeaturedTopicPage(topic, allDynasties, ctrl) {
 
     detailSectionHtml = `    <section class="section-card">
       <h2>一、路线各站时空坐标与历史政区解析（总航程/里程约 ${info.routeDistanceKm} 公里）</h2>
-      <p>以下数据由「江山时序」历史地理引擎（<code>window.atlasAPI.inspect</code>）按各站对应历史年份自动解算：</p>
+      <p>以下数据由「青衫舆图」历史地理引擎（<code>window.atlasAPI.inspect</code>）按各站对应历史年份自动解算：</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -1259,14 +1256,14 @@ ${genRows}
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: '青衫舆图 (Qingshan Atlas)',
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: '青衫舆图首页', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: topic.shortZh, item: canonicalUrl },
         ],
@@ -1285,7 +1282,7 @@ ${genRows}
 ${renderTopHeader()}
   <main>
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="${BASE_URL}/">江山时序首页</a> &rsaquo;
+      <a href="${BASE_URL}/">青衫舆图首页</a> &rsaquo;
       <a href="${BASE_URL}/topics/index.html">专题图志总目录</a> &rsaquo;
       <span>${escHtml(topic.shortZh)}</span>
     </nav>
@@ -1328,9 +1325,9 @@ ${renderFooter(allDynasties)}
 
 function buildTopicsIndexPage(dynMeta, journeyMeta, featuredMeta, allDynasties) {
   const canonicalUrl = `${BASE_URL}/topics/index.html`;
-  const pageTitle = '江山时序 · 中国历史地图专题图志总览（18朝代疆域 · 人物生平行迹 · 古诗词路线 · 历史战役）';
+  const pageTitle = '青衫舆图 · 中国历史地图专题图志总览（18朝代疆域 · 人物生平行迹 · 古诗词路线 · 历史战役）';
   const pageDesc =
-    '江山时序（Jiangshan Historical Atlas）静态历史地理专题图志索引：涵盖战国、秦、汉、三国、晋、南北朝、隋、唐、五代、宋、元、明、清、民国与现代18个时期版图政区，秦始皇、张骞、诸葛亮、玄奘、李白、苏轼、王阳明百余位历史人物行迹，以及杜甫、苏轼、文天祥、韩愈、辛弃疾古诗词路线与长平、赤壁、淝水大战地图。';
+    '青衫舆图（Qingshan Atlas）静态历史地理专题图志索引：涵盖战国、秦、汉、三国、晋、南北朝、隋、唐、五代、宋、元、明、清、民国与现代18个时期版图政区，秦始皇、张骞、诸葛亮、玄奘、李白、苏轼、王阳明百余位历史人物行迹，以及杜甫、苏轼、文天祥、韩愈、辛弃疾古诗词路线与长平、赤壁、淝水大战地图。';
 
   const featListHtml = featuredMeta
     .map(
@@ -1371,7 +1368,7 @@ function buildTopicsIndexPage(dynMeta, journeyMeta, featuredMeta, allDynasties) 
     inLanguage: ['zh-CN', 'en'],
     isPartOf: {
       '@type': 'WebSite',
-      name: '江山时序 · 中国历史地图',
+      name: '青衫舆图 · 中国历史地图',
       url: `${BASE_URL}/`,
     },
   };
@@ -1385,7 +1382,7 @@ function buildTopicsIndexPage(dynMeta, journeyMeta, featuredMeta, allDynasties) 
       '古诗词地理路线图',
       '古今地名对照表',
       '点人溯事生平行迹',
-      '江山时序',
+      '青衫舆图',
     ],
     canonicalUrl,
     jsonLdObj: jsonLd,
@@ -1394,17 +1391,17 @@ function buildTopicsIndexPage(dynMeta, journeyMeta, featuredMeta, allDynasties) 
 ${renderTopHeader()}
   <main>
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="${BASE_URL}/">江山时序首页</a> &rsaquo;
+      <a href="${BASE_URL}/">青衫舆图首页</a> &rsaquo;
       <span>专题图志总目录</span>
     </nav>
 
     <article class="hero-card">
-      <span class="kicker">江山时序 · 历史地理百科与专题索引（共 ${dynMeta.length + journeyMeta.length + featuredMeta.length} 篇静态图志）</span>
+      <span class="kicker">青衫舆图 · 历史地理百科与专题索引（共 ${dynMeta.length + journeyMeta.length + featuredMeta.length} 篇静态图志）</span>
       <h1>中国历代疆域、点人溯事、古诗词路线与历史大战专题图志总览</h1>
       <p class="en-sub">Complete Directory of Chinese Historical Territory Maps, Person Chronicles, Classical Poetry Routes &amp; Famous Battles (403 BCE – Present)</p>
-      <p>本目录汇总「江山时序」全部静态专题图志，每篇均提供完整古今地名对照表、帝王年号编年、两千四百年政区沿革及一键进入交互式古舆图的直达链接。</p>
+      <p>本目录汇总「青衫舆图」全部静态专题图志，每篇均提供完整古今地名对照表、帝王年号编年、两千四百年政区沿革及一键进入交互式古舆图的直达链接。</p>
       <div class="cta-row">
-        <a class="cta-btn" href="${BASE_URL}/">进入「江山时序」交互式主地图（前403年—现代）&rarr;</a>
+        <a class="cta-btn" href="${BASE_URL}/">进入「青衫舆图」交互式主地图（前403年—现代）&rarr;</a>
       </div>
     </article>
 
@@ -1477,7 +1474,7 @@ function updateSitemapXml(dynMeta, journeyMeta, featuredMeta) {
 
   // Remove any previously injected /topics/ URLs so this script is idempotent
   const cleanedXml = existingXml.replace(
-    /\s*<url>\s*<loc>https:\/\/deanchen\.me\/jiangshan-map\/topics\/[^<]*<\/loc>[\s\S]*?<\/url>/g,
+    /\s*<url>\s*<loc>https:\/\/(?:deanchen\.me\/jiangshan-map|map\.cj-online\.uk)\/topics\/[^<]*<\/loc>[\s\S]*?<\/url>/g,
     ''
   );
 
@@ -1506,7 +1503,7 @@ function updateSitemapXml(dynMeta, journeyMeta, featuredMeta) {
 
 function computeCalligraphySubsetText(dynasties, enLocale) {
   const sources = [
-    '江山时序',
+    '青衫舆图',
     ...dynasties.map((d) => d.title || ''),
     ...dynasties.map((d) => (enLocale.dynasties[d.key] && enLocale.dynasties[d.key].name) || ''),
   ];
@@ -1602,7 +1599,7 @@ function updateIndexHtmlSeoDirectory(dynMeta, journeyMeta, featuredMeta, dynasti
   );
 
   const allItems = [
-    `          <li><a href="${BASE_URL}/topics/index.html"><strong>江山时序专题图志总览（34篇静态历史地理百科目录）</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/index.html"><strong>青衫舆图专题图志总览（34篇静态历史地理百科目录）</strong></a></li>`,
     ...featuredMeta.map(
       (f) => `          <li><a href="${f.url}"><strong>${escHtml(f.titleZh)}（静态图文考据专题）</strong></a></li>`
     ),
