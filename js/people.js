@@ -56,6 +56,7 @@
   const forPerson = p => readings.filter(r=>r.person===p.key).sort((x,y)=>x.year-y.year);
   const kindName = (a,k) => t(a,...({'诗':['诗词赏析','Poetry'],'文':['作品导读','Works'],'政':['政策解读','Policy'],'科':['科学发现','Science'],'旅':['旅行见闻','Travel'],'史':['史事专题','History'],'交':['人物交往','Connections']})[k]);
   const yearName = (a,y) => t(a,(y<0?'前':'')+Math.abs(y)+'年',y<0?-y+' BCE':String(y));
+  const yearQuery = (a,y) => y<0?(a.locale==='en'?-y+' BCE':'前'+-y):String(y);
   // Preserve old stop numbers. Red Cliff was written during the Huangzhou stay.
   const stopYear = r => r.anchor??r.year;
   const matchesStop = (r,e) => e?.year===stopYear(r) && (!r.siteHint || e.siteZh.includes(r.siteHint));
@@ -91,9 +92,10 @@
   book.onkeydown=e=>e.stopPropagation();
   document.body.append(book);
   const volumes=[
-    {id:'song',number:'01',title:'北宋五人志',en:'Northern Song',...window.ATLAS_SONG},
-    {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',...window.ATLAS_TANG},
-    {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',...window.ATLAS_KINGDOMS}
+    {id:'song',number:'01',title:'北宋五人志',en:'Northern Song',erasList:['beisong'],...window.ATLAS_SONG},
+    {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',erasList:['tang'],...window.ATLAS_TANG},
+    {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',erasList:['sanguo'],...window.ATLAS_KINGDOMS},
+    {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -111,16 +113,23 @@
   const chapters=new Map(readings.map(r=>[readingKey(r),r]));
   const routeFor=r=>paths.get(readingKey(r));
   const comparison=r=>owner.get(routeFor(r))?.comparisons?.[readingKey(r)];
-  function evidence(a,entry){
+  function evidence(a,entry,v){
     const tr=(zh,en)=>t(a,zh,en);
     const block=el('section','cj-evidence');
-    block.append(el('strong','',tr('史传与演义 · '+entry.title,'History & fiction · '+entry.en)));
+    const head=v?.comparisonHeading||['史传与演义','History & fiction'];
+    block.append(el('strong','',tr(head[0]+' · '+entry.title,head[1]+' · '+entry.en)));
     entry.layers.forEach((layer,i)=>{
       const row=el('div','');
-      const novel=i===entry.layers.length-1;
-      const label=novel?'《三国演义》'+layer.label:i?layer.label:'《三国志·'+layer.label+'》';
-      const link=cite(a,layer.url,label);
-      if(a.locale==='en')link.textContent=(novel?'Romance of the Three Kingdoms':i?'Pei’s commentary':'Records of the Three Kingdoms')+' ↗';
+      let link;
+      if(layer.labelEn){
+        link=cite(a,layer.url,layer.label);
+        if(a.locale==='en')link.textContent=layer.labelEn+' ↗';
+      } else {
+        const novel=i===entry.layers.length-1;
+        const label=novel?'《三国演义》'+layer.label:i?layer.label:'《三国志·'+layer.label+'》';
+        link=cite(a,layer.url,label);
+        if(a.locale==='en')link.textContent=(novel?'Romance of the Three Kingdoms':i?'Pei’s commentary':'Records of the Three Kingdoms')+' ↗';
+      }
       row.append(link,el('p','',tr(layer.body,layer.bodyEn)));
       block.append(row);
     });
@@ -170,13 +179,15 @@
       share.target='_blank';share.rel='noopener';
       panel.replaceChildren(el('p','',tr(current.body,current.bodyEn)),parallels(a,current));
       if(v.comparisons){
+        const head=v.comparisonHeading||['史传与演义','History & fiction'];
+        const vNote=v.volumeNote||['地图标出相关史事，书信、政令及异说的地点见各篇说明。','Pins locate events. See each chapter for location caveats.'];
         const topics=el('div','cj-topics');
-        topics.append(el('small','',tr('史传与演义','History & fiction')));
+        topics.append(el('small','',tr(...head)));
         for(const key of current.keys){
           const r=chapters.get(key),entry=comparison(r);
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
-        panel.append(topics,el('small','cj-volume-note',tr('地图标出相关史事，书信、政令及异说的地点见各篇说明。','Pins locate events. See each chapter for location caveats.')));
+        panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       panel.append(button(tr('沿地图逐站读 ›','Follow on map ›'),'cj-tour',()=>mapChapter(a,chapters.get(current.keys[0]))));
       for(const key of current.keys){
@@ -190,7 +201,7 @@
         row.append(el('b','',yearName(a,r.year)),caption,el('span','','›'));
         panel.append(row);
       }
-      if(v.id==='tang')panel.append(el('small','cj-volume-note',tr('年龄按公元纪年相减估算，生年有争议时省略。年号对应整年，标有“约年”或任期的章节只作时间定位。','Ages use calendar-year differences. Approximate years and postings are guides, not exact dates.')));
+      if(v.eras)panel.append(el('small','cj-volume-note',tr('年龄按公元纪年相减估算，生年有争议时省略。年号对应整年，标有“约年”或任期的章节只作时间定位。','Ages use calendar-year differences. Approximate years and postings are guides, not exact dates.')));
       panel.append(share);
     }
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
@@ -397,6 +408,57 @@
     const m=q.match(/^(前|公元前|-)?([1-9]\d{0,3})(年|bce|ce)?$/i);
     return m ? Number(m[2])*(m[1]||m[3]==='bce'?-1:1) : null;
   }
+  function worldAtYear(a,y,excludeKey=null,eraFilter=''){
+    const dIdx=typeof a._findDynastyIndex==='function'?a._findDynastyIndex(y):-1;
+    const dyn=dIdx>=0?a.dynasties[dIdx]:null;
+    const eraLabel=dyn&&typeof a.formatEraLabel==='function'?a.formatEraLabel(y,dyn):'';
+    const milestones=(a.dynasties||[])
+      .filter(d=>!eraFilter||d.key===eraFilter)
+      .flatMap(d=>(d.milestones||[]).filter(m=>m.year===y).map(m=>({d,m})));
+    const index=catalog(a);
+    const datedPeers=[];
+    for(const other of ordered){
+      if(other.key===excludeKey||eraFilter&&other.dynastyKey!==eraFilter)continue;
+      const rs=forPerson(other).filter(item=>item.year===y);
+      const pins=(index.get(other.key)||[]).map((e,i)=>({e,i})).filter(({e})=>e.year===y);
+      if(rs.length||pins.length)datedPeers.push({p:other,readings:rs,pins});
+    }
+    return {dyn,eraLabel,milestones,datedPeers};
+  }
+  function msText(a,d,m){
+    const s=m.site?(a.locale==='en'&&a._enMilestoneSite?a._enMilestoneSite(d,m):a._zh(m.site)):'';
+    const h=a.locale==='en'&&a._enMilestoneHeadline?a._enMilestoneHeadline(d,m):a._zh(m.headline);
+    return '['+a.dynastyName(d)+'] '+(s?s+'：':'')+h;
+  }
+  function sameYearInReader(a,p,r,article){
+    const tr=(zh,en)=>t(a,zh,en);
+    const world=worldAtYear(a,r.year,p.key);
+    const extraMs=world.milestones.filter(({m})=>!m.headline.startsWith(p.zh)||m.headline.includes('；'));
+    if(!world.datedPeers.length&&!extraMs.length)return;
+    const box=el('section','cj-sameyear');
+    const head=el('div','cj-sameyear-head');
+    head.append(
+      el('strong','',tr('同年天下 · ','Same year · ')+yearName(a,r.year)+(world.eraLabel?' · '+world.eraLabel:'')),
+      button(tr('当年全览 ›','Explore year ›'),'cj-link',()=>{reader.close();if(book.open)book.close();gallery(a,'',null,yearQuery(a,r.year));})
+    );
+    box.append(head);
+    for(const {d,m} of extraMs){
+      box.append(button(msText(a,d,m)+' →','cj-world-ms',()=>{dismiss();if(a.year!==r.year)a.jumpToYear(r.year);}));
+    }
+    for(const {p:peer,readings:rs,pins} of world.datedPeers.slice(0,6)){
+      const place=pins[0]?site(a,pins[0].e):'';
+      const prefix=[eraName(a,peer),name(a,peer),place].filter(Boolean).join(' · ');
+      if(rs.length){
+        const pr=rs[0];
+        box.append(button(prefix+'  ·  '+kindName(a,pr.kind)+' / '+tr(pr.title,pr.en)+' ›','cj-feature',()=>read(a,peer,pr)));
+      } else if(pins.length){
+        const txt=tr(pins[0].e.textZh,pins[0].e.textEn||pins[0].e.textZh);
+        const clip=txt.length>42?txt.slice(0,41)+'…':txt;
+        box.append(button(prefix+'  ·  '+clip+' ›','cj-pin',()=>locate(a,peer,pins[0].i)));
+      }
+    }
+    article.append(box);
+  }
   function read(a,p,selected) {
     const tr=(zh,en)=>t(a,zh,en);
     a.stopAutoplay();
@@ -416,22 +478,23 @@
     }
     const article=el('article','cj-article');
     const byline=el('div','cj-byline',kindName(a,r.kind)+'  ·  '+yearName(a,r.year));
-    if(owner.get(routeFor(r))?.id==='tang'){
-      const age=r.year-p.span[0];
-      if(!bios.get(p.key)?.dates && age>0)byline.textContent+=tr(' · 约'+age+'岁',' · c. '+age);
-      const context=r.context||window.ATLAS_TANG.contexts[readingKey(r)];
-      if(context)byline.textContent+=' · '+tr(...context);
-      if(a.locale!=='en')byline.append(el('small','cj-era-note',a._zh('年号对照 · '+window.ATLAS_TANG.eras[r.year])));
-    }
     const v=owner.get(routeFor(r));
-    if(v?.comparisons)byline.textContent+=' · '+tr(...v.contexts[readingKey(r)]);
+    if(v?.eras){
+      const age=(r.year>0&&p.span[0]<0)?r.year-p.span[0]-1:r.year-p.span[0];
+      if(!bios.get(p.key)?.dates && age>0)byline.textContent+=tr(' · 约'+age+'岁',' · c. '+age);
+    }
+    const context=r.context||v?.contexts?.[readingKey(r)];
+    if(context)byline.textContent+=' · '+tr(...context);
+    if(v?.eras && a.locale!=='en' && v.eras[r.year]){
+      byline.append(el('small','cj-era-note',a._zh('年号对照 · '+v.eras[r.year])));
+    }
     const label=t(a,['诗','文'].includes(r.kind)?'《'+r.title+'》':r.title,r.en);
     article.append(byline,el('h3','',label));
     if(r.bio || r.reference) {
       if(a.locale!=='en')article.append(el('small','cj-sourceline',t(a,'参阅 · ','')+a._zh(r.lead)));
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
     article.append(el('p','',t(a,r.body,r.bodyEn)));
-    if(comparison(r))article.append(evidence(a,comparison(r)));
+    if(comparison(r))article.append(evidence(a,comparison(r),v));
     extendArticle(a,r,article);
     if(r.check && (r.checkEn||a.locale!=='en')){
       const check=el('details','cj-poem');
@@ -451,6 +514,7 @@
       actions.append(button(t(a,'保存解读卡','Save PNG'),'cj-link',()=>save(a,p,r)),locate);
       article.append(actions);
     }
+    sameYearInReader(a,p,r,article);
     continueRoute(a,r,article);
     reader.replaceChildren(heading,tabs,article);
     if(!reader.open) reader.showModal();
@@ -494,6 +558,7 @@
     let living=false;
     const grid = el('div','cj-grid');
     const status = el('div','cj-status');
+    const worldBox = el('section','cj-world');
     function render() {
       const q = a._toHans(input.value.trim()).toLowerCase().replace(/\s/g,'');
       const match=s=>s && s.toLowerCase().replace(/\s/g,'').includes(q);
@@ -521,6 +586,7 @@
         return items.length || (!category && (pins.length || (y!==null?connections.length||living&&alive:named)));
       });
       if(around)matches.sort((x,z)=>x.pins[0].km-z.pins[0].km);
+      else if(y!==null)matches.sort((x,z)=>Number(!!(z.items.length||z.pins.length||z.connections.length))-Number(!!(x.items.length||x.pins.length||x.connections.length)));
       else if(q && y===null) matches.sort((x,z)=>z.rank-x.rank);
       count.textContent = matches.length+' / '+people.length;
       status.replaceChildren();
@@ -529,14 +595,50 @@
           button(tr('取消对照','Cancel'),'cj-link',()=>{first=null;render()}));
       } else {
         if(around) status.append(el('span','',tr('选点周围 30 km · 史事位置为近似值','Within 30 km · Approximate sites')),button(tr('不限地点','Anywhere'),'cj-link',()=>{around=null;render()}));
-        else if(y!==null&&!category)status.append(el('span','',living?tr('含生卒年推算 · 不代表当年所在地','Includes lifespan estimates'):tr('仅列当年有纪事或解读者','Dated records only')),
-          button(living?tr('仅看纪事','Records only'):tr('同代人物','Include contemporaries'),'cj-link',()=>{living=!living;render()}));
-        else status.append(button(yearName(a,a.year)+tr(' · 当年人物',' · Who was alive?'),'cj-link',()=>gallery(a,'',null,a.year<0?'前'+(-a.year):String(a.year))),
+        else if(y!==null&&!category)status.append(el('span','',living?tr('含生卒年推算 · 仅知在世，不推断当年所在地','Includes lifespan estimates · Location not inferred'):tr('仅列当年有确证纪事或解读者','Verified dated records only')),
+          button(living?tr('仅看确证纪事','Verified records only'):tr('展开同代在世人物','Include contemporaries'),'cj-link',()=>{living=!living;render()}));
+        else status.append(button(yearName(a,a.year)+tr(' · 同年天下',' · Same year in the realm'),'cj-link',()=>gallery(a,'',null,yearQuery(a,a.year))),
           button(tr('随机探索','Surprise me'),'cj-link',()=>biography(a,(matches.length?matches[Math.floor(Math.random()*matches.length)].p:people[0]))));
 
       }
       if(!first&&!around&&!q&&!select.value&&!category){
         for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[0])));
+      }
+      worldBox.replaceChildren();
+      if(y!==null&&!first&&!around){
+        const world=worldAtYear(a,y,null,select.value);
+        const head=el('div','cj-sameyear-head');
+        head.append(el('strong','',tr('同年天下 · ','The Realm in ')+yearName(a,y)+(world.eraLabel?' · '+world.eraLabel:'')));
+        const acts=el('div','cj-world-actions');
+        const mappable=world.datedPeers.filter(x=>x.pins.length);
+        if(mappable.length>=2){
+          const sameEraGroups=new Map();
+          for(const item of mappable){
+            const k=item.p.dynastyKey||'';
+            if(!sameEraGroups.has(k))sameEraGroups.set(k,[]);
+            sameEraGroups.get(k).push(item.p);
+          }
+          const bestGroup=[...sameEraGroups.values()].sort((u,w)=>w.length-u.length)[0]||[];
+          const cohort=(bestGroup.length>=2?bestGroup:mappable.map(x=>x.p)).slice(0,4);
+          acts.append(button(tr('同图看当年行迹（'+cohort.length+'人）›','Map dated figures ('+cohort.length+') ›'),'cj-link',()=>{
+            dismiss();
+            if(a.mobileChronicleOpen)a.toggleMobileChronicle(false);
+            a.openPersonChronicle(cohort,-1);
+            if(a.year!==y)a.jumpToYear(y);
+          }));
+        }
+        acts.append(button(tr('看当年舆图 →','View map →'),'cj-link',()=>{
+          dismiss();
+          if(a.year!==y)a.jumpToYear(y);
+        }));
+        head.append(acts);
+        worldBox.append(head);
+        for(const {d,m} of world.milestones){
+          worldBox.append(button(msText(a,d,m)+' →','cj-world-ms',()=>{dismiss();if(a.year!==y)a.jumpToYear(y);}));
+        }
+        if(!world.milestones.length&&!world.datedPeers.length){
+          worldBox.append(el('small','cj-world-empty',tr('本站编年库在当年暂无重大事件或定点人物纪事，可点击右上展开按生卒年推算的在世人物。','No dated events or readings recorded for this exact year; toggle contemporaries to see figures alive by lifespan.')));
+        }
       }
       grid.replaceChildren();
       if (!matches.length) grid.append(el('p','',tr('未找到人物，请换个关键词或朝代。','Try another period or name.')));
@@ -578,7 +680,7 @@
     }
     input.oninput=()=>{living=false;render()};
     select.onchange=render;
-    dialog.replaceChildren(head,tools,filters,status,grid,el('small','cj-note',note(a)));
+    dialog.replaceChildren(head,tools,filters,status,worldBox,grid,el('small','cj-note',note(a)));
     render();
     dialog.showModal();
     if (window.innerWidth>700 && !initial) input.focus();
@@ -666,23 +768,27 @@
     text(t(a,'史事地点示意 · 现代省界仅供定位 · 艺术头像','Event sketch · Modern boundaries · Illustrative avatar'),60,980,26,'#496581');
     const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
     if(reading) {
-      ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,500);
-      text(yearName(a,reading.year)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1080,40);
+      ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,c.height-1010);
+      text(yearName(a,reading.year)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1076,40);
       const lines=(str,y,size,color)=>{
         let line='';
         ctx.font=size+'px Arial, "PingFang SC", sans-serif';
         const tokens=a.locale==='en'?str.split(/(?<= )/):Array.from(str);
         for(const token of tokens) {
           if(ctx.measureText(line+token).width>770) {
-            text(line,60,y,size,color);y+=size*1.45;line='';
+            text(line,60,y,size,color);y+=size*1.42;line='';
           }
           line+=token;
         }
-        text(line,60,y,size,color);
+        if(line) { text(line,60,y,size,color); y+=size*1.42; }
+        return y;
       };
-      text(a._zh(reading.lead),60,1140,31,blue);
-      lines(t(a,reading.body,reading.bodyEn),1204,29,'#243d55');
-      text(t(a,'参考资料','Reference')+' · '+new URL(reading.url).hostname,60,1410,24,'#496581');
+      let curY=1132;
+      if(a.locale!=='en'||(!reading.bio&&!reading.reference&&reading.kind==='诗')){
+        curY=lines(a._zh(reading.lead),curY,30,blue)+12;
+      }
+      lines(t(a,reading.body,reading.bodyEn),curY,28,'#243d55');
+      text(t(a,'参考资料','Reference')+' · '+new URL(reading.url).hostname,60,1424,24,'#496581');
     }
     text('map.cj-online.uk/?'+path,60,reading?1466:1050,30,blue);
     const link=el('a','');
@@ -718,7 +824,7 @@
     },
     updateYear(a) {
       const b=document.getElementById('cj-this-year');
-      if(b)b.textContent=yearName(a,a.year)+t(a,' · 看当年人物 ›',' · People this year ›');
+      if(b)b.textContent=yearName(a,a.year)+t(a,' · 同年天下 ›',' · Same year in the realm ›');
     },
     era(a,d) {
       const panel=document.getElementById('era-people');
@@ -731,18 +837,40 @@
         b.append(face(a,p),el('span','',name(a,p)));
         row.append(b);
       });
-      const when=button('','cj-feature',()=>gallery(a,'',null,String(a.year)));
+      const when=button('','cj-feature',()=>gallery(a,'',null,yearQuery(a,a.year)));
       when.id='cj-this-year';
-      panel.replaceChildren(h,row,when);
+      const vol=volumes.find(v=>v.erasList?.includes(d.key));
+      if(vol){
+        const routeIdx=(vol.id==='han'&&d.key==='donghan')?3:0;
+        const vb=button(t(a,'专题卷 '+vol.number+' · '+vol.title+' ›','Vol. '+vol.number+' · '+vol.en+' ›'),'cj-feature cj-era-vol',()=>showVolume(a,vol.paths[routeIdx]||vol.paths[0]));
+        panel.replaceChildren(h,row,vb,when);
+      } else {
+        panel.replaceChildren(h,row,when);
+      }
       this.updateYear(a);
     },
-    timeline(a,p,ev,li) {
-      for(const r of forPerson(p).filter(r=>matchesStop(r,ev))){
-        const caption=yearName(a,r.year)+' · '+kindName(a,r.kind)+' › '+t(a,r.title,r.en);
-        li.querySelector('.t-val').append(button(caption,'cj-feature',e=>{
-          e.stopPropagation();
-          read(a,p,r);
-        }));
+    timeline(a,profOrList,ev,li) {
+      const isMulti=Array.isArray(profOrList);
+      const targets=isMulti
+        ? (ev.isSharedEncounter&&Array.isArray(ev.participants)
+            ? ev.participants.map(pt=>byKey.get(pt.personKey)).filter(Boolean)
+            : [byKey.get(ev.personKey)].filter(Boolean))
+        : [profOrList].filter(Boolean);
+      const seen=new Set();
+      for(const p of targets){
+        if(seen.has(p.key))continue;
+        seen.add(p.key);
+        for(const r of forPerson(p).filter(r=>matchesStop(r,ev))){
+          const v=owner.get(routeFor(r));
+          const ctx=r.context||v?.contexts?.[readingKey(r)];
+          const ctxTag=ctx?' ['+t(a,...ctx)+']':'';
+          const whoTag=isMulti?name(a,p)+' · ':'';
+          const caption=whoTag+yearName(a,r.year)+' · '+kindName(a,r.kind)+ctxTag+' › '+t(a,r.title,r.en);
+          li.querySelector('.t-val').append(button(caption,'cj-feature',e=>{
+            e.stopPropagation();
+            read(a,p,r);
+          }));
+        }
       }
     },
     badge(a,p,lore) {
@@ -753,7 +881,9 @@
       if(items.length) {
         const openCurrent=()=>{
           const current=a.activePerson.events[a.activePersonEventIdx];
-          read(a,p,items.find(r=>matchesStop(r,current)));
+          const exact=current&&items.find(r=>matchesStop(r,current));
+          const nearest=items.reduce((best,cur)=>Math.abs(cur.year-a.year)<Math.abs(best.year-a.year)?cur:best,items[0]);
+          read(a,p,exact||nearest);
         };
         lore.prepend(button(t(a,'按年精读','Readings')+' · '+items.length+' ›','cj-feature',openCurrent));
       }

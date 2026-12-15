@@ -7252,7 +7252,7 @@
         li.addEventListener('click', () => {
           this.selectPersonEvent(idx, true);
         });
-        if (!isMulti && !isAdhoc && !profile.isRelic) window.atlasPeople?.timeline(this,profile,ev,li);
+        if (!isAdhoc && !profile.isRelic) window.atlasPeople?.timeline(this,isMulti ? profiles : profile,ev,li);
         const traceBtnEl = li.querySelector('.person-place-btn');
         if (traceBtnEl) {
           traceBtnEl.addEventListener('click', (e) => {

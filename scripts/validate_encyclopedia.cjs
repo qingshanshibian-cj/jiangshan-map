@@ -9,6 +9,7 @@ require('../js/phase_two.js');
 require('../js/northern_song.js');
 require('../js/tang_poets.js');
 require('../js/three_kingdoms.js');
+require('../js/han_silkroad.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
   const person=people.get(key);
@@ -36,7 +37,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN];
 const covered=new Set(bios.map(b=>b.person));
 for(const volume of volumes){
   const peopleInVolume=new Set(volume.bios.map(b=>b.person));
@@ -57,12 +58,13 @@ for(const volume of volumes){
   });
   for(const path of volume.paths){
     assert(path.keys.length>=2 && path.title && path.en);
-    let year=0;
+    let year=-Infinity;
     for(const key of path.keys){
       assert(ids.has(key) && !assigned.has(key),key);
       assigned.add(key);
-      const [person,y]=key.split('-');
-      assert(peopleInVolume.has(person) && +y>=year,key);
+      const sep=key.indexOf('-');
+      const person=key.slice(0,sep),y=key.slice(sep+1);
+      assert(peopleInVolume.has(person) && Number.isInteger(+y) && +y>=year,key);
       if(volume.eras)assert(volume.eras[y],'Missing reign label '+key);
       year=+y;
     }
@@ -91,13 +93,16 @@ for(const c of window.ATLAS_CONNECTIONS){
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
 const third=window.ATLAS_KINGDOMS;
-const stops=new Set(third.paths.flatMap(path=>path.keys));
-for(const key of stops)assert(third.contexts[key]?.length===2,key);
-for(const [key,entry] of Object.entries(third.comparisons)){
-  assert(stops.has(key) && entry.title && entry.en && entry.layers.length>=2,key);
-  entry.layers.forEach((layer,i)=>{
-    assert(layer.body && layer.bodyEn && layer.label,key);
-    link(layer.url);
-    assert.equal(decodeURI(layer.url).includes('三國演義'),i===entry.layers.length-1,key);
-  });
+for(const v of [third,window.ATLAS_HAN]){
+  const stops=new Set(v.paths.flatMap(path=>path.keys));
+  for(const key of stops)assert(v.contexts[key]?.length===2,key);
+  for(const [key,entry] of Object.entries(v.comparisons)){
+    assert(stops.has(key) && entry.title && entry.en && entry.layers.length>=2,key);
+    entry.layers.forEach((layer,i)=>{
+      assert(layer.body && layer.bodyEn && layer.label,key);
+      if(v!==third)assert(layer.labelEn,key);
+      link(layer.url);
+      if(v===third)assert.equal(decodeURI(layer.url).includes('三國演義'),i===entry.layers.length-1,key);
+    });
+  }
 }

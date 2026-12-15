@@ -10617,6 +10617,18 @@ window.ATLAS_LORE_DATA = {
       "en": "Han envoy Su Wu is detained by Xiongnu and tends sheep by Lake Baikal for nineteen years unbroken"
     },
     {
+      "dynastyKey": "xihan",
+      "year": -115,
+      "coord": [
+        78.39,
+        42.45
+      ],
+      "site": "赤谷城（今伊塞克湖东南）",
+      "siteEn": "Chigu City (SE of Issyk-Kul)",
+      "zh": "张骞使乌孙至赤谷城并分遣副使通西域诸国，归汉拜大行令",
+      "en": "Zhang Qian visits Wusun at Chigu City, dispatches deputy envoys further west, and returns as Grand Herald"
+    },
+    {
       "dynastyKey": "donghan",
       "year": 82,
       "coord": [

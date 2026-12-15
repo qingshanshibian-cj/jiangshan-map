@@ -31,6 +31,7 @@ const STATIC_TAG_ASSETS = [
   'js/northern_song.js',
   'js/tang_poets.js',
   'js/three_kingdoms.js',
+  'js/han_silkroad.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
