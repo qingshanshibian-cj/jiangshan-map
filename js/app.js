@@ -6366,7 +6366,8 @@
       this._inPersonSync = true;
       this._runWithDeferredTypography(() => {
         if (defaultAnchorEv) {
-          this.jumpToYear(this._clampYearToDynasty(defaultAnchorEv.dynasty, defaultAnchorEv.year));
+          // A person can outlive a dynasty. Keep the event year across boundaries.
+            this.jumpToYear(defaultAnchorEv.year);
         }
         this._renderPersonPinsOverlay();
       });
@@ -6443,7 +6444,7 @@
       this.closeMilestoneBalloon();
       this._inPersonSync = true;
       this._runWithDeferredTypography(() => {
-        this.jumpToYear(this._clampYearToDynasty(ev.dynasty, ev.year));
+        this.jumpToYear(ev.year);
         this._renderPersonPinsOverlay();
       });
       this._inPersonSync = false;
@@ -7245,6 +7246,7 @@
         li.addEventListener('click', () => {
           this.selectPersonEvent(idx, true);
         });
+        if (!isMulti && !isAdhoc && !profile.isRelic) window.atlasPeople?.timeline(this,profile,ev,li);
         const traceBtnEl = li.querySelector('.person-place-btn');
         if (traceBtnEl) {
           traceBtnEl.addEventListener('click', (e) => {
@@ -7255,7 +7257,7 @@
               labelEn: isMulti ? profiles.map((p) => p.en).join(' × ') : profile.en,
               eventIdx: idx,
             };
-            this.jumpToYear(this._clampYearToDynasty(ev.dynasty, ev.year));
+            this.jumpToYear(ev.year);
             this.openGenealogyAt(ev.coord[0], ev.coord[1], ev.siteZh, {
               returnPerson: savedReturn,
             });

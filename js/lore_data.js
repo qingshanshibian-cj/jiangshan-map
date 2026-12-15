@@ -14195,7 +14195,7 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Fengjie, Chongqing",
           "titleZh": "长流夜郎·白帝遇赦还江陵",
           "titleEn": "Exile to Yelang & Imperial Pardon at Baidicheng",
-          "descZh": "安史之乱起，李白怀平胡复国之志入永王李璘幕府，兵败后系浔阳狱，坐长流夜郎（黔中）；乾元二年春溯江行至巫山白帝城，忽逢关内大旱朝廷大赦天下，惊喜放舟东下江陵，写下《早发白帝城》。",
+          "descZh": "安史之乱起，李白怀平胡复国之志入永王李璘幕府，兵败后系浔阳狱，坐长流夜郎（黔中）；乾元二年春溯江行至巫山白帝城，忽逢关内大旱朝廷大赦天下，惊喜放舟东下江陵。《早发白帝城》一说作于此时，另有开元十三年（725 年）初出蜀说。",
           "descEn": "Implicated in Prince Lin of Yong’s campaign during the An Lushan Rebellion, Li Bai was banished toward distant Yelang; reaching Baidicheng in spring 759 CE, he received an imperial amnesty and raced downstream to Jiangling.",
           "quoteZh": "李白《早发白帝城》：“朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。”",
           "quoteEn": "Li Bai, Departing Baidicheng at Dawn: \"At dawn I leave Baidicheng amid rainbow clouds; a thousand li to Jiangling I return in a single day. While gibbons on both banks cry without cease, my light skiff has already shot past ten thousand mountains.\"",

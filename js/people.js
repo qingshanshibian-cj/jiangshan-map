@@ -1,6 +1,20 @@
-/* Portrait sheet, in row-major order. Other profiles use their own name seal. */
+/* Each portrait sheet is a 4 x 4 grid. Keys are explicit so catalog sorting cannot swap faces. */
 (() => {
   const art = 'libai dufu sushi liqingzhao xuanzang zhangqian zhenghe xuxiake qinshihuang zhugeliang caocao wuzetian quyuan simaqian wangyangming yuefei'.split(' ');
+  const sheets = [
+    art.join(' '),
+    'mengzi shangyang sunbin baiqi limu wangjian mengtian xiangyu liubang hanxin zhangliang hanwendi hanwudi weiqing huoqubing wangmang',
+    'liuxiu banchao liubei sunquan guanyu zhouyu luxun simayi wangxizhi xiean taoyuanming liuyu xiaowendi yangjian yangguang lishimin',
+    'lijing tangxuanzong wangwei gaoshi guoziyi yanzhenqing hanyu baijuyi liuzongyuan liuyuxi zhaokuangyin fanzhongyan ouyangxiu wanganshi simaguang luyou',
+    'xinqiji wentianxiang genghiskhan kublaikhan zhuyuanzhang zhudi yuqian qijiguang zhangjuzheng zhengchenggong kangxi linzexu zengguofan zuozongtang sunzhongshan jiangjieshi',
+    'maozedong dengxiaoping chensheng lvbu yuanshao zhangfei zhaoyun jiangwei dengai huanwen fujian xiexuan anlushan huangchao licunxu chairong',
+    'liyu_nt hanshizhong xuda nurhaci huangtaiji lizicheng yongzheng qianlong hongxiuquan lihongzhang xiaohe suwu lisi weizheng direnjie kouzhun',
+    'baozheng yuanchonghuan yanghu duyu zuti liukun zuchongzhi lidaoyuan shenkuo yeluchucai marcopolo'
+  ];
+  const portraits = new Map();
+  sheets.forEach((sheet,n)=>sheet.split(' ').forEach((key,i)=>{
+    portraits.set(key,{i,src:n?'assets/people/'+n+'.webp':'assets/portraits.webp'});
+  }));
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
@@ -24,12 +38,12 @@
   const eraName = (a,p) => a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
   const note = a => t(a,'AI 插画为艺术想象。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','AI portraits are illustrative. Connections show event locations, not verified journeys or meetings.');
   function face(a,p) {
-    const i = art.indexOf(p.key);
+    const {i,src} = portraits.get(p.key) || {i:-1};
     const n = el('span','cj-face');
     n.setAttribute('aria-hidden','true');
     if (i < 0) n.textContent = a._zh(p.zh.slice(0,1));
     else {
-      n.style.backgroundImage = 'url(assets/portraits.webp)';
+      n.style.backgroundImage = 'url('+src+')';
       n.style.backgroundPosition = (i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%';
     }
     return n;
@@ -37,6 +51,66 @@
   function visit(a,ps) {
     if (a.mobileChronicleOpen) a.toggleMobileChronicle(false);
     if (a.openPersonChronicle(ps)) dialog.close();
+  }
+  const readings = window.ATLAS_READINGS;
+  const forPerson = p => readings.filter(r=>r.person===p.key).sort((x,y)=>x.year-y.year);
+  const kindName = (a,k) => t(a,...({'诗':['诗词赏析','Poetry'],'文':['作品导读','Works'],'政':['政策解读','Policy']})[k]);
+  const yearName = (a,y) => t(a,(y<0?'前':'')+Math.abs(y)+'年',y<0?-y+' BCE':String(y));
+  // Preserve old stop numbers. Red Cliff was written during the Huangzhou stay.
+  const stopYear = r => r.person==='sushi' && r.year===1082 ? 1080 : r.year;
+  const reader = el('dialog','cj-reader');
+  document.body.append(reader);
+  reader.onclose=()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.has('reading')) {
+      url.searchParams.delete('reading');
+      history.replaceState(history.state,'',url);
+    }
+  };
+  reader.onkeydown = e=>e.stopPropagation();
+  reader.setAttribute('aria-labelledby','cj-read-title');
+  function read(a,p,selected) {
+    a.stopAutoplay();
+    const entries=forPerson(p);
+    const r=selected||entries[0];
+    const heading=el('div','cj-head');
+    const title=el('h2','',name(a,p));
+    title.id='cj-read-title';
+    const close=button('×','cj-close',()=>reader.close());
+    close.setAttribute('aria-label',t(a,'关闭','Close'));
+    heading.append(face(a,p),title,el('span','cj-count',a._formatPersonSpan(p.span)),close);
+    const tabs=el('div','cj-years');
+    for (const item of entries) {
+      const b=button(yearName(a,item.year),'cj-link',()=>read(a,p,item));
+      b.setAttribute('aria-pressed',String(item===r));
+      tabs.append(b);
+    }
+    const article=el('article','cj-article');
+    const byline=el('div','cj-byline',kindName(a,r.kind)+'  ·  '+yearName(a,r.year));
+    const label=t(a,r.kind==='政'?r.title:'《'+r.title+'》',r.en);
+    article.append(byline,el('h3','',label));
+    if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
+    article.append(el('p','',t(a,r.body,r.bodyEn)));
+    const source=el('a','',t(a,'参考资料','Reference')+' · '+new URL(r.url).hostname.replace(/^www\./,'')+' ↗');
+    source.href=r.url; source.target='_blank'; source.rel='noopener noreferrer';
+    article.append(source);
+    const idx=a._buildPersonTracksAndEvents([p]).events.findIndex(e=>e.year===stopYear(r));
+    if(idx>=0) {
+      const locate=button(t(a,'查看'+yearName(a,r.year)+'地图','View map · '+yearName(a,r.year))+' →','cj-locate',()=>{
+        reader.close();
+        if(dialog.open) dialog.close();
+        if(a.mobileChronicleOpen) a.toggleMobileChronicle(false);
+        a.openPersonChronicle([p],idx);
+        if (a.year!==r.year) a.jumpToYear(r.year);
+      });
+      const actions=el('div','cj-read-actions');
+      actions.append(button(t(a,'保存解读卡','Save PNG'),'cj-link',()=>save(a,p,r)),locate);
+      article.append(actions);
+    }
+    reader.replaceChildren(heading,tabs,article);
+    if(!reader.open) reader.showModal();
+    else tabs.querySelector('[aria-pressed=true]').focus();
+    reader.scrollTop=0;
   }
   function gallery(a, era='', first=null) {
     a.stopAutoplay();
@@ -52,7 +126,7 @@
     const tools = el('div','cj-tools');
     const input = el('input','');
     input.type = 'search';
-    input.placeholder = tr('姓名、字号或拼音','Search names or aliases');
+    input.placeholder = tr('姓名、作品、政策或年份','Name, work, policy or year');
     input.setAttribute('aria-label',input.placeholder);
     const select = el('select','');
     select.setAttribute('aria-label',tr('朝代','Period'));
@@ -60,12 +134,28 @@
     a.dynasties.forEach(d=>select.add(new Option(a.dynastyName(d),d.key)));
     select.value = era;
     tools.append(input,select);
+    const filters=el('div','cj-years');
+    let category='';
+    for(const k of ['','诗','文','政']){
+      const b=button(k?kindName(a,k):tr('全部','All'),'cj-link',()=>{
+        category=k;
+        for(const f of filters.children) f.setAttribute('aria-pressed',String(f===b));
+        render();
+      });
+      b.setAttribute('aria-pressed',String(!k));
+      filters.append(b);
+    }
     const grid = el('div','cj-grid');
     const status = el('div','cj-status');
     function render() {
       const q = a._toHans(input.value.trim()).toLowerCase().replace(/\s/g,'');
-      const matches = ordered.filter(p => (!select.value || p.dynastyKey===select.value) &&
-        [p.key,p.zh,p.en,p.courtesyZh,p.courtesyEn,...(p.aliases||[])].some(s=>s && s.toLowerCase().replace(/\s/g,'').includes(q)));
+      const match=s=>s && s.toLowerCase().replace(/\s/g,'').includes(q);
+      const matches = ordered.filter(p => !select.value || p.dynastyKey===select.value).map(p=>{
+        const named=[p.key,p.zh,p.en,p.courtesyZh,p.courtesyEn,...(p.aliases||[])].some(match);
+        const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
+          (named || [r.title,r.en,r.lead,yearName(a,r.year)].some(match)));
+        return {p,items,named};
+      }).filter(({named,items})=>items.length || (!category && named));
       count.textContent = matches.length+' / '+people.length;
       status.replaceChildren();
       if (first) {
@@ -77,7 +167,7 @@
       }
       grid.replaceChildren();
       if (!matches.length) grid.append(el('p','',tr('未找到人物，请换个关键词或朝代。','Try another period or name.')));
-      for (const p of matches) {
+      for (const {p,items} of matches) {
         const card = el('article','cj-person');
         const go = button('','cj-go',()=>visit(a,first?[first,p]:[p]));
         go.disabled = p===first;
@@ -90,21 +180,25 @@
         });
         compare.disabled = p===first;
         card.append(go,button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),compare);
+        if(items.length && !first) {
+          const r=items[0];
+          card.append(button(yearName(a,r.year)+' · '+tr(r.title,r.en)+(items.length>1?'  +'+(items.length-1):'')+' ›','cj-feature',()=>read(a,p,r)));
+        }
         grid.append(card);
       }
       grid.scrollTop = 0;
     }
     input.oninput = select.onchange = render;
-    dialog.replaceChildren(head,tools,status,grid,el('small','cj-note',note(a)));
+    dialog.replaceChildren(head,tools,filters,status,grid,el('small','cj-note',note(a)));
     render();
     dialog.showModal();
     if (window.innerWidth>700) input.focus();
   }
 
-  async function save(a,p) {
+  async function save(a,p,reading=null) {
     const events = a._buildPersonTracksAndEvents([p]).events.filter(e=>e.coord?.every(Number.isFinite));
     const c = document.createElement('canvas');
-    c.width=900; c.height=1100;
+    c.width=900; c.height=reading?1510:1100;
     const ctx=c.getContext('2d');
     const blue='#0a5ca8', navy='#07365f';
     const text = (s,x,y,size,color=navy,width=776) => {
@@ -118,9 +212,9 @@
     text('CJ-ONLINE.UK',645,65,25,'#a1d4ff');
     ctx.save();
     ctx.beginPath(); ctx.arc(185,287,130,0,2*Math.PI); ctx.clip();
-    const i=art.indexOf(p.key);
+    const {i,src}=portraits.get(p.key)||{i:-1};
     const image=new Image();
-    if(i>=0) image.src='assets/portraits.webp';
+    if(i>=0) image.src=src;
     if(i>=0 && await image.decode().then(()=>true,()=>false)) {
       const w=image.naturalWidth/4;
       ctx.drawImage(image,i%4*w,Math.floor(i/4)*w,w,w,55,157,260,260);
@@ -164,18 +258,46 @@
     ctx.restore();
     ctx.strokeStyle=blue; ctx.lineWidth=4; ctx.beginPath();
     points.forEach(pt=>ctx.lineTo(...pt)); ctx.stroke();
+    const focus=reading?events.findIndex(e=>e.year===stopYear(reading)):points.length-1;
     points.forEach((pt,j)=>{
       ctx.beginPath(); ctx.arc(...pt,8,0,2*Math.PI);
-      ctx.fillStyle=j===points.length-1?'#c74a2e':blue; ctx.fill();
+      ctx.fillStyle=blue; ctx.fill();
       ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
     });
+    if(focus>=0){
+      ctx.beginPath();ctx.arc(...points[focus],12,0,2*Math.PI);
+      ctx.fillStyle='#c74a2e';ctx.fill();ctx.stroke();
+    }
     const sites=[...new Set(events.map(e=>t(a,e.siteZh,e.siteEn||e.siteZh)).filter(Boolean))];
     const stops=sites.length>5?[...sites.slice(0,2),'…',...sites.slice(-2)]:sites;
-    text(stops.join('  ·  '),60,918,32);
+    if(reading && focus>=0) {
+      const event=events[focus];
+      text(yearName(a,reading.year)+t(a,' · 关联地点  ',' · Related site  ')+t(a,event.siteZh,event.siteEn||event.siteZh),60,918,32,'#a23d26');
+    } else text(stops.join('  ·  '),60,918,32);
     text(t(a,'史事地点示意 · 现代省界仅供定位 · 艺术头像','Event sketch · Modern boundaries · Illustrative avatar'),60,980,26,'#496581');
-    text('map.cj-online.uk/?person='+p.key,60,1050,30,blue);
+    const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
+    if(reading) {
+      ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,500);
+      text(yearName(a,reading.year)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1080,40);
+      const lines=(str,y,size,color)=>{
+        let line='';
+        ctx.font=size+'px Arial, "PingFang SC", sans-serif';
+        const tokens=a.locale==='en'?str.split(/(?<= )/):Array.from(str);
+        for(const token of tokens) {
+          if(ctx.measureText(line+token).width>770) {
+            text(line,60,y,size,color);y+=size*1.45;line='';
+          }
+          line+=token;
+        }
+        text(line,60,y,size,color);
+      };
+      text(a._zh(reading.lead),60,1140,31,blue);
+      lines(t(a,reading.body,reading.bodyEn),1204,29,'#243d55');
+      text(t(a,'参考资料','Reference')+' · '+new URL(reading.url).hostname,60,1410,24,'#496581');
+    }
+    text('map.cj-online.uk/?'+path,60,reading?1466:1050,30,blue);
     const link=el('a','');
-    link.download=p.key+'-cj.png';link.href=c.toDataURL();link.click();
+    link.download=p.key+(reading?'-'+reading.year:'')+'-cj.png';link.href=c.toDataURL();link.click();
   }
 
   dialog.onclose = () => {
@@ -209,10 +331,27 @@
       });
       panel.replaceChildren(h,row);
     },
+    timeline(a,p,ev,li) {
+      for(const r of forPerson(p).filter(r=>stopYear(r)===ev.year)){
+        const caption=yearName(a,r.year)+' · '+kindName(a,r.kind)+' › '+t(a,r.title,r.en);
+        li.querySelector('.t-val').append(button(caption,'cj-feature',e=>{
+          e.stopPropagation();
+          read(a,p,r);
+        }));
+      }
+    },
     badge(a,p,lore) {
       const bar=el('div','cj-badge');
       bar.append(face(a,p),button(t(a,'保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
         button(t(a,'同图对照','Compare'),'cj-link',()=>gallery(a,'',p)));
+      const items=forPerson(p);
+      if(items.length) {
+        const openCurrent=()=>{
+          const current=a.activePerson.events[a.activePersonEventIdx];
+          read(a,p,items.find(r=>stopYear(r)===current?.year));
+        };
+        lore.prepend(button(t(a,'作品与政策','Readings')+' · '+items.length+' ›','cj-feature',openCurrent));
+      }
       lore.prepend(bar);
       lore.append(el('small','cj-disclaimer',note(a)));
       lore.classList.remove('is-hidden');
@@ -220,6 +359,9 @@
   };
   window.addEventListener('DOMContentLoaded',()=>{
     window.atlasPeople.nav(window.atlasApp);
-    if (new URLSearchParams(location.search).get('people') === '1') gallery(window.atlasApp);
+    const params=new URLSearchParams(location.search);
+    const selected=readings.find(r=>r.person+'-'+r.year===params.get('reading'));
+    if(selected) read(window.atlasApp,people.find(p=>p.key===selected.person),selected);
+    else if (params.get('people') === '1') gallery(window.atlasApp);
   });
 })();

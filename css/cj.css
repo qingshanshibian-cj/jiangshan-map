@@ -108,3 +108,34 @@ body,#scrubber-dock {background:#f7fafc}
   #nav-bar .control-strip {flex-basis:100%;justify-content:space-between}
   #nav-bar .action-btn {padding-inline:9px}
 }
+
+/* Dated commentary and primary-source links */
+.cj-years {display:flex;gap:4px;flex-wrap:wrap;padding:6px 24px}
+.cj-years .cj-link {padding:7px 11px}
+.cj-years [aria-pressed=true],.cj-locate {background:#0a5ca8;color:white}
+.cj-feature {display:block;width:100%;padding:10px;border:0;background:#eaf4fd;color:#074e8d;font-size:13px;font-weight:600;line-height:1.45}
+.cj-feature:hover {background:#d5eafa}
+.cj-person {align-self:start}
+#genealogy-card .cj-feature {border-radius:6px;background:#dceeff;margin:6px 0;text-align:left;white-space:normal}
+.cj-reader {padding:0;border:none;width:min(530px,94vw);max-height:90dvh;background:white;color:#14212f;border-radius:15px;box-shadow:0 15px 60px #07365f42;overscroll-behavior:contain}
+.cj-reader::backdrop {background:#062544aa;backdrop-filter:blur(4px)}
+.cj-reader .cj-head {padding:18px 24px}
+.cj-reader .cj-years {background:#f1f7fd;padding-block:10px}
+.cj-reader .cj-close {flex:none}
+.cj-article {padding:20px 26px 24px;line-height:1.8}
+.cj-byline {font-size:14px;color:#0a5ca8;font-weight:bold}
+.cj-article h3 {font-size:23px;line-height:1.4;margin:6px 0 12px;color:#07365f}
+.cj-article blockquote {margin:12px 0;padding:12px 16px;border-left:3px solid #c89527;background:#fff8e9;color:#453a26;font:600 18px/1.7 "Songti SC",serif}
+.cj-article a {color:#0a5ca8;font-size:13px;overflow-wrap:anywhere}
+.cj-locate {display:block;border:0;border-radius:7px;padding:11px 14px;width:100%;margin-top:18px;font-size:15px;font-weight:bold}
+@media(max-width:650px){
+ .cj-years {padding:4px 10px;gap:2px}
+ .cj-years .cj-link {padding:6px;font-size:12px}
+ .cj-reader .cj-head,.cj-article {padding:15px}
+ .cj-reader .cj-head h2 {font-size:18px}
+ .cj-reader .cj-count {font-size:12px}
+ .cj-reader .cj-face {width:40px}
+}
+.cj-read-actions {display:flex;gap:12px;margin-top:18px}
+.cj-read-actions .cj-locate {margin:0;flex:1}
+.cj-read-actions .cj-link {border:1px solid #a3c6e5;padding-inline:14px}
