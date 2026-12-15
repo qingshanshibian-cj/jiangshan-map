@@ -3587,8 +3587,8 @@ function main() {
       ._collectPersonEvents(loreData.PERSON_PROFILES.find((p) => p.key === 'sunquan'))
       .filter((e) => e.year === 200);
     assert(
-      sun200.length === 1 && sun200[0].siteZh.includes('京口'),
-      `Expected Sun Quan 200 CE succession at Jingkou without Guandu duplicate, got ${JSON.stringify(sun200.map((e) => e.siteZh))}`
+      sun200.length === 1 && sun200[0].siteZh.includes('吴县') && Math.abs(sun200[0].coord[0]-120.62)<0.02 && Math.abs(sun200[0].coord[1]-31.3)<0.02,
+      `Expected Sun Quan 200 CE succession at Wu County (Zhou Yu biography, 留吴) without Guandu duplicate, got ${JSON.stringify(sun200.map((e) => e.siteZh))}`
     );
     const sima91 = ctrl
       ._collectPersonEvents(loreData.PERSON_PROFILES.find((p) => p.key === 'simaqian'))

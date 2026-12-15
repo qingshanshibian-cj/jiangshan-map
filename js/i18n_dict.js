@@ -270,14 +270,14 @@ window.EN_LOCALE = {
     ],
     "donghan:200": [
       "Battle of Guandu: Cao Cao burns Yuan Shao's supply depot at Wuchao; Sun Quan succeeds Sun Ce",
-      "Guandu · Jingkou"
+      "Guandu · Wu County"
     ],
     "donghan:204": [
       "Cao Cao captures Ye City and consolidates control over Hebei's four northern provinces",
       "Ye (Anyang)"
     ],
     "donghan:208": [
-      "Battle of Red Cliffs: Sun-Liu alliance defeats Cao Cao; Liu Bei holds Jingzhou",
+      "Battle of Red Cliffs: forces sent by Sun Quan join Liu Bei in defeating Cao Cao",
       "Red Cliffs · Jiangling"
     ],
     "sanguo:220": [
@@ -289,7 +289,7 @@ window.EN_LOCALE = {
       "Chengdu"
     ],
     "sanguo:229": [
-      "Sun Quan proclaims himself emperor of Wu and moves the capital to Jianye",
+      "Sun Quan becomes emperor at Wuchang and moves the capital to Jianye",
       "Jianye"
     ],
     "sanguo:263": [
@@ -1949,7 +1949,7 @@ window.EN_LOCALE = {
       "Tong Pass"
     ],
     "sanguo:223": [
-      "Liu Bei dies at White Emperor City in Yong'an, entrusting the state to Zhuge Liang",
+      "Liu Bei dies at Yong’an after appointing Zhuge Liang and Li Yan as regents",
       "Yong'an (Baidi City)"
     ],
     "nanbei:529": [
@@ -2565,6 +2565,7 @@ window.EN_LOCALE = {
     "中山": "Zhongshan",
     "广固": "Guanggu",
     "寿阳": "Shouyang",
+    "吴县": "Wu County",
     "京口": "Jingkou",
     "龙城": "Longcheng",
     "晋阳": "Jinyang",
@@ -5439,8 +5440,8 @@ window.EN_LOCALE = {
     "宜春": "Yichun",
     "福建莆田": "Putian, Fujian",
     "莆田": "Putian",
-    "湖北荆门当阳": "Dangyang, Jingmen, Hubei",
-    "荆门·当阳": "Dangyang, Jingmen",
+    "湖北宜昌当阳": "Dangyang, Yichang, Hubei",
+    "荆门·当阳": "Dangyang, Yichang",
     "荆门": "Jingmen",
     "湖北十堰丹江口": "Danjiangkou, Shiyan, Hubei",
     "十堰·丹江口": "Shiyan (Danjiangkou)",
@@ -5487,7 +5488,7 @@ window.EN_LOCALE = {
     "武都": "Wudu",
     "建昌（西昌）": "Jianchang (Xichang)",
     "兴化（莆田）": "Xinghua (Putian)",
-    "当阳（荆门）": "Dangyang (Jingmen)",
+    "当阳（宜昌）": "Dangyang (Yichang)",
     "当阳": "Dangyang",
     "均州（武当）": "Junzhou (Wudang)",
     "宝庆（邵阳）": "Baoqing (Shaoyang)",
@@ -6101,7 +6102,7 @@ window.EN_LOCALE = {
     "锡林郭勒正蓝旗": "Zhenglan Banner, Xilingol",
     "黄山歙县": "Shexian, Huangshan",
     "凉山西昌": "Xichang, Liangshan",
-    "荆门当阳": "Dangyang, Jingmen",
+    "宜昌当阳": "Dangyang, Yichang",
     "怀化芷江": "Zhijiang, Huaihua",
     "茂名高州": "Gao Zhou, Maoming",
     "北海合浦": "Hepu, Beihai",

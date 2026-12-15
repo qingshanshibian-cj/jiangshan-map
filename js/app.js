@@ -5721,6 +5721,7 @@
           chosenSite = hitPart;
           const bareChosen = this._stripPromptParenthetical(chosenSite);
           const fallbackCoords = {
+            吴县: [120.62, 31.3],
             狄道: [104.62, 35.58],
             湖县: [110.68, 34.52],
             马陵: [115.42, 36.12],

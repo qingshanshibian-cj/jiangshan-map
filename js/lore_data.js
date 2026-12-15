@@ -5162,8 +5162,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "赤壁·乌林",
       "siteEn": "Red Cliffs (Chibi, Hubei)",
-      "zh": "赤壁之战：周瑜黄盖统孙刘联军火烧乌林战船大破曹操，奠定三分之局",
-      "en": "Battle of Red Cliffs: Zhou Yu and Huang Gai lead the Sun-Liu fleet to burn Cao Cao's armada at Wulin",
+      "zh": "赤壁之战，周瑜、程普等与刘备合力击败曹操",
+      "en": "Zhou Yu and Cheng Pu join Liu Bei against Cao Cao at Red Cliffs",
       "month": 11,
       "persons": [
         "caocao",
@@ -5185,8 +5185,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "武昌（今鄂州）",
       "siteEn": "Wuchang",
-      "zh": "孙权自公安徙治鄂县，取“以武而昌”改名武昌",
-      "en": "Sun Quan establishes Wuchang as his military and political capital on the Yangtze"
+      "zh": "孙权自公安移治鄂县，将鄂改名武昌",
+      "en": "Sun Quan moves from Gongan to E and renames it Wuchang"
     },
     {
       "dynastyKey": "nansong",
@@ -6684,10 +6684,10 @@ window.ATLAS_LORE_DATA = {
         111.79,
         30.82
       ],
-      "site": "当阳长坂（今湖北荆门当阳）",
-      "siteEn": "Changban, Dangyang (Jingmen, Hubei)",
-      "zh": "曹操精骑追刘备于当阳长坂，赵云单骑救主、张飞据水断桥",
-      "en": "Cao Cao overtakes Liu Bei at Changban in Dangyang (Jingmen), where Zhao Yun rescues Liu Shan",
+      "site": "当阳长坂（今湖北宜昌当阳）",
+      "siteEn": "Changban, Dangyang (Yichang, Hubei)",
+      "zh": "曹操追及刘备于当阳长坂，赵云护送刘禅与甘夫人，张飞断后",
+      "en": "At Changban Cao Cao overtakes Liu Bei. Zhao Yun protects Liu Shan and Lady Gan, Zhang Fei stays behind",
       "month": 8,
       "persons": [
         "caocao",
@@ -6705,8 +6705,8 @@ window.ATLAS_LORE_DATA = {
         111.79,
         30.82
       ],
-      "site": "当阳麦城（今湖北荆门当阳）",
-      "siteEn": "Maicheng, Dangyang (Jingmen, Hubei)",
+      "site": "当阳麦城（今湖北宜昌当阳）",
+      "siteEn": "Maicheng, Dangyang (Yichang, Hubei)",
       "zh": "吕蒙袭取江陵，关羽退保当阳麦城，年底突围至临沮漳乡遇害",
       "en": "Cut off after the fall of Jiangling, Guan Yu retreats to Maicheng in Dangyang before falling",
       "persons": [
@@ -7975,8 +7975,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "涿县（涿州）",
       "siteEn": "Zhuoxian (Hebei)",
-      "zh": "黄巾起义爆发，刘备与关羽、张飞于涿县募兵讨贼",
-      "en": "Liu Bei joins Guan Yu and Zhang Fei in Zhuoxian to raise volunteers against the Yellow Turbans",
+      "zh": "黄巾起事，刘备率乡里人从邹靖，关羽、张飞早年相随",
+      "en": "Liu Bei joins Zou Jing with local followers. Guan Yu and Zhang Fei are early companions",
       "persons": [
         "liubei",
         "guanyu",
@@ -8102,13 +8102,13 @@ window.ATLAS_LORE_DATA = {
       "dynastyKey": "donghan",
       "year": 200,
       "coord": [
-        119.45,
-        32.2
+        120.62,
+        31.3
       ],
-      "site": "吴郡·京口",
-      "siteEn": "Wu Commandery / Jingkou",
-      "zh": "孙策遇刺身亡，年十九岁的孙权继领江东六郡",
-      "en": "Aged nineteen, Sun Quan succeeds his brother Sun Ce and consolidates rule over Jiangdong"
+      "site": "吴县（今江苏苏州）",
+      "siteEn": "Wu County (Suzhou, Jiangsu)",
+      "zh": "孙策去世，孙权继领江东，周瑜、张昭留吴共掌众事",
+      "en": "Sun Quan succeeds Sun Ce, assisted at Wu by Zhou Yu and Zhang Zhao"
     },
     {
       "dynastyKey": "donghan",
@@ -8131,8 +8131,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "濡须口（无为）",
       "siteEn": "Ruxukou (Anhui)",
-      "zh": "濡须口之战：曹操率大军南攻濡须，孙权乘大船入曹营观军",
-      "en": "At Ruxukou Sun Quan sails boldly past Wei lines; Cao Cao sighs that sons should be like Sun"
+      "zh": "曹操进至濡须，孙权遣使与曹操修好",
+      "en": "Cao Cao reaches Ruxu and Sun Quan sends an envoy to arrange peace"
     },
     {
       "dynastyKey": "sanguo",
@@ -9564,8 +9564,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "陆口（嘉鱼）",
       "siteEn": "Lukou (Hubei)",
-      "zh": "偏将军陆逊屯驻陆口致书骄矜关羽以麻痹其防备",
-      "en": "Young commander Lu Xun lulls Guan Yu with humble letters from Lukou before seizing Jingzhou",
+      "zh": "陆逊在陆口致书关羽，信中称许关羽声望",
+      "en": "Lu Xun writes from Lukou praising Guan Yu in a letter",
       "persons": [
         "luxun",
         "guanyu",
@@ -9582,8 +9582,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "建业（南京）",
       "siteEn": "Jianye (Nanjing)",
-      "zh": "陆逊出任东吴丞相辅佐孙权，直言谏阻两宫太子废立之争，次年愤懑卒于建业",
-      "en": "Appointed Chancellor of Eastern Wu in Nanjing, Lu Xun remonstrates over the succession dispute"
+      "zh": "孙权任陆逊为丞相，陆逊仍领荆州牧等职",
+      "en": "Sun Quan appoints Lu Xun chancellor while he retains his provincial offices"
     },
     {
       "dynastyKey": "xijin",
@@ -10007,8 +10007,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "巴丘（岳阳）",
       "siteEn": "Baqiu (Yueyang)",
-      "zh": "东吴大都督周瑜西取巴蜀途中病逝巴丘，临终荐鲁肃自代",
-      "en": "Eastern Wu commander Zhou Yu dies aged 36 at Baqiu on the march to Shu, recommending Lu Su"
+      "zh": "周瑜返回江陵途中病卒于巴丘，裴注推定此处在巴陵",
+      "en": "Zhou Yu dies en route to Jiangling at Baqiu, identified by Pei with Baling"
     },
     {
       "dynastyKey": "sanguo",
@@ -13349,8 +13349,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Xiangyang, Hubei",
           "titleZh": "三顾茅庐·隆中决策",
           "titleEn": "Three Visits to the Thatched Cottage — The Longzhong Plan",
-          "descZh": "刘备驻新野，三诣襄阳城西二十里隆中草庐访诸葛亮。年二十七的孔明纵论天下大势，提出跨有荆益、保其岩阻、西和诸戎、南抚夷越、内修政理、待天下有变则命一上将将荆州之军向宛洛而身率益州之众出秦川的“隆中对”宏图。",
-          "descEn": "At age twenty-seven in his cottage at Longzhong west of Xiangyang, Zhuge Liang received Liu Bei on his third visit and unveiled the Longzhong Plan: secure Jing and Yi provinces, ally with Eastern Wu, pacify the southern tribes, and launch a two-pronged northern offensive to restore the Han.",
+          "descZh": "《诸葛亮传》记徐庶引荐后，刘备三次往访才见到诸葛亮。此处依通行系年及裴注所引隆中地望定位，初见另有异说。",
+          "descEn": "Liu Bei visited three times according to the biography. The date is conventional and the notes preserve alternative accounts.",
           "quoteZh": "诸葛亮《出师表》：“臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中。”",
           "quoteEn": "Zhuge Liang, Former Chu Shi Biao: \"I was originally a commoner, tilling the fields in Nanyang... Yet the Late Emperor did not disdain my humble station and deigned to visit me thrice in my thatched cottage.\"",
           "persons": [
@@ -13383,8 +13383,8 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "江西九江",
           "ancientEn": "Chaisang",
           "modernEn": "Jiujiang, Jiangxi",
-          "titleZh": "奉使柴桑·舌战联吴",
-          "titleEn": "Diplomatic Mission to Chaisang — Forging the Wu Alliance",
+          "titleZh": "奉使柴桑·会见孙权",
+          "titleEn": "An audience with Sun Quan at Chaisang",
           "descZh": "曹操南下荆州、刘备败走当阳长坂，诸葛亮临危请命顺江东下柴桑说孙权，剖析曹军远来疲弊、北人不习水战之弊，促成孙刘同盟共抗曹军。",
           "descEn": "As Cao Cao swept south through Jing Province, Zhuge Liang sailed down the Yangtze to Chaisang to persuade Sun Quan into an alliance against Cao Cao.",
           "quoteZh": "《三国志·诸葛亮传》：“权大悦，即遣周瑜、程普、鲁肃等水军三万，随亮诣先主，并力拒曹公。”",
@@ -13410,8 +13410,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Chibi, Hubei",
           "titleZh": "赤壁鏖兵·三分奠基",
           "titleEn": "Allied Victory at the Red Cliffs",
-          "descZh": "孙刘联军溯江西上，与曹军决战于赤壁乌林。周瑜、黄盖借东南风施火攻焚曹军连环战船，刘备、诸葛亮水陆并进追击至南郡，奠定三分天下之基。",
-          "descEn": "The allied forces of Sun Quan and Liu Bei burned Cao Cao’s chained fleet at the Red Cliffs, shattering northern hegemony and forging the tripartite balance.",
+          "descZh": "《诸葛亮传》记孙权派周瑜、程普等与刘备合力，曹操败于赤壁。此站标记出使之后的局势变化，诸葛亮本人的具体位置未详。",
+          "descEn": "Red Cliffs marks the outcome of the diplomatic mission. Zhuge Liang’s exact whereabouts during the battle are unclear.",
           "quoteZh": "《三国志·诸葛亮传》：“曹公败于赤壁，引军归邺。先主遂收江南，以亮为军师中郎将。”",
           "quoteEn": "Records of the Three Kingdoms: \"Defeated at the Red Cliffs, Cao Cao withdrew to Ye; Liu Bei secured southern Jing Province and appointed Zhuge Liang General of the Household.\"",
           "persons": [
@@ -13473,12 +13473,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "四川成都",
           "ancientEn": "Chengdu",
           "modernEn": "Chengdu, Sichuan",
-          "titleZh": "劝进昭烈·开府拜相",
-          "titleEn": "Founding of Shu Han & Appointment as Imperial Chancellor",
-          "descZh": "曹丕篡汉自立，诸葛亮与群臣劝进刘备于成都武担山之南即皇帝位，延续汉室正统；诸葛亮拜丞相、录尚书事、假节，总摄蜀汉朝政与盐铁锦官经济。",
-          "descEn": "Following Cao Pi’s usurpation of the Han throne, Zhuge Liang advised Liu Bei to proclaim the continuation of Han in Chengdu, becoming Imperial Chancellor of Shu Han.",
-          "quoteZh": "册丞相诏：“朕遭家不造，奉承大统，兢兢业业，不敢康宁，思靖百姓，惧未能绥。於戏！丞相亮其悉朕意。”",
-          "quoteEn": "Imperial Edict of 221 CE: \"Having inherited the Great Succession in troubled times, I rely wholeheartedly upon Chancellor Liang to bring peace to the realm.\"",
+          "titleZh": "刘备称帝·诸葛亮拜相",
+          "titleEn": "Liu Bei names Zhuge Liang chancellor",
+          "descZh": "刘备在成都即皇帝位，任诸葛亮为丞相，录尚书事。诸葛亮开府治事则在刘禅即位之后。",
+          "descEn": "Liu Bei appointed Zhuge Liang chancellor in Chengdu. Zhuge established his own administrative office under Liu Shan.",
+          "quoteZh": "《三国志·诸葛亮传》：“先主于是即帝位，策亮为丞相。”",
+          "quoteEn": "Biography of Zhuge Liang, in translation — The sovereign then became emperor and appointed Liang chancellor.",
           "persons": [
             "zhugeliang",
             "liubei",
@@ -13509,10 +13509,10 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Fengjie, Chongqing",
           "titleZh": "白帝托孤·受命危难",
           "titleEn": "Entrustment of the Orphan Emperor at Baidicheng",
-          "descZh": "夷陵之战后刘备病笃永安白帝城，自成都召诸葛亮赴行宫托孤，嘱以“嗣子可辅，辅之；如其不才，君可自取”。亮涕泣死节，回朝后开府治事、遣邓芝修好东吴，稳固危局。",
-          "descEn": "Summoned to the dying Emperor Liu Bei’s bedside at Baidicheng, Zhuge Liang accepted the regency in tears, pledging unyielding loyalty until death and restoring the Wu alliance.",
-          "quoteZh": "诸葛亮《出师表》：“受任于败军之际，奉命于危难之间，尔来二十有一年矣。”",
-          "quoteEn": "Zhuge Liang, Former Chu Shi Biao: \"I received my appointment in the hour of defeat and accepted my mandate in the midst of peril—twenty-one years have passed since then.\"",
+          "descZh": "刘备在永安病重，召诸葛亮自成都来。诸葛亮和李严同受遗诏辅佐刘禅。下引文字是诸葛亮后来在《出师表》中的回忆。",
+          "descEn": "Liu Bei summoned Zhuge Liang from Chengdu. He and Li Yan were charged with assisting Liu Shan. The memorial later recalled this trust.",
+          "quoteZh": "诸葛亮《出师表》：“先帝知臣谨慎，故临崩寄臣以大事也。”",
+          "quoteEn": "Memorial, in translation — Knowing my caution, the late emperor entrusted me with great affairs as he lay dying.",
           "persons": [
             "zhugeliang",
             "liubei",
@@ -13545,12 +13545,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "云南昆明",
           "ancientEn": "Dianchi",
           "modernEn": "Kunming, Yunnan",
-          "titleZh": "渡泸南征·七擒孟获",
-          "titleEn": "Southern Campaign Across the Lu River — Pacifying Nanzhong",
-          "descZh": "为解除北伐后顾之忧，诸葛亮率军自安上水路入越巂，五月渡泸水（金沙江），采马谡“攻心为上”之策，七擒七纵孟获，平定益州、永昌、牂牁、越巂四郡，皆即其渠帅而用之，终亮之世南方不复反。",
-          "descEn": "Marching south across the Jinsha (Lu) River in summer 225 CE, Zhuge Liang adopted the strategy of \"winning hearts above all,\" capturing and releasing Meng Huo seven times to secure the southern frontier.",
-          "quoteZh": "《汉晋春秋》：“亮笑，纵使更战，七纵七禽，而亮犹遣获。获止不去，曰：‘公，天威也，南人不复反矣。’”",
-          "quoteEn": "Annals of Han and Jin: \"Captured and released seven times, Meng Huo bowed and refused to leave, saying: 'Your Excellency possesses the majesty of Heaven; the south will never rebel again.'\"",
+          "titleZh": "南中纪行·裴注里的孟获",
+          "titleEn": "Meng Huo in the commentary",
+          "descZh": "陈寿记诸葛亮春天南行，秋天平定南中。七纵孟获与滇池见于裴注所引《汉晋春秋》。地图仅作区域示意。",
+          "descEn": "The main text gives the seasons. A work quoted by Pei adds Meng Huo and Dianchi. The pin is regional.",
+          "quoteZh": "裴注引《汉晋春秋》：“七纵七禽，而亮犹遣获。”",
+          "quoteEn": "Annals of Han and Jin as quoted by Pei, in translation — Even after seven releases and captures Liang would still let Meng Huo go.",
           "aliases": [
             "南中",
             "滇池（南中）"
@@ -13632,12 +13632,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "甘肃天水西南",
           "ancientEn": "Mumen Trail",
           "modernEn": "Tianshui SW, Gansu",
-          "titleZh": "木牛流马·木门道射杀张郃",
-          "titleEn": "Fourth Expedition — Victory at Lucheng & Mumen Ambush",
-          "descZh": "始以木牛运粮四出祁山，于卤城大破司马懿主力，获甲首三千级、玄铠五千领；夏六月粮尽退军，司马懿遣名将张郃追至木门道，亮乘高布伏万弩齐发，射杀张郃。",
-          "descEn": "Using wooden-ox transport on his fourth northern campaign, Zhuge Liang routed Sima Yi outside Lucheng and ambushed the pursuing Wei general Zhang He with massed crossbows in Mumen Gorge.",
-          "quoteZh": "《三国志·诸葛亮传》：“亮粮尽退军，司马宣王遣张郃追之，郃进至木门，与亮军交战，飞矢中郃右膝，薨。”",
-          "quoteEn": "Records of the Three Kingdoms: \"When Zhuge Liang withdrew for lack of grain, Sima Yi sent Zhang He in pursuit; at Mumen Trail, a flying bolt struck Zhang He in the right knee, and he perished.\"",
+          "titleZh": "再出祁山·木门纪事",
+          "titleEn": "Mount Qi and Mumen",
+          "descZh": "建兴九年，诸葛亮再次出祁山，后来因粮尽退还。木门的地名见于《张郃传》，两篇传记分别记述这段行程。",
+          "descEn": "Zhuge Liang returned from Mount Qi as supplies ran short. Zhang He’s biography supplies the place name Mumen.",
+          "quoteZh": "《三国志·诸葛亮传》：“九年，亮复出祁山，以木牛运。”",
+          "quoteEn": "Biography of Zhuge Liang, in translation — In year nine Liang returned to Mount Qi with wooden oxen for transport.",
           "persons": [
             "zhugeliang",
             "simayi",
@@ -13670,10 +13670,10 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "陕西宝鸡岐山",
           "ancientEn": "Wuzhang Plains",
           "modernEn": "Qishan, Baoji, Shaanxi",
-          "titleZh": "出斜谷屯五丈原·秋风星落",
-          "titleEn": "Final Stand on the Wuzhang Plains",
-          "descZh": "春二月悉大众十万由褒斜道出斜谷，以流马运粮，据武功五丈原与司马懿对峙于渭水之南，分兵屯田久驻之基，百姓安堵军无私焉；相持百余日，八月积劳病逝于军中，年五十四，杨仪、姜维整军从容退入斜谷，留“死诸葛走生仲达”之谚。",
-          "descEn": "Leading 100,000 troops through the Xie Valley to the Wuzhang Plains south of the Wei River, Zhuge Liang established military-agricultural colonies and held off Sima Yi for over a hundred days before passing away in camp at age fifty-four.",
+          "titleZh": "五丈原·诸葛亮病卒",
+          "titleEn": "Zhuge Liang dies at Wuzhang Plains",
+          "descZh": "诸葛亮与司马懿在渭水一带相持百余日。八月，诸葛亮病卒军中。下引《蜀相》是数百年后杜甫在成都凭吊时写下的诗。",
+          "descEn": "After a standoff of over a hundred days, Zhuge Liang died in camp. Du Fu commemorated him centuries later in Chengdu.",
           "quoteZh": "杜甫《蜀相》：“三顾频烦天下计，两朝开济老臣心。出师未捷身先死，长使英雄泪满襟。”",
           "quoteEn": "Du Fu, The Chancellor of Shu: \"Three visits sought his counsel for the realm; through two reigns the old minister’s heart sustained the state. Before the campaign triumphed he died in the field, forever filling heroes’ robes with tears.\"",
           "persons": [
@@ -19070,9 +19070,9 @@ window.ATLAS_LORE_DATA = {
         "荆门军",
         "荆门州",
         "玉泉寺",
-        "当阳（荆门）"
+        "当阳（宜昌）"
       ],
-      "modern": "湖北荆门当阳",
+      "modern": "湖北宜昌当阳",
       "coord": [
         111.79,
         30.82
@@ -23041,8 +23041,8 @@ window.ATLAS_LORE_DATA = {
         "东吴",
         "吴国"
       ],
-      "summaryZh": "孙策、孙权兄弟经营江东，208年与刘备联军赤壁破曹，219年袭取荆州，222年夷陵之战陆逊大破刘备，同年孙权称吴王，229年称帝迁都建业。末帝孙皓暴政，280年晋军六路伐吴，孙皓出降。",
-      "summaryEn": "Built up in Jiangdong by Sun Ce and Sun Quan, Wu joined Liu Bei to defeat Cao Cao at Red Cliffs (208), seized Jing Province (219) and crushed Liu Bei at Yiling (222). Sun Quan became King of Wu in 222 and emperor at Jianye in 229; Sun Hao's misrule ended with Jin's six-pronged invasion and surrender in 280."
+      "summaryZh": "孙策、孙权兄弟经营江东，208年与刘备联军赤壁破曹，219年夺取荆州部分地区，221年孙权受封吴王，222年陆逊在夷陵击败刘备，229年孙权在武昌称帝，随后迁都建业。末帝孙皓暴政，280年晋军六路伐吴，孙皓出降。",
+      "summaryEn": "Built up in Jiangdong by Sun Ce and Sun Quan, Wu joined Liu Bei to defeat Cao Cao at Red Cliffs (208), seized Jing Province (219) and crushed Liu Bei at Yiling (222). Sun Quan became King of Wu in 221 and emperor at Wuchang in 229 before moving to Jianye; Sun Hao's misrule ended with Jin's six-pronged invasion and surrender in 280."
     },
     {
       "key": "xijin_rise",

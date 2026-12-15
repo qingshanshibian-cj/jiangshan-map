@@ -92,7 +92,8 @@
   document.body.append(book);
   const volumes=[
     {id:'song',number:'01',title:'北宋五人志',en:'Northern Song',...window.ATLAS_SONG},
-    {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',...window.ATLAS_TANG}
+    {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',...window.ATLAS_TANG},
+    {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',...window.ATLAS_KINGDOMS}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -109,6 +110,22 @@
   const readingKey=r=>r.person+'-'+r.year;
   const chapters=new Map(readings.map(r=>[readingKey(r),r]));
   const routeFor=r=>paths.get(readingKey(r));
+  const comparison=r=>owner.get(routeFor(r))?.comparisons?.[readingKey(r)];
+  function evidence(a,entry){
+    const tr=(zh,en)=>t(a,zh,en);
+    const block=el('section','cj-evidence');
+    block.append(el('strong','',tr('史传与演义 · '+entry.title,'History & fiction · '+entry.en)));
+    entry.layers.forEach((layer,i)=>{
+      const row=el('div','');
+      const novel=i===entry.layers.length-1;
+      const label=novel?'《三国演义》'+layer.label:i?layer.label:'《三国志·'+layer.label+'》';
+      const link=cite(a,layer.url,label);
+      if(a.locale==='en')link.textContent=(novel?'Romance of the Three Kingdoms':i?'Pei’s commentary':'Records of the Three Kingdoms')+' ↗';
+      row.append(link,el('p','',tr(layer.body,layer.bodyEn)));
+      block.append(row);
+    });
+    return block;
+  }
   function parallels(a,path){
     const tr=(zh,en)=>t(a,zh,en);
     const v=owner.get(path);
@@ -136,7 +153,7 @@
     close.setAttribute('aria-label',tr('关闭','Close'));
     top.append(title,close);
     const page=el('div','cj-page');
-    const cast=el('div','cj-cast cj-cast-'+v.id);
+    const cast=el('div','cj-cast cj-cast-'+v.id+(v.bios.length===8?' cj-eight':''));
     for(const {person} of v.bios){
       const p=byKey.get(person);
       const portrait=button('','cj-portrait',()=>biography(a,p));
@@ -152,6 +169,15 @@
       share.href='?volume='+v.id+'&route='+(i+1)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
       share.target='_blank';share.rel='noopener';
       panel.replaceChildren(el('p','',tr(current.body,current.bodyEn)),parallels(a,current));
+      if(v.comparisons){
+        const topics=el('div','cj-topics');
+        topics.append(el('small','',tr('史传与演义','History & fiction')));
+        for(const key of current.keys){
+          const r=chapters.get(key),entry=comparison(r);
+          if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
+        }
+        panel.append(topics,el('small','cj-volume-note',tr('地图标出相关史事，书信、政令及异说的地点见各篇说明。','Pins locate events. See each chapter for location caveats.')));
+      }
       panel.append(button(tr('沿地图逐站读 ›','Follow on map ›'),'cj-tour',()=>mapChapter(a,chapters.get(current.keys[0]))));
       for(const key of current.keys){
         const r=chapters.get(key),p=byKey.get(r.person);
@@ -365,7 +391,7 @@
         el('p','',tr('3.1415926 < π < 3.1415927。用周长 C = πD 试一试，直径扩大十倍，两个界值之差怎样变化？','3.1415926 < π < 3.1415927. Vary diameter D and compare the bounds on C = πD.')),range,out);
       article.append(lab);
     }
-    if(r.extraUrl)article.append(cite(a,r.extraUrl));
+    if(r.extraUrl && !comparison(r))article.append(cite(a,r.extraUrl,r.extraLabel));
   }
   function parseYear(q){
     const m=q.match(/^(前|公元前|-)?([1-9]\d{0,3})(年|bce|ce)?$/i);
@@ -397,12 +423,16 @@
       if(context)byline.textContent+=' · '+tr(...context);
       if(a.locale!=='en')byline.append(el('small','cj-era-note',a._zh('年号对照 · '+window.ATLAS_TANG.eras[r.year])));
     }
+    const v=owner.get(routeFor(r));
+    if(v?.comparisons)byline.textContent+=' · '+tr(...v.contexts[readingKey(r)]);
     const label=t(a,['诗','文'].includes(r.kind)?'《'+r.title+'》':r.title,r.en);
     article.append(byline,el('h3','',label));
     if(r.bio || r.reference) {
       if(a.locale!=='en')article.append(el('small','cj-sourceline',t(a,'参阅 · ','')+a._zh(r.lead)));
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
     article.append(el('p','',t(a,r.body,r.bodyEn)));
+    if(comparison(r))article.append(evidence(a,comparison(r)));
+    if(v?.comparisons && v.parallels.some(pair=>pair.quotes[0].key===readingKey(r)))article.append(parallels(a,routeFor(r)));
     extendArticle(a,r,article);
     if(r.check && (r.checkEn||a.locale!=='en')){
       const check=el('details','cj-poem');
@@ -411,7 +441,7 @@
     }
     const source=el('a','',t(a,'参考资料','Reference')+' · '+new URL(r.url).hostname.replace(/^www\./,'')+' ↗');
     source.href=r.url; source.target='_blank'; source.rel='noopener noreferrer';
-    article.append(source);
+    if(!comparison(r))article.append(source);
     const events=a._buildPersonTracksAndEvents([p]).events;
     const idx=events.findIndex(e=>matchesStop(r,e));
     if(idx>=0) {
@@ -477,7 +507,7 @@
           .filter(({e,km})=>(!around||km<=30)&&(y!==null?e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
         if(around)pins.sort((x,z)=>x.km-z.km);
         const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
-          (y!==null?r.year===y:named || [r.title,r.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...(window.ATLAS_POEMS[r.title]?.lines||[]),bios.get(p.key)?.bio,bios.get(p.key)?.note].some(match) || pins.some(({e})=>matchesStop(r,e))));
+          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...(window.ATLAS_POEMS[r.title]?.lines||[]),bios.get(p.key)?.bio,bios.get(p.key)?.note].some(match) || pins.some(({e})=>matchesStop(r,e))));
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));

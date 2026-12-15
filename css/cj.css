@@ -227,13 +227,13 @@ body,#scrubber-dock {background:#f7fafc}
 @media(max-width:500px){.cj-pair {grid-template-columns:1fr}}
 
 /* The Tang volume has eight portraits. */
-.cj-cast-tang {grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.cj-cast-tang .cj-face {width:min(12vw,54px)}
-.cj-cast-tang strong {font-size:14px;line-height:1.3}
-#people .cj-open-tang {background:#095ea8;color:#fff;padding:7px 11px;border-radius:6px}
+.cj-eight {grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.cj-eight .cj-face {width:min(12vw,54px)}
+.cj-eight strong {font-size:14px;line-height:1.3}
+#people .cj-open-sanguo,#people .cj-open-tang {background:#095ea8;color:#fff;padding:7px 11px;border-radius:6px}
 @media(max-width:600px){
-  .cj-cast-tang {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px;margin:8px 0 13px}
-  .cj-cast-tang .cj-portrait {gap:4px}
+  .cj-eight {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px;margin:8px 0 13px}
+  .cj-eight .cj-portrait {gap:4px}
   #people .cj-status:has(.cj-open-tang) {display:grid;grid-template-columns:1fr 1fr}
 }
 .cj-tour {display:block;background:#07599b;color:white;font-size:15px;font-weight:600;border:0;border-radius:7px;width:100%;padding:11px;margin:0 0 9px}
@@ -245,3 +245,13 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-guide .cj-current small,.cj-guide .cj-current strong {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .cj-guide .cj-current small {color:#d5ebff;font-size:12px}
 .cj-era-note,.cj-volume-note {display:block;font-size:13px;font-weight:400;color:#536b7f;margin-top:6px}
+
+.cj-topics {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cj-topics small {font-weight:600;color:var(--navy)}
+.cj-topics .cj-link {color:#07578f;background:#edf5fc;border-radius:6px;padding:7px 9px;font-size:14px}
+.cj-evidence {margin:16px 0;border:1px solid var(--line);padding:14px;border-radius:9px;background:#f6faff}
+.cj-evidence>div {border-left:3px solid #2672ac;padding-left:12px;margin-top:12px}
+.cj-evidence>div:last-child {border-color:#bb893b}
+.cj-evidence>div:last-child a {color:#825a17}
+.cj-article .cj-evidence p {margin:3px 0;font-size:15px;line-height:1.75}
+@media(max-width:600px){#people .cj-open-sanguo {grid-column:1/-1}}

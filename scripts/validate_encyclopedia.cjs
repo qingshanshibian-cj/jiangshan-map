@@ -8,6 +8,7 @@ require('../js/readings.js');
 require('../js/phase_two.js');
 require('../js/northern_song.js');
 require('../js/tang_poets.js');
+require('../js/three_kingdoms.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
   const person=people.get(key);
@@ -35,7 +36,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS];
 const covered=new Set(bios.map(b=>b.person));
 for(const volume of volumes){
   const peopleInVolume=new Set(volume.bios.map(b=>b.person));
@@ -89,3 +90,14 @@ for(const c of window.ATLAS_CONNECTIONS){
   link(c.url);
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
+const third=window.ATLAS_KINGDOMS;
+const stops=new Set(third.paths.flatMap(path=>path.keys));
+for(const key of stops)assert(third.contexts[key]?.length===2,key);
+for(const [key,entry] of Object.entries(third.comparisons)){
+  assert(stops.has(key) && entry.title && entry.en && entry.layers.length>=2,key);
+  entry.layers.forEach((layer,i)=>{
+    assert(layer.body && layer.bodyEn && layer.label,key);
+    link(layer.url);
+    assert.equal(decodeURI(layer.url).includes('三國演義'),i===entry.layers.length-1,key);
+  });
+}
