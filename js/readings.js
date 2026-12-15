@@ -1,4 +1,4 @@
-// Year refers to the work or policy, even when the map only records a longer stay.
+// anchor is the year of the map stop when different from the date of the text.
 window.ATLAS_READINGS = [
   {
     "person": "libai",
@@ -20,7 +20,7 @@ window.ATLAS_READINGS = [
     "body": "长安仍有春色，“深”却让人想到街巷久无人打理。先写整座城，再写难得的家书，最后收在白发上，乱世一步步逼近一个人的身体。",
     "en": "Spring View",
     "bodyEn": "Overgrowth turns a spring scene into evidence of neglect. The view narrows from a ruined capital to a letter from home and the poet’s thinning hair.",
-    "url": "https://zh.wikipedia.org/wiki/%E6%98%A5%E6%9C%9B"
+    "url": "https://zh.wikisource.org/zh-hans/%E6%98%A5%E6%9C%9B"
   },
   {
     "person": "dufu",
@@ -75,7 +75,8 @@ window.ATLAS_READINGS = [
     "body": "苏轼于 1080 年抵黄州，两年后写下此赋。客人望江而叹人生短促，苏子仍用眼前的水月作答。同一条江，既可看水流不息，也可看江流长在。",
     "en": "First Red Cliff Rhapsody",
     "bodyEn": "Written in 1082, two years after exile began. Guest and host look at the same river and see transience and continuity.",
-    "url": "https://files.rdfzer.com/original/2X/4/4880c6a3ac9095989c64558d19c41b169fb650b6.pdf#page=125"
+    "url": "https://files.rdfzer.com/original/2X/4/4880c6a3ac9095989c64558d19c41b169fb650b6.pdf#page=125",
+    "anchor": 1080
   },
   {
     "person": "xinqiji",
@@ -141,7 +142,9 @@ window.ATLAS_READINGS = [
     "body": "王安石主持变法，朝廷以常平等钱谷在青黄不接时贷给农户，随夏秋税收回本息。政策想缓解农户急借的压力。若地方为完成额度而强行摊派，救急的贷款也会变成负担。",
     "en": "Green Sprouts loans",
     "bodyEn": "The court authorised seasonal loans repayable with interest at tax time. Compulsory lending by local officials could burden the very households it was meant to help.",
-    "url": "https://www.finlaw.pku.edu.cn/jrfy/gk/1999_jrfy/1999nzd26j/37finlaw240863.htm"
+    "url": "https://www.finlaw.pku.edu.cn/jrfy/gk/1999_jrfy/1999nzd26j/37finlaw240863.htm",
+    "debate": "看成效要区分两件事：农户能否在缺钱时按需借款，以及官员会不会把放贷数额当作政绩。前者能减少对高息借款的依赖，后者却可能让本不需要借钱的人也背上利息。",
+    "extraUrl": "https://qks.sufe.edu.cn/J/PDFFullDown/A160824005620#page=4"
   },
   {
     "person": "fanzhongyan",
@@ -307,5 +310,208 @@ window.ATLAS_READINGS = [
     "en": "Homeward Bound",
     "bodyEn": "After resigning at Pengze, Tao describes a rocking boat and wind in his clothes. Repeated sounds give bodily form to his new freedom.",
     "url": "https://zh.wikisource.org/zh-hans/%E6%AD%B8%E5%8E%BB%E4%BE%86%E8%BE%AD%E4%B8%A6%E5%BA%8F"
+  },
+  {
+    "person": "zuchongzhi",
+    "year": 462,
+    "kind": "科",
+    "title": "大明历与岁差",
+    "lead": "建康 · 献历之年",
+    "body": "如果每年春分望向同一片星空，春分点会相对恒星缓慢移动。祖冲之在历法中考虑了这种偏移，区别季节循环和恒星参照下的一年。462 年是他向刘宋朝廷呈历的年份，不能据此把他推算圆周率的工作也钉在这一年。",
+    "en": "A calendar and precession",
+    "bodyEn": "The equinox slowly shifts relative to the stars. Zu accounted for this distinction in his calendar. The year dates its submission, not his calculation of pi.",
+    "url": "https://paper.people.com.cn/fcyym/pc/content/202505/30/content_30079922.html",
+    "extraUrl": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf#page=118"
+  },
+  {
+    "person": "shenkuo",
+    "year": 1088,
+    "kind": "科",
+    "title": "磁针为什么不正指南",
+    "lead": "润州 · 梦溪园著述时期",
+    "body": "沈括记下磁针指向与正南略有偏差的现象。地理南北由地球自转轴确定，磁针则沿当地地磁场的水平分量排列。两者的夹角会随地点和时间改变。1088 年标记沈括迁居梦溪园，笔记没有给出这次观察的确切年份。",
+    "en": "A needle and true south",
+    "bodyEn": "A magnetic needle follows the horizontal component of the local field. Its angle to geographic north varies with time and place. 1088 dates Shen’s move to Dream Pool Garden, not this observation.",
+    "url": "https://igsnrr.cas.cn/cbkx/kpyd/dlxj/202009/t20200910_5692671.html"
+  },
+  {
+    "person": "lidaoyuan",
+    "year": 520,
+    "kind": "科",
+    "title": "水经注如何沿河读史",
+    "lead": "北魏晚期 · 约年索引",
+    "body": "读《水经注》时，可以把一条河当作目录。顺着水流，支流汇入口、城址、古迹和旧书里的地名相互参照。郦道元也记述了许多从文献得知的地方。地图取洛阳为著述背景，520 年只是索引，不代表全书在这一年定稿。",
+    "en": "Reading history downstream",
+    "bodyEn": "Confluences, cities and older texts are organised around rivers. Li did not visit every place he described. Luoyang and 520 are approximate editorial anchors, not a dated completion record.",
+    "url": "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/Y1573986.pdf#page=23"
+  },
+  {
+    "person": "zhangqian",
+    "year": -138,
+    "kind": "旅",
+    "title": "从长安出使大月氏",
+    "lead": "出使 · 长安",
+    "body": "汉武帝派张骞西行，希望与大月氏取得联系。从长安出发时，使团的目的很具体。后来回看这次旅程，最重要的成果之一，是把沿途不同地区的地理与社会情况带回朝廷。",
+    "en": "Departure for the Yuezhi",
+    "bodyEn": "The court sent Zhang west to seek contact with the Yuezhi. Reports of distant regions became a lasting outcome of the mission.",
+    "url": "https://en.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/161120Chines-Epic/"
+  },
+  {
+    "person": "zhangqian",
+    "year": -126,
+    "kind": "旅",
+    "title": "回到长安后的西域见闻",
+    "lead": "初行时百余人，去十三岁，唯二人得还。",
+    "body": "从长安去、又回到长安，地图上两个点重合，史书却用人数和年数写出代价。“唯二人”说的是原使团成员，不能据此推断同行归来者总共只有两人。读《史记·大宛列传》时，还可留意哪些地方是亲至，哪些来自转述。",
+    "en": "Returning to Chang’an",
+    "bodyEn": "The two survivors in the account are members of the original party. Other people joined the return. Distinguish first-hand travel from reports about other lands.",
+    "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/dlxj/202009/t20200910_5692662.html",
+    "extraUrl": "https://www.zgzjwx.com/h-nd-257.html"
+  },
+  {
+    "person": "xuanzang",
+    "year": 645,
+    "kind": "旅",
+    "title": "把西行见闻带回长安",
+    "lead": "归国 · 译经与记录",
+    "body": "玄奘回到长安后，一面译经，一面整理西行见闻。《大唐西域记》次年成书。把抵达和成书分开看，便能理解旅途中的观察还要经过口述、整理和编次，才成为今天读到的地理记录。",
+    "en": "From travel to text",
+    "bodyEn": "Xuanzang returned in 645. The geographical account took shape alongside his translation work and was completed the following year.",
+    "url": "https://www.nlc.cn/migrated/www.nlc.cn/newhxjy/wjsy/wjls/wjqcsy/wj33/zpjj/201107/P020110708549807411189.pdf#page=1"
+  },
+  {
+    "person": "zhenghe",
+    "year": 1405,
+    "kind": "旅",
+    "title": "从刘家港起锚",
+    "lead": "太仓 · 首航",
+    "body": "从长江口附近的刘家港读郑和的航行，先要分清集结、起锚和远洋航段。地图标出首航出发地，现存节点只覆盖部分行程。跨海的直线无法还原船队实际等风、停泊和补给的过程。",
+    "en": "Setting out from Liujiagang",
+    "bodyEn": "Taicang marks the first departure. The few surviving points shown here cannot reconstruct waiting for winds, provisioning or the precise sea route.",
+    "url": "https://www.taicang.gov.cn/taicang/mtpl/202607/8a08716d52e6470db70ba22ba8065cab.shtml"
+  },
+  {
+    "person": "xuxiake",
+    "year": 1613,
+    "kind": "旅",
+    "title": "游天台山日记",
+    "lead": "云散日朗，人意山光，俱有喜态。",
+    "body": "翻开日记，先看到的是从宁海西门出发。徐霞客把天气、同行人的心情和山色写在一句里。“俱”让山和人一起有了表情。地图的天台山是这段日记的目的地，开篇落笔的行程起点在宁海。",
+    "en": "A diary begins in Ninghai",
+    "bodyEn": "The first entry sets out from Ninghai’s western gate. Weather, mood and mountain light share a sentence. Mount Tiantai is the destination of this chapter.",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%BE%90%E9%9C%9E%E5%AE%A2%E6%B8%B8%E8%AE%B0/%E6%B8%B8%E5%A4%A9%E5%8F%B0%E5%B1%B1%E6%97%A5%E8%AE%B0"
+  },
+  {
+    "person": "xuxiake",
+    "year": 1639,
+    "kind": "旅",
+    "title": "腾越的火山与热泉",
+    "lead": "滇西 · 今云南腾冲",
+    "body": "徐霞客到腾越时，观察了火山地貌和热泉。把两处景观放在一起读，山体的形状记录过去的地质活动，泉水的温度则提示地下热量今天仍在传递。这是现代地学的解释，不能倒写成他的原话。",
+    "en": "Volcanoes and hot springs",
+    "bodyEn": "Landforms preserve earlier activity while warm springs reveal continuing heat flow. This is a modern interpretation of the landscape, not a quotation from Xu.",
+    "url": "https://www.peopleapp.com/rmharticle/30049109626"
+  },
+  {
+    "person": "yanzhenqing",
+    "year": 758,
+    "kind": "文",
+    "title": "祭侄文稿",
+    "lead": "乾元元年 · 祭文草稿",
+    "body": "颜真卿追念侄子颜季明，留下的是一篇有删改的草稿。读它可以先看正文怎样交代家族遭遇，再看哪里涂去、哪里重写。书写的迟疑与急促保留在纸上，让读者看到一篇祭文怎样形成。",
+    "en": "Draft for a Requiem",
+    "bodyEn": "Yan mourned his nephew Ji Ming. Deletions and rewrites preserve the act of composing alongside the account of family loss.",
+    "url": "https://ged.tcust.edu.tw/var/file/23/1023/img/1230/175992846.pdf#page=1"
+  },
+  {
+    "person": "hanyu",
+    "year": 819,
+    "kind": "诗",
+    "title": "左迁至蓝关示侄孙湘",
+    "lead": "云横秦岭家何在？雪拥蓝关马不前。",
+    "body": "“横”把视线挡住，“拥”让马也走不动。回头望不见家，向前又被大雪拦住。诗题点出侄孙韩湘来送行，结尾才从眼前的雪写到对身后事的担忧。",
+    "en": "At Blue Pass",
+    "bodyEn": "Clouds block the view home while snow stops the horse. The presence of Han’s young relative gives the closing request its force.",
+    "url": "https://www.gushiwen.cn/shiwenv_076cedfce20c.aspx"
+  },
+  {
+    "person": "liubang",
+    "year": -195,
+    "kind": "诗",
+    "title": "大风歌",
+    "lead": "大风起兮云飞扬。",
+    "body": "刘邦回到沛县，在父老面前唱起这首歌。第一句写天地，第二句把天下与故乡并在一起，第三句忽然转成问话。从已经得到的天下，唱到还需要谁来守护它，气势中便有了忧虑。",
+    "en": "Song of the Great Wind",
+    "bodyEn": "At a homecoming banquet the song moves from weather to empire and then to a question: who will safeguard it?",
+    "url": "https://www.dpm.org.cn/lemmas/245081.html"
+  },
+  {
+    "person": "liuyuxi",
+    "year": 826,
+    "kind": "诗",
+    "title": "酬乐天扬州初逢席上见赠",
+    "lead": "沉舟侧畔千帆过，病树前头万木春。",
+    "body": "白居易为朋友多年失意而不平，刘禹锡接过这份关切，用沉舟和病树自比。视线却越过自己，落在千帆与万木上。读到末联的杯酒，才听出这首诗也是对席间朋友的回答。",
+    "en": "A reply to Bai Juyi",
+    "bodyEn": "Liu accepts his friend’s sympathy but looks beyond his own damaged ship and ailing tree. The final cup returns the poem to the table.",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%85%AC%E6%A8%82%E5%A4%A9%E6%8F%9A%E5%B7%9E%E5%88%9D%E9%80%A2%E5%B8%AD%E4%B8%8A%E8%A6%8B%E8%B4%88"
+  },
+  {
+    "person": "sushi",
+    "year": 1076,
+    "kind": "诗",
+    "title": "水调歌头·明月几时有",
+    "lead": "但愿人长久，千里共婵娟。",
+    "body": "丙辰中秋，苏轼在密州想念弟弟苏辙。上片追问月亮从何时开始存在，下片却问它为什么偏在人别离时圆。最后仍是这轮月亮，让相隔千里的人有了可以共同看见的事物。",
+    "en": "A Mid-Autumn Moon",
+    "bodyEn": "Writing in Mizhou and thinking of his brother, Su turns a question about the age of the moon into a meditation on what distant people can share.",
+    "url": "https://www.classicalchineseliterature.org/article.php?article=%E6%B0%B4%E8%AA%BF%E6%AD%8C%E9%A0%AD++%E4%B8%A6%E5%BA%8F%EF%BC%88%E6%98%8E%E6%9C%88%E5%B9%BE%E6%99%82%E6%9C%89%EF%BC%89&class=0&lang=cs&p=0",
+    "anchor": 1075
+  },
+  {
+    "person": "dufu",
+    "year": 761,
+    "kind": "诗",
+    "title": "茅屋为秋风所破歌",
+    "lead": "安得广厦千万间，大庇天下寒士俱欢颜！",
+    "body": "成都草堂屋顶被掀开，茅草飞到江对岸，夜雨又落在床头。杜甫让读者先看清一张床怎样被淋湿，最后才把空间放大到千万间屋。这一转让“天下寒士”有了切身的寒意。",
+    "en": "The thatched cottage in a gale",
+    "bodyEn": "Wind carries the thatch away. Rain falls on one bed before Du imagines shelter for thousands. The change of scale gives his wish its force.",
+    "url": "https://shixingji.com/poets/du-fu/works/df-maowu/",
+    "anchor": 760
+  },
+  {
+    "person": "liqingzhao",
+    "year": 1135,
+    "kind": "诗",
+    "title": "武陵春·春晚",
+    "lead": "只恐双溪舴艋舟，载不动许多愁。",
+    "body": "在金华，听说双溪春色尚好，词人本想泛舟。“闻说”“也拟”“只恐”三个转折，走完一次没有成行的出游。末句把愁写成重量，连水面上那只小船也承受不了。",
+    "en": "Late spring in Jinhua",
+    "bodyEn": "Hearing, intending and then fearing trace an outing that never takes place. Grief becomes a weight too great for a little boat.",
+    "url": "https://www.shiwens.cn/detail_5232.html",
+    "anchor": 1134
+  },
+  {
+    "person": "baijuyi",
+    "year": 822,
+    "kind": "政",
+    "title": "杭州的水利与灌溉",
+    "lead": "到任 · 杭州刺史",
+    "body": "白居易出任杭州刺史后，关注西湖蓄水和农田灌溉。他在《钱塘湖石记》中留下管理湖水的经验。今天游人熟悉的白堤与他任内主持的堤防不能直接画等号。这里按到任年编排，不把整项工程压缩到一年。",
+    "en": "Managing water in Hangzhou",
+    "bodyEn": "Bai’s term began in 822. His notes discuss irrigation and lake management. The present Bai Causeway should not be equated with the embankment he oversaw.",
+    "url": "https://hznews.hangzhou.com.cn/wghz/content/2019-04/17/content_7179005.htm"
+  },
+  {
+    "person": "simaguang",
+    "year": 1070,
+    "kind": "文",
+    "title": "与王介甫书",
+    "lead": "熙宁三年 · 书信论政",
+    "body": "司马光写信给王安石，批评新法的推行。王安石在答书中把争论拆成几项，先问彼此给事情起的名字是否准确。把两封信对读，能分清两人在改革目标、行政权限与执行后果上的分歧。",
+    "en": "Letters on reform",
+    "bodyEn": "Sima Guang challenged the reforms in writing. Wang replied by questioning the terms of the accusations. Their exchange distinguishes aims, authority and implementation.",
+    "url": "https://www.rmfzw.org.cn/article/0/287658"
   }
 ];

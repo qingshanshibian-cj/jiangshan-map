@@ -139,3 +139,46 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-read-actions {display:flex;gap:12px;margin-top:18px}
 .cj-read-actions .cj-locate {margin:0;flex:1}
 .cj-read-actions .cj-link {border:1px solid #a3c6e5;padding-inline:14px}
+
+/* Encyclopedia, linked biographies and location results */
+#people .cj-person>.cj-link {width:33.333%;padding:10px 2px}
+#people .cj-years {flex-wrap:wrap}
+.cj-book {width:min(620px,95vw)}
+.cj-book .cj-head {position:sticky;top:0;z-index:1}
+.cj-page {padding:20px 24px;line-height:1.65}
+.cj-summary {display:grid;gap:3px;color:var(--navy)}
+.cj-page small,.cj-only {color:#52718c;font-size:13px}
+.cj-only {display:block;text-align:center;padding:8px}
+.cj-book-actions {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px}
+.cj-book-actions button {display:flex;gap:6px;align-items:center;background:#edf6ff;padding:7px 12px}
+.cj-book-actions button:hover,.cj-feature:hover,.cj-pin:hover {background:#d2eaff}
+.cj-book-actions .cj-face {width:30px}
+.cj-page h3 {margin:22px 0 8px;color:var(--navy);font-size:17px}
+.cj-page .cj-feature {text-align:left;border-radius:6px;margin-bottom:6px;font-size:15px}
+.cj-connection,.cj-lab,.cj-poem {padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#f7fbff;color:var(--navy)}
+.cj-connection p,.cj-poem p,.cj-lab p {margin:6px 0;color:var(--text-main);font-size:15px}
+.cj-cite {display:block;color:var(--brand);font-size:13px;overflow-wrap:anywhere}
+.cj-poem summary {color:var(--brand);font-weight:bold;cursor:pointer}
+.cj-poem strong {display:block;font:600 18px/1.65 "Songti SC",serif;margin-top:16px}
+.cj-lab input {width:100%;accent-color:var(--brand)}
+.cj-lab output {display:block;font-size:14px;font-weight:bold;font-variant-numeric:tabular-nums}
+.cj-stop,.cj-pin {display:grid;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);color:var(--brand);background:white;line-height:1.5;text-align:left;font-size:15px}
+.cj-stop span {color:var(--text-main);margin-top:4px}
+.cj-stop:hover {background:#eff7ff}
+.cj-pin {padding:9px 14px;font-size:13px}
+.cj-badge {flex-wrap:wrap;gap:5px}
+#cj-this-year {margin:10px 0 0;border-radius:6px}
+@media(max-width:650px){
+  .cj-page {padding:14px}
+  #people .cj-years {gap:0}
+  #people .cj-years button {font-size:12px;padding:5px 6px}
+  #people .cj-tools {padding-block:9px 4px}
+  #people .cj-head h2 {font-size:18px}
+  .cj-book-actions button {padding:7px}
+}
+@media(max-height:510px){
+  #people .cj-note {display:none}
+  #people .cj-head {padding-block:2px}
+  #people .cj-tools {padding-block:4px}
+  #people .cj-years {padding-block:0}
+}

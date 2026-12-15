@@ -7138,7 +7138,7 @@
           isMulti && sameTimeCount > 0
             ? isEn
               ? ` · ${sameTimeCount} shared`
-              : ` · ${sameTimeCount} 处同途`
+              : ` · ${sameTimeCount} 处时空相近`
             : '';
         const summaryTxt = isEn
           ? `${events.length} events · ${dynCount} era${dynCount > 1 ? 's' : ''}${encounterSuffix}`
@@ -8510,6 +8510,7 @@
         const hadItems = listEl.children.length > 0;
         listEl.innerHTML = '';
 
+        if (loreEl) window.atlasPeople?.near(this, loreEl, [lng,lat]);
         const visibleRows = this.genealogyEventsOnly
           ? rowsData.filter((r) => r.placeEvents.length > 0 || r.isCapHere)
           : rowsData;
@@ -8968,6 +8969,7 @@
       if (y === 0) y = this.year < 0 ? 1 : -1;
       const prevIdx = this.dynastyIdx;
       this.year = y;
+      window.atlasPeople?.updateYear(this);
       this._scheduleUrlSync();
       this.dynastyIdx = this._findDynastyIndex(y);
       const cur = this.dynasties[this.dynastyIdx];
@@ -13340,11 +13342,11 @@
                 ? `<div class="tt-sub" style="color:#b5452f;font-weight:700">${
                     ev.intersection.kind === 'same_time'
                       ? isEn
-                        ? '✦ Contemporaneous Spacetime Intersection'
-                        : '✦ 同代相逢交汇点'
+                        ? '✦ Nearby in time and place · meeting not implied'
+                        : '✦ 时空相近 · 不代表会面'
                       : isEn
                         ? '◈ Cross-Era Spacetime Co-location'
-                        : '◈ 异代同地交汇点'
+                        : '◈ 不同年份的邻近纪事'
                   }</div>`
                 : '';
             this._showHoverTip(

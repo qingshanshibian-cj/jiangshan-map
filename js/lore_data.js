@@ -10111,8 +10111,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "建康（今江苏南京）",
       "siteEn": "Jiankang (Nanjing, Jiangsu)",
-      "zh": "祖冲之于建康推算圆周率至小数点后七位，创制《大明历》",
-      "en": "Zu Chongzhi calculates pi to seven decimal places in Jiankang and compiles the Daming Calendar"
+      "zh": "祖冲之向刘宋朝廷呈献《大明历》，将岁差纳入历法",
+      "en": "Zu Chongzhi presents the Daming Calendar, accounting for precession, to the Liu Song court"
     },
     {
       "dynastyKey": "nanbei",
@@ -10220,7 +10220,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "润州梦溪园（今江苏镇江）",
       "siteEn": "Mengxi Garden, Zhenjiang (Jiangsu)",
-      "zh": "沈括晚年退居润州梦溪园，撰成科学笔记巨著《梦溪笔谈》",
+      "zh": "沈括退居润州梦溪园，晚年在此整理笔记《梦溪笔谈》",
       "en": "Polymath Shen Kuo retires to Mengxi Garden in Zhenjiang to complete his scientific classic Dream Pool Essays"
     },
     {
@@ -11571,8 +11571,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "洛阳",
       "siteEn": "Luoyang",
-      "zh": "郦道元于洛阳博考群书参验实地，撰成地理名著《水经注》四十卷",
-      "en": "In Luoyang, Li Daoyuan completes his forty-scroll geographical masterpiece Shuijing Zhu",
+      "zh": "郦道元考察山川、参校文献编撰《水经注》（约年，成书时间有异说）",
+      "en": "Li Daoyuan works on his river commentary (approximate date, completion disputed)",
       "persons": [
         "lidaoyuan"
       ]
@@ -13177,7 +13177,7 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Xi'an, Shaanxi",
           "titleZh": "持节归朝·丝路凿空",
           "titleEn": "Return to Chang'an — Opening the Silk Road",
-          "descZh": "元朔三年军臣单于死、匈奴内乱，张骞与胡妻及甘父逃归长安。出使十三载，百余人唯二人得还，封博望侯，史称“凿空”。",
+          "descZh": "元朔三年军臣单于死、匈奴内乱，张骞与胡妻及甘父逃归长安。出使十三载，原使团百余人唯二人得还，史称“凿空”。",
           "descEn": "Amid Xiongnu succession turmoil in 126 BCE, Zhang Qian escaped back to Chang'an with Ganfu—only two survivors of the original hundred—opening the Silk Road.",
           "quoteZh": "《史记·大宛列传》：“初行时百余人，去十三岁，唯二人得还。”",
           "quoteEn": "Records of the Grand Historian: \"Of over a hundred men who set out, after thirteen years only two returned.\"",
