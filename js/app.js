@@ -5952,7 +5952,8 @@
         const byTag = matchesPersonsTag(lm);
         const byToken = tokens.some((tok) => lm.zh.includes(tok));
         if (!byToken && !byTag) continue;
-        if (hasJourneyStops && lm.year >= jMinY && lm.year <= jMaxY && !byTag) continue;
+        // A sourced reading in a different year may share the site of a journey stop.
+        if (hasJourneyStops && lm.year >= jMinY && lm.year <= jMaxY && !byTag && !lm.datedReading) continue;
         const d =
           this.dynasties.find((dyn) => dyn.key === lm.dynastyKey) ||
           this.dynasties[this._findDynastyIndex(lm.year)] ||
@@ -5973,6 +5974,7 @@
         );
         raw.push({
           src: 'L',
+          datedReading: lm.datedReading,
           year: lm.year,
           month:
             lm.month ||
@@ -6000,7 +6002,7 @@
         const dup = deduped.find((prev) => {
           const dy = Math.abs(prev.year - ev.year);
           if (dy > 1) return false;
-          if (dy > 0 && (ev.byPersonsTag || prev.byPersonsTag)) return false;
+          if (dy > 0 && (ev.datedReading || prev.datedReading || ev.byPersonsTag || prev.byPersonsTag)) return false;
           const km = this.projector.greatCircleKm(prev.coord, ev.coord);
           if (prev.src === ev.src) {
             if (ev.src === 'J' || ev.src === 'J_CO') return false;
@@ -15412,7 +15414,18 @@
         const evIdx = q.has('stop') ? Number(q.get('stop')) : -1;
         if (rawP) {
           afterFullSnapshots(() => {
-            this.openPersonChronicle(rawP, Number.isNaN(evIdx) ? -1 : evIdx);
+            // Older shared links use numeric stops. New dated records may shift their indices.
+            let idx=Number.isNaN(evIdx) ? -1 : evIdx;
+            if(idx>=0 && q.has('year') && !rawP.includes(',')){
+              const profile=HistoricalAtlasController.PERSON_PROFILES.find(p=>p.key===rawP);
+              if(profile){
+                const events=this._buildPersonTracksAndEvents([profile]).events;
+                const y=Number(q.get('year'));
+                const dated=events.findIndex(e=>e.year===y);
+                if(dated>=0 && events[idx]?.year!==y)idx=dated;
+              }
+            }
+            this.openPersonChronicle(rawP,idx);
           }, 80);
         }
       }

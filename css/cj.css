@@ -186,3 +186,42 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-bio .cj-cite {display:inline-block;margin-right:12px;overflow-wrap:anywhere}
 .cj-read-actions .cj-locate {white-space:normal;line-height:1.5}
 .cj-sourceline {display:block;padding:8px 12px;background:#fff8eb;border-left:3px solid #b68b40;color:#725521;font-size:14px;line-height:1.6}
+
+/* Linked readings in the Northern Song volume */
+#people .cj-status {flex-wrap:wrap;gap:5px}
+#people .cj-open-song {background:#07365f;color:white;border-radius:6px;padding:7px 11px}
+.cj-volume .cj-head,.cj-chapter {justify-content:space-between}
+.cj-cast {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:14px 0 22px}
+.cj-portrait {border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--navy);font-size:15px;padding:3px}
+.cj-portrait .cj-face {width:min(12vw,68px)}
+.cj-portrait:hover .cj-face,.cj-portrait:focus-visible .cj-face {box-shadow:0 0 0 3px #b68b40}
+.cj-routes {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cj-routes .cj-link {background:#eef5fb;border-radius:7px;padding:11px 4px;font-size:14px}
+.cj-routes [aria-pressed=true] {background:#095ea8;color:white}
+.cj-itinerary p {font-size:15px;color:#384c60;margin:17px 0;padding:2px 0 2px 12px;border-left:3px solid #bb893b}
+.cj-chapter {display:grid;grid-template-columns:5em 1fr auto;width:100%;align-items:center;padding:11px 4px;border:0;border-top:1px solid var(--line);background:white;text-align:left;color:#104f84;font-size:15px;line-height:1.6}
+.cj-chapter strong {display:block;color:var(--navy);font-size:16px}
+.cj-chapter:hover {background:#f2f7fc}
+.cj-chapter b {font-variant-numeric:tabular-nums}
+.cj-chapter span:last-child {font-size:21px}
+.cj-itinerary .cj-cite {text-align:right;margin-top:12px}
+.cj-continue {display:grid;gap:5px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
+.cj-continue button {text-align:left;border-radius:6px}
+.cj-continue .cj-link {padding-left:0}
+@media(max-width:500px){
+ .cj-portrait,.cj-routes .cj-link {font-size:13px}
+ .cj-portrait strong {overflow-wrap:anywhere}
+ .cj-chapter {grid-template-columns:4.4em 1fr auto;font-size:14px}
+ .cj-chapter strong {font-size:15px}
+ #people .cj-status>.cj-link {padding:6px;font-size:12px}
+}
+.cj-parallel {background:#fff8ea;border-radius:8px;margin:12px 0;padding:11px 13px;font-size:15px;color:#453a26}
+.cj-parallel summary {cursor:pointer;color:#775314;font-weight:600}
+.cj-parallel p {border:0;margin:10px 0 4px;padding:0;color:#453a26}
+.cj-pair {display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;gap:9px}
+.cj-pair section {padding:12px;background:white;border-top:2px solid #c69a48}
+.cj-pair strong {font-size:13px;color:#775314}
+.cj-pair p {font:600 17px/1.65 "Songti SC",serif;margin:8px 0}
+.cj-pair a {font-size:12px}
+.cj-parallel small {color:#745f41;font-size:12px}
+@media(max-width:500px){.cj-pair {grid-template-columns:1fr}}

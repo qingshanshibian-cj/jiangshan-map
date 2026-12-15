@@ -90,8 +90,105 @@
   book.setAttribute('aria-labelledby','book-title');
   book.onkeydown=e=>e.stopPropagation();
   document.body.append(book);
+  const song=window.ATLAS_SONG;
+  for(const bio of song.bios)bios.set(bio.person,bio);
+  const volume=el('dialog','cj-reader cj-book cj-volume');
+  volume.setAttribute('aria-labelledby','cj-volume-title');
+  volume.onkeydown=e=>e.stopPropagation();
+  document.body.append(volume);
+  const readingKey=r=>r.person+'-'+r.year;
+  const chapters=new Map(readings.map(r=>[readingKey(r),r]));
+  const routeFor=r=>song.paths.find(path=>path.keys.includes(readingKey(r)));
+  function parallels(a,path){
+    const tr=(zh,en)=>t(a,zh,en);
+    const group=song.parallels[song.paths.indexOf(path)];
+    const block=el('details','cj-parallel');
+    block.append(el('summary','',tr('原文对读 · '+group.title,'Read together · '+group.en)));
+    const pair=el('div','cj-pair');
+    for(const q of group.quotes){
+      const card=el('section','');
+      card.append(el('strong','',a._zh(q.caption)),el('p','',a._zh(q.quote)),cite(a,q.url));
+      pair.append(card);
+    }
+    block.append(pair,el('p','',tr(group.body,group.bodyEn)),
+      el('small','',tr('节选采用现代标点，点资料可核对原文。','Chinese excerpts with modern punctuation. Follow the links for the original texts.')));
+    return block;
+  }
+  function showVolume(a,path=song.paths[0]){
+    a.stopAutoplay();
+    const tr=(zh,en)=>t(a,zh,en);
+    const top=el('div','cj-head');
+    const title=el('h2','',tr('北宋五人志','Five lives · Northern Song'));
+    title.id='cj-volume-title';
+    const close=button('×','cj-close',()=>volume.close());
+    close.setAttribute('aria-label',tr('关闭','Close'));
+    top.append(title,close);
+    const page=el('div','cj-page');
+    const cast=el('div','cj-cast');
+    for(const {person} of song.bios){
+      const p=byKey.get(person);
+      const portrait=button('','cj-portrait',()=>biography(a,p));
+      portrait.append(face(a,p),el('strong','',name(a,p)));
+      cast.append(portrait);
+    }
+    const tabs=el('div','cj-routes');
+    const panel=el('section','cj-itinerary');
+    function choose(current){
+      const i=song.paths.indexOf(current);
+      for(const [index,b] of [...tabs.children].entries()) b.setAttribute('aria-pressed',String(i===index));
+      const share=el('a','cj-cite',tr('本线直达 ↗','Route link ↗'));
+      share.href='?volume=song&route='+(i+1)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
+      share.target='_blank';share.rel='noopener';
+      panel.replaceChildren(el('p','',tr(current.body,current.bodyEn)),parallels(a,current));
+      for(const key of current.keys){
+        const r=chapters.get(key),p=byKey.get(r.person);
+        const e=catalog(a).get(p.key).find(e=>matchesStop(r,e));
+        const row=button('','cj-chapter',()=>read(a,p,r));
+        const caption=el('span','');
+        caption.append(el('small','',name(a,p)+' · '+(e?site(a,e):'')),el('strong','',tr(r.title,r.en)));
+        row.append(el('b','',yearName(a,r.year)),caption,el('span','','›'));
+        panel.append(row);
+      }
+      panel.append(share);
+    }
+    for(const item of song.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
+    choose(path);
+    page.append(el('small','',tr('人物深读  /  01     ·     点头像读小传，选主题读年谱','Volume 01 · Choose a portrait or a theme')),cast,tabs,panel);
+    volume.replaceChildren(top,page);
+    if(!volume.open)volume.showModal();
+    volume.scrollTop=0;
+  }
+  volume.onclose=()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.get('volume')==='song'){
+      url.searchParams.delete('volume');url.searchParams.delete('route');
+      history.replaceState(history.state,'',url);
+    }
+  };
+  function continueRoute(a,r,article) {
+    const path=routeFor(r);
+    if(!path)return;
+    const tr=(zh,en)=>t(a,zh,en);
+    const i=path.keys.indexOf(readingKey(r));
+    if(song.parallels[song.paths.indexOf(path)].quotes.some(q=>q.key===readingKey(r))){
+      article.append(parallels(a,path));
+    }
+    const panel=el('nav','cj-continue');
+    panel.append(button(tr('北宋五人志 · '+path.title,'Northern Song · '+path.en)+'  '+(i+1)+' / '+path.keys.length,'cj-link',()=>{
+      reader.close();
+      if(book.open)book.close();
+      showVolume(a,path);
+    }));
+    for(const step of [-1,1]){
+      const chapter=chapters.get(path.keys[i+step]);
+      if(!chapter)continue;
+      const p=byKey.get(chapter.person);
+      panel.append(button((step<0?'‹ ':'› ')+yearName(a,chapter.year)+' · '+name(a,p)+' · '+tr(chapter.title,chapter.en),'cj-feature',()=>read(a,p,chapter)));
+    }
+    article.append(panel);
+  }
   function dismiss(){
-    for(const modal of [reader,book,dialog]) if(modal.open) modal.close();
+    for(const modal of [reader,book,volume,dialog]) if(modal.open) modal.close();
   }
   function locate(a,p,idx){
     dismiss();
@@ -134,8 +231,16 @@
     if(entry){
       const intro=el('section','cj-bio');
       intro.append(el('h3','',tr('人物小传','Life in brief')),
-        el('p','',tr(entry.bio,entry.bodyEn)),cite(a,entry.url,entry.lead));
-      if(entry.extraUrl)intro.append(cite(a,entry.extraUrl));
+        el('p','',tr(entry.bio,entry.bioEn||entry.bodyEn)),cite(a,entry.url,entry.lead));
+      if(entry.question){
+        const details=el('details','cj-poem');
+        details.append(el('summary','',tr('史料辨读 · '+entry.question,'A note on the evidence')),
+          el('p','',tr(entry.note,entry.noteEn)),cite(a,entry.extraUrl));
+        intro.append(details);
+        if(!volume.open)intro.append(button(tr('北宋五人志 · 主题联读 ›','Northern Song · Explore ›'),'cj-feature',()=>{
+          book.close();showVolume(a,items.map(routeFor).find(Boolean));
+        }));
+      } else if(entry.extraUrl)intro.append(cite(a,entry.extraUrl));
       page.append(intro);
     }
     if(items.length) {
@@ -220,6 +325,7 @@
     return m ? Number(m[2])*(m[1]||m[3]==='bce'?-1:1) : null;
   }
   function read(a,p,selected) {
+    const tr=(zh,en)=>t(a,zh,en);
     a.stopAutoplay();
     const entries=forPerson(p);
     const r=selected||entries[0];
@@ -244,6 +350,11 @@
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
     article.append(el('p','',t(a,r.body,r.bodyEn)));
     extendArticle(a,r,article);
+    if(r.check && a.locale!=='en'){
+      const check=el('details','cj-poem');
+      check.append(el('summary','',tr('史料辨读','Evidence')),el('p','',a._zh(r.check)));
+      article.append(check);
+    }
     const source=el('a','',t(a,'参考资料','Reference')+' · '+new URL(r.url).hostname.replace(/^www\./,'')+' ↗');
     source.href=r.url; source.target='_blank'; source.rel='noopener noreferrer';
     article.append(source);
@@ -260,6 +371,7 @@
       actions.append(button(t(a,'保存解读卡','Save PNG'),'cj-link',()=>save(a,p,r)),locate);
       article.append(actions);
     }
+    continueRoute(a,r,article);
     reader.replaceChildren(heading,tabs,article);
     if(!reader.open) reader.showModal();
     else tabs.querySelector('[aria-pressed=true]').focus();
@@ -314,20 +426,22 @@
           .filter(({e,km})=>(!around||km<=30)&&(y!==null?e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
         if(around)pins.sort((x,z)=>x.km-z.km);
         const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
-          (y!==null?r.year===y:named || [r.title,r.en,r.lead,r.bio,r.body,r.bodyEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
+          (y!==null?r.year===y:named || [r.title,r.en,r.lead,r.bio,r.body,r.bodyEn,r.check,bios.get(p.key)?.bio,bios.get(p.key)?.note].some(match) || pins.some(({e})=>matchesStop(r,e))));
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));
         const alive=y!==null && (bios.get(p.key)?.dates
           ? events.some(e=>e.year<=y) && events.some(e=>e.year>=y)
           : p.span[0]<=y&&y<=p.span[1]);
-        return {p,items,named,pins,connections,alive};
+        const rank=exact?2:([p.zh,p.key,p.en].some(s=>s?.toLowerCase().replace(/\s/g,'')===q)?1:0);
+        return {p,items,named,pins,connections,alive,rank};
       }).filter(({items,named,pins,connections,alive})=>{
         if(around&&!pins.length)return false;
         if(category==='交')return connections.length;
         return items.length || (!category && (pins.length || (y!==null?connections.length||living&&alive:named)));
       });
       if(around)matches.sort((x,z)=>x.pins[0].km-z.pins[0].km);
+      else if(q && y===null) matches.sort((x,z)=>z.rank-x.rank);
       count.textContent = matches.length+' / '+people.length;
       status.replaceChildren();
       if (first) {
@@ -340,6 +454,9 @@
         else status.append(button(yearName(a,a.year)+tr(' · 当年人物',' · Who was alive?'),'cj-link',()=>gallery(a,'',null,a.year<0?'前'+(-a.year):String(a.year))),
           button(tr('随机探索','Surprise me'),'cj-link',()=>biography(a,(matches.length?matches[Math.floor(Math.random()*matches.length)].p:people[0]))));
 
+      }
+      if(!first&&!around&&!q&&!select.value&&!category){
+        status.prepend(button(tr('北宋五人志 ›','Northern Song ›'),'cj-link cj-open-song',()=>showVolume(a)));
       }
       grid.replaceChildren();
       if (!matches.length) grid.append(el('p','',tr('未找到人物，请换个关键词或朝代。','Try another period or name.')));
@@ -570,7 +687,8 @@
     const params=new URLSearchParams(location.search);
     const selected=readings.find(r=>r.person+'-'+r.year===params.get('reading'));
     const entry=byKey.get(params.get('bio'));
-    if(selected) read(window.atlasApp,byKey.get(selected.person),selected);
+    if(params.get('volume')==='song')showVolume(window.atlasApp,song.paths[Number(params.get('route'))-1]);
+    else if(selected) read(window.atlasApp,byKey.get(selected.person),selected);
     else if(entry) biography(window.atlasApp,entry);
     else if (params.get('people') === '1') gallery(window.atlasApp,'',null,params.get('find')||'');
   });

@@ -1597,7 +1597,7 @@ window.EN_LOCALE = {
       "Zhongjing Dadingfu"
     ],
     "beisong:1085": [
-      "Empress Dowager Gao appoints Sima Guang to repeal Wang Anshi’s reforms (Yuanyou Reversal)",
+      "Zhezong succeeds. Empress Dowager Gao governs and Sima Guang returns to court",
       "Kaifeng"
     ],
     "nansong:1175": [

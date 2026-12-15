@@ -3787,6 +3787,103 @@ window.ATLAS_LORE_DATA = {
   ],
   "PLACE_LANDMARK_EVENTS": [
     {
+      "dynastyKey": "beisong",
+      "datedReading": true,
+      "year": 1036,
+      "coord": [
+        114.35,
+        34.79
+      ],
+      "site": "东京开封",
+      "siteEn": "Kaifeng",
+      "zh": "欧阳修作《与高司谏书》，为遭贬的范希文发声",
+      "en": "Ouyang Xiu writes to Gao Ruona in defence of the demoted Fan Zhongyan",
+      "persons": [
+        "ouyangxiu"
+      ]
+    },
+    {
+      "dynastyKey": "beisong",
+      "datedReading": true,
+      "year": 1044,
+      "coord": [
+        114.35,
+        34.79
+      ],
+      "site": "东京开封",
+      "siteEn": "Kaifeng",
+      "zh": "欧阳修上《朋党论》，辨别同道与同利之别",
+      "en": "Ouyang Xiu distinguishes shared principles from shared interests in On Factions",
+      "persons": [
+        "ouyangxiu"
+      ]
+    },
+    {
+      "dynastyKey": "beisong",
+      "year": 1072,
+      "coord": [
+        120.15,
+        30.25
+      ],
+      "site": "杭州西湖",
+      "siteEn": "West Lake, Hangzhou",
+      "zh": "苏轼任杭州通判，作《六月二十七日望湖楼醉书》五绝",
+      "en": "Su Shi writes five quatrains at Lake View Tower in Hangzhou",
+      "persons": [
+        "sushi"
+      ]
+    },
+    {
+      "dynastyKey": "beisong",
+      "datedReading": true,
+      "year": 1084,
+      "coord": [
+        118.8,
+        32.05
+      ],
+      "site": "江宁（金陵）",
+      "siteEn": "Jiangning (Jinling)",
+      "zh": "苏轼离黄州后过江宁，拜访王安石，二人游赏唱和",
+      "en": "Su Shi visits Wang Anshi in Jiangning and the two exchange poems",
+      "persons": [
+        "sushi",
+        "wanganshi"
+      ]
+    },
+    {
+      "dynastyKey": "beisong",
+      "datedReading": true,
+      "year": 1086,
+      "coord": [
+        114.35,
+        34.79
+      ],
+      "site": "东京开封",
+      "siteEn": "Kaifeng",
+      "zh": "司马光主张恢复差役，苏轼在政事堂陈述两法利弊",
+      "en": "Sima Guang advocates restoring direct service. Su Shi discusses its costs at court.",
+      "persons": [
+        "simaguang",
+        "sushi"
+      ]
+    },
+    {
+      "dynastyKey": "beisong",
+      "datedReading": true,
+      "year": 1090,
+      "coord": [
+        120.15,
+        30.25
+      ],
+      "site": "杭州西湖",
+      "siteEn": "West Lake, Hangzhou",
+      "zh": "苏轼知杭州，上《乞开杭州西湖状》论疏浚事",
+      "en": "As prefect, Su Shi petitions the court to dredge West Lake",
+      "persons": [
+        "sushi"
+      ]
+    },
+    {
       "dynastyKey": "zhanguo",
       "year": -350,
       "coord": [
@@ -6280,8 +6377,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "颍州（今安徽阜阳）",
       "siteEn": "Ying Zhou (Fuyang, Anhui)",
-      "zh": "欧阳修致仕退居颍州西湖畔，合藏书金石琴棋酒鹤自号六一居士",
-      "en": "Ouyang Xiu retires beside West Lake in Ying Zhou (Fuyang) as the Six-One Lay Buddhist"
+      "zh": "欧阳修致仕退居颍州，晚号六一居士，以书、金石、琴、棋、酒自娱",
+      "en": "Ouyang Xiu retires to Yingzhou with his books, inscriptions, zither, chess and wine"
     },
     {
       "dynastyKey": "nansong",
@@ -6335,13 +6432,13 @@ window.ATLAS_LORE_DATA = {
       "dynastyKey": "beisong",
       "year": 1024,
       "coord": [
-        120.16,
-        33.35
+        120.29,
+        32.85
       ],
-      "site": "楚州盐城（今江苏盐城）",
-      "siteEn": "Yancheng (Jiangsu)",
-      "zh": "范仲淹任西溪盐官倡议重修海堰，筑百里范公堤护淮南盐场良田",
-      "en": "Fan Zhongyan initiates construction of the coastal Fan Gong Dike at Yancheng"
+      "site": "泰州西溪（今江苏东台）",
+      "siteEn": "Xixi, Dongtai, Jiangsu",
+      "zh": "范仲淹任西溪盐官期间建议重修海堰，工程历时数年",
+      "en": "Fan Zhongyan proposes repairing the sea dike during his service at Xixi"
     },
     {
       "dynastyKey": "roc",
@@ -6479,13 +6576,13 @@ window.ATLAS_LORE_DATA = {
       "dynastyKey": "beisong",
       "year": 1021,
       "coord": [
-        116.36,
-        27.98
+        115.4,
+        28.02
       ],
-      "site": "抚州临川（今江西抚州）",
-      "siteEn": "Linchuan, Fu Zhou (Fuzhou, Jiangxi)",
-      "zh": "王安石诞于抚州临川，与同郡南丰曾巩双双名列“唐宋八大家”",
-      "en": "Reformist statesman and poet Wang Anshi is born in Linchuan, Fuzhou (Jiangxi)"
+      "site": "临江军清江县（今江西樟树）",
+      "siteEn": "Qingjiang, Linjiang (Zhangshu, Jiangxi)",
+      "zh": "王安石生于临江军清江县，籍贯为抚州临川",
+      "en": "Wang Anshi is born in Qingjiang, Linjiang. His family came from Linchuan."
     },
     {
       "dynastyKey": "ming",
@@ -6897,8 +6994,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "庆州（今甘肃庆阳）",
       "siteEn": "Qing Zhou (Qingyang, Gansu)",
-      "zh": "范仲淹知庆州兼掌环庆路，抢筑大顺城稳固宋夏中路防线",
-      "en": "Fan Zhongyan governs Qing Zhou (Qingyang) and builds Dashun Fortress against Western Xia"
+      "zh": "范仲淹知庆州，兼掌环庆路事务",
+      "en": "Fan Zhongyan serves at Qingzhou and oversees the Huanqing region"
     },
     {
       "dynastyKey": "donghan",
@@ -8727,8 +8824,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "延州（延安）",
       "siteEn": "Yan'an (Shaanxi)",
-      "zh": "西夏元昊大举犯边，范仲淹自请知延州筑大顺城固防",
-      "en": "Guarding frontier Yan'an against Western Xia, Fan Zhongyan fortifies forts and writes autumn ci"
+      "zh": "宋夏交战期间，范仲淹出知延州，主持当地政务",
+      "en": "Fan Zhongyan takes office in Yanzhou during the Song–Western Xia conflict"
     },
     {
       "dynastyKey": "beisong",
@@ -8739,8 +8836,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "东京开封",
       "siteEn": "Kaifeng",
-      "zh": "参知政事范仲淹联富弼、欧阳修上《答手诏条陈十事》推行“庆历新政”",
-      "en": "Vice Chancellor Fan Zhongyan, joined by Ouyang Xiu, launches the ten-point Qingli New Policies",
+      "zh": "范仲淹上《答手诏条陈十事》，欧阳修任谏官支持改革",
+      "en": "Fan Zhongyan presents ten proposals. Ouyang Xiu supports reform as a remonstrant.",
       "persons": [
         "fanzhongyan",
         "ouyangxiu",
@@ -8754,10 +8851,10 @@ window.ATLAS_LORE_DATA = {
         112.09,
         32.69
       ],
-      "site": "邓州→巴陵岳阳楼",
-      "siteEn": "Dengzhou & Yueyang Tower",
-      "zh": "范仲淹贬邓州作《岳阳楼记》，铸就“先天下之忧而忧”名篇",
-      "en": "In Dengzhou, Fan Zhongyan writes Memorial to Yueyang Tower: “Worry before the world worries”"
+      "site": "邓州（今河南邓州）",
+      "siteEn": "Dengzhou, Henan",
+      "zh": "范仲淹知邓州，受滕宗谅之托作《岳阳楼记》",
+      "en": "While serving in Dengzhou, Fan Zhongyan writes about Yueyang Tower at Teng Zongliang’s request."
     },
     {
       "dynastyKey": "beisong",
@@ -8797,8 +8894,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "明州鄞县（宁波）",
       "siteEn": "Yinxian (Ningbo)",
-      "zh": "二十七岁的王安石知鄞县，亲自踏勘浚湖筑堤、青黄不接贷官谷于民",
-      "en": "Young magistrate Wang Anshi dredges lakes and pioneers low-interest grain loans in Ningbo"
+      "zh": "王安石知鄞县，任内兴修水利、贷谷于民",
+      "en": "Wang Anshi takes office in Yin County, where he improves waterways and lends grain"
     },
     {
       "dynastyKey": "beisong",
@@ -9504,6 +9601,7 @@ window.ATLAS_LORE_DATA = {
       "en": "Young Sima Guang smashes a giant water vat with a stone to save a drowning playmate in Shanxi"
     },
     {
+      "datedReading": true,
       "dynastyKey": "beisong",
       "year": 1070,
       "coord": [
@@ -9512,8 +9610,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "东京开封",
       "siteEn": "Kaifeng",
-      "zh": "翰林学士司马光与故友王安石三致长书激辩青苗新法利弊",
-      "en": "Sima Guang exchanges three famous letters with friend Wang Anshi debating fiscal reforms",
+      "zh": "司马光致书批评新法，王安石作《答司马谏议书》回应",
+      "en": "Sima Guang criticizes the reforms in a letter. Wang Anshi writes a reply.",
       "persons": [
         "simaguang",
         "wanganshi"
@@ -14357,8 +14455,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Zhucheng, Shandong",
           "titleZh": "知密州·超然豪放",
           "titleEn": "Governor of Mizhou — Birth of the Heroic Style",
-          "descZh": "主动求调密州知州，抗旱捕蝗、收养弃婴；于超然台思念胞弟苏辙，写就《水调歌头·明月几时有》与《江城子·密州出猎》，开宋词豪放一派。",
-          "descEn": "As Governor of Mizhou in Shandong, Su Shi pioneered the heroic ci-poetry style with \"When Will the Bright Moon Be\" and \"Hunting at Mizhou.\"",
+          "descZh": "苏轼任密州知州期间，处理旱蝗灾情，关心弃婴收养。熙宁八年作《江城子·密州出猎》，次年中秋写《水调歌头》，词序中提及弟弟苏辙。",
+          "descEn": "As prefect of Mizhou, Su Shi wrote his hunting lyric in 1075. The Mid-Autumn lyric remembering his brother dates to 1076.",
           "quoteZh": "苏轼《水调歌头》：“人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。”",
           "quoteEn": "Su Shi, Prelude to Water Melody: \"Men have sorrow and joy, parting and reunion; the moon has clouds and clear skies, waxing and waning.\""
         },
@@ -14420,8 +14518,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Huanggang, Hubei",
           "titleZh": "贬谪黄州·东坡赤壁",
           "titleEn": "Exile in Huangzhou — Dongpo & the Red Cliffs",
-          "descZh": "出狱后责授检校水部员外郎、黄州团练副使。躬耕城东荒坡自号“东坡居士”，于困顿中完成了精神蜕变，写出《定风波》《念奴娇·赤壁怀古》、前后《赤壁赋》与《寒食帖》。",
-          "descEn": "Banished to Huangzhou on the Yangtze, he farmed the \"Eastern Slope\" (taking the name Dongpo) and composed his greatest masterpieces at the Red Cliffs.",
+          "descZh": "1080年苏轼抵黄州，任团练副使，后在城东耕作，自号东坡居士。读这一段居留经历时，可将到任年与1082年写作《前赤壁赋》的时间分开。",
+          "descEn": "Su Shi reached Huangzhou in 1080. He later farmed east of the town and took the name Dongpo. His first Red Cliff prose poem dates to 1082.",
           "quoteZh": "苏轼《定风波》：“竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。”",
           "quoteEn": "Su Shi, Calming the Waves: \"Bamboo staff and straw sandals lighter than a steed—who fears? One straw cloak in misty rain for a lifetime.\""
         },
@@ -14470,8 +14568,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Danzhou, Hainan",
           "titleZh": "渡海琼州·敷文儋耳",
           "titleEn": "Across the Sea to Danzhou (Hainan Island)",
-          "descZh": "六十二岁再贬琼州别驾、昌化军（儋州）安置。跨海抵天涯绝岛，居桄榔庵、食芋饮水、讲学授徒，开启琼州文教之风，培养出海南首位举人姜唐佐。",
-          "descEn": "At sixty-two, banished across the Qiongzhou Strait to Hainan Island, where he lived in a palm-thatched hut and mentored Hainan’s first provincial graduate.",
+          "descZh": "苏轼再贬琼州别驾，昌化军安置，渡海至儋州。在当地居住期间，他与乡人往来，讲学授徒。",
+          "descEn": "Exiled to Changhua, Su Shi crossed the strait to Danzhou, where he lived and taught.",
           "quoteZh": "苏轼《六月二十日夜渡海》：“九死南荒吾不恨，兹游奇绝冠平生。”",
           "quoteEn": "Su Shi, Crossing the Sea at Night: \"Nine deaths in the southern wilds leave me no regret—this wondrous journey crowns my entire life.\""
         },

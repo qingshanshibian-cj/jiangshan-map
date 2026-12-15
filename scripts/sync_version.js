@@ -28,6 +28,7 @@ const STATIC_TAG_ASSETS = [
   'js/encyclopedia.js',
   'js/readings.js',
   'js/phase_two.js',
+  'js/northern_song.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',

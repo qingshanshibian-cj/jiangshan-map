@@ -155,7 +155,8 @@ window.ATLAS_READINGS = [
     "body": "范仲淹等主持新政。他建议严格考核官员，限制凭恩荫取得官职，并慎选地方长官。这一年以进呈改革方案为节点，十项主张的实行范围和持续时间各不相同。",
     "en": "Qingli reform proposals",
     "bodyEn": "Fan proposed stricter evaluations, limits on inherited privilege and better local appointments. The memorial records proposals whose implementation varied.",
-    "url": "https://www.ccdi.gov.cn/lswhn/shijian/202012/t20201230_29805.html"
+    "url": "https://zh.wikisource.org/zh/%E7%AD%94%E6%89%8B%E8%A9%94%E6%A2%9D%E9%99%B3%E5%8D%81%E4%BA%8B",
+    "extraUrl": "https://www.ccdi.gov.cn/lswhn/shijian/202012/t20201230_29805.html"
   },
   {
     "person": "zhangjuzheng",
@@ -265,7 +266,8 @@ window.ATLAS_READINGS = [
     "body": "镜头从滁州群山收至一亭，又从亭中宴饮展开到游人归途。最后一句里的两个“乐”，一个是百姓的快乐，一个是太守以此为乐，把整篇游记的视角翻转过来。",
     "en": "The Old Drunkard’s Pavilion",
     "bodyEn": "The view moves from the mountains into one pavilion, then out to the crowds. The governor’s pleasure turns out to be his delight in their joy.",
-    "url": "https://shixingji.com/poets/ou-yang-xiu/works/oyx-zuiweng/"
+    "url": "https://zh.wikisource.org/zh-hant/%E5%8F%A4%E6%96%87%E8%A7%80%E6%AD%A2/%E5%8D%B710",
+    "extraUrl": "https://shixingji.com/poets/ou-yang-xiu/works/oyx-zuiweng/"
   },
   {
     "person": "luyou",
@@ -512,6 +514,7 @@ window.ATLAS_READINGS = [
     "body": "司马光写信给王安石，批评新法的推行。王安石在答书中把争论拆成几项，先问彼此给事情起的名字是否准确。把两封信对读，能分清两人在改革目标、行政权限与执行后果上的分歧。",
     "en": "Letters on reform",
     "bodyEn": "Sima Guang challenged the reforms in writing. Wang replied by questioning the terms of the accusations. Their exchange distinguishes aims, authority and implementation.",
-    "url": "https://www.rmfzw.org.cn/article/0/287658"
+    "url": "https://zh.wikisource.org/zh-hant/%E8%88%87%E7%8E%8B%E4%BB%8B%E7%94%AB%E6%9B%B8",
+    "extraUrl": "https://www.rmfzw.org.cn/article/0/287658"
   }
 ];
