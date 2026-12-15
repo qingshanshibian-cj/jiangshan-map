@@ -7084,7 +7084,7 @@
             });
           });
         } else {
-          const spanStr = this._formatPersonSpan(profile.span, isAdhoc);
+          const spanStr = window.atlasPeople?.lifeSpan(this,profile,isAdhoc) ?? this._formatPersonSpan(profile.span, isAdhoc);
           headingEl.textContent = `${isEn ? profile.en : profile.zh}${spanStr}`;
         }
       }

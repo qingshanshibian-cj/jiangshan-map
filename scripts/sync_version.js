@@ -27,6 +27,7 @@ const STATIC_TAG_ASSETS = [
   'css/cj.css',
   'js/encyclopedia.js',
   'js/readings.js',
+  'js/phase_two.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',

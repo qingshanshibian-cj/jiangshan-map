@@ -413,7 +413,7 @@ window.EN_LOCALE = {
       "Guzang · Chengdu"
     ],
     "dongjin:383": [
-      "Battle of Fei River: Xie An & Xie Xuan’s Beifu army routs Fu Jian; Former Qin collapses",
+      "Fei River: Xie An serves in Jiankang while Xie Xuan and others defeat Former Qin",
       "Fei River (Shouyang)"
     ],
     "dongjin:384": [
@@ -1289,7 +1289,7 @@ window.EN_LOCALE = {
       "Shengjing (Shenyang)"
     ],
     "qing:1661": [
-      "Koxinga (Zheng Chenggong) expels the Dutch and establishes Tungning on Taiwan",
+      "Zheng Chenggong lands in southwest Taiwan. The Dutch East India Company yields the next year",
       "Chengtianfu (Tainan)"
     ],
     "qing:1685": [
@@ -1501,7 +1501,7 @@ window.EN_LOCALE = {
       "Linzi"
     ],
     "zhanguo:-278": [
-      "Bai Qi captures Chu capital Ying as Qu Yuan drowns; Tian Dan restores Qi (279 BCE)",
+      "Bai Qi takes Ying and Qin establishes Nan Commandery. The date of Qu Yuan’s death is disputed.",
       "Ying (Jiangling)"
     ],
     "zhanguo:-260": [
@@ -1569,7 +1569,7 @@ window.EN_LOCALE = {
       "Liuzhong (Gaochang)"
     ],
     "nanbei:485": [
-      "Empress Dowager Feng and Emperor Xiaowen enact the Equal-Field and Three-Elders systems",
+      "Northern Wei introduces the Equal-Field system, followed by Three Elders in 486",
       "Pingcheng (Datong)"
     ],
     "nanbei:523": [

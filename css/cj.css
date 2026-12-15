@@ -182,3 +182,7 @@ body,#scrubber-dock {background:#f7fafc}
   #people .cj-tools {padding-block:4px}
   #people .cj-years {padding-block:0}
 }
+.cj-bio p {margin:6px 0 8px;line-height:1.85;font-size:15px;color:var(--navy)}
+.cj-bio .cj-cite {display:inline-block;margin-right:12px;overflow-wrap:anywhere}
+.cj-read-actions .cj-locate {white-space:normal;line-height:1.5}
+.cj-sourceline {display:block;padding:8px 12px;background:#fff8eb;border-left:3px solid #b68b40;color:#725521;font-size:14px;line-height:1.6}

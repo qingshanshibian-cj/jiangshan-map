@@ -4230,8 +4230,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "洛阳",
       "siteEn": "Luoyang",
-      "zh": "北魏孝文帝自平城迁都洛阳，推行汉化并开凿龙门石窟",
-      "en": "Emperor Xiaowen of Northern Wei moves the capital to Luoyang and initiates Longmen Grottoes"
+      "zh": "北魏孝文帝抵达洛阳，筹划迁都，次年进一步迁移朝廷",
+      "en": "Xiaowen visits Luoyang to plan the move of the Northern Wei court, which continues in 494"
     },
     {
       "dynastyKey": "sui",
@@ -4883,8 +4883,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "临安府",
       "siteEn": "Lin'an (Hangzhou)",
-      "zh": "绍兴和议达成，岳飞于临安风波亭遇害",
-      "en": "General Yue Fei is executed at Fengbo Pavilion in Lin'an"
+      "zh": "绍兴十一年十二月，岳飞在临安被害，风波亭之说见于后世传说",
+      "en": "Yue Fei dies in custody at Lin’an in early 1142. Fengbo Pavilion appears in later legend."
     },
     {
       "dynastyKey": "nansong",
@@ -7234,8 +7234,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "溆浦·沧浪",
       "siteEn": "Xupu (Western Hunan)",
-      "zh": "屈原流放沅湘行吟泽畔，作《九歌》《涉江》《天问》",
-      "en": "Exiled south of the Yangtze, Qu Yuan wanders along the Yuan and Xiang rivers composing Nine Songs"
+      "zh": "屈原流放与沅湘地区相关，《涉江》等篇的具体作年有争议",
+      "en": "Qu Yuan’s exile is associated with the Yuan and Xiang rivers. The dating of individual poems is debated."
     },
     {
       "dynastyKey": "zhanguo",
@@ -8142,7 +8142,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "平城（大同）",
       "siteEn": "Pingcheng (Datong)",
-      "zh": "北魏孝文帝拓跋宏与冯太后于平城颁行均田制与三长制",
+      "zh": "北魏孝文帝拓跋宏与冯太后在平城颁行均田制",
       "en": "Emperor Xiaowen of Northern Wei promulgates the Equal-Field land system at Pingcheng"
     },
     {
@@ -8408,8 +8408,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "蓟州（今天津蓟州）",
       "siteEn": "Jizhou (Jizhou, Tianjin)",
-      "zh": "高适北游燕赵边塞体察军情，归作千古边塞名篇《燕歌行》",
-      "en": "After touring the Yan-Zhao frontier, Gao Shi composes his famous frontier ballad Song of Yan",
+      "zh": "高适作《燕歌行》唱和出塞归来之客，蓟州为边地背景示意",
+      "en": "Gao Shi writes Song of Yan in response to a returned traveller. Jizhou represents the frontier setting.",
       "persons": [
         "gaoshi"
       ]
@@ -9961,8 +9961,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "汴京（开封）",
       "siteEn": "Bianjing (Kaifeng)",
-      "zh": "七夕之夜李煜于汴京歌《虞美人》追怀故国，旋卒于开封",
-      "en": "Captive in Kaifeng on Qixi night, Li Yu composes his immortal lyric Yu Meiren before his death"
+      "zh": "南唐后主李煜卒于汴京，《虞美人》的具体写作日期未定",
+      "en": "Li Yu dies in Bianjing. The exact date of his lyric Yu Meiren is uncertain."
     },
     {
       "dynastyKey": "qin",
@@ -10244,8 +10244,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "相州汤阴（今河南安阳汤阴）",
       "siteEn": "Tangyin, Xiangzhou (Anyang, Henan)",
-      "zh": "二十岁的农家子岳飞自相州汤阴应募从军，母勉以尽忠报国",
-      "en": "Twenty-year-old Yue Fei enlists in the army from his hometown Tangyin, vowed to loyal service"
+      "zh": "岳飞早年应募从军，岳母刺字的故事属后世传说",
+      "en": "Yue Fei enlists. The account of his mother tattooing his back is a later legend."
     },
     {
       "dynastyKey": "nansong",
@@ -10292,8 +10292,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "北京西市",
       "siteEn": "Western Market, Beijing",
-      "zh": "崇祯帝中皇太极反间计，于北京西市磔杀督师袁崇焕自毁长城",
-      "en": "Deceived by Hong Taiji's ruse, the Chongzhen Emperor executes commander Yuan Chonghuan in Beijing"
+      "zh": "崇祯三年，袁崇焕在北京西市被处死，案件起因涉及多重争议",
+      "en": "Yuan Chonghuan is executed in Beijing. The causes of his prosecution remain debated."
     },
     {
       "dynastyKey": "qing",
@@ -11755,8 +11755,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "扬州",
       "siteEn": "Yangzhou",
-      "zh": "马可·波罗旅居运河枢纽扬州，惊叹东南漕运百工与临安繁华",
-      "en": "Marco Polo resides along the Grand Canal at Yangzhou, marveling at Jiangnan's commerce and crafts",
+      "zh": "马可·波罗游记述及扬州，停留年代及具体职务存疑",
+      "en": "Marco Polo describes Yangzhou. The dates and nature of his duties remain debated.",
       "persons": [
         "marcopolo"
       ]
@@ -11770,8 +11770,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "泉州刺桐港",
       "siteEn": "Zayton Port (Quanzhou)",
-      "zh": "马可·波罗奉命护送阔阔真公主自泉州刺桐港扬帆西归波斯",
-      "en": "Marco Polo sets sail from Quanzhou port escorting Mongol princess Kokechin westward to Persia",
+      "zh": "约在此时，马可·波罗一行从泉州出海，护送阔阔真前往波斯",
+      "en": "Around this time Marco Polo and his companions leave Quanzhou escorting Kokochin to Persia.",
       "persons": [
         "marcopolo"
       ]
