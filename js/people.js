@@ -61,6 +61,7 @@
   const stopYear = r => r.anchor??r.year;
   const matchesStop = (r,e) => e?.year===stopYear(r) && (!r.siteHint || e.siteZh.includes(r.siteHint));
   const bios = new Map(readings.filter(r=>r.bio).map(r=>[r.person,r]));
+  for(const bio of (window.ATLAS_BIOS||[]))bios.set(bio.person,bio);
   function lifeSpan(a,p,adhoc=false){
     const dates=bios.get(p.key)?.dates;
     return dates?t(a,...dates):a._formatPersonSpan(p.span,adhoc);
@@ -571,7 +572,7 @@
           .filter(({e,km})=>(!around||km<=30)&&(y!==null?e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
         if(around)pins.sort((x,z)=>x.km-z.km);
         const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
-          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...(window.ATLAS_POEMS[r.title]?.lines||[]),bios.get(p.key)?.bio,bios.get(p.key)?.note].some(match) || pins.some(({e})=>matchesStop(r,e))));
+          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...(window.ATLAS_POEMS[r.title]?.lines||[]),bios.get(p.key)?.bio,bios.get(p.key)?.bioEn,bios.get(p.key)?.question,bios.get(p.key)?.note,bios.get(p.key)?.noteEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));
@@ -893,15 +894,17 @@
       lore.classList.remove('is-hidden');
     }
   };
-  window.addEventListener('DOMContentLoaded',()=>{
-    window.atlasPeople.nav(window.atlasApp);
+  window.addEventListener('DOMContentLoaded',async()=>{
+    const a=window.atlasApp;
+    if(a.locale==='en'&&typeof a._ensureEnglishLocale==='function')await a._ensureEnglishLocale();
+    window.atlasPeople.nav(a);
     const params=new URLSearchParams(location.search);
     const selected=readings.find(r=>r.person+'-'+r.year===params.get('reading'));
     const entry=byKey.get(params.get('bio'));
     const v=volumes.find(v=>v.id===params.get('volume'));
-    if(v)showVolume(window.atlasApp,v.paths[Number(params.get('route'))-1]||v.paths[0]);
-    else if(selected) read(window.atlasApp,byKey.get(selected.person),selected);
-    else if(entry) biography(window.atlasApp,entry);
-    else if (params.get('people') === '1') gallery(window.atlasApp,'',null,params.get('find')||'');
+    if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0]);
+    else if(selected) read(a,byKey.get(selected.person),selected);
+    else if(entry) biography(a,entry);
+    else if (params.get('people') === '1') gallery(a,'',null,params.get('find')||'');
   });
 })();

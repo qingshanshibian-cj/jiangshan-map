@@ -39,6 +39,17 @@ for(const r of bios){
 const assigned=new Set();
 const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN];
 const covered=new Set(bios.map(b=>b.person));
+const standaloneBios=window.ATLAS_BIOS||[];
+const standaloneKeys=new Set();
+for(const b of standaloneBios){
+  assert(people.has(b.person) && !standaloneKeys.has(b.person),b.person);
+  standaloneKeys.add(b.person);
+  assert(b.lead && b.question && b.note && b.noteEn && b.bioEn && b.bio.trim().length>=70,b.person);
+  assert(!/[\u4e00-\u9fa5]/.test(b.bioEn) && !/[\u4e00-\u9fa5]/.test(b.noteEn),b.person+' en CJK');
+  if(b.dates)assert(b.dates.length===2 && b.dates.every(s=>s.trim()),b.person);
+  link(b.url);link(b.extraUrl);
+  covered.add(b.person);
+}
 for(const volume of volumes){
   const peopleInVolume=new Set(volume.bios.map(b=>b.person));
   assert.equal(peopleInVolume.size,volume.bios.length);
@@ -80,6 +91,7 @@ for(const r of window.ATLAS_READINGS.filter(r=>r.check)){
   const matches=[...landmarks,...milestones,...stops].filter(e=>e.year===(r.anchor??r.year) && (e.site||e.ancientZh||'').includes(r.siteHint));
   assert.equal(matches.length,1,r.title);
 }
+assert.equal(covered.size,people.size,'Expected 100% biography coverage across all 123 figures');
 console.log('Biographies:',covered.size,'Volumes:',volumes.length,'chapters:',assigned.size);
 for(const [title,p] of Object.entries(window.ATLAS_POEMS)){
   assert(window.ATLAS_READINGS.some(r=>r.kind==='诗'&&r.title===title),title);
