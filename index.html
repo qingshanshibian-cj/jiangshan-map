@@ -309,6 +309,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%20%26%27CDEFHJKMNPQRSTWYabcdefghilmnoprstuvxy%E4%B8%89%E4%B8%9C%E4%B8%AD%E4%BA%94%E4%BA%BA%E4%BB%A3%E5%85%83%E5%85%AD%E5%85%B1%E5%8C%97%E5%8D%81%E5%8D%8E%E5%8D%97%E5%92%8C%E5%94%90%E5%9B%BD%E5%AE%8B%E5%B1%B1%E5%BA%8F%E6%88%98%E6%97%B6%E6%98%8E%E6%99%8B%E6%9C%9D%E6%B0%91%E6%B1%89%E6%B1%9F%E6%B8%85%E7%A7%A6%E8%A5%BF%E9%9A%8B&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=ca56fe03" />
+  <link rel="preload" as="image" href="assets/portraits.webp" />
+  <link rel="stylesheet" href="css/cj.css?v=56f99c95" />
   <!-- Analytics: Vercount & Cloudflare Web Analytics -->
   <script defer src="https://events.vercount.one/js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dc645937f75341b2a7416bd1fb81b635", "spa": false}'></script>
@@ -317,11 +319,13 @@
   <div id="atlas-shell">
     <header id="nav-bar">
       <div class="brand-group">
+        <a class="cj-home" href="https://cj-online.uk/" aria-label="CJ Online"><img src="assets/cj.png" alt="CJ Online"></a>
         <h1 id="site-heading">
           <a class="home-link" id="act-home" href="./" title="回到首页"><span class="seal-mark" id="txt-seal">江山时序</span></a>
           <span class="subtitle-mark" id="txt-subtitle">中国历史地图 · 战国 → 今</span>
         </h1>
       </div>
+      <button id="people-open" aria-haspopup="dialog">人物馆</button>
       <div class="control-strip" role="toolbar" aria-label="地图图层与交互模式">
         <button id="act-layers-menu" class="action-btn subtle layers-trigger-btn" type="button" aria-expanded="false" aria-controls="layers-popover" title="展开或收起地图图层开关">
           <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8L1.5 5.2 8 8.6l6.5-3.4L8 1.8zM1.5 8.2L8 11.6l6.5-3.4M1.5 11.2L8 14.6l6.5-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -527,6 +531,7 @@
 
         <div id="polity-extra" class="polity-extra is-hidden"></div>
 
+        <section id="era-people"></section>
         <div class="milestone-section">
           <h3 id="txt-milestones-heading">重大事件</h3>
           <ul id="milestone-list">
@@ -723,7 +728,9 @@
   <script src="js/map_data.js?v=6ba4206b"></script>
   <script src="js/lore_data.js?v=7bcd66a3"></script>
   <script src="js/zh_hant.js?v=e97ea63f"></script>
-  <script id="atlas-app-script" src="js/app.js?v=2ab79015" data-v-snapshots="be12771f" data-v-i18n="1083cae8"></script>
+  <script id="atlas-app-script" src="js/app.js?v=844e4ec2" data-v-snapshots="be12771f" data-v-i18n="1083cae8"></script>
+  <dialog id="people" aria-labelledby="people-title"></dialog>
+  <script src="js/people.js?v=4b26e4f9"></script>
   <script src="js/atlas_quiz.js?v=4b375854"></script>
 </body>
 </html>

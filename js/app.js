@@ -1808,6 +1808,7 @@
         }
       }
       this._applyZhHantDom();
+      window.atlasPeople?.nav(this);
     }
 
     // ---------------- Base Layers ----------------
@@ -5291,6 +5292,7 @@
       this._id('dynasty-span').textContent = this.formatSpan(dynasty);
       this._id('dynasty-seat').textContent = this.dynastySeat(dynasty);
       this._id('dynasty-summary').textContent = this.dynastySummary(dynasty);
+      window.atlasPeople?.era(this, dynasty);
       this._syncDocumentSeoMeta();
 
       const ul = this._id('milestone-list');
@@ -7118,6 +7120,10 @@
             loreEl.classList.add('is-hidden');
           }
         }
+      }
+
+      if (!isMulti && !isAdhoc && !profile.isRelic && loreEl) {
+        window.atlasPeople?.badge(this, profile, loreEl);
       }
 
       const dynCount = new Set(events.map((e) => e.dynasty.key)).size;

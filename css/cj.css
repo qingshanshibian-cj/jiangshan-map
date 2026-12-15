@@ -1,0 +1,86 @@
+:root {
+  --brand:#0a5ca8; --navy:#07365f; --line:#dbe5ee; --soft:#e6f3ff;
+  --bg-parchment:#f7fafc; --bg-parchment-alt:#e6f3ff; --water-fill:#d9ecf7;
+  --text-main:#14212f; --text-secondary:#425c73; --text-muted:#597189;
+  --vermilion:var(--brand); --hairline:var(--line); --corner-radius:10px;
+  --sans-stack:Arial,"Microsoft YaHei","PingFang SC",sans-serif;
+  --serif-stack:var(--sans-stack);
+  --card-shadow:0 6px 22px #07365f1a;
+}
+body,#scrubber-dock {background:#f7fafc}
+#nav-bar {background:white;border-top:5px solid var(--navy);border-bottom:1px solid var(--line);gap:16px}
+.brand-group {display:flex;align-items:center;gap:8px}
+.cj-home {width:44px;height:44px;overflow:hidden;display:block;flex:none}
+.cj-home img {height:100%;margin-left:-27%;max-width:none}
+.brand-group .seal-mark,#dynasty-title {font-family:var(--sans-stack);font-weight:800;color:var(--navy)}
+.brand-group .seal-mark {font-size:24px}
+#dynasty-title {font-size:30px}
+.control-strip {margin-left:auto}
+#nav-bar .action-btn,#start-guide,#map-key,#milestone-balloon,#genealogy-card,.search-input-wrap,.search-results-list,#layers-popover,#act-reset-camera,#act-toggle-pane,#chronicle-pane,.genealogy-header,.genealogy-foot,#milestone-list li {background:#fff;border-color:var(--line);color:var(--text-main)}
+#nav-bar .action-btn {color:var(--brand);font-weight:600}
+#nav-bar .action-btn:hover,#milestone-list li:hover,#milestone-list li.is-current,.pass-lore-banner,.genealogy-sub,.person-ev-row.is-current {background:#edf6ff;border-color:#8fc3eb}
+#milestone-list .ev-yr,#milestone-balloon .ep-year,#start-guide .sg-item,.milestone-section h3 {color:var(--brand)}
+#chronicle-pane {border-left:1px solid var(--line)}
+#scrubber-dock {border-top:1px solid var(--line)}
+#act-autoplay {background:var(--brand);color:white}
+#people-open,.cj-badge,.cj-head,.cj-status,.cj-tools,.cj-go,.cj-era-title,.cj-row {display:flex;align-items:center;gap:10px}
+#people-open {border:none;background:var(--brand);color:white;border-radius:7px;padding:5px 14px 5px 8px;white-space:nowrap;font-weight:700;font-size:15px;gap:0}
+#people-open:hover {background:var(--navy)}
+.cj-face {display:inline-grid;place-items:center;flex:none;width:46px;aspect-ratio:1;border-radius:50%;color:white;background:linear-gradient(140deg,#247eb6,#07365f);background-size:400% 400%;font:600 22px var(--calligraphy-stack);box-shadow:0 0 0 1px #b9d3e7}
+#people-open .cj-face {width:28px;border:1px solid white;margin-right:-7px}
+#people-open span:last-child {margin-left:16px}
+.cj-era-title,.cj-status {justify-content:space-between}
+#era-people {color:var(--navy);font-size:14px}
+.cj-row {align-items:start;gap:4px;margin-top:6px}
+.cj-row button {display:grid;justify-items:center;gap:5px;background:none;border:0;flex:1;min-width:0;font-size:13px;color:inherit;padding:4px 0;border-radius:8px;overflow-wrap:anywhere}
+.cj-row button:hover,.cj-link:hover {background:var(--soft)}
+.cj-link {background:none;border:0;color:var(--brand);border-radius:6px;font-size:13px;font-weight:600;padding:6px;white-space:nowrap}
+.is-polity-mode #era-people {display:none}
+.cj-badge {margin-bottom:8px}
+.cj-badge .cj-link {background:white;border:1px solid var(--line)}
+.cj-disclaimer {display:block;font-size:11px;color:#486179;margin-top:6px}
+#people {width:min(1060px,95vw);height:min(810px,92dvh);padding:0;border:0;border-radius:16px;background:#f5f9fd;color:var(--navy);box-shadow:0 22px 100px #04284766}
+#people[open] {display:flex;flex-direction:column}
+#people::backdrop {background:#09294880;backdrop-filter:blur(4px)}
+.cj-head {background:var(--navy);color:white;padding:14px 24px}
+.cj-head h2 {font-size:22px}
+.cj-count {color:#bee4ff;font-size:14px}
+.cj-close {margin-left:auto;color:white;background:transparent;border:0;font-size:28px;line-height:1;width:36px;height:36px}
+.cj-tools {padding:18px 24px 6px}
+.cj-tools :is(input,select) {font:inherit;font-size:15px;background:white;color:var(--navy);border-radius:7px;border:1px solid #a3c6e5;padding:10px;min-width:0}
+.cj-tools input {flex:1}
+.cj-tools select {max-width:42%}
+.cj-status {padding:2px 24px 10px;font-size:14px}
+.cj-grid {display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:4px 24px 18px;overflow:auto;overscroll-behavior:contain;flex:1}
+.cj-person {background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 8px #07365f07;overflow:hidden}
+.cj-person:hover {border-color:#75b7e9}
+.cj-go {border:none;background:transparent;padding:14px;text-align:left;width:100%;color:inherit;min-height:110px}
+.cj-go .cj-face {width:78px;font-size:32px}
+.cj-info {display:grid;gap:5px;font-size:13px;line-height:1.35;color:#4b637b}
+.cj-info strong {font-size:20px;color:var(--navy)}
+.cj-info small {font-size:13px;color:var(--brand)}
+.cj-person .cj-link {width:50%;padding:10px;border-top:1px solid var(--line);border-radius:0}
+.cj-person .cj-link+.cj-link {border-left:1px solid var(--line)}
+.cj-person button:disabled {opacity:.55;cursor:default}
+.cj-note {padding:12px 24px;font-size:12px;color:#405c74;background:white;border-top:1px solid var(--line)}
+@media(max-width:900px){
+  #workspace-body:not(.is-mobile-chronicle-open) #era-people {display:none}
+  #nav-bar,.brand-group {gap:5px}
+  .brand-group .seal-mark {font-size:18px}
+  .cj-home {width:29px;height:29px}
+  #people-open {padding:6px 8px;font-size:13px}
+  #people-open .cj-face {display:none}
+  #people-open span:last-child {margin:0}
+  #people {width:96vw;height:95dvh;max-width:96vw;max-height:95dvh}
+  .cj-head,.cj-tools,.cj-status,.cj-grid,.cj-note {padding-inline:12px}
+  .cj-head {padding-block:8px}
+  .cj-status {font-size:12px}
+  .cj-grid {gap:9px;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
+  .cj-tools :is(input,select) {font-size:16px}
+  .cj-go {min-height:90px;padding:10px}
+  .cj-go .cj-face {width:66px}
+}
+.cj-grid {grid-auto-rows:max-content}
+#genealogy-lore:has(.cj-badge) {background:#edf6ff;border-color:#c6e1f6}
+#genealogy-lore:has(.cj-badge) .pass-lore-badge {background:var(--navy);color:white}
+#genealogy-lore:has(.cj-badge) :is(.pass-lore-range,.pass-lore-desc) {color:var(--navy)}
