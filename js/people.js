@@ -432,7 +432,6 @@
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
     article.append(el('p','',t(a,r.body,r.bodyEn)));
     if(comparison(r))article.append(evidence(a,comparison(r)));
-    if(v?.comparisons && v.parallels.some(pair=>pair.quotes[0].key===readingKey(r)))article.append(parallels(a,routeFor(r)));
     extendArticle(a,r,article);
     if(r.check && (r.checkEn||a.locale!=='en')){
       const check=el('details','cj-poem');
