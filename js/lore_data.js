@@ -3787,6 +3787,39 @@ window.ATLAS_LORE_DATA = {
   ],
   "PLACE_LANDMARK_EVENTS": [
     {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 768,
+      "coord": [
+        113.09,
+        29.38
+      ],
+      "site": "岳阳楼（今湖南岳阳）",
+      "siteEn": "Yueyang Tower",
+      "zh": "杜甫出峡后抵岳阳，登楼望洞庭湖，作《登岳阳楼》",
+      "en": "Du Fu reaches Yueyang and writes a poem looking out over Lake Dongting",
+      "persons": [
+        "dufu"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 815,
+      "coord": [
+        112.61,
+        26.9
+      ],
+      "site": "衡阳（今湖南衡阳）",
+      "siteEn": "Hengyang",
+      "zh": "刘禹锡与柳宗元在衡阳赋诗作别，分别赴连州和柳州",
+      "en": "Liu Yuxi and Liu Zongyuan exchange farewell poems in Hengyang before going their separate ways",
+      "persons": [
+        "liuyuxi",
+        "liuzongyuan"
+      ]
+    },
+    {
       "dynastyKey": "beisong",
       "datedReading": true,
       "year": 1036,
@@ -8408,8 +8441,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "居延塞（额济纳）",
       "siteEn": "Juyan Frontier (Ejin)",
-      "zh": "监察御史王维出塞途经居延泽，赋“大漠孤烟直，长河落日圆”",
-      "en": "Envoy Wang Wei crosses the Juyan desert frontier, writing A solitary plume rises over desert"
+      "zh": "王维奉使边地，《使至塞上》写到居延，是否亲至有争议",
+      "en": "Wang Wei names Juyan in a frontier poem. Whether he visited the site is disputed."
     },
     {
       "dynastyKey": "tang",
@@ -8420,8 +8453,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "蓝田辋川",
       "siteEn": "Wangchuan Villa (Lantian, Xi'an)",
-      "zh": "王维购得宋之问蓝田辋川别业，与裴迪泛舟弹琴赋《辋川集》二十首",
-      "en": "Wang Wei retreats to his Wangchuan mountain estate near Lantian, composing the Wangchuan River poems"
+      "zh": "王维与裴迪在辋川唱和，《辋川集》各篇作年未详",
+      "en": "Wang Wei and Pei Di exchange poems about Wangchuan. Individual dates are uncertain."
     },
     {
       "dynastyKey": "tang",
@@ -8430,10 +8463,10 @@ window.ATLAS_LORE_DATA = {
         112.45,
         34.62
       ],
-      "site": "洛阳普施寺",
+      "site": "洛阳",
       "siteEn": "Luoyang",
-      "zh": "安禄山陷京执王维送洛阳普施寺，王维服药称喑暗赋悲诗",
-      "en": "Held captive at Pushi Temple in Luoyang by rebels, Wang Wei feigns illness and writes loyal verse",
+      "zh": "安禄山部攻陷长安，王维被送洛阳，凝碧池诗作地有争议",
+      "en": "Wang Wei is taken to Luoyang. The composition site of the Ningbi Pool poem is disputed.",
       "persons": [
         "anlushan",
         "wangwei"
@@ -8563,10 +8596,10 @@ window.ATLAS_LORE_DATA = {
         112.98,
         28.2
       ],
-      "site": "岳阳→潭州湘江",
-      "siteEn": "Yueyang & Changsha",
-      "zh": "杜甫出峡登岳阳楼凭轩涕泗，暮年漂泊湘江病逝舟中",
-      "en": "Sailing past Yueyang Tower out of the gorges, Du Fu spends his final days drifting on the Xiang River"
+      "site": "潭州湘江（今长沙）",
+      "siteEn": "Xiang River, Tanzhou (Changsha)",
+      "zh": "杜甫晚年漂泊湖湘，行经潭州等地，卒地有不同记载",
+      "en": "Du Fu travels through Tanzhou in his final year. Accounts of his place of death differ."
     },
     {
       "dynastyKey": "tang",
@@ -8704,8 +8737,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "杭州西湖",
       "siteEn": "West Lake, Hangzhou",
-      "zh": "白居易任杭州刺史主持疏浚西湖、修筑石函蓄水灌田千顷",
-      "en": "As Prefect of Hangzhou, Bai Juyi dredges West Lake and builds causeways irrigating vast farmland"
+      "zh": "白居易出任杭州刺史，任内关注西湖蓄水与灌溉",
+      "en": "Bai Juyi becomes prefect of Hangzhou and oversees water storage and irrigation at West Lake"
     },
     {
       "dynastyKey": "tang",
@@ -8740,8 +8773,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "柳州",
       "siteEn": "Liuzhou (Guangxi)",
-      "zh": "柳宗元出任柳州刺史，颁令赎免童奴、凿井种柑兴办州学，病逝任所",
-      "en": "Appointed Prefect of Liuzhou, Liu Zongyuan frees debt slaves, digs wells, and plants orchards"
+      "zh": "柳宗元出任柳州刺史，任内设法帮助被抵押的子女归家",
+      "en": "Liu Zongyuan takes office in Liuzhou and helps children pledged for debt return home"
     },
     {
       "dynastyKey": "tang",
@@ -8752,8 +8785,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "朗州（常德）",
       "siteEn": "Langzhou (Changde, Hunan)",
-      "zh": "刘禹锡坐永贞革新贬朗州司马十年",
-      "en": "Exiled for ten years to Langzhou, poet Liu Yuxi adapts folk songs into Bamboo Branch Lyrics"
+      "zh": "刘禹锡因永贞革新失利被贬为朗州司马",
+      "en": "Liu Yuxi is demoted to Langzhou after the failure of the Yongzhen reforms"
     },
     {
       "dynastyKey": "tang",
@@ -8764,8 +8797,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "和州（马鞍山和县）",
       "siteEn": "Hezhou (Hexian, Anhui)",
-      "zh": "和州刺史刘禹锡居斗室泰然处之，撰铭《陋室铭》传世",
-      "en": "As Prefect of Hezhou, Liu Yuxi writes Inscription on My Humble Room celebrating inner virtue"
+      "zh": "刘禹锡任和州刺史，传为其作的《陋室铭》写作背景存疑",
+      "en": "Liu Yuxi governs Hezhou. The background of the inscription attributed to him is uncertain."
     },
     {
       "dynastyKey": "tang",
@@ -10962,8 +10995,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "夔州（今重庆奉节）",
       "siteEn": "Kuizhou (Fengjie, Chongqing)",
-      "zh": "夔州刺史刘禹锡采巴渝民歌作《竹枝词》“东边日出西边雨”",
-      "en": "As prefect of Kuizhou, Liu Yuxi turns Ba folk tunes into his “Bamboo Branch Songs”"
+      "zh": "刘禹锡任夔州刺史，留意当地歌谣，写作《竹枝词》",
+      "en": "During his Kuizhou posting Liu Yuxi draws on local songs in his Bamboo Branch poems"
     },
     {
       "dynastyKey": "beisong",
@@ -13979,10 +14012,10 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "吉尔吉斯斯坦托克马克",
           "ancientEn": "Suyab",
           "modernEn": "Tokmok, Kyrgyzstan",
-          "titleZh": "诞于西域·安西碎叶",
-          "titleEn": "Birth at Suyab in the Western Regions",
-          "descZh": "长安元年（701年），李白诞于唐安西都护府碎叶城（今楚河流域托克马克附近），幼承丝路胡汉交融之风，五岁随父李客东迁入蜀。",
-          "descEn": "Born in 701 CE at Suyab—one of the Four Garrisons of Anxi in the Chu River valley—Li Bai spent his earliest childhood on the Silk Road frontier before migrating with his family to Sichuan at age five.",
+          "titleZh": "李白出生地之一说 · 碎叶",
+          "titleEn": "Suyab, one proposed birthplace",
+          "descZh": "李白生于701年，少年在蜀中度过。出生地有碎叶、蜀中等说。图上碎叶一站采用西域说，家族碑文记迁徙，不足以单独确定出生地点。",
+          "descEn": "Li Bai grew up in Sichuan. Suyab and Sichuan are both proposed as his birthplace. The family inscription records a migration.",
           "quoteZh": "范传正《唐左拾遗翰林学士李公新墓碑》：“隋末多难，一房被窜于碎叶，流离散落，隐易姓名。”",
           "quoteEn": "Fan Chuanzheng, New Tomb Inscription for Li Bai: \"Amid the turmoil at the end of Sui, his branch of the clan was exiled to Suyab, living incognito until returning to Shu in the Shenlong era.\""
         },
@@ -14069,8 +14102,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Yidu, Hubei",
           "titleZh": "仗剑去国·辞亲出三峡",
           "titleEn": "Leaving Shu with Sword in Hand Through the Three Gorges",
-          "descZh": "怀济世远志“仗剑去国，辞亲远游”，自渝州穿瞿塘、巫峡、西陵三峡，出荆门山初见江汉平原天地壮阔，写下《渡荆门送别》。",
-          "descEn": "Sailing through the Three Gorges past Jingmen Mountain into the vast Jianghan Plain, Li Bai began his grand travels across the Tang Empire.",
+          "descZh": "青年李白出蜀沿江东下，荆门山一带地势渐开。《渡荆门送别》写舟中所见，这里采用约725年的编年，具体年份有异说。",
+          "descEn": "Li Bai sailed east from Sichuan. Farewell at Jingmen describes the landscape from a boat. Its date is approximate.",
           "quoteZh": "李白《渡荆门送别》：“山随平野尽，江入大荒流。月下飞天镜，云生结海楼。”",
           "quoteEn": "Li Bai, Farewell at Jingmen: \"Mountains vanish into the level plain; the Great River rolls into the boundless wild. Beneath the moon a celestial mirror flies; rising clouds weave ocean pavilions.\"",
           "aliases": [
@@ -14106,8 +14139,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Yangzhou, Jiangsu",
           "titleZh": "漫游吴越·散金三十万",
           "titleEn": "Grand Tour of Wu-Yue & Spending 300,000 Cash in Yangzhou",
-          "descZh": "顺江东下，登庐山望瀑布、游金陵怀古，转赴繁华甲天下的淮南都会扬州与吴越诸郡，豪爽济困，“不逾一年，散金三十余万”，写就《望庐山瀑布》《静夜思》等千古绝唱。",
-          "descEn": "Sailing down the lower Yangtze past Mount Lu and Jinling to prosperous Yangzhou, Li Bai generously aided destitute scholars—giving away over 300,000 coins within a year—and composed Quiet Night Thought.",
+          "descZh": "李白早年沿江远游，曾到扬州。他在《上安州裴长史书》中追述当时资助他人的经历。此处用约年标记行程，《静夜思》的具体作时、作地仍有争议。",
+          "descEn": "Li Bai later recalled offering financial help in Yangzhou. The date is approximate. The location and date of Quiet Night Thought remain debated.",
           "quoteZh": "李白《上安州裴长史书》：“曩昔东游维扬，不逾一年，散金三十余万，有落魄公子，悉皆济之。”",
           "quoteEn": "Li Bai: \"Formerly traveling east to Yangzhou, in less than a year I scattered more than three hundred thousand in gold, coming to the aid of every stranded gentleman.\"",
           "aliases": [
@@ -14223,8 +14256,8 @@ window.ATLAS_LORE_DATA = {
           "modernEn": "Shangqiu, Henan",
           "titleZh": "梁园豪游·偕杜甫高适猎孟诸",
           "titleEn": "Roaming Liang-Song with Du Fu & Gao Shi",
-          "descZh": "秋与杜甫、高适同游梁宋（汴州开封、宋州商丘），登梁王吹台怀古、纵猎孟诸泽，饮酒赋诗，在睢阳梁园挥毫题壁作《梁园吟》。",
-          "descEn": "In autumn 744 CE, Li Bai, Du Fu, and Gao Shi roamed the Liang-Song plains around Kaifeng and Shangqiu, ascending the ancient Liang terrace and hunting on the Mengzhu marshes.",
+          "descZh": "李白、杜甫、高适同游梁宋一带。后来的诗篇留下了登临、饮酒和论诗的片段。这里以睢阳代表宋州一带，并非三人逐日行程的复原。",
+          "descEn": "Li Bai travelled with Du Fu and Gao Shi in Liang and Song. Suiyang represents a region rather than a precise daily itinerary.",
           "quoteZh": "李白《梁园吟》：“我浮黄河去京阙，挂席欲进波连山。天长水阔厌远涉，访古始及平台间。”",
           "quoteEn": "Li Bai, Ballad of Liang Garden: \"Floating down the Yellow River away from the palace towers, I hoisted sail across mountain-high waves until reaching the ancient terrace of Liang.\"",
           "persons": [

@@ -5458,6 +5458,7 @@
       }
       if (hadTimer) this._updateAutoplayUi();
       if (!this.activePerson) return;
+      window.atlasPeople?.clearGuide?.();
       this.activePerson = null;
       this.activePersonEventIdx = -1;
       this._scheduleUrlSync();
@@ -6350,6 +6351,7 @@
         this.hoverTip.classList.remove('is-interactive');
       }
 
+      window.atlasPeople?.clearGuide?.();
       this.activePerson = state;
       this.activePersonEventIdx =
         initialIdx >= 0 && initialIdx < events.length ? initialIdx : -1;
@@ -6433,6 +6435,7 @@
       if (!this.activePerson || !this.activePerson.events.length) return;
       this._scheduleUrlSync();
       const events = this.activePerson.events;
+      window.atlasPeople?.clearGuide?.();
       if (idx < 0) {
         this.activePersonEventIdx = -1;
         this._renderPersonPinsOverlay();

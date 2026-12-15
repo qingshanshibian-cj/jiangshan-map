@@ -7,6 +7,7 @@ require('../js/encyclopedia.js');
 require('../js/readings.js');
 require('../js/phase_two.js');
 require('../js/northern_song.js');
+require('../js/tang_poets.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
   const person=people.get(key);
@@ -33,31 +34,37 @@ for(const r of bios){
   assert(r.bio.trim().length>=35 && r.body.trim().length>=45 && r.siteHint?.trim(),r.person);
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
-const song=window.ATLAS_SONG;
-const peopleInVolume=new Set(song.bios.map(b=>b.person));
-assert.equal(peopleInVolume.size,5);
-for(const b of song.bios){
-  assert(people.has(b.person) && b.question && b.note && b.noteEn && b.bioEn && b.bio.length>=70,b.person);
-  link(b.url);link(b.extraUrl);
-}
-assert.equal(song.parallels.length,song.paths.length);
-song.parallels.forEach((pair,i)=>{
-  assert.equal(pair.quotes.length,2);
-  for(const q of pair.quotes){
-    assert(song.paths[i].keys.includes(q.key) && q.caption && q.quote,q.key);
-    link(q.url);
-  }
-});
 const assigned=new Set();
-for(const path of song.paths){
-  assert(path.keys.length>=2 && path.title && path.en);
-  let year=0;
-  for(const key of path.keys){
-    assert(ids.has(key) && !assigned.has(key),key);
-    assigned.add(key);
-    const [person,y]=key.split('-');
-    assert(peopleInVolume.has(person) && +y>=year,key);
-    year=+y;
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG];
+const covered=new Set(bios.map(b=>b.person));
+for(const volume of volumes){
+  const peopleInVolume=new Set(volume.bios.map(b=>b.person));
+  assert.equal(peopleInVolume.size,volume.bios.length);
+  for(const b of volume.bios){
+    assert(people.has(b.person) && b.question && b.note && b.noteEn && b.bioEn && b.bio.length>=70,b.person);
+    covered.add(b.person);
+    assert(volume.paths.some(path=>path.keys.some(k=>k.startsWith(b.person+"-"))),b.person);
+    link(b.url);link(b.extraUrl);
+  }
+  assert.equal(volume.parallels.length,volume.paths.length);
+  volume.parallels.forEach((pair,i)=>{
+    assert.equal(pair.quotes.length,2);
+    for(const q of pair.quotes){
+      assert(volume.paths[i].keys.includes(q.key) && q.caption && q.quote,q.key);
+      link(q.url);
+    }
+  });
+  for(const path of volume.paths){
+    assert(path.keys.length>=2 && path.title && path.en);
+    let year=0;
+    for(const key of path.keys){
+      assert(ids.has(key) && !assigned.has(key),key);
+      assigned.add(key);
+      const [person,y]=key.split('-');
+      assert(peopleInVolume.has(person) && +y>=year,key);
+      if(volume.eras)assert(volume.eras[y],'Missing reign label '+key);
+      year=+y;
+    }
   }
 }
 for(const r of window.ATLAS_READINGS.filter(r=>r.check)){
@@ -70,7 +77,7 @@ for(const r of window.ATLAS_READINGS.filter(r=>r.check)){
   const matches=[...landmarks,...milestones,...stops].filter(e=>e.year===(r.anchor??r.year) && (e.site||e.ancientZh||'').includes(r.siteHint));
   assert.equal(matches.length,1,r.title);
 }
-console.log('Biographies:',bios.length+song.bios.length,'Song routes:',song.paths.length,'chapters:',assigned.size);
+console.log('Biographies:',covered.size,'Volumes:',volumes.length,'chapters:',assigned.size);
 for(const [title,p] of Object.entries(window.ATLAS_POEMS)){
   assert(window.ATLAS_READINGS.some(r=>r.kind==='诗'&&r.title===title),title);
   assert.equal(p.lines.length,p.notes.length,title);

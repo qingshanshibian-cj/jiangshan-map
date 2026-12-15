@@ -9252,7 +9252,7 @@ window.DYNASTY_DATA = [
           29.032
         ],
         "tier": 2,
-        "remark": "刘禹锡贬朗州司马十年，作《竹枝词》"
+        "remark": "刘禹锡在朗州任司马，留意当地风俗"
       },
       {
         "ancient": "衡州",
@@ -9533,7 +9533,7 @@ window.DYNASTY_DATA = [
         "tier": 2,
         "appear": 679,
         "vanish": 766,
-        "remark": "调露元年王方翼筑城，安西四镇之一；李白出生地"
+        "remark": "调露元年王方翼筑城，安西四镇之一；李白出生地之一说"
       },
       {
         "ancient": "瓜州",
