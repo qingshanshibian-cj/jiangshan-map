@@ -214,7 +214,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "左迁至蓝关示侄孙湘": {
-    "source": "https://www.gushiwen.cn/shiwenv_076cedfce20c.aspx",
+    "source": "https://zh.wikisource.org/zh-hans/左遷至藍關示姪孫湘",
     "lines": [
       "一封朝奏九重天，夕贬潮州路八千。",
       "欲为圣明除弊事，肯将衰朽惜残年。",
@@ -229,7 +229,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "大风歌": {
-    "source": "https://www.dpm.org.cn/lemmas/245081.html",
+    "source": "https://zh.wikisource.org/zh-hans/大風歌_(劉邦)",
     "lines": [
       "大风起兮云飞扬，",
       "威加海内兮归故乡，",
@@ -242,7 +242,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "夏日绝句": {
-    "source": "https://zh.wikisource.org/wiki/%E5%A4%8F%E6%97%A5%E7%B5%95%E5%8F%A5",
+    "source": "https://zh.wikisource.org/zh-hans/烏江_(李清照)",
     "lines": [
       "生当作人杰，死亦为鬼雄。",
       "至今思项羽，不肯过江东。"
@@ -253,7 +253,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "武陵春·春晚": {
-    "source": "https://zh.wikisource.org/wiki/%E6%AD%A6%E9%99%B5%E6%98%A5_(%E9%A2%A8%E4%BD%8F%E5%A1%B5%E9%A6%99%E8%8A%B1%E5%B7%B2%E7%9B%A1)",
+    "source": "https://zh.wikisource.org/zh-hans/武陵春_(李清照)",
     "lines": [
       "风住尘香花已尽，日晚倦梳头。",
       "物是人非事事休，欲语泪先流。",
@@ -279,7 +279,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "破阵子·为陈同甫赋壮词以寄之": {
-    "source": "https://zh.wikisource.org/wiki/%E7%A0%B4%E9%99%A3%E5%AD%90_(%E9%86%89%E8%A3%A1%E6%8C%91%E7%87%88%E7%9C%8B%E5%8A%8D)",
+    "source": "https://zh.wikisource.org/zh-hans/破陣子_(辛棄疾)",
     "lines": [
       "醉里挑灯看剑，梦回吹角连营。",
       "八百里分麾下炙，五十弦翻塞外声。沙场秋点兵。",
@@ -296,7 +296,7 @@ window.ATLAS_POEMS = {
     ]
   },
   "永遇乐·京口北固亭怀古": {
-    "source": "https://zh.wikisource.org/wiki/%E6%B0%B8%E9%81%87%E6%A8%82_(%E5%8D%83%E5%8F%A4%E6%B1%9F%E5%B1%B1)",
+    "source": "https://zh.wikisource.org/zh-hans/永遇樂_(辛棄疾)",
     "lines": [
       "千古江山，英雄无觅，孙仲谋处。舞榭歌台，风流总被，雨打风吹去。",
       "斜阳草树，寻常巷陌，人道寄奴曾住。想当年，金戈铁马，气吞万里如虎。",

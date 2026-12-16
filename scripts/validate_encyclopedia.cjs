@@ -11,6 +11,7 @@ require('../js/tang_poets.js');
 require('../js/three_kingdoms.js');
 require('../js/han_silkroad.js');
 require('../js/southern_song.js');
+require('../js/verse.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
   const person=people.get(key);
@@ -120,3 +121,21 @@ for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG]){
     });
   }
 }
+
+const {works,forReading,forCitation}=window.ATLAS_TEXTS;
+const poetry=window.ATLAS_READINGS.filter(r=>r.kind==='诗');
+for(const r of poetry)assert(forReading(r).length,r.title);
+for(const r of window.ATLAS_READINGS)
+  for(const title of forReading(r))assert(works[title],title);
+for(const [title,w] of Object.entries(works)){
+  link(w.source);
+  assert(w.author && w.lines.length && w.lines.every(line=>line.trim()&&!/…|取自“|公有领域/.test(line)),title);
+}
+for(const [title,n] of Object.entries({
+  '琵琶行':616,'长恨歌':840,'正气歌':300,'寄李十二白二十韵':200,
+  '水调歌头·明月几时有':95,'永遇乐·京口北固亭怀古':104,'早发白帝城':28,'春望':40
+}))assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,n,title);
+assert(works['琵琶行'].preface.includes('六百一十六言'));
+assert.equal(forCitation('劝君更尽一杯酒，西出阳关无故人。'),'送元二使安西');
+assert.equal(works['蜀道难'].lines.at(-1),'侧身西望长咨嗟！');
+console.log('Checked',Object.keys(works).length,'texts and',poetry.length,'poetry readings.');

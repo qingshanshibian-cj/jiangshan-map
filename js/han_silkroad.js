@@ -24,12 +24,12 @@ window.ATLAS_HAN = {
       "person": "zhangqian",
       "lead": "《史记·大宛列传》",
       "bio": "张骞，汉中成固人。建元间以郎官应募出使月氏，途经匈奴被留十余年，脱走后抵大宛、康居、大月氏与大夏，往返十三载归长安。后随军出塞封博望侯，又奉使前往乌孙，分遣副使遍访诸国，归任大行令。",
-      "question": "“凿空”写的是哪一次出使？",
-      "note": "《史记》称张骞首次西行为“凿空”，意为开通前所未通之道。他第二次出使只亲至乌孙赤谷城，更远的大宛、安息诸国由副使分头前往，读地图时须把主使与副使分开。",
+      "question": "史书能把张骞的行程定位到赤谷城吗？",
+      "note": "《史记》写张骞到乌孙后分遣副使。《汉书·西域传》另记乌孙王治赤谷城。记载的层次有别，不能由王庭地名推定张骞驻地的精确坐标。",
       "bioEn": "Zhang Qian of Hanzhong volunteered to seek the Yuezhi, endured over a decade of Xiongnu captivity and reached Fergana and Bactria before returning after thirteen years. On a second embassy he travelled to Wusun and dispatched deputies across Central Asia.",
-      "noteEn": "His first journey opened official contact; on the second he stopped at Wusun while deputy envoys continued farther west.",
+      "noteEn": "The Shiji records a visit to Wusun. The Hanshu locates its royal seat at Chigu. Neither specifies Zhang’s precise stopping place.",
       "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
-      "extraUrl": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7061",
+      "extraUrl": "https://zh.wikisource.org/zh-hans/漢書/卷096下",
       "dates": [
         "生年不详—前114",
         "?–114 BCE"
@@ -109,7 +109,7 @@ window.ATLAS_HAN = {
     {
       "person": "banchao",
       "lead": "《后汉书·班梁列传》",
-      "bio": "班超，字仲升，扶风安陵人，史家班彪之子、班固与班昭之弟。早年在洛阳官府佣书供养母亲，永平十六年随窦固军出塞，以三十六人夜袭鄯善匈奴使营，继通于阗、疏勒，经营西域三十一年，官至西域都护、定远侯，年七十一奉诏归卒洛阳。",
+      "bio": "班超，字仲升，扶风安陵人，史家班彪之子、班固之弟、班昭之兄。早年在洛阳官府佣书供养母亲，永平十六年随窦固军出塞，以三十六人夜袭鄯善匈奴使营，继通于阗、疏勒，经营西域三十一年，官至西域都护、定远侯，年七十一奉诏归卒洛阳。",
       "question": "西汉与东汉经营西域，力量有什么不同？",
       "note": "武帝朝曾发数万大军远征大宛；班超在西域三十一年，朝廷派给他的汉兵常不过数百至千余人，主要依靠调发城郭诸国兵力与外交盟约维持都护府。",
       "bioEn": "Younger brother of historian Ban Gu, Ban Chao set aside copying manuscripts in Luoyang to join frontier service. With thirty-six men he won over Shanshan, reopened the southern Tarim route and served thirty-one years in the Western Regions before returning to die in Luoyang.",
@@ -168,8 +168,8 @@ window.ATLAS_HAN = {
     {
       "title": "东都与绝域",
       "en": "Luoyang & Tarim again",
-      "body": "都城东移洛阳后，先看陇右与河西怎样归附，再随班超自鄯善西行，直到疏勒的使者望见远海、老将生入玉门关。",
-      "bodyEn": "With the capital moved east to Luoyang, follow the peaceful reunion of Hexi and Ban Chao’s thirty-one-year return to the Tarim oases.",
+      "body": "从洛阳的宫殿走向西域，读班超派遣甘英的记载，再读兄妹二人分别写给汉和帝的归乡请求。",
+      "bodyEn": "From the court in Luoyang, follow Gan Ying’s embassy and read two petitions for Ban Chao’s return.",
       "keys": [
         "liuxiu-23",
         "liuxiu-25",
@@ -189,7 +189,7 @@ window.ATLAS_HAN = {
         {
           "key": "zhangqian--126",
           "caption": "张骞 · 《史记·大宛列传》",
-          "quote": "初行时百余人，去十三岁，唯二人得还。",
+          "quote": "初，骞行时百余人，去十三岁，唯二人得还。",
           "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123"
         },
         {
@@ -297,7 +297,7 @@ window.ATLAS_HAN = {
     "zhangqian--129": ["脱走途经约年", "Approximate transit year"],
     "zhangqian--128": ["亲访驻留区域", "Visited region"],
     "zhangqian--126": ["归朝奏报都城", "Return to capital"],
-    "zhangqian--115": ["主使驻地·归拜大行年", "Envoy stop; dated by return"],
+    "zhangqian--115": ["乌孙区域示意·归朝年", "Wusun region, dated by return"],
     "suwu--100": ["出使年·羁留牧地示意", "Mission year; detention region"],
     "suwu--81": ["十九载归朝都城", "Capital on return"],
     "weiqing--127": ["收复设郡地", "Campaign & commandery site"],
@@ -376,11 +376,11 @@ window.ATLAS_HAN = {
           "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7111"
         },
         {
-          "label": "《史记索隐》引《西河旧事》",
-          "labelEn": "Shiji Suoyin quoting Xihe Jiushi",
-          "body": "唐代司马贞作注时引《西河旧事》，补入“失我祁连山，使我六畜不蕃息；失我焉支山，使我嫁妇无颜色”四句歌谣，成为后世最熟知的河西记忆。",
-          "bodyEn": "Tang commentator Sima Zhen quoted the famous four-line Xiongnu lament over losing Mount Qilian and Mount Yanzhi from local Hexi lore.",
-          "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7110"
+          "label": "《太平御览》卷五十引《西河旧事》",
+          "labelEn": "Taiping Yulan, vol. 50, quoting Xihe Jiushi",
+          "body": "《太平御览》把这首歌收在记述山川的卷中。前句说牧地与牲畜，后句说焉支山与妇女的颜色。下录此本，首字作“亡”。",
+          "bodyEn": "This version survives in a geographical section of the Taiping Yulan. Its first word is 亡.",
+          "url": "https://zh.wikisource.org/zh-hans/太平御覽/0050"
         }
       ]
     },
@@ -405,20 +405,20 @@ window.ATLAS_HAN = {
       ]
     },
     "hanwudi--102": {
-      "title": "正史一句话与两万枚居延汉简",
-      "en": "One chronicle line & twenty thousand wooden slips",
+      "title": "居延泽与出土汉简",
+      "en": "Juyan Lake and excavated wooden slips",
       "layers": [
         {
           "label": "《史记·匈奴列传》",
           "labelEn": "Shiji: Account of the Xiongnu",
-          "body": "正史仅用“使强弩都尉路博德筑居延泽上”十三个字记下太初三年向北延伸的塞防工程。",
-          "bodyEn": "Records the 102 BCE desert fortification in a single thirteen-character clause naming Commander Lu Bode.",
+          "body": "《史记》记路博德在居延泽上兴筑，文字极简。",
+          "bodyEn": "The annals briefly record Lu Bode’s work at Juyan Lake.",
           "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7110"
         },
         {
           "label": "额济纳出土居延汉简",
           "labelEn": "Juyan Han wooden slips",
-          "body": "二十世纪以来在额济纳河流域出土的三万余枚汉简，细致记下居延、肩水候官的戌卒名籍、谷粟账簿、烽火时刻与私人家信。",
+          "body": "二十世纪以来在额济纳河流域出土的三万余枚汉简，细致记下居延、肩水候官的戍卒名籍、谷粟账簿、烽火时刻与私人家信。",
           "bodyEn": "Tens of thousands of wooden slips excavated along the Ejin River preserve garrison rosters, grain rations, beacon schedules and soldiers’ letters.",
           "url": "https://www.chnmuseum.cn/zp/zpml/kgdjp/202008/t20200824_247155.shtml"
         }
@@ -445,8 +445,8 @@ window.ATLAS_HAN = {
       ]
     },
     "liuxiu-57": {
-      "title": "《后汉书》四字与志贺岛蛇钮金印",
-      "en": "Four characters in court annals & a gold seal in Kyushu",
+      "title": "《后汉书》里的印绶与志贺岛金印",
+      "en": "The Han court record and the Shikanoshima gold seal",
       "layers": [
         {
           "label": "《后汉书·东夷列传》",
@@ -460,7 +460,7 @@ window.ATLAS_HAN = {
           "labelEn": "Shikanoshima gold seal (1784)",
           "body": "1784年在日本福冈博多湾志贺岛发现纯金蛇钮方印，边长约2.3厘米（合汉制一寸），阴刻篆文“汉委奴国王”，与汉廷赐外臣印制吻合。",
           "bodyEn": "Unearthed on Shikanoshima Island in 1784, a 2.3 cm one-inch Han gold seal topped with a serpent knob bears the five characters ‘King of Na of Wa under Han’.",
-          "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B71%E4%B8%8B"
+          "url": "https://museum.city.fukuoka.jp/sp/gold/"
         }
       ]
     },
@@ -471,16 +471,16 @@ window.ATLAS_HAN = {
         {
           "label": "《后汉书·班超传》思归疏",
           "labelEn": "Ban Chao’s petition to return",
-          "body": "永元十二年班超自陈久在绝域年老多病，“臣不敢望到酒泉郡，但愿生入玉门关”，奏上后三年未获调令。",
-          "bodyEn": "In 100 CE Ban Chao wrote that he did not dare hope to reach Jiuquan, asking only to pass alive through Yumen Pass; three years passed without recall.",
+          "body": "永元十二年，班超在疏中先写苏武十九年归汉的旧事，再写自己只盼生入玉门关。",
+          "bodyEn": "In 100 CE Ban Chao recalled Su Wu’s nineteen years abroad before asking to return through Yumen Pass.",
           "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B747"
         },
         {
           "label": "《后汉书·班超传》班昭请还书",
           "labelEn": "Ban Zhao’s plea to Emperor He",
-          "body": "同母妹班昭在洛阳上书汉和帝，指出班超年逾七十气力衰竭，一旦在西域病故恐生边患，和帝感其言乃下诏征还。",
-          "bodyEn": "His sister, historian Ban Zhao, petitioned Emperor He in Luoyang warning of frontier instability should the frail general die abroad, prompting his immediate recall.",
-          "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B784"
+          "body": "班昭替哥哥上书。她写班超“今且七十”，又写他的头发、双手、耳目和扶杖行走的情形。和帝读后征班超还朝。",
+          "bodyEn": "Ban Zhao described her brother as nearly seventy and dependent on a staff. Emperor He recalled him after reading her plea.",
+          "url": "https://zh.wikisource.org/zh-hans/後漢書/卷47"
         }
       ]
     }
@@ -492,11 +492,11 @@ window.ATLAS_READINGS.push(...[
     "year": -129,
     "siteHint": "大宛",
     "kind": "旅",
-    "title": "从焉耆到大宛：谁在传递汉使",
+    "title": "从大宛到康居，谁在传递汉使",
     "lead": "《史记·大宛列传》",
-    "body": "张骞与甘父乘匈奴监管松弛脱走，西行数十日越葱岭抵大宛。《大宛列传》记大宛王久闻汉朝富庶、欲通不得，特派向导与译员将他接力送往康居。官方丝路尚未打通之前，城郭诸国之间已有成熟的导驿网络。图上元光六年为脱走西行阶段的约年定位。",
-    "en": "Post-guides across the Pamirs",
-    "bodyEn": "Escaping Xiongnu custody, Zhang Qian and Ganfu rode west to Fergana (Dayuan), whose king provided guides and interpreters to relay him to Kangju—revealing pre-existing local relay networks. The year 129 BCE is an approximate marker for his escape.",
+    "body": "张骞一行脱身后向西走了数十日，到达大宛。《大宛列传》写大宛王早就想与汉朝往来，派人引路，送使团到康居，再由康居转送到大月氏。图中途中各站与年份取约数，史书没有逐站列出日期。",
+    "en": "From Dayuan to Kangju",
+    "bodyEn": "The king of Dayuan sent guides to take Zhang Qian to Kangju. The party continued to the Yuezhi. Dates and intermediate stops are approximate.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
     "extraUrl": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7061",
@@ -509,9 +509,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "旅",
     "title": "大夏集市上的蜀布与邛竹杖",
     "lead": "《史记·大宛列传》",
-    "body": "抵达阿姆河流域时，大月氏已南下臣服大夏，安居肥美之地，无意再东还与匈奴复仇。结盟落空之际，张骞却在大夏见到四川出产的蜀布与邛竹杖，问知商贾购自身毒（印度）。朝廷使节第一次抵达的地方，民间货物早已绕道走通。",
+    "body": "抵达阿姆河流域时，大月氏已使大夏臣服，安居肥美之地，无意再东还与匈奴复仇。结盟落空之际，张骞却在大夏见到四川出产的蜀布与邛竹杖，问知商贾购自身毒（印度）。朝廷使节第一次抵达的地方，民间货物早已绕道走通。",
     "en": "Sichuan cloth in Bactrian markets",
-    "bodyEn": "Settled along the fertile Oxus, the Yuezhi declined an anti-Xiongnu alliance. Yet in Bactria Zhang Qian spotted cloth and bamboo staffs from Sichuan, traded via India long before Han envoys arrived.",
+    "bodyEn": "Having subdued Bactria, the Yuezhi settled near the Oxus and declined an anti-Xiongnu alliance. Yet in Bactria Zhang Qian spotted cloth and bamboo staffs from Sichuan, traded via India long before Han envoys arrived.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
     "extraUrl": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8A",
@@ -523,14 +523,14 @@ window.ATLAS_READINGS.push(...[
     "siteHint": "赤谷",
     "kind": "史",
     "title": "乌孙之行：主使停在哪里，副使走向何方",
-    "lead": "《史记·大宛列传》及《汉书·百官公卿表》",
-    "body": "河西走廊打通后，张骞率三百人再使西域，亲抵伊塞克湖东南的乌孙赤谷城，而大宛、康居、大月氏、安息诸国则由持节副使分道前往。《史记》仅写“是后”未记出发年份，《汉书·百官公卿表》记元鼎二年张骞归拜大行令，此处以归朝之年定位乌孙使命。",
+    "lead": "《史记·大宛列传》及《汉书·西域传下》",
+    "body": "张骞到了乌孙，又派副使分赴大宛、康居、大月氏、安息等地。《汉书·西域传》记乌孙王治赤谷城。《史记》叙这次出使只说到了乌孙。图上借王庭提示区域，前115年按归朝系年，不能据此断定他这一年抵达赤谷城。",
     "en": "Stopping at Wusun, sending deputies beyond",
-    "bodyEn": "On his second embassy Zhang Qian personally went as far as Wusun’s Chigu City while dispatching deputy envoys to Fergana, Sogdiana and Parthia. Dated here to 115 BCE when court tables record his return as Grand Herald.",
+    "bodyEn": "Zhang Qian reached Wusun and sent deputies farther west. Chigu, the royal seat in the Hanshu, marks the region. The year refers to his return.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7019",
-    "extraLabel": "另读 · 《汉书·百官公卿表》"
+    "extraUrl": "https://zh.wikisource.org/zh-hans/漢書/卷096下",
+    "extraLabel": "另读 · 《汉书·西域传下》"
   },
   {
     "person": "suwu",
@@ -582,11 +582,11 @@ window.ATLAS_READINGS.push(...[
     "year": -121,
     "siteHint": "祁连山",
     "kind": "史",
-    "title": "两座“祁连山”与河西之歌",
-    "lead": "《史记·卫将军骠骑列传》",
-    "body": "元狩二年霍去病春夏两出河西，秋受浑邪王部众降，河西走廊自此入汉。匈奴语称天为“祁连”，汉唐注家对传文中“至祁连山”指今河西走廊南山抑或天山曾有考辨；而传诵最广的“失我祁连山”歌谣，实出自唐人注文所引《西河旧事》。",
+    "title": "河西之歌里的两座山",
+    "lead": "Two mountains in a song of loss",
+    "body": "《史记》把焉支山和祁连山写进霍去病的河西行程。换到《太平御览》所引的歌谣，两座山的顺序颠倒了。祁连山先出现，跟着它的是失去牧地后难以繁衍的牲畜。同一片山地，从另一方的歌声里听来，已是失去的家园。",
     "en": "Two Mount Qilians & a frontier song",
-    "bodyEn": "Huo Qubing’s spring and summer campaigns in 121 BCE brought the Hexi Corridor under Han rule. ‘Qilian’ meant ‘heaven’ in Xiongnu—debated between the Qilian range and eastern Tian Shan—while the famous Xiongnu lament survives via Tang-era commentary.",
+    "bodyEn": "The song quoted in the Taiping Yulan names the mountains in reverse order to the chronicle. It begins with the loss of pasture and livestock.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7111",
     "extraUrl": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7055",
@@ -674,9 +674,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "政",
     "title": "遮虏障下的木简写着什么",
     "lead": "《史记·匈奴列传》",
-    "body": "太初三年，汉武帝命强弩都尉路博德在弱水下游的居延泽筑遮虏障。皇帝本人在长安发令，驻守沙漠烽燧的是来自中原与关陇各郡的戍卒。两千年后额济纳干燥沙层下出土的居延汉简，把正史里的一句筑城令还原成了每日的口粮、积薪与烽火记录。",
+    "body": "《史记》写路博德在居延泽上兴筑。两千多年后出土的简牍，让人看到当地不同年代的公文、粮食收支和私人书信。地图上标的是政令涉及的地点，不能据此推定汉武帝亲至居延。",
     "en": "Wooden slips beneath the Juyan frontier ramparts",
-    "bodyEn": "Under imperial orders from Chang’an, Lu Bode fortified the Juyan oasis north of the Hexi Corridor in 102 BCE. Dry desert sands preserved tens of thousands of wooden slips detailing conscripts’ daily rations, watch signals and letters.",
+    "bodyEn": "Lu Bode’s work at Juyan appears briefly in the Shiji. Slips from different periods preserve accounts and letters. This pin locates a project, not an imperial visit.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
     "extraUrl": "https://www.chnmuseum.cn/zp/zpml/kgdjp/202008/t20200824_247155.shtml",
@@ -749,9 +749,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "史书里的一方印，海岛上的一块金",
     "lead": "《后汉书·东夷列传》",
-    "body": "建武中元二年春正月，东海之外的倭奴国遣使奉贡朝贺洛阳，光武帝赐以印绶。一千七百余年后，日本九州福冈志贺岛农人掘出“汉委奴国王”蛇钮金印。把洛阳的朝贺记录与海岛出土物对照，东汉初年的对外交往忽然有了可以触摸的尺寸。",
+    "body": "《后汉书》记建武中元二年倭奴国使者来朝，光武帝赐以印绶。1784年，日本志贺岛发现一枚刻着“汉委奴国王”的金印。史书留下了授印的记录，实物则让人看见印文、尺寸和钮式。两者可以互证，史书本身未录印文。",
     "en": "A seal bestowed in Luoyang, unearthed in Kyushu",
-    "bodyEn": "In early 57 CE an envoy from Na in Wa arrived at Luoyang and received an imperial seal from Emperor Guangwu—corroborated seventeen centuries later when the ‘King of Na of Wa under Han’ gold seal surfaced on Shikanoshima Island.",
+    "bodyEn": "The Hou Hanshu records an imperial gift of a seal and ribbon in 57 CE. A gold seal found on Shikanoshima in 1784 supplies material evidence. The history does not transcribe the inscription.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B785",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B71%E4%B8%8B",
@@ -779,9 +779,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "“但愿生入玉门关”是谁在替他求情",
     "lead": "《后汉书·班梁列传》",
-    "body": "班超留西域三十一载，年老思归，上疏有“臣不敢望到酒泉郡，但愿生入玉门关”之语。奏章递上三年未报，身在洛阳续修《汉书》的妹妹班昭再上书痛陈兄长衰老，汉和帝乃遣任尚代为都护。永元十四年八月班超入玉门关还至洛阳，九月病卒。",
+    "body": "永元十二年，班超上疏思归。他把酒泉和玉门关并排写下，连到酒泉也不敢奢望。妹妹班昭又代他上书，写他已经要扶杖才能走路。永元十四年八月，班超抵洛阳，九月病卒。玉门关出现在他的愿望里，传文只记到达洛阳的月份。",
     "en": "Passing alive through Yumen Pass",
-    "bodyEn": "After thirty-one years abroad Ban Chao begged only ‘to enter Yumen Pass alive’. When three years brought no answer, his sister Ban Zhao petitioned the throne in Luoyang; recalled in 102 CE, he reached Luoyang in the eighth month and died the next.",
+    "bodyEn": "In 100 CE Ban Chao asked to return. His sister Ban Zhao described his declining health. He reached Luoyang in the eighth month of 102 and died the next month. The pass is named in his petition.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B747",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B784",
@@ -821,7 +821,7 @@ window.ATLAS_CONNECTIONS.push(...[
     "year": -119,
     "kind": "同役",
     "title": "漠北两路分道出塞",
-    "body": "卫青出定襄、霍去病出代郡，分统东西两军绝幕北征。图上同年点位对应两军各自的进军方向，二人并非合兵一处。",
+    "body": "卫青出定襄，霍去病出代郡。两人共用漠北事件标记，封狼居胥见于霍去病的记载。",
     "en": "Wei Qing and Huo Qubing led separate western and eastern columns across the Gobi in 119 BCE rather than marching together.",
     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7111"
   },

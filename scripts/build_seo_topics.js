@@ -80,6 +80,7 @@ function loadAtlasRuntime() {
     'map_data.js',
     'lore_data.js',
     'i18n_dict.js',
+    'encyclopedia.js','readings.js','northern_song.js','tang_poets.js','verse.js',
     ...CONTROLLER_SCRIPTS.map((rel) => path.basename(rel)),
   ]) {
     const code = fs.readFileSync(path.join(JS_DIR, file), 'utf8');
@@ -114,7 +115,7 @@ function loadAtlasRuntime() {
     }),
   });
 
-  return { ctrl, dynasties, snapshots, loreData, enLocale, provinces };
+  return { ctrl, dynasties, snapshots, loreData, enLocale, provinces, texts:sandbox.window.ATLAS_TEXTS };
 }
 
 const FEATURED_TOPICS = [
@@ -127,7 +128,7 @@ const FEATURED_TOPICS = [
     shortZh: '杜甫《闻官军收河南河北》归乡路线图（763年 · 唐代宗广德元年）',
     inspectQuery: { year: 763, place: '剑外,巴峡,巫峡,襄阳,洛阳' },
     mapHref: `${BASE_URL}/?year=763&place=%E5%89%91%E5%A4%96,%E5%B7%B4%E5%B3%A1,%E5%B7%AB%E5%B3%A1,%E8%A5%84%E9%98%B3,%E6%B4%9B%E9%98%B3`,
-    poemQuote: '剑外忽传收蓟北，初闻涕泪满衣裳。却看妻子愁何在，漫卷诗书喜欲狂。白日放歌须纵酒，青春作伴好还乡。即从巴峡穿巫峡，便下襄阳向洛阳。',
+    fullText: '闻官军收河南河北',
     poemAuthor: '唐 · 杜甫《闻官军收河南河北》（唐代宗广德元年 · 公元763年春作于梓州）',
     summaryZh:
       '公元763年（唐代宗广德元年）正月，史朝义兵败自缢，持续八年的安史之乱宣告结束。流寓剑南东川梓州（今四川绵阳三台，“剑外”）的杜甫闻讯狂喜，挥毫写下“生平第一首快诗”《闻官军收河南河北》，在诗中勾勒出一条横跨巴蜀、三峡、江汉与中原的水陆归乡路线：自剑外（梓州）启程，顺嘉陵江入长江经巴峡（今重庆巴南、奉节一带），穿巫峡（今重庆巫山至湖北巴东）出夔门，转汉水北上襄阳（今湖北襄阳），再由陆路直奔故里洛阳（今河南洛阳偃师首阳山）。',
@@ -151,7 +152,7 @@ const FEATURED_TOPICS = [
     shortZh: '苏轼《自题金山画像》跨年贬谪路线图（1079—1097年 · 北宋）',
     inspectQuery: { year: '1079,1080,1094,1097', place: '湖州,黄州,惠州,儋州' },
     mapHref: `${BASE_URL}/?year=1079,1080,1094,1097&place=%E6%B9%96%E5%B7%9E,%E9%BB%84%E5%B7%9E,%E6%83%A0%E5%B7%9E,%E5%84%8B%E5%B7%9E`,
-    poemQuote: '心似已灰之木，身如不系之舟。问汝平生功业，黄州惠州儋州。',
+    fullText: '自题金山画像',
     poemAuthor: '北宋 · 苏轼《自题金山画像》（建中靖国元年 · 公元1101年北归途中作）',
     summaryZh:
       '北宋元丰二年（1079年），苏轼于湖州知州任上因“乌台诗案”被捕入狱，次年（1080年）贬为黄州（今湖北黄冈）团练副使，在此写下《念奴娇·赤壁怀古》与前后《赤壁赋》；哲宗绍圣元年（1094年）再贬岭南惠州（今广东惠州），留有“日啖荔枝三百颗，不辞长作岭南人”；绍圣四年（1097年）更跨琼州海峡远贬海南儋州（今海南儋州中和镇）。这四处跨越江南、江淮、岭南与海南岛的贬谪之地，构成了苏东坡晚年《自题金山画像》“问汝平生功业，黄州惠州儋州”的旷世人生轨迹。',
@@ -175,7 +176,7 @@ const FEATURED_TOPICS = [
     shortZh: '文天祥《过零丁洋》抗元路线图（1275—1279年 · 南宋末）',
     inspectQuery: { year: '1275,1277,1278,1279', place: '赣州,惶恐滩,零丁洋,崖山' },
     mapHref: `${BASE_URL}/?year=1275,1277,1278,1279&place=%E8%B5%A3%E5%B7%9E,%E6%83%B6%E6%81%90%E6%BB%A9,%E9%9B%B6%E4%B8%81%E6%B4%8B,%E5%B4%96%E5%B1%B1`,
-    poemQuote: '辛苦遭逢起一经，干戈寥落四周星。山河破碎风飘絮，身世浮沉雨打萍。惶恐滩头说惶恐，零丁洋里叹零丁。人生自古谁无死？留取丹心照汗青。',
+    fullText: '过零丁洋',
     poemAuthor: '南宋 · 文天祥《过零丁洋》（祥兴二年 · 公元1279年正月作于珠江口零丁洋战船）',
     summaryZh:
       '南宋德祐元年（1275年），赣州知州文天祥散尽家财起兵勤王；景炎二年（1277年）在江西抗元兵败，经赣江十八滩之首“惶恐滩”（今江西吉安万安县赣江险滩）退往闽粤；祥兴元年（1278年）冬于广东海丰五坡岭被俘，次年（1279年）正月被元军押解途经珠江口“零丁洋”（今广东珠江口伶仃洋海域）威逼招降张世杰，文天祥赋《过零丁洋》明志；同年二月崖山（今广东江门新会崖门）海战爆发，南宋覆亡。',
@@ -200,7 +201,7 @@ const FEATURED_TOPICS = [
     inspectQuery: { year: 819, place: '蓝关' },
     targetDisplayTitle: '蓝关（秦汉峣关 · 隋唐蓝田关）',
     mapHref: `${BASE_URL}/?year=819&place=%E8%93%9D%E5%85%B3`,
-    poemQuote: '一封朝奏九重天，夕贬潮州路八千。欲为圣明除弊事，肯将衰朽惜残年！云横秦岭家何在？雪拥蓝关马不前。知汝远来应有意，好收吾骨瘴江边。',
+    fullText: '左迁至蓝关示侄孙湘',
     poemAuthor: '唐 · 韩愈《左迁至蓝关示侄孙湘》（唐宪宗元和十四年 · 公元819年正月）',
     summaryZh:
       '唐宪宗元和十四年（公元819年）正月，刑部侍郎韩愈因上《论佛骨表》触怒宪宗，由京师长安（今陕西西安）贬为岭南潮州刺史。韩愈冒严寒出长安东南行，翻越秦岭主脊的蓝田关（简称“蓝关”，即秦汉峣关故址、隋唐蓝田关，位于今陕西省西安市蓝田县东南秦岭七盘岭至蓝桥镇山谷），大雪封山之际侄孙韩湘赶来相送，韩愈遂作千古名篇《左迁至蓝关示侄孙湘》。蓝关扼关中平原经武关道通往商州（今陕西商洛）、南阳及江南岭南之咽喉。',
@@ -225,7 +226,7 @@ const FEATURED_TOPICS = [
     inspectQuery: { year: 1102, place: '浔阳' },
     targetDisplayTitle: '江州 / 浔阳（治浔阳县，今江西省九江市）',
     mapHref: `${BASE_URL}/?year=1102&place=%E6%B5%94%E9%98%B3&hover=%E6%B1%9F%E5%B7%9E`,
-    poemQuote: '心在山东身在吴，飘蓬震垲幔嗟吁。他时若遂凌云志，敢笑黄巢不丈夫！',
+    poemQuote: '心在山东身在吴，飘蓬江海谩嗟吁。他时若遂凌云志，敢笑黄巢不丈夫！',
     poemAuthor: '《水浒传》第三十九回 · 浔阳楼宋江吟反诗（背景年代：北宋徽宗崇宁年间 · 约1102年）',
     summaryZh:
       '中国历史地理中最著名的“同名异地”案例之一便是“江州”：秦汉至六朝前期的“江州”为巴郡治所，位于嘉陵江入长江处的今重庆市渝中区；而自东晋设江州并移治寻阳（浔阳）后，隋唐宋明所谓的“江州”均指长江中下游赣北重镇——今江西省九江市。白居易《琵琶行》“江州司马青衫湿”与《水浒传》宋江刺配江州牢城、于浔阳江畔浔阳楼醉题反诗，在北宋（1102年）行政区划中皆属江南西路江州（治浔阳县，今江西省九江市浔阳区）。',
@@ -250,7 +251,7 @@ const FEATURED_TOPICS = [
     inspectQuery: { year: 1205, place: '京口' },
     targetDisplayTitle: '京口（三国东吴铁瓮城 · 南宋镇江府，今江苏省镇江市）',
     mapHref: `${BASE_URL}/?year=1205&place=%E4%BA%AC%E5%8F%A3`,
-    poemQuote: '千古江山，英雄无觅，孙仲谋处。舞榭歌台，风流总被，雨打风吹去。斜阳草树，寻常巷陌，人道寄奴曾住。想当年，金戈铁马，气吞万里如虎。',
+    fullText: '永遇乐·京口北固亭怀古',
     poemAuthor: '南宋 · 辛弃疾《永遇乐·京口北固亭怀古》（宋宁宗开禧元年 · 公元1205年任镇江知府时作）',
     summaryZh:
       '南宋宁宗开禧元年（公元1205年），六十六岁的辛弃疾出任镇江知府，登临长江南岸京口（今江苏省镇江市京口区）北固山上的北固亭。彼时南宋与金朝以淮河—大散关为界，镇江府（京口）扼长江与大运河交汇处，为拱卫行在临安（今杭州）与建康（今南京）的江防前哨。辛弃疾隔江北望金朝统治下的淮北中原，追怀三国孙权建都京口（铁瓮城）、南朝宋武帝刘裕（小字寄奴）由京口举兵北伐气吞万里，同时借南朝宋文帝元嘉二十七年（450年）“元嘉草草，封狼居胥，赢得仓皇北顾”劝诫韩侂胄切勿轻率北伐。',
@@ -300,7 +301,7 @@ const FEATURED_TOPICS = [
     inspectQuery: { year: 208, place: '赤壁' },
     targetDisplayTitle: '赤壁（东汉荆州南郡 · 今湖北省咸宁市赤壁市）',
     mapHref: `${BASE_URL}/?year=208&place=%E8%B5%A4%E5%A3%81`,
-    poemQuote: '遥想公瑾当年，小乔初嫁了，雄姿英发。羽扇纶巾，谈笑间，樯櫓灰飞烟灭。',
+    fullText: '念奴娇·赤壁怀古',
     poemAuthor: '北宋 · 苏轼《念奴娇·赤壁怀古》',
     summaryZh:
       '东汉献帝建安十三年（公元208年）秋，统一北方的曹操挥师南下荆州，刘琮举州降曹，刘备自樊城退守夏口（今湖北武汉），遣诸葛亮赴柴桑（今江西九江）联结孙权。孙权命周瑜、程普率水军三万与刘备合兵，逆长江而上，与曹军遭遇于赤壁、乌林（今湖北省咸宁市赤壁市西北长江南岸，隔江对岸为洪湖乌林）。黄盖用火攻诈降计焚毁曹军连环战船，曹操经华容道败退江陵、北归邺城，自此奠定魏、蜀、吴三国鼎立之战略格局。',
@@ -949,7 +950,18 @@ ${renderFooter(allDynasties)}
   };
 }
 
-function buildJourneyPage(j, idx, allJourneys, allDynasties) {
+function journeyText(texts,quote) {
+  const title=texts.forCitation(quote);
+  if(!title)return '';
+  const work=texts.works[title];
+  return `<details><summary style="cursor:pointer">读全文 · ${escHtml(work.author)}《${escHtml(title)}》</summary>
+    ${work.preface?'<p>'+escHtml(work.preface)+'</p>':''}
+    <p>${work.lines.map(escHtml).join('<br/>')}</p>
+    ${work.note?'<p>'+escHtml(work.note)+'</p>':''}
+    <a href="${escHtml(work.source)}">核对底本 ↗</a></details>`.replace(/\n +\n/g,'\n').replace(/\n +\n/g,'\n');
+}
+
+function buildJourneyPage(j, idx, allJourneys, allDynasties, texts) {
   const slug = `journey-${j.key}`;
   const canonicalUrl = `${BASE_URL}/topics/${slug}.html`;
   const mapUrl = `${BASE_URL}/?person=${encodeURIComponent(j.key)}`;
@@ -982,7 +994,7 @@ function buildJourneyPage(j, idx, allJourneys, allDynasties) {
         <p class="en-sub" style="margin:0.25rem 0 0.5rem;">${escHtml(s.descEn)}</p>
         ${
           s.quoteZh
-            ? `<blockquote class="poem-box">${escHtml(s.quoteZh)}<cite>${escHtml(s.quoteEn || '')}</cite></blockquote>`
+            ? `<blockquote class="poem-box">${escHtml(s.quoteZh)}<cite>${escHtml(s.quoteEn || '')}</cite></blockquote>${journeyText(texts,s.quoteZh)}`
             : ''
         }
       </div>`;
@@ -1082,7 +1094,8 @@ ${renderFooter(allDynasties)}
   };
 }
 
-function buildFeaturedTopicPage(topic, allDynasties, ctrl) {
+function buildFeaturedTopicPage(topic, allDynasties, ctrl, texts) {
+  const work=texts.works[topic.fullText];
   const canonicalUrl = `${BASE_URL}/topics/${topic.slug}.html`;
   const info = ctrl.inspect(topic.inspectQuery);
   const isRoute = Array.isArray(info.route) && info.route.length > 1;
@@ -1292,8 +1305,8 @@ ${renderTopHeader()}
       <h1>${escHtml(topic.titleZh)}</h1>
       <p class="en-sub">${escHtml(topic.titleEn)}</p>
       <blockquote class="poem-box">
-        ${escHtml(topic.poemQuote)}
-        <cite>—— ${escHtml(topic.poemAuthor)}</cite>
+        ${work?work.lines.map(escHtml).join('<br/>'):escHtml(topic.poemQuote)}
+        <cite>—— ${escHtml(topic.poemAuthor)}${work?' · <a href="'+escHtml(work.source)+'">核对底本</a>':''}</cite>
       </blockquote>
       <p>${escHtml(topic.summaryZh)}</p>
       <p class="en-sub">${escHtml(topic.summaryEn)}</p>
@@ -1629,16 +1642,16 @@ ${allItems}
 
 function main() {
   fs.mkdirSync(TOPICS_DIR, { recursive: true });
-  const { ctrl, dynasties, snapshots, loreData, enLocale, provinces } = loadAtlasRuntime();
+  const { ctrl, dynasties, snapshots, loreData, enLocale, provinces, texts } = loadAtlasRuntime();
 
   const dynMeta = dynasties.map((d, idx) =>
     buildDynastyPage(d, idx, dynasties, snapshots, enLocale, ctrl, provinces)
   );
   const journeyMeta = loreData.HISTORICAL_JOURNEYS.map((j, idx) =>
-    buildJourneyPage(j, idx, loreData.HISTORICAL_JOURNEYS, dynasties)
+    buildJourneyPage(j, idx, loreData.HISTORICAL_JOURNEYS, dynasties, texts)
   );
   const featuredMeta = FEATURED_TOPICS.map((t) =>
-    buildFeaturedTopicPage(t, dynasties, ctrl)
+    buildFeaturedTopicPage(t, dynasties, ctrl, texts)
   );
 
   buildTopicsIndexPage(dynMeta, journeyMeta, featuredMeta, dynasties);

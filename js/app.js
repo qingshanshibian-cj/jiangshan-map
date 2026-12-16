@@ -5333,6 +5333,7 @@
             ? `<button type="button" class="ev-seal-tag" title="${this.locale === 'en' ? 'Heirloom Seal of the Realm — click to trace across dynasties' : '传国玉玺流转节点 · 点击查看历代流转轨迹'}">${this.locale === 'en' ? 'Seal' : '玺'}</button>`
             : '';
         li.innerHTML = `<span class="ev-yr">${yrLabel}</span><span>${this.milestoneHeadline(dynasty, m)}${badge}${sealBadge}</span>`;
+        window.atlasPeople?.addText?.(this,li.lastElementChild,m.headline);
         const sealBtn = li.querySelector('.ev-seal-tag');
         if (sealBtn && relicStopIdx !== null) {
           sealBtn.addEventListener('click', (e) => {
@@ -7390,11 +7391,12 @@
       return (window.ATLAS_LORE_DATA && window.ATLAS_LORE_DATA.CITY_LORE) || [];
     }
 
-    _resolvePlaceLoreBanner(lng, lat, matchedPass, identityModern, rowsData) {
+    _resolvePlaceLoreBanner(lng, lat, matchedPass, identityModern, rowsData, includeOriginal = false) {
       if (matchedPass) {
         return {
           badge: this.locale === 'en' ? 'Strategic Pass' : '雄关形胜',
           tag: this.locale === 'en' ? matchedPass.rangeEn : matchedPass.rangeZh,
+          ...(includeOriginal ? {descZh: matchedPass.chokepointZh} : {}),
           desc: this.locale === 'en' ? matchedPass.chokepointEn : matchedPass.chokepointZh,
           tagEn: matchedPass.rangeEn,
           descEn: matchedPass.chokepointEn,
@@ -7421,6 +7423,7 @@
         return {
           badge: this.locale === 'en' ? 'Historic City' : '名城形胜',
           tag: this.locale === 'en' ? bestCity.tagEn : bestCity.tagZh,
+          ...(includeOriginal ? {descZh: bestCity.descZh} : {}),
           desc: this.locale === 'en' ? bestCity.descEn : bestCity.descZh,
           tagEn: bestCity.tagEn,
           descEn: bestCity.descEn,
@@ -8496,13 +8499,15 @@
           lat,
           matchedPass,
           identityModern,
-          rowsData
+          rowsData,
+          true
         );
         if (loreEl) {
           if (loreBanner && !this.genealogyEventsOnly) {
             loreEl.innerHTML =
               `<div class="pass-lore-head"><span class="pass-lore-badge">${loreBanner.badge}</span><span class="pass-lore-range">${loreBanner.tag}</span></div>` +
               `<div class="pass-lore-desc">${loreBanner.desc}</div>`;
+            window.atlasPeople?.addText?.(this,loreEl,loreBanner.descZh||loreBanner.desc);
             loreEl.classList.remove('is-hidden');
           } else {
             loreEl.innerHTML = '';

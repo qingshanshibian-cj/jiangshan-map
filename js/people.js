@@ -115,6 +115,95 @@
   const chapters=new Map(readings.map(r=>[readingKey(r),r]));
   const routeFor=r=>paths.get(readingKey(r));
   const comparison=r=>owner.get(routeFor(r))?.comparisons?.[readingKey(r)];
+  const {works,forReading,forCitation}=window.ATLAS_TEXTS;
+  const verseDialog=el('dialog','cj-reader cj-verse-dialog');
+  verseDialog.onkeydown=e=>e.stopPropagation();
+  verseDialog.setAttribute('aria-labelledby','cj-verse-title');
+  document.body.append(verseDialog);
+  verseDialog.onclose=()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.has('poem')){
+      url.searchParams.delete('poem');
+      history.replaceState(history.state,'',url);
+    }
+  };
+  function original(a,title,showTitle=true){
+    const work=works[title];
+    const block=el('section','cj-original');
+    block.lang=a.locale==='zh-tw'?'zh-Hant':'zh-Hans';
+    block.append(el('small','',t(a,'原文','Original')+'  ·  '+a._zh(work.author)));
+    if(showTitle)block.append(el('h4','',a._zh(title)));
+    if(work.preface)block.append(el('p','cj-preface',a._zh(work.preface)));
+    const body=el('div','cj-lines');
+    work.lines.forEach((line,i)=>{
+      const row=el('div',/^其[一二]$/.test(line)?'cj-part':'',a._zh(line));
+      if(work.breaks?.includes(i))row.classList.add('cj-stanza');
+      body.append(row);
+    });
+    block.append(body);
+    if(work.note)block.append(el('small','cj-variant',a._zh(work.note)));
+    const link=cite(a,work.source,'核对底本 · '+new URL(work.source).hostname);
+    block.append(link);
+    return block;
+  }
+  function showText(a,title){
+    const tr=(zh,en)=>t(a,zh,en);
+    const top=el('div','cj-head');
+    const label=el('h2','',tr('诗词原文','Original texts'));
+    label.id='cj-verse-title';
+    const close=button('×','cj-close',()=>verseDialog.close());
+    close.setAttribute('aria-label',tr('关闭','Close'));
+    top.append(label,close);
+    const page=el('div','cj-article');
+    const list=el('div','cj-text-list');
+    const search=el('input','');
+    search.type='search';
+    search.placeholder=tr('搜篇名、作者或原句','Title, author or Chinese phrase');
+    search.setAttribute('aria-label',search.placeholder);
+    const tools=el('div','cj-tools');
+    tools.append(search);
+    const browse=()=>{
+      page.replaceChildren(list);
+      verseDialog.replaceChildren(top,tools,page);
+      verseDialog.scrollTop=0;
+    };
+    const open=key=>{
+      const back=button(tr('‹ 全部作品','‹ All works'),'cj-link',browse);
+      const direct=el('a','cj-cite',tr('原文直达 ↗','Permalink ↗'));
+      direct.href='?poem='+encodeURIComponent(key)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
+      direct.target='_blank';direct.rel='noopener';
+      const bar=el('div','cj-book-actions');
+      bar.append(back,direct);
+      page.replaceChildren(bar,original(a,key));
+      for(const r of readings.filter(r=>forReading(r).includes(key))){
+        const link=el('a','cj-cite',yearName(a,r.year)+' · '+t(a,r.title,r.en)+' ↗');
+        link.href='?reading='+readingKey(r)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
+        link.target='_blank';link.rel='noopener';
+        page.append(link);
+      }
+      verseDialog.replaceChildren(top,page);
+      verseDialog.scrollTop=0;
+    };
+    search.oninput=()=>{
+      const q=a._toHans(search.value.trim());
+      list.replaceChildren();
+      for(const [key,w] of Object.entries(works)){
+        if(q&&![key,w.author,w.preface,...w.lines].some(x=>x?.includes(q)))continue;
+        list.append(button(a._zh(w.author+' · '+key)+' ›','cj-feature',()=>open(key)));
+      }
+      if(!list.children.length)list.append(el('p','',tr('没有找到这句，试试更短的词。','Try a shorter phrase.')));
+    };
+    search.oninput();
+    if(title)open(title);else browse();
+    a.stopAutoplay();
+    verseDialog.showModal();
+  }
+  function textButton(a,title){
+    return button(t(a,'读全文 · '+title,'Full text · '+title)+' ›','cj-link cj-text-link',e=>{
+      e.stopPropagation();
+      showText(a,title);
+    });
+  }
   function evidence(a,entry,v){
     const tr=(zh,en)=>t(a,zh,en);
     const block=el('section','cj-evidence');
@@ -147,6 +236,8 @@
     for(const q of group.quotes){
       const card=el('section','');
       card.append(el('strong','',a._zh(q.caption)),el('p','',a._zh(q.quote)),cite(a,q.url));
+      const title=forCitation(q.caption);
+      if(title)card.append(textButton(a,title));
       pair.append(card);
     }
     block.append(pair,el('p','',tr(group.body,group.bodyEn)),
@@ -340,6 +431,8 @@
         const peers=c.who.filter(k=>k!==p.key).map(k=>byKey.get(k));
         section.append(el('strong','',yearName(a,c.year)+'  ·  '+tr(c.title+' / '+c.kind,peers.map(x=>name(a,x)).join(' · '))),
           el('p','',tr(c.body,c.en)),cite(a,c.url));
+        const work=forCitation(c.body);
+        if(work)section.append(textButton(a,work));
         const peersBar=el('div','cj-book-actions');
         for(const other of peers) {
           const b=button('','cj-link',()=>biography(a,other));
@@ -364,6 +457,8 @@
       const b=button('','cj-stop',()=>locate(a,p,i));
       b.append(el('strong','',yearName(a,e.year)+'  ·  '+site(a,e)+'  ›'),el('span','',tr(e.textZh,e.textEn||e.textZh)));
       page.append(b);
+      const work=forCitation(e.quoteZh||e.textZh||'');
+      if(work)page.append(textButton(a,work));
     });
     book.replaceChildren(header,page);
     book.onclose=()=>{
@@ -381,7 +476,7 @@
     const tr=(z,e)=>t(a,z,e);
     if(poem){
       const details=el('details','cj-poem');
-      details.append(el('summary','',tr('读全诗 · 逐联赏析','Full poem · Chinese notes')));
+      details.append(el('summary','',tr('逐句赏析','Line notes in Chinese')));
       poem.lines.forEach((line,i)=>{
         details.append(el('strong','',a._zh(line)),el('p','',a._zh(poem.notes[i])));
       });
@@ -441,15 +536,18 @@
     const head=el('div','cj-sameyear-head');
     head.append(
       el('strong','',tr('同年天下 · ','Same year · ')+yearName(a,r.year)+(world.eraLabel?' · '+world.eraLabel:'')),
-      button(tr('当年全览 ›','Explore year ›'),'cj-link',()=>{reader.close();if(book.open)book.close();gallery(a,'',null,yearQuery(a,r.year));})
+      button(tr('当年全览 ›','Explore year ›'),'cj-link',()=>{dismiss();gallery(a,'',null,yearQuery(a,r.year));})
     );
     box.append(head);
     for(const {d,m} of extraMs){
       box.append(button(msText(a,d,m)+' →','cj-world-ms',()=>{dismiss();if(a.year!==r.year)a.jumpToYear(r.year);}));
     }
     for(const {p:peer,readings:rs,pins} of world.datedPeers.slice(0,6)){
-      const place=pins[0]?site(a,pins[0].e):'';
-      const prefix=[eraName(a,peer),name(a,peer),place].filter(Boolean).join(' · ');
+      // A reading belongs to its own stop, even if this person has earlier stops that year.
+      const pin=rs.length?pins.find(({e})=>matchesStop(rs[0],e)):pins[0];
+      const place=pin?site(a,pin.e):'';
+      const context=rs[0]&&(rs[0].context||owner.get(routeFor(rs[0]))?.contexts?.[readingKey(rs[0])]);
+      const prefix=[eraName(a,peer),name(a,peer),place,context?tr(...context):''].filter(Boolean).join(' · ');
       if(rs.length){
         const pr=rs[0];
         box.append(button(prefix+'  ·  '+kindName(a,pr.kind)+' / '+tr(pr.title,pr.en)+' ›','cj-feature',()=>read(a,peer,pr)));
@@ -492,10 +590,19 @@
     }
     const label=t(a,['诗','文'].includes(r.kind)?'《'+r.title+'》':r.title,r.en);
     article.append(byline,el('h3','',label));
-    if(r.bio || r.reference) {
+    const titles=forReading(r);
+    const commentary=el('p','cj-commentary',t(a,r.body,r.bodyEn));
+    if(titles.length){
+      const long=titles.some(title=>works[title].lines.join('').length>220);
+      if(long)article.append(button(tr('跳至解读 ↓','Skip to notes ↓'),'cj-link',()=>commentary.scrollIntoView({block:'center'})));
+      for(const title of titles)article.append(original(a,title,a.locale==='en'||title!==r.title||titles.length>1));
+      const intro=el('div','cj-reading-heading',tr('作品解读','Reading notes'));
+      if(long)intro.append(button(tr('回到原文 ↑','Back to text ↑'),'cj-link',()=>reader.scrollTop=0));
+      article.append(intro);
+    } else if(r.bio || r.reference) {
       if(a.locale!=='en')article.append(el('small','cj-sourceline',t(a,'参阅 · ','')+a._zh(r.lead)));
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
-    article.append(el('p','',t(a,r.body,r.bodyEn)));
+    article.append(commentary);
     if(comparison(r))article.append(evidence(a,comparison(r),v));
     extendArticle(a,r,article);
     if(r.check && (r.checkEn||a.locale!=='en')){
@@ -505,7 +612,7 @@
     }
     const source=el('a','',t(a,'参考资料','Reference')+' · '+new URL(r.url).hostname.replace(/^www\./,'')+' ↗');
     source.href=r.url; source.target='_blank'; source.rel='noopener noreferrer';
-    if(!comparison(r))article.append(source);
+    if(!comparison(r)&&!titles.some(title=>works[title].source===r.url))article.append(source);
     const events=a._buildPersonTracksAndEvents([p]).events;
     const idx=events.findIndex(e=>matchesStop(r,e));
     if(idx>=0) {
@@ -573,7 +680,7 @@
           .filter(({e,km})=>(!around||km<=30)&&(y!==null?e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
         if(around)pins.sort((x,z)=>x.km-z.km);
         const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
-          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...(window.ATLAS_POEMS[r.title]?.lines||[]),bios.get(p.key)?.bio,bios.get(p.key)?.bioEn,bios.get(p.key)?.question,bios.get(p.key)?.note,bios.get(p.key)?.noteEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
+          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...forReading(r).flatMap(title=>[title,...works[title].lines]),bios.get(p.key)?.bio,bios.get(p.key)?.bioEn,bios.get(p.key)?.question,bios.get(p.key)?.note,bios.get(p.key)?.noteEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));
@@ -604,6 +711,7 @@
 
       }
       if(!first&&!around&&!q&&!select.value&&!category){
+        status.append(button(tr('诗词原文','Original texts')+' ›','cj-link cj-library',()=>showText(a)));
         for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[0])));
       }
       worldBox.replaceChildren();
@@ -691,8 +799,33 @@
   async function save(a,p,reading=null) {
     const events = a._buildPersonTracksAndEvents([p]).events.filter(e=>e.coord?.every(Number.isFinite));
     const c = document.createElement('canvas');
-    c.width=900; c.height=reading?1510:1100;
+    const titles=reading?forReading(reading):[];
     const ctx=c.getContext('2d');
+    const rows=[];
+    const wrap=(str,size,color,gap=0)=>{
+      ctx.font=size+'px Arial, "PingFang SC", sans-serif';
+      let line='';
+      for(const token of str.match(/[a-zA-Z0-9’'-]+ ?|./gu)||[]){
+        if(line&&ctx.measureText(line+token).width>764){
+          rows.push({line,size,color,gap});gap=0;line='';
+        }
+        line+=token;
+      }
+      if(line)rows.push({line,size,color,gap});
+    };
+    for(const title of titles){
+      const w=works[title];
+      wrap(a._zh(w.author+' · '+title),28,'#815611',18);
+      if(w.preface)wrap(a._zh(w.preface),24,'#496581',8);
+      w.lines.forEach((line,i)=>wrap(a._zh(line),30,'#143959',w.breaks?.includes(i)?20:0));
+      if(w.note)wrap(a._zh(w.note),23,'#496581',8);
+    }
+    if(reading){
+      if(!titles.length && a.locale!=='en')wrap(a._zh(reading.lead),30,'#0a5ca8');
+      wrap(t(a,reading.body,reading.bodyEn),28,'#243d55',16);
+    }
+    c.width=900;
+    c.height=reading?Math.max(1510,Math.ceil(1260+rows.reduce((h,r)=>h+r.size*1.48+r.gap,0))):1100;
     const blue='#0a5ca8', navy='#07365f';
     const text = (s,x,y,size,color=navy,width=776) => {
       ctx.fillStyle=color;
@@ -772,27 +905,15 @@
     if(reading) {
       ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,c.height-1010);
       text(yearName(a,reading.year)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1076,40);
-      const lines=(str,y,size,color)=>{
-        let line='';
-        ctx.font=size+'px Arial, "PingFang SC", sans-serif';
-        const tokens=a.locale==='en'?str.split(/(?<= )/):Array.from(str);
-        for(const token of tokens) {
-          if(ctx.measureText(line+token).width>770) {
-            text(line,60,y,size,color);y+=size*1.42;line='';
-          }
-          line+=token;
-        }
-        if(line) { text(line,60,y,size,color); y+=size*1.42; }
-        return y;
-      };
-      let curY=1132;
-      if(a.locale!=='en'||(!reading.bio&&!reading.reference&&reading.kind==='诗')){
-        curY=lines(a._zh(reading.lead),curY,30,blue)+12;
+      let curY=1122;
+      for(const row of rows){
+        curY+=row.gap;
+        text(row.line,60,curY,row.size,row.color);
+        curY+=row.size*1.48;
       }
-      lines(t(a,reading.body,reading.bodyEn),curY,28,'#243d55');
-      text(t(a,'参考资料','Reference')+' · '+new URL(reading.url).hostname,60,1424,24,'#496581');
+      text(t(a,'参考资料','Reference')+' · '+new URL(titles.length?works[titles[0]].source:reading.url).hostname,60,c.height-86,24,'#496581');
     }
-    text('map.cj-online.uk/?'+path,60,reading?1466:1050,30,blue);
+    text('map.cj-online.uk/?'+path,60,c.height-46,30,blue);
     const link=el('a','');
     link.download=p.key+(reading?'-'+reading.year:'')+'-cj.png';link.href=c.toDataURL();link.click();
   }
@@ -851,7 +972,12 @@
       }
       this.updateYear(a);
     },
+    addText(a,node,zh){
+      const work=forCitation(zh);
+      if(work&&node)node.append(textButton(a,work));
+    },
     timeline(a,profOrList,ev,li) {
+      this.addText(a,li.querySelector('.t-val'),ev.quoteZh||ev.textZh||'');
       const isMulti=Array.isArray(profOrList);
       const targets=isMulti
         ? (ev.isSharedEncounter&&Array.isArray(ev.participants)
@@ -903,7 +1029,9 @@
     const selected=readings.find(r=>r.person+'-'+r.year===params.get('reading'));
     const entry=byKey.get(params.get('bio'));
     const v=volumes.find(v=>v.id===params.get('volume'));
-    if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0]);
+    const work=params.get('poem');
+    if(work&&Object.hasOwn(works,work))showText(a,work);
+    else if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0]);
     else if(selected) read(a,byKey.get(selected.person),selected);
     else if(entry) biography(a,entry);
     else if (params.get('people') === '1') gallery(a,'',null,params.get('find')||'');

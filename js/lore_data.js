@@ -8975,8 +8975,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "乌江（和县）",
       "siteEn": "Wujiang (Hexian, Anhui)",
-      "zh": "靖康乱后李清照南渡过乌江，赋“生当作人杰，死亦为鬼雄”",
-      "en": "Crossing south past Wujiang, Li Qingzhao writes “In life be a hero,” chiding the fleeing court"
+      "zh": "李清照《夏日绝句》咏乌江旧事，写“生当作人杰，死亦为鬼雄”",
+      "en": "Li Qingzhao recalls Xiang Yu in a quatrain associated with Wujiang, of uncertain date"
     },
     {
       "dynastyKey": "nansong",
@@ -9659,8 +9659,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "绍兴沈园",
       "siteEn": "Shen Garden, Shaoxing",
-      "zh": "陆游春日重游绍兴沈园偶遇唐琬，题词《钗头凤》凄婉千古",
-      "en": "Revisiting Shen Garden in Shaoxing, Lu You meets former wife Tang Wan and brushes Phoenix Hairpin"
+      "zh": "据后世笔记，陆游在沈园与唐氏重逢，题《钗头凤》于壁",
+      "en": "A later account links Lu You’s lyric Chaitoufeng with a reunion at Shen Garden"
     },
     {
       "dynastyKey": "nansong",
@@ -10117,7 +10117,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "开封（巡抚河南山西）",
       "siteEn": "Kaifeng (Henan & Shanxi)",
-      "zh": "于谦巡抚河南山西十九载，平反冤狱赈济灾黎，赋诗“两袖清风”",
+      "zh": "于谦巡抚河南山西，平冤赈灾，《入京》有“清风两袖朝天去”之句",
       "en": "Yu Qian governs Henan and Shanxi nineteen years with incorruptible integrity and famine relief"
     },
     {
@@ -10576,7 +10576,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "易水岸（今河北保定易县）",
       "siteEn": "Yi River (Yixian, Hebei)",
-      "zh": "燕太子丹于易水白衣送别荆轲，高渐离击筑歌“风萧萧兮易水寒”",
+      "zh": "易水送别荆轲，高渐离击筑，荆轲歌“风萧萧兮易水寒”",
       "en": "Crown Prince Dan of Yan bids farewell to assassin Jing Ke by the icy Yi River as music echoes"
     },
     {
@@ -10623,10 +10623,10 @@ window.ATLAS_LORE_DATA = {
         78.39,
         42.45
       ],
-      "site": "赤谷城（今伊塞克湖东南）",
-      "siteEn": "Chigu City (SE of Issyk-Kul)",
-      "zh": "张骞使乌孙至赤谷城并分遣副使通西域诸国，归汉拜大行令",
-      "en": "Zhang Qian visits Wusun at Chigu City, dispatches deputy envoys further west, and returns as Grand Herald"
+      "site": "乌孙赤谷城（区域示意）",
+      "siteEn": "Wusun · Chigu (regional marker)",
+      "zh": "张骞到乌孙，分遣副使通西域诸国，归汉后拜大行令",
+      "en": "Zhang Qian sends deputies from Wusun and returns to serve as Grand Herald"
     },
     {
       "dynastyKey": "nansong",
@@ -10637,8 +10637,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "临安西湖（今浙江杭州）",
       "siteEn": "West Lake, Lin'an (Hangzhou)",
-      "zh": "韩世忠抗议冤狱罢枢密使，自号清凉居士骑驴湖上绝口不言兵",
-      "en": "Han Shizhong resigns after protesting Yue Fei's trial and retires quietly beside West Lake in Lin'an"
+      "zh": "韩世忠罢枢密使，晚年自号清凉居士，常骑驴游西湖",
+      "en": "Han Shizhong leaves office and later rides by West Lake in retirement"
     },
     {
       "dynastyKey": "nansong",
@@ -11632,8 +11632,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "蓟城（今北京西南）",
       "siteEn": "Jicheng (Beijing)",
-      "zh": "刘琨于幽州蓟城蒙冤系狱，临终赋绝命诗“何意百炼钢，化为绕指柔”",
-      "en": "Wrongfully imprisoned at Jicheng, Liu Kun composes his farewell lament on hundred-times-forged steel",
+      "zh": "刘琨在幽州系狱，《重赠卢谌》有“何意百炼钢，化为绕指柔”",
+      "en": "Liu Kun is imprisoned in You Province. A poem to Lu Chen imagines hardened steel turning pliant.",
       "persons": [
         "liukun"
       ]
@@ -13284,14 +13284,14 @@ window.ATLAS_LORE_DATA = {
             36.76
           ],
           "labelPos": "bottom",
-          "ancientZh": "大月氏蓝氏城",
+          "ancientZh": "大月氏与大夏",
           "modernZh": "阿富汗巴尔赫",
           "ancientEn": "Great Yuezhi & Daxia",
           "modernEn": "Balkh, Afghanistan",
           "titleZh": "驻节大月氏与大夏·考索诸国",
           "titleEn": "Court of the Great Yuezhi & Bactria",
-          "descZh": "抵阿姆河流域，大月氏已臣服大夏（巴克特里亚），土地肥美安乐，无意东还复仇。张骞驻留岁余，详考大夏、安息、身毒及蜀布竹杖商路。",
-          "descEn": "In fertile Bactria, the Yuezhi no longer wished to return east against the Xiongnu. Staying over a year, Zhang Qian documented Parthia, India, and Sichuan trade goods.",
+          "descZh": "大月氏已使大夏臣服，安居妫水一带，无意东返。张骞又到了大夏，见到蜀布和邛竹杖。图中巴尔赫一带提示大夏所在区域。",
+          "descEn": "The Yuezhi had subdued Bactria. Zhang Qian went on to Bactria, where he saw goods from Sichuan. Balkh is a regional marker.",
           "quoteZh": "《史记·大宛列传》：“留岁余，还，并南山，欲从羌中归。”",
           "quoteEn": "Records of the Grand Historian: \"After staying over a year, he headed back along the Southern Mountains to return through Qiang lands.\""
         },
@@ -14265,7 +14265,7 @@ window.ATLAS_LORE_DATA = {
           "titleEn": "Leaving Court & Historic Meeting with Du Fu in Luoyang",
           "descZh": "因傲岸不羁遭权贵谗毁，玄宗“赐金放还”。李白东出长安至东都洛阳，与年三十三的杜甫初遇定交，中国诗史双子星于此风云际会。",
           "descEn": "Granted gold to leave court in 744 CE, Li Bai traveled east to Luoyang where he met the younger Du Fu—a historic meeting hailed as the twin peaks of Tang poetry.",
-          "quoteZh": "杜甫《寄李十二白二十韵》：“乞归优诏许，遇我宿心亲。醉舞梁园夜，行歌泗水春。”",
+          "quoteZh": "杜甫《寄李十二白二十韵》：“乞归优诏许，遇我宿心亲。……醉舞梁园夜，行歌泗水春。”",
           "quoteEn": "Du Fu, Twenty Rhymes Sent to Li Bai: \"Your plea to retire was granted by gracious edict; meeting me, our kindred hearts grew close—dancing drunk in Liang Garden by night, singing along the Si River in spring.\"",
           "persons": [
             "libai",
@@ -14984,7 +14984,7 @@ window.ATLAS_LORE_DATA = {
       "align": "b",
       "rangeZh": "崤山 · 黄河大曲南岸",
       "rangeEn": "Mount Xiao & Yellow River Gorge",
-      "chokepointZh": "西据关中高原，东临绝涧，南接秦岭，北塞黄河，因关在谷中深险如函得名，为战国秦汉“一夫当关，万夫莫开”之东大门。",
+      "chokepointZh": "西据关中高原，东临绝涧，南接秦岭，北塞黄河，因关在谷中深险如函得名，为战国秦汉关中东面门户。",
       "chokepointEn": "Set deep in a canyon between Mount Xiao, the Qinling Mountains, and the Yellow River; the impregnable eastern gateway of Qin and Western Han."
     },
     {

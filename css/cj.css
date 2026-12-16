@@ -271,3 +271,25 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-sameyear .cj-feature,.cj-sameyear .cj-pin {border-radius:6px;padding:8px 10px;text-align:left;font-size:13px}
 .cj-world-empty {color:#52718c;font-size:13px;line-height:1.5}
 @media(max-width:900px){.cj-world {margin-inline:12px}}
+
+/* Keep the entire text together. Stanza divisions and commentary have distinct rhythms. */
+.cj-original {margin:12px 0 18px;padding:16px 18px;background:#fffbf2;color:#352e24;border:1px solid #ebdec1;border-radius:9px}
+.cj-original h4 {margin:2px 0 13px;font:600 21px/1.5 "Songti SC",STSong,serif;color:#513915}
+.cj-original small,.cj-original .cj-preface {color:#735933;font:14px/1.8 system-ui,sans-serif}
+.cj-original .cj-preface {margin:8px 0 15px;padding-bottom:12px;border-bottom:1px solid #ebdec1}
+.cj-lines {font:18px/1.95 "Songti SC",STSong,"Noto Serif CJK SC",serif;line-break:strict}
+.cj-lines .cj-stanza,.cj-lines .cj-part {margin-top:.8em}
+.cj-lines .cj-part {color:#90641f;font-size:15px;font-weight:bold}
+.cj-original a,.cj-original .cj-variant {display:block;margin-top:12px}
+.cj-reading-heading {display:flex;align-items:center;justify-content:space-between;color:#07365f;font-weight:650}
+.cj-reading-heading+.cj-commentary {margin-top:6px}
+.cj-verse-dialog .cj-head {position:sticky;top:0;z-index:2}
+.cj-verse-dialog .cj-article {padding-top:6px}
+.cj-verse-dialog .cj-book-actions {align-items:center;justify-content:space-between}
+.cj-text-list .cj-feature {width:100%;text-align:left;padding:11px 12px}
+.cj-link.cj-text-link,#people .cj-library {display:block;white-space:normal;text-align:left;font-size:13px;margin:5px 0;padding:7px 10px;background:#fff4dd;color:#704709;border-radius:6px}
+#people .cj-library {margin:0;text-align:center}
+@media(max-width:520px){
+  .cj-original {padding:12px}
+  .cj-lines {font-size:clamp(15px,4.25vw,18px)}
+}

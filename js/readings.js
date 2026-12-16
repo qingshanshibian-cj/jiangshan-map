@@ -363,7 +363,7 @@ window.ATLAS_READINGS = [
     "year": -126,
     "kind": "旅",
     "title": "回到长安后的西域见闻",
-    "lead": "初行时百余人，去十三岁，唯二人得还。",
+    "lead": "初，骞行时百余人，去十三岁，唯二人得还。",
     "body": "从长安去、又回到长安，地图上两个点重合，史书却用人数和年数写出代价。“唯二人”说的是原使团成员，不能据此推断同行归来者总共只有两人。读《史记·大宛列传》时，还可留意哪些地方是亲至，哪些来自转述。",
     "en": "Returning to Chang’an",
     "bodyEn": "The two survivors in the account are members of the original party. Other people joined the return. Distinguish first-hand travel from reports about other lands.",
@@ -434,7 +434,7 @@ window.ATLAS_READINGS = [
     "body": "“横”把视线挡住，“拥”让马也走不动。回头望不见家，向前又被大雪拦住。诗题点出侄孙韩湘来送行，结尾才从眼前的雪写到对身后事的担忧。",
     "en": "At Blue Pass",
     "bodyEn": "Clouds block the view home while snow stops the horse. The presence of Han’s young relative gives the closing request its force.",
-    "url": "https://www.gushiwen.cn/shiwenv_076cedfce20c.aspx"
+    "url": "https://zh.wikisource.org/zh-hans/左遷至藍關示姪孫湘"
   },
   {
     "person": "liubang",
@@ -445,7 +445,7 @@ window.ATLAS_READINGS = [
     "body": "刘邦回到沛县，在父老面前唱起这首歌。第一句写天地，第二句把天下与故乡并在一起，第三句忽然转成问话。从已经得到的天下，唱到还需要谁来守护它，气势中便有了忧虑。",
     "en": "Song of the Great Wind",
     "bodyEn": "At a homecoming banquet the song moves from weather to empire and then to a question: who will safeguard it?",
-    "url": "https://www.dpm.org.cn/lemmas/245081.html"
+    "url": "https://zh.wikisource.org/zh-hans/大風歌_(劉邦)"
   },
   {
     "person": "liuyuxi",

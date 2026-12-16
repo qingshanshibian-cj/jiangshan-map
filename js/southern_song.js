@@ -18,7 +18,7 @@ window.ATLAS_NANSONG = {
       "note": "《宋史》仅在《李格非传》末附记数十字；李清照南渡前后十余车金石书画在青州、建康、洪州、越州逐批散失的地点与年月，最核心的第一手证据正是她亲笔所作《金石录后序》。其卒年史无明文，通行约推在1155年前后。",
       "noteEn": "Official Song annals devote only lines to her; her own 1134 Postscript preserves the exact city-by-city chronology of her flight south and the dispersal of their collection.",
       "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7444",
-      "extraUrl": "https://zh.wikisource.org/wiki/%E9%87%91%E7%9F%B3%E9%8C%84%E5%BE%8C%E5%BA%8F",
+      "extraUrl": "https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)",
       "dates": [
         "1084—约1155",
         "1084–c. 1155"
@@ -27,7 +27,7 @@ window.ATLAS_NANSONG = {
     {
       "person": "hanshizhong",
       "lead": "《宋史·韩世忠传》",
-      "bio": "韩世忠，字良臣，延安人。行伍出身，北宋末从战西夏与方腊，南宋初与张浚等平定杭州苗刘之变，建炎四年以八千水军在镇江黄天荡阻击完颜宗弼四十八日。后屯驻楚州披荆棘筑城立军，屏障淮东十余年，名列中兴四将。绍兴十一年抗议和议与岳飞狱事，罢枢密使兵权，自号清凉居士，晚年骑驴携酒游西湖，绝口不谈兵事，身后追封蕲王。",
+      "bio": "韩世忠，字良臣，延安人。行伍出身，北宋末从战西夏与方腊，南宋初与张浚等平定杭州苗刘之变，建炎四年以八千水军在镇江黄天荡阻击完颜宗弼四十八日。后屯驻楚州披荆棘筑城立军，屏障淮东十余年，名列中兴四将。绍兴十一年拜枢密使，同年罢职。他也曾为岳飞案质问秦桧，自号清凉居士，晚年骑驴携酒游西湖，绝口不谈兵事，身后追封蕲王。",
       "bioEn": "Rising from the frontier ranks in Yan’an, Han Shizhong helped suppress the 1129 Hangzhou mutiny, held Jin forces at bay for forty-eight days on the Yangtze at Huangtiandang and rebuilt Chuzhou to anchor the eastern Huai defence line for over a decade. After protesting Yue Fei’s imprisonment in 1141 he relinquished command and retired quietly beside West Lake.",
       "question": "《宋史》之外，韩世忠军功最详尽的早期记录在哪里？",
       "note": "宋孝宗朝赵雄奉诏撰《韩忠武王世忠中兴佐命定国元勋之碑》，全文万余字立于苏州灵岩山麓，成文早于元修《宋史》百余年，详尽保存了黄天荡水战、大仪镇设伏与楚州屯田的早期记录。",
@@ -38,7 +38,7 @@ window.ATLAS_NANSONG = {
     {
       "person": "yuefei",
       "lead": "《宋史·岳飞传》",
-      "bio": "岳飞，字鹏举，相州汤阴人。宣和间应募从军，建炎南渡后于建康牛头山设伏收复建康，继平江南吉虔盗乱而力保虔州百姓。绍兴四年首次北伐收复襄阳等荆襄六郡，开府鄂州经略中原；十年大举北伐，连获郾城、颍昌之捷，进军朱仙镇，奉诏班师。十一年解除兵权，遭秦桧、万俟卨构陷入大理寺狱，岁末被害于临安，孝宗朝平反追谥武穆。",
+      "bio": "岳飞，字鹏举，相州汤阴人。宣和间应募从军，建炎南渡后于建康牛头山设伏收复建康，继平江南吉虔盗乱而力保虔州百姓。绍兴四年首次北伐收复襄阳等荆襄六郡，开府鄂州经略中原；十年大举北伐，连获郾城、颍昌之捷，奉诏班师。十一年解除兵权，遭秦桧、万俟卨构陷入大理寺狱，岁末被害于临安，孝宗朝平反追谥武穆。",
       "bioEn": "Enlisting in Tangyin at the close of Northern Song, Yue Fei recaptured Jiankang in 1130, recovered the six Jingxiang prefectures in 1134 to establish his central Yangtze headquarters at Ezhou and pushed north to Yancheng and Zhuxianzhen in 1140 before imperial recall. Stripped of command amid peace talks, he died in prison at Lin’an in early 1142 and was posthumously rehabilitated.",
       "question": "今存《宋史·岳飞传》的史源底本出自何处？",
       "note": "岳飞遇害后原档多遭秦桧销毁；孝宗平反后，其孙岳珂搜集御札、省劄与故吏追述编成《鄂国金佗粹编》《续编》。元修《宋史·岳飞传》大段采录岳珂家传，读时宜参校《建炎以来系年要录》与《金史》互证。",
@@ -150,13 +150,13 @@ window.ATLAS_NANSONG = {
           "key": "liqingzhao-1121",
           "caption": "李清照 · 《金石录后序》",
           "quote": "每获一书，即同共勘校，整集签题。得书、画、彝、鼎，亦摩玩舒卷，指摘疵病，夜尽一烛为率。",
-          "url": "https://zh.wikisource.org/wiki/%E9%87%91%E7%9F%B3%E9%8C%84%E5%BE%8C%E5%BA%8F"
+          "url": "https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)"
         },
         {
           "key": "liqingzhao-1135",
           "caption": "李清照 · 《武陵春·春晚》",
           "quote": "闻说双溪春尚好，也拟泛轻舟。只恐双溪舴艋舟，载不动许多愁。",
-          "url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E9%99%B5%E6%98%A5_(%E9%A2%A8%E4%BD%8F%E5%A1%B5%E9%A6%99%E8%8A%B1%E5%B7%B2%E7%9B%A1)"
+          "url": "https://zh.wikisource.org/zh-hans/武陵春_(李清照)"
         }
       ],
       "body": "青州十年，时间用每晚燃尽的一支蜡烛来计算；流寓金华时，连一次双溪春游都停在了出门之前。两段文字放在一起，靖康南渡便不只是版图线南移，而是一间书房彻底消失后的余波。",
@@ -169,18 +169,18 @@ window.ATLAS_NANSONG = {
         {
           "key": "hanshizhong-1130",
           "caption": "韩世忠 · 《宋史·韩世忠传》",
-          "quote": "梁氏亲执桴鼓，金兵终不得渡……世忠与相持黄天荡者四十八日。",
+          "quote": "梁夫人亲执桴鼓，金兵终不得渡。……世忠与二酋相持黄天荡者四十八日。",
           "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7364"
         },
         {
           "key": "yuefei-1140",
           "caption": "岳飞 · 《宋史·岳飞传》",
-          "quote": "十年之力，废于一旦！所得州郡，一朝全休！社稷江山，难以中兴！",
+          "quote": "十年之力，废于一旦。",
           "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365"
         }
       ],
-      "body": "建炎四年黄天荡阻击让金军不敢再轻易渡江，为南宋赢得了立脚时间；十年后岳家军北出郾城，朝廷却以既定和议收束兵权。守江与北伐的张力，贯穿了绍兴前期的军政大局。",
-      "bodyEn": "Forty-eight days at Huangtiandang bought Southern Song breathing room south of the Yangtze; ten years later court peace terms pulled Yue Fei back from Henan, defining the dynasty’s strategic ceiling."
+      "body": "前一篇传记数着四十八天，后一篇用一句“十年之力，废于一旦”把十年和一日摆在一起。时间长短成了史家描写人物处境的一种方式。",
+      "bodyEn": "One account measures forty-eight days. In the other, Yue Fei contrasts a decade of effort with a single day."
     },
     {
       "title": "两场相隔四年的边塞夜梦",
@@ -190,7 +190,7 @@ window.ATLAS_NANSONG = {
           "key": "xinqiji-1188",
           "caption": "辛弃疾 · 《破阵子·为陈同甫赋壮词以寄之》",
           "quote": "醉里挑灯看剑，梦回吹角连营。八百里分麾下炙，五十弦翻塞外声。沙场秋点兵。",
-          "url": "https://zh.wikisource.org/wiki/%E7%A0%B4%E9%99%A3%E5%AD%90_(%E9%86%89%E8%A3%A1%E6%8C%91%E7%87%88%E7%9C%8B%E5%8A%8D)"
+          "url": "https://zh.wikisource.org/zh-hans/破陣子_(辛棄疾)"
         },
         {
           "key": "luyou-1192",
@@ -210,7 +210,7 @@ window.ATLAS_NANSONG = {
           "key": "xinqiji-1205",
           "caption": "辛弃疾 · 《永遇乐·京口北固亭怀古》",
           "quote": "可堪回首，佛狸祠下，一片神鸦社鼓。凭谁问：廉颇老矣，尚能饭否？",
-          "url": "https://zh.wikisource.org/wiki/%E6%B0%B8%E9%81%87%E6%A8%82_(%E5%8D%83%E5%8F%A4%E6%B1%9F%E5%B1%B1)"
+          "url": "https://zh.wikisource.org/zh-hans/永遇樂_(辛棄疾)"
         },
         {
           "key": "wentianxiang-1279",
@@ -253,7 +253,7 @@ window.ATLAS_NANSONG = {
     "liqingzhao-1101": ["早年居留都城", "Early residence in Kaifeng"],
     "liqingzhao-1121": ["屏居十年故宅", "Ten-year study in Qingzhou"],
     "yuefei-1122": ["早年应募故里", "Hometown enlistment"],
-    "liqingzhao-1128": ["南渡舟行途经", "River crossing heading south"],
+    "liqingzhao-1128": ["咏史地·约年", "Poetic setting · approximate year"],
     "hanshizhong-1129": ["政变核心地（外郡勤王）", "Coup centre; marched from outside"],
     "liqingzhao-1134": ["避乱流寓作序地", "Refuge where preface was written"],
     "liqingzhao-1135": ["流寓任期借锚（1134）", "Jinhua stay (anchored to 1134)"],
@@ -264,7 +264,7 @@ window.ATLAS_NANSONG = {
     "yuefei-1140": ["北伐前线战场", "Northern expedition battlefield"],
     "hanshizhong-1141": ["罢兵退隐居地", "Retirement beside West Lake"],
     "yuefei-1142": ["下狱遇害都城", "Imprisonment at Lin’an"],
-    "luyou-1155": ["故园题壁与追忆地", "Garden wall & later elegies"],
+    "luyou-1155": ["题壁传说系年", "Traditional date of the anecdote"],
     "xinqiji-1162": ["起兵突骑南归起点", "Raid & ride south to Jiankang"],
     "luyou-1172": ["川陕宣抚幕府前线", "Hanzhong frontier headquarters"],
     "xinqiji-1180": ["安抚湖南创军治所", "Provincial seat & regiment base"],
@@ -284,18 +284,18 @@ window.ATLAS_NANSONG = {
       "en": "Four tattooed characters & the mother’s needle legend",
       "layers": [
         {
-          "label": "《宋史·何铸传》及《岳飞传》",
-          "labelEn": "History of Song: He Zhu & Yue Fei",
+          "label": "《宋史·岳飞传》",
+          "labelEn": "History of Song, biography of Yue Fei",
           "body": "记御史中丞何铸审讯岳飞时，飞裂裳示背，有“尽忠报国”四大字深入肤理，未言刺字者为母亲，亦作“尽忠”而非“精忠”。",
           "bodyEn": "Records censor He Zhu inspecting Yue Fei’s back in prison to find ‘Utmost Loyalty to Serve the State’ deeply tattooed—without naming his mother.",
-          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7380"
+          "url": "https://zh.wikisource.org/zh-hans/宋史/卷365"
         },
         {
-          "label": "元明杂剧至清钱彩《说岳全传》",
-          "labelEn": "Ming–Qing popular novels (Shuo Yue Quanzhuan)",
-          "body": "明代小说渐将背涅故事归于汤阴离家前姚太夫人训子刺字，至清代《说岳全传》定型为家喻户晓的“精忠报国”母子场面。",
-          "bodyEn": "Later vernacular fiction dramatized the tattoo as his mother’s parting admonition at Tangyin and popularized the phrasing ‘Pure Loyalty’.",
-          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365"
+          "label": "《说岳全传》第二十二回",
+          "labelEn": "Shuo Yue Quanzhuan, chapter 22",
+          "body": "这一回写岳母先在儿子背上写下“精忠报国”，再刺下四字。与《宋史》对读，人物、时间和第一个字都有分别。",
+          "bodyEn": "In this novel Yue Fei’s mother writes the four characters before tattooing them. The opening character differs from the history.",
+          "url": "https://zh.wikisource.org/zh-hans/說岳全傳/第二十二回"
         }
       ]
     },
@@ -368,14 +368,14 @@ window.ATLAS_NANSONG = {
           "labelEn": "Lu You’s own Shen Garden quatrains (1199)",
           "body": "七十五岁时亲笔写下“城上斜阳画角哀，沈园非复旧池台。伤心桥下春波绿，曾是惊鸿照影来”，证实四十年后仍在追悼沈园故人。",
           "bodyEn": "At seventy-five Lu You himself wrote two quatrains mourning someone glimpsed forty years earlier beside Shen Garden’s green spring bridge.",
-          "url": "https://zh.wikisource.org/wiki/%E6%B2%88%E5%9C%92%E4%BA%8C%E9%A6%96"
+          "url": "https://zh.wikisource.org/zh-hans/沈園_(陸游)"
         },
         {
-          "label": "周密《齐东野语》卷一",
-          "labelEn": "Zhou Mi’s Qidong Yeyu anecdotes",
-          "body": "南宋末笔记详述陆游初娶某氏、母命离异、春日沈园相遇题《钗头凤》词于壁的始末；唐氏姓名与和词细节则多经后人附益。",
-          "bodyEn": "Late-Southern Song notebooks supply the forced divorce and wall-inscribed Chaitoufeng lyric, while the bride’s full name accrued in later retellings.",
-          "url": "https://zh.wikisource.org/wiki/%E9%BD%8A%E6%9D%B1%E9%87%8E%E8%AA%9E/%E5%8D%B701"
+          "label": "《古今图书集成》所引《齐东野语》",
+          "labelEn": "Qidong Yeyu as quoted in Gujin Tushu Jicheng",
+          "body": "周密笔记把《钗头凤》系于陆游与唐氏在沈园相遇的故事。此处据后世类书所引，读时须与陆游自作的两首绝句分开。",
+          "bodyEn": "A later anthology quotes Zhou Mi’s account of a meeting in Shen Garden. Read it separately from the poet’s own quatrains.",
+          "url": "https://zh.wikisource.org/zh-hans/欽定古今圖書集成/經濟彙編/考工典/第123卷"
         }
       ]
     },
@@ -433,7 +433,7 @@ window.ATLAS_READINGS.push(...[
     "en": "Rubbings from Xiangguo Temple Market",
     "bodyEn": "Married in Kaifeng in 1101 to Imperial University student Zhao Mingcheng, Li Qingzhao later recalled pawning clothes twice a month to buy stone rubbings and fruit at Xiangguo Temple—anchoring vast imperial grandeur in quiet domestic scholarship.",
     "reference": true,
-    "url": "https://zh.wikisource.org/wiki/%E9%87%91%E7%9F%B3%E9%8C%84%E5%BE%8C%E5%BA%8F",
+    "url": "https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7444",
     "extraLabel": "另读 · 《宋史·李格非传》"
   },
@@ -448,7 +448,7 @@ window.ATLAS_READINGS.push(...[
     "en": "Ten rooms of books at Returning Home Hall",
     "bodyEn": "During a decade in Qingzhou the couple filled over ten rooms with rubbings and manuscripts, playing tea-drinking memory games over page numbers—nearly all of which burned after they fled south in 1127.",
     "reference": true,
-    "url": "https://zh.wikisource.org/wiki/%E9%87%91%E7%9F%B3%E9%8C%84%E5%BE%8C%E5%BA%8F",
+    "url": "https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)",
     "extraUrl": "https://zh.wikisource.org/wiki/%E6%AD%B8%E5%8E%BB%E4%BE%86%E5%85%AE%E8%BE%AD",
     "extraLabel": "另读 · 陶渊明《归去来兮辞》"
   },
@@ -459,9 +459,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "宣和应募与背上四字记在何处",
     "lead": "《宋史·岳飞传》及《何铸传》",
-    "body": "宣和四年河北招募敢战士，二十岁的汤阴农家子岳飞应募入真武军，开启戎马生涯。人们熟知的“岳母刺字”在宋代史料中并无记载；正史确凿记录的是二十年后大理寺审讯时，主审官何铸亲眼见到岳飞背上深嵌肤理的“尽忠报国”四字，由此震动而力辨其冤。",
+    "body": "宣和四年，岳飞应募从军。后来小说把母亲刺字的场面移到故事前段。《宋史·岳飞传》中背上四字出现得很晚，直到何铸审讯岳飞时才写到。把两段材料里的时间和用字分开，就能读出后世怎样重写他的早年。",
     "en": "Enlistment at Tangyin & the four tattooed words",
-    "bodyEn": "At twenty Yue Fei enlisted at Tangyin during late Northern Song levies. Contemporary histories never mention his mother tattooing him; instead, censor He Zhu verified the four characters ‘Utmost Loyalty to Serve the State’ scarred across his back during his 1141 trial.",
+    "bodyEn": "Yue Fei enlisted in 1122. The tattoo appears much later in the official biography, during his interrogation. A novel places a scene with his mother early in his life.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7380",
@@ -474,10 +474,10 @@ window.ATLAS_READINGS.push(...[
     "kind": "诗",
     "title": "夏日绝句",
     "lead": "至今思项羽，不肯过江东。",
-    "body": "建炎初年赵明诚知江宁府，李清照自北方载书南下，舟行经过和州乌江镇西楚霸王祠。一千三百年前项羽在此拒渡自刎，而眼前南宋君臣正纷纷弃守淮甸渡江南撤。短短二十字借古地名发话，把山河退守的羞愤压进渡口风浪之中。",
-    "en": "Summer Quatrain at Wujiang",
-    "bodyEn": "Sailing south past Xiang Yu’s shrine at the Wujiang ferry in 1128 while Song officials scrambled across the Yangtze in retreat, Li Qingzhao invoked the ancient warlord who refused to cross east in defeat.",
-    "url": "https://zh.wikisource.org/wiki/%E5%A4%8F%E6%97%A5%E7%B5%95%E5%8F%A5"
+    "body": "前两句谈生与死，却没有落到一个人身上。直到第三句“至今思项羽”，读者才见到那位不肯渡江的人。诗又题《乌江》。这里以乌江标示咏史地点，以南渡初年作时间提示，确切作年与作诗地点尚难凭诗句确定。",
+    "en": "Summer Quatrain",
+    "bodyEn": "Only the third line names Xiang Yu. The poem is also titled Wujiang. The pin locates its historical subject. The exact date and place of writing remain uncertain.",
+    "url": "https://zh.wikisource.org/zh-hans/烏江_(李清照)"
   },
   {
     "person": "yuefei",
@@ -501,9 +501,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "黄天荡四十八日：海舟与老鹳河",
     "lead": "《宋史·韩世忠传》",
-    "body": "与岳飞收复建康同年春，韩世忠率八千水军乘高大海舟扼守镇江焦山江面，夫人梁红玉亲执桴鼓，将完颜宗弼十万北撤大军逼入黄天荡死水港汊四十八日。后金军依献策一夜凿通老鹳河故道，又乘江面无风以小舟射火箭突围；此役虽未全歼金军，却令女真骑兵此后多年不敢轻言渡江。",
+    "body": "建炎四年，韩世忠与完颜宗弼在长江一带相持。《宋史·韩世忠传》写了四十八日，也记下夫人梁氏的身影。把两部史书并读，可留意各自先写了谁，以及何处转入事后追叙。",
     "en": "Forty-eight days on the Yangtze at Huangtiandang",
-    "bodyEn": "Blocking 100,000 retreating Jin troops at Zhenjiang with tall sea-going ships while Liang Hongyu beat battle drums, Han Shizhong held the river for forty-eight days; though Jin escaped by digging an old canal and firing arrows on a windless day, they did not cross the Yangtze again for decades.",
+    "bodyEn": "The biography of Han Shizhong records forty-eight days on the Yangtze and mentions his wife, Lady Liang. Compare how the two dynastic histories arrange the story.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7364",
     "extraUrl": "https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B777",
@@ -546,9 +546,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "郾城捷报与班师诏令的记录",
     "lead": "《宋史·岳飞传》及《系年要录》",
-    "body": "绍兴十年金人毁约南下，岳飞自鄂州挥师北上，七月于郾城、颍昌连破金军精骑，前锋进抵距汴京四十五里的朱仙镇。其时高宗与秦桧意决求和，并先撤淮西诸军，继发金字牌急诏岳飞班师。把家传中的一日十二金牌与编年史中的友军先退并看，更能读懂孤军不得不退的处境。",
+    "body": "绍兴十年，《宋史·岳飞传》先后记郾城、颍昌、朱仙镇和班师。传中一日收到十二道金字牌的写法，把召还的急迫集中到一天。读者可对照编年材料，分辨不同记载怎样安排时间。",
     "en": "Victory at Yancheng & the recall plaques",
-    "bodyEn": "In summer 1140 Yue Fei routed Jin cavalry at Yancheng and Yingchang, pushing vanguards to Zhuxianzhen near Kaifeng—only to be ordered back as court peace advocates withdrew flanking armies and dispatched urgent gold-lettered recall plaques.",
+    "bodyEn": "Yue Fei’s biography presents a sequence of places and describes twelve recall orders in one day. Compare its timing with the chronological account.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%BB%BA%E7%82%8E%E4%BB%A5%E4%BE%86%E7%B9%AB%E5%B9%B4%E8%A6%81%E9%8C%84/%E5%8D%B7137",
@@ -561,9 +561,9 @@ window.ATLAS_READINGS.push(...[
     "kind": "史",
     "title": "“莫须有”之问与西湖骑驴",
     "lead": "《宋史·韩世忠传》及《岳飞传》",
-    "body": "绍兴十一年朝廷借枢密院除授收夺韩世忠、张俊、岳飞三大将兵权。岳飞下狱后，举朝缄默，唯韩世忠亲诣秦桧诘问其实，秦桧答“飞子云与张宪书虽不明，其事体莫须有”，世忠愤言“莫须有三字，何以服天下”。谏争无果后他连疏乞骸骨，自号清凉居士，携酒骑驴游西湖，旧部亦罕见其面。",
+    "body": "岳飞在狱时，李若朴、何彦猷、薛仁辅都曾申言他无罪。《岳飞传》还记下韩世忠质问秦桧的一幕。听了秦桧的回答，他反问“莫须有三字，何以服天下？”再翻《韩世忠传》，绍兴十一年四月拜枢密使、十月罢职另有记载。晚年他自号清凉居士，常骑驴游西湖。",
     "en": "Protesting ‘perhaps there was’ & retiring by West Lake",
-    "bodyEn": "Stripped of field command in 1141, Han Shizhong alone confronted Qin Hui over Yue Fei’s trial, rebuking the notorious answer ‘perhaps there was something’. Resigning his post, he rode a donkey around West Lake as ‘Layman of Coolness’, refusing to speak of war again.",
+    "bodyEn": "Li Ruopu, He Yanyou and Xue Renfu argued that Yue Fei was innocent. Han Shizhong challenged Qin Hui. Han’s biography separately records his appointment and departure in 1141 and later rides by West Lake.",
     "reference": true,
     "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7364",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365",
@@ -576,13 +576,13 @@ window.ATLAS_READINGS.push(...[
     "kind": "诗",
     "title": "沈园题壁与四十年后的重游诗",
     "lead": "陆游《沈园二首》及《齐东野语》",
-    "body": "绍兴二十五年春日，三十一岁的陆游在会稽禹迹寺南沈氏园偶遇被迫离异的前妻，题《钗头凤》词于园壁。陆游编订《剑南诗稿》时并未收录此词，词作与本事赖周密《齐东野语》等南宋笔记传世；而诗集中晚年七十五岁至八十四岁连写的《沈园》《春游》诸诗，则亲手印证了这段终生未泯的记忆。",
+    "body": "沈园相逢、题词的故事见于周密笔记。这里用传统系年定位这段传说。陆游晚年写《沈园二首》，第一首让桥下春水映出记忆中的人影，第二首却说柳树已老。园中什么变了，什么依然在眼前？把两首连起来读，才看得清这个转折。",
     "en": "Wall inscription & elegies at Shen Garden",
-    "bodyEn": "Meeting his divorced first wife at Shen Garden in Shaoxing in spring 1155, Lu You brushed Chaitoufeng on a wall. Omitted from his formal poetry collection yet preserved in Song notebooks, the memory resurfaced explicitly in mournful quatrains he wrote past age seventy-five.",
+    "bodyEn": "The wall inscription belongs to a later anecdote. The date follows that tradition. In Lu You’s later pair of poems the water recalls a figure, while the old willows measure time.",
     "reference": true,
-    "url": "https://zh.wikisource.org/wiki/%E6%B2%88%E5%9C%92%E4%BA%8C%E9%A6%96",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E9%BD%8A%E6%9D%B1%E9%87%8E%E8%AA%9E/%E5%8D%B701",
-    "extraLabel": "另读 · 周密《齐东野语》卷一"
+    "url": "https://zh.wikisource.org/zh-hans/沈園_(陸游)",
+    "extraUrl": "https://zh.wikisource.org/zh-hans/欽定古今圖書集成/經濟彙編/考工典/第123卷",
+    "extraLabel": "另读 · 《古今图书集成》引《齐东野语》"
   },
   {
     "person": "xinqiji",
@@ -621,7 +621,7 @@ window.ATLAS_READINGS.push(...[
     "kind": "政",
     "title": "潭州创置飞虎军的风波",
     "lead": "《宋史·辛弃疾传》",
-    "body": "淳熙七年辛弃疾知潭州兼湖南安抚使，鉴于荆湖盗贼频发而州兵孱弱，奏请创建“飞虎军”，选募步骑二千余人、度马殷旧垒建营栅。施工正值雨季，京师御史连章弹劾他聚敛劳民，高宗、孝宗之朝甚至降御前金字牌令日下住役；辛弃疾将金牌藏匿，严令一月限期建成后方具图复奏，飞虎军遂成长江中游劲旅。",
+    "body": "淳熙七年辛弃疾知潭州兼湖南安抚使，鉴于荆湖盗贼频发而州兵孱弱，奏请创建“飞虎军”，选募步骑二千余人、度马殷旧垒建营栅。施工正值雨季，京师御史连章弹劾他聚敛劳民，朝廷降御前金字牌令日下住役；辛弃疾将金牌藏匿，严令一月限期建成后方具图复奏，飞虎军遂成长江中游劲旅。",
     "en": "Building the Flying Tiger Regiment at Changsha",
     "bodyEn": "As military commissioner in Tanzhou (Changsha) in 1180, Xin Qiji organized the elite 2,000-man Flying Tiger corps. When court censors sent a gold plaque ordering construction halted, he pocketed the order until the barracks were finished within a month.",
     "reference": true,
@@ -636,10 +636,10 @@ window.ATLAS_READINGS.push(...[
     "kind": "诗",
     "title": "破阵子·为陈同甫赋壮词以寄之",
     "lead": "醉里挑灯看剑，梦回吹角连营。",
-    "body": "淳熙十五年冬，永康学者陈亮冒雪赴铅山访罢官闲居的辛弃疾，两人同憩鹅湖寺（十三年前朱熹、陆九渊曾在此讲学论辩），瓢泉共饮，纵谈南北形势十日。别后辛弃疾赋此壮词相寄，前九句把秋日点兵、飞骑破敌推到极盛，末句“可怜白发生”一笔跌落，道尽两位主战志士在和议年代的困顿。",
+    "body": "淳熙十五年冬，永康学者陈亮冒雪赴铅山访罢官闲居的辛弃疾，两人同憩鹅湖寺（十三年前朱熹、陆九渊曾在此讲学论辩），瓢泉共饮，纵谈南北形势十日。《破阵子》题中写明寄陈同甫，具体作年未详。这里借相会之年读词，前九句把秋日点兵、飞骑破敌推到极盛，末句“可怜白发生”一笔跌落，道尽两位主战志士在和议年代的困顿。",
     "en": "For Chen Liang after ten days at Goose Lake",
     "bodyEn": "In winter 1188 strategist Chen Liang visited cashiered Xin Qiji for ten days of debate at Goose Lake Temple in Yanshan. Xin’s parting lyric surges through nine lines of dreamed cavalry triumph before crashing into five stark words on white hair.",
-    "url": "https://zh.wikisource.org/wiki/%E7%A0%B4%E9%99%A3%E5%AD%90_(%E9%86%89%E8%A3%A1%E6%8C%91%E7%87%88%E7%9C%8B%E5%8A%8D)"
+    "url": "https://zh.wikisource.org/zh-hans/破陣子_(辛棄疾)"
   },
   {
     "person": "luyou",
