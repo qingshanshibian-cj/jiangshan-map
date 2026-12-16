@@ -10629,6 +10629,30 @@ window.ATLAS_LORE_DATA = {
       "en": "Zhang Qian visits Wusun at Chigu City, dispatches deputy envoys further west, and returns as Grand Herald"
     },
     {
+      "dynastyKey": "nansong",
+      "year": 1141,
+      "coord": [
+        120.15,
+        30.25
+      ],
+      "site": "临安西湖（今浙江杭州）",
+      "siteEn": "West Lake, Lin'an (Hangzhou)",
+      "zh": "韩世忠抗议冤狱罢枢密使，自号清凉居士骑驴湖上绝口不言兵",
+      "en": "Han Shizhong resigns after protesting Yue Fei's trial and retires quietly beside West Lake in Lin'an"
+    },
+    {
+      "dynastyKey": "nansong",
+      "year": 1192,
+      "coord": [
+        120.58,
+        30.0
+      ],
+      "site": "山阴（今浙江绍兴）",
+      "siteEn": "Shanyin (Shaoxing, Zhejiang)",
+      "zh": "陆游退居山阴故里，冬夜听雨感怀赋“铁马冰河入梦来”",
+      "en": "Retired at Shanyin, Lu You listens to winter rain and dreams of armoured horses crossing frozen rivers"
+    },
+    {
       "dynastyKey": "donghan",
       "year": 82,
       "coord": [

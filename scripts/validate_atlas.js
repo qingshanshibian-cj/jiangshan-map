@@ -3916,6 +3916,54 @@ function main() {
         );
       }
     }
+
+    // Verify every thematic volume chapter resolves to a concrete _collectPersonEvents stop (so Follow-on-map never drops a step)
+    {
+      const encBox = { window: { ATLAS_LORE_DATA: loreData, DYNASTY_DATA: dynasties } };
+      vm.createContext(encBox);
+      for (const f of [
+        'encyclopedia.js',
+        'readings.js',
+        'phase_two.js',
+        'northern_song.js',
+        'tang_poets.js',
+        'three_kingdoms.js',
+        'han_silkroad.js',
+        'southern_song.js',
+      ]) {
+        vm.runInContext(fs.readFileSync(path.join(JS_DIR, f), 'utf8'), encBox, { filename: f });
+      }
+      const rByKey = new Map(encBox.window.ATLAS_READINGS.map((r) => [`${r.person}-${r.year}`, r]));
+      const pByKey = new Map(loreData.PERSON_PROFILES.map((p) => [p.key, p]));
+      const vols = [
+        ['song', encBox.window.ATLAS_SONG],
+        ['tang', encBox.window.ATLAS_TANG],
+        ['sanguo', encBox.window.ATLAS_KINGDOMS],
+        ['han', encBox.window.ATLAS_HAN],
+        ['nansong', encBox.window.ATLAS_NANSONG],
+      ];
+      const misses = [];
+      for (const r of encBox.window.ATLAS_READINGS) {
+        const key = `${r.person}-${r.year}`;
+        const prof = pByKey.get(r.person);
+        const evs = ctrl._collectPersonEvents(prof);
+        const stopYr = r.anchor ?? r.year;
+        const hit = evs.find((e) => e && e.year === stopYr && (!r.siteHint || e.siteZh.includes(r.siteHint)));
+        if (!hit) {
+          misses.push(
+            `${key} (anchor=${stopYr}, siteHint="${r.siteHint || ''}") -> [${evs
+              .filter((e) => e.year === stopYr)
+              .map((e) => e.siteZh)
+              .join(', ')}]`
+          );
+        }
+      }
+      assert.strictEqual(
+        misses.length,
+        0,
+        `Readings failed to match _collectPersonEvents stops:\n  ${misses.join('\n  ')}`
+      );
+    }
   }
 
   // 23w. Hygiene & anti-drift guards: zero unreachable snapshots, zero legacy ?journey= links, zero unreferenced assets, and index.html SSR parity

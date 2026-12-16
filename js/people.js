@@ -96,7 +96,8 @@
     {id:'song',number:'01',title:'北宋五人志',en:'Northern Song',erasList:['beisong'],...window.ATLAS_SONG},
     {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',erasList:['tang'],...window.ATLAS_TANG},
     {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',erasList:['sanguo'],...window.ATLAS_KINGDOMS},
-    {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN}
+    {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN},
+    {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -163,7 +164,7 @@
     close.setAttribute('aria-label',tr('关闭','Close'));
     top.append(title,close);
     const page=el('div','cj-page');
-    const cast=el('div','cj-cast cj-cast-'+v.id+(v.bios.length===8?' cj-eight':''));
+    const cast=el('div','cj-cast cj-cast-'+v.id+(v.bios.length===8?' cj-eight':v.bios.length===6?' cj-six':''));
     for(const {person} of v.bios){
       const p=byKey.get(person);
       const portrait=button('','cj-portrait',()=>biography(a,p));

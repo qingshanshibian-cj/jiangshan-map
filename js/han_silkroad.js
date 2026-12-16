@@ -304,7 +304,7 @@ window.ATLAS_HAN = {
     "weiqing--124": ["出塞军幕方向", "Frontier campaign sector"],
     "huoqubing--123": ["定襄塞外战场", "Steppe engagement zone"],
     "huoqubing--121": ["河西作战与受降区域", "Hexi campaign region"],
-    "weiqing--119": ["西路漠北战场示意", "Western column battle zone"],
+    "weiqing--119": ["漠北同役借锚（西路定襄北进）", "Shared Mobei pin (western column)"],
     "huoqubing--119": ["东路封山礼仪极点", "Eastern column ritual terminus"],
     "huoqubing--117": ["陪葬墓冢所在地", "Mausoleum site"],
     "hanwudi--134": ["朝廷策问都城", "Court edict at capital"],
@@ -595,7 +595,7 @@ window.ATLAS_READINGS.push(...[
   {
     "person": "weiqing",
     "year": -119,
-    "siteHint": "漠北",
+    "siteHint": "狼居胥",
     "kind": "史",
     "title": "两路出塞的换道与大风围阵",
     "lead": "《史记·卫将军骠骑列传》",

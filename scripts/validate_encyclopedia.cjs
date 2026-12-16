@@ -10,6 +10,7 @@ require('../js/northern_song.js');
 require('../js/tang_poets.js');
 require('../js/three_kingdoms.js');
 require('../js/han_silkroad.js');
+require('../js/southern_song.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
   const person=people.get(key);
@@ -37,7 +38,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG];
 const covered=new Set(bios.map(b=>b.person));
 const standaloneBios=window.ATLAS_BIOS||[];
 const standaloneKeys=new Set();
@@ -55,6 +56,7 @@ for(const volume of volumes){
   assert.equal(peopleInVolume.size,volume.bios.length);
   for(const b of volume.bios){
     assert(people.has(b.person) && b.question && b.note && b.noteEn && b.bioEn && b.bio.length>=70,b.person);
+    assert(!/[\u4e00-\u9fa5]/.test(b.bioEn) && !/[\u4e00-\u9fa5]/.test(b.noteEn),b.person+' en CJK');
     covered.add(b.person);
     assert(volume.paths.some(path=>path.keys.some(k=>k.startsWith(b.person+"-"))),b.person);
     link(b.url);link(b.extraUrl);
@@ -105,7 +107,7 @@ for(const c of window.ATLAS_CONNECTIONS){
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
 const third=window.ATLAS_KINGDOMS;
-for(const v of [third,window.ATLAS_HAN]){
+for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG]){
   const stops=new Set(v.paths.flatMap(path=>path.keys));
   for(const key of stops)assert(v.contexts[key]?.length===2,key);
   for(const [key,entry] of Object.entries(v.comparisons)){

@@ -240,6 +240,77 @@ window.ATLAS_POEMS = {
       "“海内”与“故乡”在一句中相遇。",
       "“安得”问的是未来，歌声由自豪转入忧思。"
     ]
+  },
+  "夏日绝句": {
+    "source": "https://zh.wikisource.org/wiki/%E5%A4%8F%E6%97%A5%E7%B5%95%E5%8F%A5",
+    "lines": [
+      "生当作人杰，死亦为鬼雄。",
+      "至今思项羽，不肯过江东。"
+    ],
+    "notes": [
+      "生与死对举，先立起整首诗的骨力。",
+      "借乌江边项羽的旧事，刺向建炎年间仓皇南奔的朝臣。"
+    ]
+  },
+  "武陵春·春晚": {
+    "source": "https://zh.wikisource.org/wiki/%E6%AD%A6%E9%99%B5%E6%98%A5_(%E9%A2%A8%E4%BD%8F%E5%A1%B5%E9%A6%99%E8%8A%B1%E5%B7%B2%E7%9B%A1)",
+    "lines": [
+      "风住尘香花已尽，日晚倦梳头。",
+      "物是人非事事休，欲语泪先流。",
+      "闻说双溪春尚好，也拟泛轻舟。",
+      "只恐双溪舴艋舟，载不动许多愁。"
+    ],
+    "notes": [
+      "落花化尘，白日已晚，起笔先写居处的沉寂。",
+      "话未出口而泪先落，南渡丧偶后的变故都在不言之中。",
+      "“闻说”与“也拟”让心绪略微向外一动。",
+      "把无形的愁思化作舟船承受不住的重量，出游在想象中停住。"
+    ]
+  },
+  "十一月四日风雨大作·其二": {
+    "source": "https://zh.wikisource.org/wiki/%E5%8D%81%E4%B8%80%E6%9C%88%E5%9B%9B%E6%97%A5%E9%A2%A8%E9%9B%A8%E5%A4%A7%E4%BD%9C",
+    "lines": [
+      "僵卧孤村不自哀，尚思为国戍轮台。",
+      "夜阑卧听风吹雨，铁马冰河入梦来。"
+    ],
+    "notes": [
+      "身在山阴孤村，心念却越过千里投向汉唐边塞名“轮台”。",
+      "窗外风雨声与当年南郑前线的记忆相接，在梦境中化作铁骑渡河。"
+    ]
+  },
+  "破阵子·为陈同甫赋壮词以寄之": {
+    "source": "https://zh.wikisource.org/wiki/%E7%A0%B4%E9%99%A3%E5%AD%90_(%E9%86%89%E8%A3%A1%E6%8C%91%E7%87%88%E7%9C%8B%E5%8A%8D)",
+    "lines": [
+      "醉里挑灯看剑，梦回吹角连营。",
+      "八百里分麾下炙，五十弦翻塞外声。沙场秋点兵。",
+      "马作的卢飞快，弓如霹雳弦惊。",
+      "了却君王天下事，赢得生前身后名。",
+      "可怜白发生！"
+    ],
+    "notes": [
+      "灯下看剑是铅山闲居的实景，号角连营已推开梦境。",
+      "连用烤肉、军乐与秋日点兵铺满画面，气势层层推高。",
+      "战马疾驰、弓弦骤响，把整首词推向冲阵一刻。",
+      "正面写出恢复中原、建功立名的平生夙愿。",
+      "末句仅五字急收，把九句壮阔梦境拉回灯前白发。"
+    ]
+  },
+  "永遇乐·京口北固亭怀古": {
+    "source": "https://zh.wikisource.org/wiki/%E6%B0%B8%E9%81%87%E6%A8%82_(%E5%8D%83%E5%8F%A4%E6%B1%9F%E5%B1%B1)",
+    "lines": [
+      "千古江山，英雄无觅，孙仲谋处。舞榭歌台，风流总被，雨打风吹去。",
+      "斜阳草树，寻常巷陌，人道寄奴曾住。想当年，金戈铁马，气吞万里如虎。",
+      "元嘉草草，封狼居胥，赢得仓皇北顾。",
+      "四十三年，望中犹记，烽火扬州路。可堪回首，佛狸祠下，一片神鸦社鼓。",
+      "凭谁问：廉颇老矣，尚能饭否？"
+    ],
+    "notes": [
+      "立于镇江北固亭俯瞰大江，先寻昔日建都经营江防的孙权。",
+      "再指京口巷陌间的刘裕故居，追想北伐气势。",
+      "笔锋陡转，借宋文帝元嘉北伐轻进致败，警诫开禧朝局不可草率。",
+      "四十三年前自北方突骑南归的烽火仍在记忆，江北祠庙却已习惯异族统治。",
+      "以老将廉颇自况，最冷峻的是无人再来相问的处境。"
+    ]
   }
 };
 
@@ -393,54 +464,6 @@ window.ATLAS_BIOS = [
     "noteEn": "Though compiled late in life at Zhenjiang, Brush Talks distils decades of field notes from Kaifeng observatories, Khitan border surveys and northern Shaanxi garrisons.",
     "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7331",
     "extraUrl": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87/%E5%8D%B724"
-  },
-  {
-    "person": "liqingzhao",
-    "lead": "《宋史·李格非传》附及《金石录后序》",
-    "bio": "李清照，号易安居士，济南章丘人，学者李格非之女。十八岁于汴京嫁太学生赵明诚，夫妇典衣搜求碑版彝器，后屏居青州归来堂十年共编《金石录》。靖康乱后南渡江宁，赵明诚病卒建康，她护持残存文物孤身流转越州、台州、温州、金华与临安之间，绍兴间撰《金石录后序》详述聚散始末，词风亦由早年清丽明快转为乱后沉郁苍凉。",
-    "bioEn": "Born in Jinan and married in Kaifeng to epigrapher Zhao Mingcheng, Li Qingzhao spent a quiet decade cataloguing bronzes and rubbings in Qingzhou before the Jurchen invasion drove them south. Widowed in Jiankang in 1129, she safeguarded remnants of their collection through Yuezhou, Taizhou, Jinhua and Lin’an, chronicling loss in her Postscript to Records on Metal and Stone.",
-    "question": "哪一篇文献最确切地记下了她南渡的路线？",
-    "note": "《宋史》仅在《李格非传》末附记数十字；李清照南渡前后十余车金石书画在青州、建康、洪州、越州逐批散失的地点与年月，最核心的第一手证据正是她亲笔所作《金石录后序》。其卒年史无明文，通行约推在1155年前后。",
-    "noteEn": "Official Song annals devote only lines to her; her own 1134 Postscript preserves the exact city-by-city chronology of her flight south and the dispersal of their collection.",
-    "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7444",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E9%87%91%E7%9F%B3%E9%8C%84%E5%BE%8C%E5%BA%8F",
-    "dates": [
-      "1084—约1155",
-      "1084–c. 1155"
-    ]
-  },
-  {
-    "person": "luyou",
-    "lead": "《宋史·陆游传》",
-    "bio": "陆游，字务观，号放翁，越州山阴人。生值靖康乱前，襁褓南迁，早年应礼部试置前列而遭秦桧黜落。孝宗即位赐进士出身，乾道六年溯江入夔州撰《入蜀记》，八年入四川宣抚使王炎幕府驻汉中南郑，亲历渭水大散关前线；幕散后历官成都、嘉州、蜀州及闽赣州郡。晚年退居山阴三山村，存诗九千余首，嘉定二年末病卒，留绝笔《示儿》。",
-    "bioEn": "A prolific poet of Shanyin whose river journey west produced Diary of a Journey into Shu, Lu You served in Wang Yan’s frontier headquarters at Nanzheng near Dasan Pass in 1172 before holding posts across Sichuan, Fujian and Jiangxi. Retiring beside Mirror Lake in Shaoxing, he left over nine thousand poems and his deathbed testament To My Sons.",
-    "question": "陆游在抗金前线待了多久？",
-    "note": "陆游一生诗歌频写铁马冰河、大散关与秋风南郑，但他真正身处汉中南郑军前幕府的时间其实不足一年（乾道八年春至冬）。这段短暂的边塞亲历，成为他此后近四十年巴蜀与江南诗篇反复回望的坐标。",
-    "noteEn": "Though frontier imagery pervades forty years of his verse, Lu You’s actual service at the Nanzheng front lasted less than a year in 1172 before the headquarters was dissolved.",
-    "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7395",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E5%85%A5%E8%9C%80%E8%A8%98/%E5%8D%B7%E4%B8%80"
-  },
-  {
-    "person": "xinqiji",
-    "lead": "《宋史·辛弃疾传》",
-    "bio": "辛弃疾，字幼安，号稼轩，济南历城人。出生时山东已属金境，二十二岁聚众投耿京义军任掌书记，率五十骑突入济州金营缚叛将张安国昼夜驰归建康。南归后进《美芹十策》《九议》，历任江西、湖北、湖南、福建安抚使，在潭州创置飞虎军，然屡遭弹劾罢斥，前后退居信州上饶带湖与铅山瓢泉近二十年。晚年知绍兴、镇江府，词风沉雄悲壮。",
-    "bioEn": "Born in Jurchen-held Jinan, Xin Qiji joined anti-Jin insurgents at twenty-two and led fifty horsemen to seize a traitor before riding south to Southern Song. Author of the strategic Ten Memorials of Meiqin and founder of the Flying Tiger regiment at Changsha, he spent nearly two decades cashiered in Shangrao and Yanshan, channelling unfulfilled northern ambitions into ci poetry.",
-    "question": "辛弃疾的军事奏议与词作怎样互读？",
-    "note": "世人多以词人视稼轩，他南归初期所献《美芹十策》则是详析南北水陆形势、钱谷与进兵次序的战略专论。把早年策论与晚年镇江北固亭、上饶瓢泉词篇并读，更能看清豪放词句背后的军政经历。",
-    "noteEn": "Reading his early strategic treatise Ten Memorials of Meiqin alongside late lyrics from Zhenjiang and Yanshan reveals the concrete military geography underlying his poetic allusions.",
-    "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7401",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E7%A8%BC%E8%BB%92%E9%95%B7%E7%9F%AD%E5%8F%A5/%E5%8D%B7%E4%B8%80"
-  },
-  {
-    "person": "wentianxiang",
-    "lead": "《宋史·文天祥传》",
-    "bio": "文天祥，字宋瑞，又字履善，号文山，吉州庐陵人。宝祐四年理宗亲拔为殿试第一。德祐初元军渡江，他在赣州知州任上倾家募兵勤王，拜右丞相赴皋亭山元营交涉被扣，押解至镇江京口夜遁南归，转战温州、福州、南剑州与赣南收复州县。祥兴元年于海丰五坡岭被执，经珠江口零丁洋押赴元大都，囚土室逾三年赋《正气歌》，拒降就义柴市。",
-    "bioEn": "Top palace graduate of 1256 from Luling, Wen Tianxiang raised loyalist forces at Ganzhou when Mongol armies crossed the Yangtze. Detained during talks near Lin’an, he escaped at Zhenjiang to rally resistance across Fujian, Jiangxi and Guangdong before capture in late 1278, crossing Lingdingyang as prisoner to Dadu where he wrote Song of Righteousness and was executed.",
-    "question": "文天祥的流亡路线为何能在诗集中逐站核对？",
-    "note": "自皋亭山被扣、镇江夜遁至岭海被执北押，文天祥将沿途纪事诗按行程自编为《指南录》与《指南后录》，诗题与自序逐站记明日期、渡口与同行人名，使这段抗元行迹具备宋末罕见的自述地理精度。",
-    "noteEn": "Wen compiled his own chronological verse diaries—Zhinan Lu and its sequel—with dated prefaces naming ferries, escorts and towns from his Zhenjiang escape to captivity in Dadu.",
-    "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7418",
-    "extraUrl": "https://zh.wikisource.org/wiki/%E6%AD%A3%E6%B0%A3%E6%AD%8C"
   },
   {
     "person": "zhenghe",
