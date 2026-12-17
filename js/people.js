@@ -97,7 +97,8 @@
     {id:'tang',number:'02',title:'大唐诗人山河志',en:'Poets of the Tang',erasList:['tang'],...window.ATLAS_TANG},
     {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',erasList:['sanguo'],...window.ATLAS_KINGDOMS},
     {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN},
-    {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG}
+    {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG},
+    {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -472,9 +473,9 @@
     book.scrollTop=0;
   }
   function extendArticle(a,r,article) {
-    const poem=window.ATLAS_POEMS[r.title];
+    const poem=works[r.title];
     const tr=(z,e)=>t(a,z,e);
-    if(poem){
+    if(poem?.notes){
       const details=el('details','cj-poem');
       details.append(el('summary','',tr('逐句赏析','Line notes in Chinese')));
       poem.lines.forEach((line,i)=>{

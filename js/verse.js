@@ -731,6 +731,10 @@ window.ATLAS_VERSE = {
     ]
   },
   "入京": {
+    "notes": [
+      "绢帕、蘑菇、线香都是寻常物产。“本”与“反”隔着“资民用”相照应，写出土产一旦被征作馈赠，就会反过来加重民间负担。",
+      "诗人把进京携带的礼物换成袖里的风。“闾阎”指里巷百姓，收尾把评判官员清浊的眼光从朝廷移回民间。"
+    ],
     "author": "于谦",
     "source": "https://www.ccdi.gov.cn/lswh/wenhua/wenyuan/202111/t20211102_253609_m.html",
     "lines": [
@@ -822,6 +826,7 @@ window.ATLAS_VERSE = {
     if(annotated)works[r.title]={...annotated,author:people.get(r.person)};
   }
   const related={
+    'yuqian-1430':['入京'],
     'luyou-1155':['钗头凤·红酥手','沈园二首'],
     'luyou-1192':['十一月四日风雨大作·其一','十一月四日风雨大作·其二'],
     'liyu_nt-975':['虞美人·春花秋月何时了'],

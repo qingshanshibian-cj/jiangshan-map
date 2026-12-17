@@ -789,8 +789,8 @@ window.EN_LOCALE = {
       "Beijing"
     ],
     "ming:1433": [
-      "Zheng He's seventh and final voyage; maritime restrictions follow",
-      "Changle (Fuzhou)"
+      "Zheng He's fleet returns from its seventh voyage",
+      "Nanjing"
     ],
     "ming:1449": [
       "Tumu Crisis: Oirat leader Esen routs the Ming army and captures Emperor Yingzong",

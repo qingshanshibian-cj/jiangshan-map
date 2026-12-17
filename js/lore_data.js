@@ -4711,8 +4711,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "京师（北京）",
       "siteEn": "Beijing",
-      "zh": "明成祖朱棣建北京紫禁城成，正式自南京迁都北京",
-      "en": "Yongle Emperor completes the Forbidden City and moves the Ming capital to Beijing",
+      "zh": "明成祖朱棣迁都北京，原京师改称南京",
+      "en": "Zhu Di moves the capital to Beijing. The former capital becomes Nanjing.",
       "persons": [
         "zhudi",
         "zhenghe",
@@ -9196,8 +9196,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "鄱阳湖康郎山",
       "siteEn": "Poyang Lake (Jiangxi)",
-      "zh": "鄱阳湖水战：朱元璋率二十万水军火攻决战三十六日，击毙汉主陈友谅",
-      "en": "Battle of Lake Poyang: Zhu Yuanzhang uses fire ships over 36 days to defeat rival Chen Youliang"
+      "zh": "朱元璋救洪都，与陈友谅战于鄱阳湖，陈友谅突围时中箭身亡",
+      "en": "Zhu Yuanzhang relieves Hongdu. Chen Youliang dies during the breakout at Lake Poyang."
     },
     {
       "dynastyKey": "ming",
@@ -9217,15 +9217,15 @@ window.ATLAS_LORE_DATA = {
     },
     {
       "dynastyKey": "ming",
-      "year": 1411,
+      "year": 1431,
       "coord": [
-        109.23,
-        15.35
+        119.52,
+        25.96
       ],
-      "site": "占城新州港",
-      "siteEn": "Champa Coast",
-      "zh": "郑和船队立满剌加官厂中转，于锡兰山立三体文字碑",
-      "en": "Zheng He builds a maritime depot at Malacca and erects the trilingual Galle Stele in Sri Lanka"
+      "site": "长乐南山",
+      "siteEn": "Nanshan, Changle",
+      "zh": "郑和、王景弘等驻舟长乐候风，南山立碑记历次奉使",
+      "en": "Zheng He and Wang Jinghong record their voyages at Changle while awaiting favourable winds"
     },
     {
       "dynastyKey": "ming",
@@ -9243,14 +9243,13 @@ window.ATLAS_LORE_DATA = {
       "dynastyKey": "ming",
       "year": 1433,
       "coord": [
-        109.85,
-        18.25
+        118.74,
+        32.09
       ],
-      "site": "南海归航道",
-      "siteEn": "Maritime Silk Sea Route",
-      "zh": "六十二岁的三宝太监郑和第七次下西洋途中病逝于印度西海岸古里",
-      "en": "On his seventh voyage Admiral Zheng He dies at Calicut on the Malabar Coast of India aged 62",
-      "month": 8
+      "site": "南京龙江关一带",
+      "siteEn": "Longjiang area, Nanjing",
+      "zh": "郑和第七次远航船队归国，南京标示船队归程终点",
+      "en": "The seventh expedition returns to China. Nanjing marks the fleet’s return, not a death site."
     },
     {
       "dynastyKey": "ming",
@@ -9309,8 +9308,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "北京内阁",
       "siteEn": "Grand Secretariat, Beijing",
-      "zh": "内阁首辅张居正辅十岁万历帝颁行“考成法”综核名实",
-      "en": "Grand Secretary Zhang Juzheng enacts strict administrative audits under the young Wanli Emperor"
+      "zh": "张居正推行考成法，按事定限、逐级核查",
+      "en": "Zhang Juzheng sets deadlines and reviews official business under the assessment system."
     },
     {
       "dynastyKey": "ming",
@@ -9321,8 +9320,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "北京→全国各省",
       "siteEn": "Beijing & Ming Provinces",
-      "zh": "张居正清丈全国田亩七百万顷，全面推行“一条鞭法”赋役改革",
-      "en": "After a nationwide land survey, Zhang Juzheng enacts the Single Whip tax reform in silver"
+      "zh": "张居正推动一条鞭法在各地施行，归并赋役，多折银征收",
+      "en": "Zhang Juzheng promotes consolidated levies, many collected in silver."
     },
     {
       "dynastyKey": "qing",
@@ -10117,8 +10116,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "开封（巡抚河南山西）",
       "siteEn": "Kaifeng (Henan & Shanxi)",
-      "zh": "于谦巡抚河南山西，平冤赈灾，《入京》有“清风两袖朝天去”之句",
-      "en": "Yu Qian governs Henan and Shanxi nineteen years with incorruptible integrity and famine relief"
+      "zh": "于谦出任河南山西巡抚，后以《入京》“清风两袖朝天去”传诵",
+      "en": "Yu Qian becomes governor of Henan and Shanxi. His verse evokes clean government."
     },
     {
       "dynastyKey": "ming",
@@ -10130,8 +10129,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "北京德胜门",
       "siteEn": "Desheng Gate, Beijing",
-      "zh": "北京保卫战：于谦亲督二十二万军背城血战，于德胜门大破瓦剌也先",
-      "en": "Defense of Beijing: Yu Qian rallies 220,000 troops outside Desheng Gate to rout Esen's host"
+      "zh": "北京保卫战中于谦督师九门外，德胜门为交战地之一",
+      "en": "Yu Qian oversees the defence of nine gates. Desheng Gate is one battlefield."
     },
     {
       "dynastyKey": "qing",
@@ -11264,8 +11263,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "天台山（今浙江天台）",
       "siteEn": "Mount Tiantai (Zhejiang)",
-      "zh": "徐霞客游天台山写下游记开篇，首日五月十九日今为中国旅游日",
-      "en": "Xu Xiake explores Mount Tiantai and opens his travel diaries; that May 19 is now China Tourism Day",
+      "zh": "徐霞客自宁海出发游天台山，今本游记以此行开篇",
+      "en": "Xu Xiake sets out from Ninghai for Mount Tiantai in the opening diary of the collection.",
       "month": 5
     },
     {
@@ -11277,7 +11276,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "黄山（今安徽黄山）",
       "siteEn": "Mount Huangshan (Anhui)",
-      "zh": "徐霞客再游黄山，攀登天都、莲花二峰，作《游黄山日后记》",
+      "zh": "徐霞客再游黄山，记天都、莲花两峰行程，作《后游黄山日记》",
       "en": "On his second Huangshan trip, Xu Xiake scales Tiandu and Lotus peaks and records the climb",
       "month": 9
     },
@@ -14812,12 +14811,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "贵州贵阳修文",
           "ancientEn": "Longchang",
           "modernEn": "Xiuwen, Guiyang, Guizhou",
-          "titleZh": "龙场大悟·创立心学",
-          "titleEn": "Longchang Enlightenment & Philosophy of Mind",
-          "descZh": "抵达贵州万山丛棘、瘴疠横行之龙场驿。居东洞石棺之中，日夜端居澄默，自问“圣人处此更有何道”。正德三年中夜忽然大悟格物致知之旨，彻见“圣人之道，吾性自足，向之求理于事物者误也”，继而倡“知行合一”，开五百年阳明心学。",
-          "descEn": "Living in a stone cave in remote Guizhou, Wang meditated day and night on life and death. One midnight in 1508 he achieved sudden enlightenment: \"The Way of the Sages is complete within my own nature; seeking principles in external things was mistaken.\"",
-          "quoteZh": "《王阳明年谱》：“圣人之道，吾性自足，向之求理于事物者误也。”",
-          "quoteEn": "Chronicle of Wang Yangming: \"The Way of the Sages is self-sufficient within our own mind-nature; seeking principle outside in external things was an error.\""
+          "titleZh": "龙场驿与格物之问",
+          "titleEn": "Longchang and the investigation of things",
+          "descZh": "王守仁被贬贵州龙场驿丞。《年谱》把他重新理解格物致知系在正德三年，记有夜间忽悟、再以记忆中的五经文字印证的过程。有关知行合一的讲论另见次年条。",
+          "descEn": "Wang served at Longchang after his demotion. His chronology dates his new understanding of the investigation of things to 1508 and discussions of knowledge and action to the next year.",
+          "quoteZh": "《王文成公全书·年谱》：“始知圣人之道，吾性自足，向之求理于事物者误也。”",
+          "quoteEn": "Chronology: “I came to see that my own nature was sufficient for the way of the sages. I had been mistaken in seeking its principle in things.”"
         },
         {
           "year": 1510,
@@ -14841,12 +14840,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "江西吉安",
           "ancientEn": "Luling",
           "modernEn": "Ji'an, Jiangxi",
-          "titleZh": "知县庐陵·兴教善政",
-          "titleEn": "Magistrate of Luling — Benevolent Governance",
-          "descZh": "刘瑾伏诛前夕，守仁升任江西吉安府庐陵县知县。视事七月，不以威刑而重告谕，均徭役、息词讼、立十家牌保甲法，选里老敦厚者劝诫乡民，庐陵风俗翕然丕变，为日后经略江西奠定深厚民心。",
-          "descEn": "Appointed magistrate of Luling County in Jiangxi, Wang governed through moral persuasion rather than harsh punishment, equalizing corvée labor and establishing community compacts.",
-          "quoteZh": "王阳明《告谕庐陵父老》：“一念之善，即吉神佑之；一念之恶，即厉鬼随之。”",
-          "quoteEn": "Proclamation to the Elders of Luling: \"A single good thought brings auspicious blessings; a single evil thought invites calamity.\""
+          "titleZh": "庐陵知县与申明亭",
+          "titleEn": "Mediation in Luling",
+          "descZh": "据《年谱》，王守仁三月到庐陵，先询问各乡里役，选里正、三老在申明亭劝解争讼，任职约七个月。",
+          "descEn": "According to the chronology, Wang arrived in the third month, investigated village duties and selected elders to mediate disputes during his seven months in office.",
+          "quoteZh": "《王文成公全书·年谱》：“为政不事威刑，惟以开导人心为本。”",
+          "quoteEn": "Chronology: “In government he relied on guiding people’s minds rather than intimidation and punishment.”"
         },
         {
           "year": 1517,
@@ -14891,12 +14890,12 @@ window.ATLAS_LORE_DATA = {
           "modernZh": "江西南昌·鄱阳湖",
           "ancientEn": "Nanchang",
           "modernEn": "Nanchang & Poyang Lake, Jiangxi",
-          "titleZh": "平宁王乱·奇兵定难",
-          "titleEn": "Crushing Prince of Ning's Rebellion in 35 Days",
-          "descZh": "六月，宁王朱宸濠于南昌起兵十万反叛，顺江东下围安庆、逼南京。守仁在丰城闻变，退保吉安特征集义军，施反间疑兵计迟滞叛军，随即乘虚直捣南昌老巢。宁王回救，两军决战于鄱阳湖黄家渡，守仁火攻大破叛军，仅三十五日生擒朱宸濠。",
-          "descEn": "When Prince Zhu Chenhao rebelled with 100,000 troops, Wang rallied local forces in Ji’an, used deception to stall the rebels, stormed their base at Nanchang, and captured the prince after a fire-ship battle on Poyang Lake in just 35 days.",
-          "quoteZh": "王阳明《擒获宸濠捷音疏》：“臣等仰仗天威，一鼓而克其巢穴，再战而擒其渠魁。”",
-          "quoteEn": "Victory Memorial on Capturing Chenhao: \"With one drumbeat we stormed his lair; in the second battle we captured the rebel chief alive.\""
+          "titleZh": "宁王之乱与南昌",
+          "titleEn": "The Prince of Ning and Nanchang",
+          "descZh": "朱宸濠自南昌起兵，进逼安庆。王守仁与伍文定等收复南昌，随后在湖区迎战回师的宁王。三十五日是《明史》本传归纳的平乱历时。",
+          "descEn": "Zhu Chenhao advanced on Anqing. Wang Shouren and Wu Wending recovered Nanchang and met the returning forces on the lake. The biography gives thirty-five days for the entire campaign.",
+          "quoteZh": "《明史·王守仁传》：“南康、九江亦下。凡三十五日而贼平。”",
+          "quoteEn": "Ming History: “Nankang and Jiujiang also fell. In all, the revolt was put down in thirty-five days.”"
         },
         {
           "year": 1521,

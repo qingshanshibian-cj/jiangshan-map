@@ -11,6 +11,7 @@ require('../js/tang_poets.js');
 require('../js/three_kingdoms.js');
 require('../js/han_silkroad.js');
 require('../js/southern_song.js');
+require('../js/ming.js');
 require('../js/verse.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
@@ -39,7 +40,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING];
 const covered=new Set(bios.map(b=>b.person));
 const standaloneBios=window.ATLAS_BIOS||[];
 const standaloneKeys=new Set();
@@ -108,7 +109,7 @@ for(const c of window.ATLAS_CONNECTIONS){
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
 const third=window.ATLAS_KINGDOMS;
-for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG]){
+for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING]){
   const stops=new Set(v.paths.flatMap(path=>path.keys));
   for(const key of stops)assert(v.contexts[key]?.length===2,key);
   for(const [key,entry] of Object.entries(v.comparisons)){
@@ -129,6 +130,7 @@ for(const r of window.ATLAS_READINGS)
   for(const title of forReading(r))assert(works[title],title);
 for(const [title,w] of Object.entries(works)){
   link(w.source);
+  if(w.notes)assert.equal(w.notes.length,w.lines.length,title);
   assert(w.author && w.lines.length && w.lines.every(line=>line.trim()&&!/…|取自“|公有领域/.test(line)),title);
 }
 for(const [title,n] of Object.entries({
