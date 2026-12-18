@@ -6948,6 +6948,11 @@
           }
         }
 
+        if (isCur) {
+          const keys = isShared ? ev.participants.map(pt => pt.personKey)
+            : [isMulti ? ev.personKey : this.activePerson.profile.key];
+          window.atlasPeople?.pinPortraits(this, inner, keys);
+        }
         const showStartLbl = isMulti && ev.personStepIdx === 0 && !dimmed;
         if (labelOwnerByIdx.has(idx) || (isMulti && (isShared || isCur || showStartLbl))) {
           const fullLbl =
@@ -7069,6 +7074,7 @@
             })
             .join('<span class="mp-title-sep">×</span>');
           headingEl.querySelectorAll('.mp-title-solo').forEach((btn) => {
+            window.atlasPeople?.addPortrait(this, btn, btn.dataset.soloKey);
             btn.addEventListener('click', () => {
               const soloKey = btn.dataset.soloKey;
               const visTracks = this._getVisiblePersonTracks();
@@ -7092,7 +7098,8 @@
           });
         } else {
           const spanStr = window.atlasPeople?.lifeSpan(this,profile,isAdhoc) ?? this._formatPersonSpan(profile.span, isAdhoc);
-          headingEl.textContent = `${isEn ? profile.en : profile.zh}${spanStr}`;
+          headingEl.textContent = `${isEn ? profile.en : profile.zh} ${spanStr}`;
+          window.atlasPeople?.addPortrait(this, headingEl, profile.key);
         }
       }
 
@@ -10649,6 +10656,30 @@
           bottom: cy + rPxY,
         };
       });
+      // Reserve space for the active portrait before placing place names.
+      const active = pts.find(p => p.n.classList.contains('is-current'));
+      const portrait = active?.n.querySelector('.jn-portraits');
+      if (portrait) {
+        const w = Number(portrait.dataset.halfWidth);
+        const h = Number(portrait.dataset.halfHeight);
+        const cx = active.x * screenScale + active.ox * pxPerLocal;
+        const cy = active.y * screenScale + active.oy * pxPerLocal;
+        const gap = active.isPill ? 13 : 9;
+        const offsets = [[0, -h-gap], [w+gap, 0], [-w-gap, 0], [0, h+gap]];
+        let best;
+        for (const [dx, dy] of offsets) {
+          const rect = {
+            left: cx+(dx-w)*pxPerLocal, right: cx+(dx+w)*pxPerLocal,
+            top: cy+(dy-h)*pxPerLocal, bottom: cy+(dy+h)*pxPerLocal,
+          };
+          const hits = placedRects.filter(r => r.left < rect.right && rect.left < r.right &&
+            r.top < rect.bottom && rect.top < r.bottom).length;
+          if (!best || hits < best.hits) best = { dx, dy, rect, hits };
+          if (!hits) break;
+        }
+        portrait.setAttribute('transform', `translate(${best.dx} ${best.dy})`);
+        placedRects.push(best.rect);
+      }
       const defaultSlots = [
         { idx: 0, anchor: 'middle', lx: '0', ly: '-12.2', nx: 0, ny: -12.2 },
         { idx: 1, anchor: 'middle', lx: '0', ly: '19.8', nx: 0, ny: 19.8 },

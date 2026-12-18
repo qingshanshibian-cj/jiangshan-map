@@ -1017,6 +1017,33 @@
   };
   window.atlasPeople = {
     lifeSpan,
+    addPortrait(a,host,key){
+      if(portraits.has(key))host.prepend(face(a,byKey.get(key)));
+    },
+    pinPortraits(a,parent,keys){
+      const ids=[...new Set(keys)].filter(key=>portraits.has(key));
+      if(!ids.length)return;
+      const radius=ids.length===1?18:13;
+      const step=radius*1.65;
+      const group=a._svgNode('g',{
+        class:'jn-portraits','aria-hidden':'true','pointer-events':'none',
+        'data-half-width':radius+2+(ids.length-1)*step/2,'data-half-height':radius+2
+      },parent);
+      ids.forEach((key,index)=>{
+        const {src,i,crop}=portraits.get(key);
+        // Sheet cells and historical image crops share the same square viewport.
+        const [x,y,side,w,h]=crop||[i%4,Math.floor(i/4),1,4,4];
+        const scale=radius*2/side;
+        const slot=a._svgNode('g',{transform:'translate('+((index-(ids.length-1)/2)*step)+' 0)'},group);
+        const id='jn-portrait-clip-'+index;
+        const mask=a._svgNode('clipPath',{id},slot);
+        a._svgNode('circle',{r:radius},mask);
+        a._svgNode('circle',{r:radius+1,fill:'#fffaf0',stroke:'currentColor','stroke-width':1.5},slot);
+        a._svgNode('image',{href:src,x:-radius-x*scale,y:-radius-y*scale,
+          width:w*scale,height:h*scale,preserveAspectRatio:'none','clip-path':'url(#'+id+')',
+          'data-portrait':key},slot);
+      });
+    },
     clearGuide(){guide.replaceChildren()},
     nav(a) {
       trigger.replaceChildren(...[0,3,9].map(i=>face(a,featured[i])),el('span','',t(a,'人物百科','People')));
@@ -1086,7 +1113,7 @@
     },
     badge(a,p,lore) {
       const bar=el('div','cj-badge');
-      bar.append(face(a,p),button(t(a,'保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
+      bar.append(button(t(a,'保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
         button(t(a,'同图对照','Compare'),'cj-link',()=>gallery(a,'',p)));
       const items=forPerson(p);
       if(items.length) {

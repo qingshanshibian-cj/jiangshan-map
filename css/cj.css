@@ -314,3 +314,14 @@ body,#scrubber-dock {background:#f7fafc}
   #people .cj-results .cj-grid {overflow:visible}
   #people .cj-results .cj-note {display:block}
 }
+
+/* Keep the portrait visible while the chronicle body scrolls. */
+#genealogy-heading:has(> .cj-face) {display:flex;align-items:center;gap:10px}
+#genealogy-heading > .cj-face {width:48px;border:2px solid white}
+.mp-title-solo .cj-face {width:25px}
+.jn-portraits {pointer-events:none}
+.jn-portraits image[data-portrait="shangguanwaner"] {filter:contrast(2.3) brightness(.73)}
+@media(max-width:600px){
+  #genealogy-heading > .cj-face {width:38px}
+  #genealogy-heading:has(> .cj-face) {gap:7px}
+}
