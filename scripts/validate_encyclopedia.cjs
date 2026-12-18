@@ -12,6 +12,7 @@ require('../js/three_kingdoms.js');
 require('../js/han_silkroad.js');
 require('../js/southern_song.js');
 require('../js/ming.js');
+require('../js/late_qing.js');
 require('../js/verse.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
@@ -40,7 +41,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING];
 const covered=new Set(bios.map(b=>b.person));
 const standaloneBios=window.ATLAS_BIOS||[];
 const standaloneKeys=new Set();
@@ -95,7 +96,7 @@ for(const r of window.ATLAS_READINGS.filter(r=>r.check)){
   const matches=[...landmarks,...milestones,...stops].filter(e=>e.year===(r.anchor??r.year) && (e.site||e.ancientZh||'').includes(r.siteHint));
   assert.equal(matches.length,1,r.title);
 }
-assert.equal(covered.size,people.size,'Expected 100% biography coverage across all 123 figures');
+assert.equal(covered.size,people.size,'Expected 100% biography coverage across all figures');
 console.log('Biographies:',covered.size,'Volumes:',volumes.length,'chapters:',assigned.size);
 for(const [title,p] of Object.entries(window.ATLAS_POEMS)){
   assert(window.ATLAS_READINGS.some(r=>r.kind==='诗'&&r.title===title),title);
@@ -109,7 +110,7 @@ for(const c of window.ATLAS_CONNECTIONS){
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
 const third=window.ATLAS_KINGDOMS;
-for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING]){
+for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING]){
   const stops=new Set(v.paths.flatMap(path=>path.keys));
   for(const key of stops)assert(v.contexts[key]?.length===2,key);
   for(const [key,entry] of Object.entries(v.comparisons)){
@@ -134,10 +135,29 @@ for(const [title,w] of Object.entries(works)){
   assert(w.author && w.lines.length && w.lines.every(line=>line.trim()&&!/…|取自“|公有领域/.test(line)),title);
 }
 for(const [title,n] of Object.entries({
-  '琵琶行':616,'长恨歌':840,'正气歌':300,'寄李十二白二十韵':200,
+  '赴戍登程口占示家人二首':112,'琵琶行':616,'长恨歌':840,'正气歌':300,'寄李十二白二十韵':200,
   '水调歌头·明月几时有':95,'永遇乐·京口北固亭怀古':104,'早发白帝城':28,'春望':40
 }))assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,n,title);
 assert(works['琵琶行'].preface.includes('六百一十六言'));
 assert.equal(forCitation('劝君更尽一杯酒，西出阳关无故人。'),'送元二使安西');
 assert.equal(works['蜀道难'].lines.at(-1),'侧身西望长咨嗟！');
 console.log('Checked',Object.keys(works).length,'texts and',poetry.length,'poetry readings.');
+
+// Each selector entry must open a chapter, and every chapter must have a world source.
+const qing=window.ATLAS_QING;
+const years=new Set(qing.paths.flatMap(route=>route.keys.map(k=>k.split('-')[1])));
+assert.deepEqual(new Set(Object.keys(qing.world)),years);
+for(const [y,entry] of Object.entries(qing.world)){
+  assert(entry.length===5 && entry.every(s=>s.trim()),y);
+  assert(!/[一-鿿]/.test(entry[1]+entry[3]),y);
+  link(entry[4]);
+}
+for(const pair of qing.parallels)for(const q of pair.quotes){
+  const title=forCitation(q.caption);
+  if(title)assert(works[title].lines.join('').includes(q.quote),q.caption);
+}
+const pin=(person,year)=>window.ATLAS_READINGS.find(r=>r.person===person && r.year===year).siteHint;
+assert.equal(pin('linzexu',1842),'西安');
+assert.equal(pin('lihongzhang',1895),'马关');
+assert.equal(pin('zuozongtang',1876),'迪化');
+console.log('World chronology:',years.size,'years.');

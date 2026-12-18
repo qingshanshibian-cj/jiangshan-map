@@ -4606,8 +4606,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "天京（江宁）",
       "siteEn": "Tianjing (Nanjing)",
-      "zh": "曾国藩、曾国荃率湘军轰塌城墙攻陷天京，太平天国运动覆灭",
-      "en": "Xiang Army under Zeng Guofan and Zeng Guoquan breaches Tianjing, ending the Taiping Kingdom",
+      "zh": "曾国藩统筹湘军，曾国荃所部攻陷天京",
+      "en": "Zeng Guoquan’s forces take Tianjing in the campaign led by Zeng Guofan.",
       "persons": [
         "zengguofan",
         "hongxiuquan",
@@ -9375,13 +9375,14 @@ window.ATLAS_LORE_DATA = {
       "dynastyKey": "qing",
       "year": 1842,
       "coord": [
-        81.32,
-        43.92
+        80.87,
+        44.0
       ],
       "site": "伊犁惠远城",
       "siteEn": "Yili (Xinjiang)",
-      "zh": "林则徐遭革职“从重发往伊犁效力赎罪”，途经西安赠魏源《四洲志》",
-      "en": "Exiled to Yili after the Opium War, Lin Zexu builds irrigation canals and warns of border threats"
+      "zh": "林则徐抵伊犁惠远城，开始在新疆的遣戍生活",
+      "en": "Lin Zexu reaches Huiyuan in Ili to serve his exile in Xinjiang.",
+      "month": 12
     },
     {
       "dynastyKey": "qing",
@@ -9404,8 +9405,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "安庆",
       "siteEn": "Anqing (Anhui)",
-      "zh": "曾国藩、曾国荃围攻数年攻克太平军长江咽喉安庆",
-      "en": "Capturing strategic Anqing on the Yangtze, Zeng Guofan founds China's first modern ordnance works"
+      "zh": "湘军攻克安庆，曾国藩移驻城内并筹办安庆内军械所",
+      "en": "Zeng Guofan moves to Anqing after its capture and establishes a workshop."
     },
     {
       "dynastyKey": "qing",
@@ -9416,8 +9417,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "福州马尾",
       "siteEn": "Mawei Shipyard, Fuzhou",
-      "zh": "闽浙总督左宗棠奏设福州船政局与求是堂艺局（船政学堂）",
-      "en": "Viceroy Zuo Zongtang founds the Fuzhou Navy Yard and Academy at Mawei, cradle of modern Chinese sea power"
+      "zh": "左宗棠奏办福建船政，选址马尾，荐沈葆桢接办",
+      "en": "Zuo Zongtang proposes a shipyard at Mawei and recommends Shen Baozhen."
     },
     {
       "dynastyKey": "qing",
@@ -9428,8 +9429,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "喀什噶尔（今新疆喀什）",
       "siteEn": "Kashgar (Southern Xinjiang)",
-      "zh": "左宗棠督师南征克复喀什噶尔，天山南北除伊犁外尽数收复",
-      "en": "Under Zuo Zongtang's command, Qing forces retake Kashgar, recovering all Xinjiang save Ili",
+      "zh": "左宗棠督办西征，清军至年初收复南疆多地，伊犁仍待交涉",
+      "en": "By early 1878 forces under Zuo Zongtang recover much of southern Xinjiang. Ili remains unsettled.",
       "month": 1
     },
     {
@@ -9975,8 +9976,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "天京陷落（南京）",
       "siteEn": "Tianjing (Nanjing)",
-      "zh": "洪秀全在曾国荃湘军合围断粮中病逝，月余湘军轰塌城墙攻陷天京",
-      "en": "Hong Xiuquan dies during the siege of Nanjing shortly before Hunan Army sappers breach the walls",
+      "zh": "洪秀全在天京围困中去世，随后湘军攻入城中",
+      "en": "Hong Xiuquan dies in besieged Tianjing before the Xiang Army enters the city.",
       "persons": [
         "zengguofan",
         "hongxiuquan",
@@ -10141,8 +10142,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "昆明（云贵总督署）",
       "siteEn": "Kunming (Yunnan)",
-      "zh": "林则徐任云贵总督平定滇西纷争整顿边防，旋奉诏督师卒于普宁",
-      "en": "Appointed Viceroy of Yun-Gui in Kunming, Lin Zexu pacifies frontier unrest and strengthens defenses"
+      "zh": "林则徐出任云贵总督，驻昆明办理地方政务",
+      "en": "Lin Zexu serves as governor-general of Yunnan and Guizhou in Kunming."
     },
     {
       "dynastyKey": "zhanguo",
@@ -10499,8 +10500,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "哈密大营（今新疆哈密）",
       "siteEn": "Hami Camp (Xinjiang)",
-      "zh": "六十八岁的左宗棠再舁榇进驻哈密备战，助曾纪泽争回伊犁九城",
-      "en": "Aged sixty-eight, Zuo Zongtang marches with his coffin to Hami, backing diplomatic recovery of Ili"
+      "zh": "左宗棠从肃州出发，进驻哈密，筹办伊犁边务",
+      "en": "Zuo Zongtang moves from Suzhou in Gansu to Hami during the Ili negotiations."
     },
     {
       "dynastyKey": "qing",
@@ -12769,6 +12770,136 @@ window.ATLAS_LORE_DATA = {
       "siteEn": "Chengtian Fu (Tainan, Taiwan)",
       "zh": "郑经改台湾东都为东宁，升天兴、万年二县为州",
       "en": "Zheng Jing renames Dongdu to Dongning and elevates Tianxing and Wannian counties"
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1841,
+      "coord": [
+        119.45,
+        32.21
+      ],
+      "site": "京口（镇江）",
+      "siteEn": "Jingkou, Zhenjiang",
+      "zh": "林则徐在京口与魏源相会，将《四洲志》等材料交给魏源",
+      "en": "Lin Zexu shares his geographical materials with Wei Yuan at Jingkou.",
+      "month": 8
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1842,
+      "coord": [
+        108.94,
+        34.26
+      ],
+      "site": "西安",
+      "siteEn": "Xi’an",
+      "zh": "林则徐自西安赴戍伊犁，临行作《赴戍登程口占示家人二首》",
+      "en": "Lin Zexu writes two poems for his family as he leaves Xi’an for Ili.",
+      "month": 8
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1867,
+      "coord": [
+        119.45,
+        25.99
+      ],
+      "site": "马尾船政学堂",
+      "siteEn": "Mawei, Fuzhou",
+      "zh": "邓世昌入福州船政学堂学习航海驾驶",
+      "en": "Deng Shichang enters the naval school at Mawei to study navigation.",
+      "month": 6
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1887,
+      "coord": [
+        118.07,
+        24.45
+      ],
+      "site": "厦门港",
+      "siteEn": "Xiamen Harbour",
+      "zh": "邓世昌管带致远舰返国，致远等四舰抵达厦门",
+      "en": "Deng Shichang brings Zhiyuan to Xiamen with three other cruisers.",
+      "month": 12
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1890,
+      "coord": [
+        114.26,
+        30.56
+      ],
+      "site": "汉阳龟山北麓",
+      "siteEn": "Guishan, Hanyang",
+      "zh": "张之洞在汉阳筹建铁厂，厂址选在龟山一带",
+      "en": "Zhang Zhidong begins building an ironworks at Hanyang near Guishan.",
+      "month": 6
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1894,
+      "coord": [
+        114.26,
+        30.56
+      ],
+      "site": "汉阳铁厂",
+      "siteEn": "Hanyang Ironworks",
+      "zh": "张之洞主持筹建的汉阳铁厂炼出第一炉铁水",
+      "en": "The Hanyang works sponsored by Zhang Zhidong produces its first molten iron.",
+      "month": 6
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1895,
+      "coord": [
+        130.946,
+        33.959
+      ],
+      "site": "马关（今日本下关）",
+      "siteEn": "Shimonoseki, Japan",
+      "zh": "李鸿章、李经方代表清政府在日本马关签订《马关条约》",
+      "en": "Li Hongzhang and Li Jingfang sign the Treaty of Shimonoseki in Japan.",
+      "month": 4
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1901,
+      "coord": [
+        116.4,
+        39.91
+      ],
+      "site": "北京",
+      "siteEn": "Beijing",
+      "zh": "奕劻、李鸿章代表清政府签订《辛丑条约》",
+      "en": "Yikuang and Li Hongzhang sign the Boxer Protocol in Beijing.",
+      "month": 9
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1904,
+      "coord": [
+        116.4,
+        39.91
+      ],
+      "site": "北京（颁行地）",
+      "siteEn": "Beijing, promulgation",
+      "zh": "张百熙、荣庆、张之洞等重订的学堂章程颁行",
+      "en": "The court issues new school regulations prepared by Zhang Baixi, Rongqing and Zhang Zhidong.",
+      "month": 1
+    },
+    {
+      "dynastyKey": "qing",
+      "year": 1905,
+      "coord": [
+        116.4,
+        39.91
+      ],
+      "site": "北京（诏令）",
+      "siteEn": "Beijing, edict",
+      "zh": "张之洞等会奏请停科举，清廷下诏自丙午科起停乡会试",
+      "en": "After a joint petition by Zhang Zhidong and others, the court ends the examination cycle.",
+      "month": 9
     }
   ],
   "GUQIN_TRACKS": [
@@ -21701,7 +21832,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "tokens": [
         "洪秀全",
-        "金田",
+        "金田起义",
         "定都天京",
         "天京事变",
         "天京陷落"
@@ -21724,9 +21855,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "tokens": [
         "李鸿章",
-        "北洋水师",
-        "马关条约",
-        "辛丑条约"
+        "北洋水师"
       ]
     },
     {
@@ -22424,6 +22553,45 @@ window.ATLAS_LORE_DATA = {
           "quoteZh": "《资治通鉴·后晋纪一》卷二百八十：“辛巳，唐主聚后妃以下及传国宝、器玩，登玄武楼，纵火自焚……至唐末帝自燔，自是传国宝失所在。”",
           "quoteEn": "Zizhi Tongjian, Vol. 280: 'On day Xinsi, the Tang ruler gathered the empress, consorts, the Heirloom Seal, and palace treasures, ascended Xuanwu Tower, and set himself on fire... From the time the final Emperor of Later Tang burned himself, the Heirloom Seal of the Realm was lost.'"
         }
+      ]
+    },
+    {
+      "key": "zhangzhidong",
+      "zh": "张之洞",
+      "en": "Zhang Zhidong",
+      "courtesyZh": "号香涛 · 湖广总督",
+      "courtesyEn": "Governor-general of Huguang",
+      "dynastyKey": "qing",
+      "span": [
+        1837,
+        1909
+      ],
+      "aliases": [
+        "张香涛",
+        "张南皮",
+        "张文襄"
+      ],
+      "tokens": [
+        "张之洞"
+      ]
+    },
+    {
+      "key": "dengshichang",
+      "zh": "邓世昌",
+      "en": "Deng Shichang",
+      "courtesyZh": "字正卿 · 致远舰管带",
+      "courtesyEn": "Captain of the cruiser Zhiyuan",
+      "dynastyKey": "qing",
+      "span": [
+        1849,
+        1894
+      ],
+      "aliases": [
+        "邓正卿",
+        "邓壮节"
+      ],
+      "tokens": [
+        "邓世昌"
       ]
     }
   ],

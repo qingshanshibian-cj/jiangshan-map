@@ -3931,6 +3931,7 @@ function main() {
         'han_silkroad.js',
         'southern_song.js',
         'ming.js',
+        'late_qing.js',
       ]) {
         vm.runInContext(fs.readFileSync(path.join(JS_DIR, f), 'utf8'), encBox, { filename: f });
       }
@@ -3943,6 +3944,7 @@ function main() {
         ['han', encBox.window.ATLAS_HAN],
         ['nansong', encBox.window.ATLAS_NANSONG],
         ['ming', encBox.window.ATLAS_MING],
+        ['qing', encBox.window.ATLAS_QING],
       ];
       const misses = [];
       for (const r of encBox.window.ATLAS_READINGS) {

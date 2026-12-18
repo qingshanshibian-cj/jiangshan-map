@@ -1329,7 +1329,7 @@ window.EN_LOCALE = {
       "Aigun (Heihe)"
     ],
     "qing:1876": [
-      "Zuo Zongtang reconquers Xinjiang from Yaqub Beg (Xinjiang Province in 1884)",
+      "Under Zuo Zongtang, Liu Jintang and others recover Dihua. Fighting continues in the south.",
       "Dihua (Ürümqi)"
     ],
     "qing:1895": [

@@ -15,6 +15,11 @@
   sheets.forEach((sheet,n)=>sheet.split(' ').forEach((key,i)=>{
     portraits.set(key,{i,src:n?'assets/people/'+n+'.webp':'assets/portraits.webp'});
   }));
+  // Store the public-domain photos intact. Both views use the same square in original pixels.
+  for(const [key,crop,file] of [
+    ['zhangzhidong',[174,0,358,600,860],'Zhang_Zhidong.jpg'],
+    ['dengshichang',[133,47,149,307,447],'邓世昌便装照_Deng_Shichang.jpg']
+  ])portraits.set(key,{i:0,crop,src:'assets/people/'+key+'.jpg',credit:'https://commons.wikimedia.org/wiki/File:'+file});
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
@@ -36,14 +41,20 @@
   const name = (a,p) => t(a,p.zh,p.en);
   const desc = (a,p) => t(a,p.courtesyZh,p.courtesyEn);
   const eraName = (a,p) => a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
-  const note = a => t(a,'AI 插画为艺术想象。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','AI portraits are illustrative. Connections show event locations, not verified journeys or meetings.');
+  const note = a => t(a,'人物卡使用历史照片或示意插画。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','Portraits include historical photos and illustrative artwork. Connections show event locations, not verified journeys or meetings.');
   function face(a,p) {
-    const {i,src} = portraits.get(p.key) || {i:-1};
+    const {i,src,crop} = portraits.get(p.key) || {i:-1};
     const n = el('span','cj-face');
     n.setAttribute('aria-hidden','true');
     if (i < 0) n.textContent = a._zh(p.zh.slice(0,1));
     else {
       n.style.backgroundImage = 'url('+src+')';
+      if(crop){
+        const [x,y,w,iw,ih]=crop;
+        n.style.backgroundSize=iw/w*100+'% auto';
+        n.style.backgroundPosition=x/(iw-w)*100+'% '+y/(ih-w)*100+'%';
+        return n;
+      }
       n.style.backgroundPosition = (i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%';
     }
     return n;
@@ -98,7 +109,8 @@
     {id:'sanguo',number:'03',title:'三国人物风云志',en:'Three Kingdoms',erasList:['sanguo'],...window.ATLAS_KINGDOMS},
     {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN},
     {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG},
-    {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING}
+    {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING},
+    {id:'qing',number:'07',title:'晚清变局与近代中国',en:'China in the Late Qing',erasList:['qing'],...window.ATLAS_QING}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -245,7 +257,7 @@
       el('small','',tr('节选采用现代标点，点资料可核对原文。','Chinese excerpts with modern punctuation. Follow the links for the original texts.')));
     return block;
   }
-  function showVolume(a,path){
+  function showVolume(a,path,worldYear){
     const v=owner.get(path);
     a.stopAutoplay();
     const tr=(zh,en)=>t(a,zh,en);
@@ -301,6 +313,7 @@
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
+    if(v.world)tabs.before(worldIndex(a,v,worldYear));
     volume.replaceChildren(top,page);
     if(!volume.open)volume.showModal();
     volume.scrollTop=0;
@@ -308,7 +321,7 @@
   volume.onclose=()=>{
     const url=new URL(location.href);
     if(volumes.some(v=>v.id===url.searchParams.get('volume'))){
-      url.searchParams.delete('volume');url.searchParams.delete('route');
+      url.searchParams.delete('volume');url.searchParams.delete('route');url.searchParams.delete('world');
       history.replaceState(history.state,'',url);
     }
   };
@@ -404,6 +417,8 @@
       button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
+    const credit=portraits.get(p.key)?.credit;
+    if(credit)page.append(cite(a,credit,'历史照片 · 维基共享资源（公有领域）'));
     const entry=bios.get(p.key);
     if(entry){
       const intro=el('section','cj-bio');
@@ -528,6 +543,42 @@
     const h=a.locale==='en'&&a._enMilestoneHeadline?a._enMilestoneHeadline(d,m):a._zh(m.headline);
     return '['+a.dynastyName(d)+'] '+(s?s+'：':'')+h;
   }
+  const globalYears=window.ATLAS_QING.world;
+  function worldCard(a,y){
+    const [zh,en,detail,detailEn,url]=globalYears[y];
+    const card=el('section','cj-abroad');
+    card.append(el('small','',t(a,'同年世界','World events')+'  /  '+yearName(a,y)),
+      el('strong','',t(a,zh,en)),el('p','',t(a,detail,detailEn)),cite(a,url));
+    return card;
+  }
+  function worldIndex(a,v,worldYear){
+    const box=el('details','cj-abroad-index');
+    const years=Object.keys(v.world);
+    box.append(el('summary','',t(a,'同年世界 · '+years.length+' 个年份','World events · '+years.length+' years')));
+    const select=el('select','');
+    select.setAttribute('aria-label',t(a,'对照年份','Comparison year'));
+    for(const y of years)select.add(new Option(y+' · '+t(a,...v.world[y].slice(0,2)),y));
+    const pane=el('div','');
+    const refresh=()=>{
+      const y=Number(select.value);
+      pane.replaceChildren(worldCard(a,y),el('small','',t(a,'同年中国 · 点开人物专题','In China · Open a chapter')));
+      const direct=el('a','cj-cite',t(a,'本年直达 ↗','Year link ↗'));
+      direct.href='?volume='+v.id+'&world='+y+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
+      direct.target='_blank';direct.rel='noopener';
+      pane.firstChild.append(direct);
+      for(const r of readings.filter(r=>r.year===y&&owner.get(routeFor(r))===v)){
+        pane.append(button(name(a,byKey.get(r.person))+' · '+t(a,r.title,r.en)+' ›','cj-feature',()=>read(a,byKey.get(r.person),r)));
+      }
+    };
+    if(Object.hasOwn(v.world,worldYear)){
+      select.value=worldYear;
+      box.open=true;
+    }else if(v.world[a.year])select.value=a.year;
+    select.onchange=refresh;
+    box.append(select,pane,el('small','',t(a,'按公历年份并列，事件之间未必有直接联系。','Events share a calendar year, without implying causation.')));
+    refresh();
+    return box;
+  }
   function sameYearInReader(a,p,r,article){
     const tr=(zh,en)=>t(a,zh,en);
     const world=worldAtYear(a,r.year,p.key);
@@ -624,6 +675,7 @@
       actions.append(button(t(a,'保存解读卡','Save PNG'),'cj-link',()=>save(a,p,r)),locate);
       article.append(actions);
     }
+    if(globalYears[r.year])article.append(worldCard(a,r.year));
     sameYearInReader(a,p,r,article);
     continueRoute(a,r,article);
     reader.replaceChildren(heading,tabs,article);
@@ -669,6 +721,7 @@
     const grid = el('div','cj-grid');
     const status = el('div','cj-status');
     const worldBox = el('section','cj-world');
+    const results=el('div','cj-results');
     function render() {
       const q = a._toHans(input.value.trim()).toLowerCase().replace(/\s/g,'');
       const match=s=>s && s.toLowerCase().replace(/\s/g,'').includes(q);
@@ -744,6 +797,7 @@
         }));
         head.append(acts);
         worldBox.append(head);
+        if(globalYears[y]&&(!select.value||select.value==='qing'))worldBox.append(worldCard(a,y));
         for(const {d,m} of world.milestones){
           worldBox.append(button(msText(a,d,m)+' →','cj-world-ms',()=>{dismiss();if(a.year!==y)a.jumpToYear(y);}));
         }
@@ -787,11 +841,13 @@
         }
         grid.append(card);
       }
+      results.scrollTop=0;
       grid.scrollTop = 0;
     }
     input.oninput=()=>{living=false;render()};
     select.onchange=render;
-    dialog.replaceChildren(head,tools,filters,status,worldBox,grid,el('small','cj-note',note(a)));
+    results.append(filters,status,worldBox,grid,el('small','cj-note',note(a)));
+    dialog.replaceChildren(head,tools,results);
     render();
     dialog.showModal();
     if (window.innerWidth>700 && !initial) input.focus();
@@ -839,12 +895,13 @@
     text('CJ-ONLINE.UK',645,65,25,'#a1d4ff');
     ctx.save();
     ctx.beginPath(); ctx.arc(185,287,130,0,2*Math.PI); ctx.clip();
-    const {i,src}=portraits.get(p.key)||{i:-1};
+    const {i,src,crop}=portraits.get(p.key)||{i:-1};
     const image=new Image();
     if(i>=0) image.src=src;
     if(i>=0 && await image.decode().then(()=>true,()=>false)) {
       const w=image.naturalWidth/4;
-      ctx.drawImage(image,i%4*w,Math.floor(i/4)*w,w,w,55,157,260,260);
+      const [sx,sy,size]=crop||[i%4*w,Math.floor(i/4)*w,w];
+      ctx.drawImage(image,sx,sy,size,size,55,157,260,260);
     } else {
       ctx.fillStyle=blue; ctx.fillRect(55,157,260,260);
       ctx.textAlign='center'; text(a._zh(p.zh[0]),185,335,140,'white');
@@ -1032,7 +1089,7 @@
     const v=volumes.find(v=>v.id===params.get('volume'));
     const work=params.get('poem');
     if(work&&Object.hasOwn(works,work))showText(a,work);
-    else if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0]);
+    else if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0],params.get('world'));
     else if(selected) read(a,byKey.get(selected.person),selected);
     else if(entry) biography(a,entry);
     else if (params.get('people') === '1') gallery(a,'',null,params.get('find')||'');
