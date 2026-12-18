@@ -3499,7 +3499,9 @@ function main() {
     const sparseProfiles = [];
     for (const p of loreData.PERSON_PROFILES) {
       const evs = getCachedPersonEvents(p);
-      if (evs.length < 3) {
+      if (p.recordOnly) {
+        assert(p.key === 'zhushuzhen' && evs.length === 1 && evs[0].year === 1182 && evs[0].siteZh.includes('武林'), 'Expected the sole documented reception anchor');
+      } else if (evs.length < 3) {
         sparseProfiles.push(`${p.key} (${p.zh}): ${evs.length} -> ${evs.map((e) => e.year + '@' + e.siteZh).join(' | ')}`);
       }
     }
@@ -3932,6 +3934,7 @@ function main() {
         'southern_song.js',
         'ming.js',
         'late_qing.js',
+        'women.js',
       ]) {
         vm.runInContext(fs.readFileSync(path.join(JS_DIR, f), 'utf8'), encBox, { filename: f });
       }
@@ -3945,6 +3948,7 @@ function main() {
         ['nansong', encBox.window.ATLAS_NANSONG],
         ['ming', encBox.window.ATLAS_MING],
         ['qing', encBox.window.ATLAS_QING],
+        ['women', encBox.window.ATLAS_WOMEN],
       ];
       const misses = [];
       for (const r of encBox.window.ATLAS_READINGS) {

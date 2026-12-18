@@ -12900,6 +12900,342 @@ window.ATLAS_LORE_DATA = {
       "zh": "张之洞等会奏请停科举，清廷下诏自丙午科起停乡会试",
       "en": "After a joint petition by Zhang Zhidong and others, the court ends the examination cycle.",
       "month": 9
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 92,
+      "coord": [
+        112.6,
+        34.73
+      ],
+      "site": "洛阳东观",
+      "siteEn": "Eastern Pavilion, Luoyang",
+      "zh": "班固卒，班昭其后奉诏续修《汉书》",
+      "en": "After Ban Gu dies, Ban Zhao is charged with continuing the Han history",
+      "persons": [
+        "banzhao"
+      ]
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 102,
+      "coord": [
+        112.57,
+        34.72
+      ],
+      "site": "洛阳（朝廷）",
+      "siteEn": "Luoyang court",
+      "zh": "班昭曾上书请兄归，班超本年抵洛阳",
+      "en": "Ban Zhao had urged her brother’s recall. He reaches Luoyang this year",
+      "persons": [
+        "banzhao"
+      ]
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 113,
+      "coord": [
+        114.67,
+        35.2
+      ],
+      "site": "长垣",
+      "siteEn": "Changyuan",
+      "zh": "班昭随子东行，赋中记长垣田野与古迹",
+      "en": "Ban Zhao travels east and describes the fields of Changyuan",
+      "persons": [
+        "banzhao"
+      ]
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 192,
+      "coord": [
+        108.94,
+        34.3
+      ],
+      "site": "长安（父事）",
+      "siteEn": "Chang’an, family history",
+      "zh": "蔡文姬之父蔡邕死于狱中，地标指父事",
+      "en": "Cai Wenji’s father dies in prison in Chang’an",
+      "persons": [
+        "caiyan"
+      ]
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 195,
+      "coord": [
+        114.78,
+        34.4
+      ],
+      "site": "陈留圉县（籍贯）",
+      "siteEn": "Yu, ancestral county",
+      "zh": "蔡文姬约于兴平间被掳，标籍贯，事发地未详",
+      "en": "Cai Wenji is taken captive. The pin marks her native county only",
+      "persons": [
+        "caiyan"
+      ]
+    },
+    {
+      "dynastyKey": "donghan",
+      "datedReading": true,
+      "year": 207,
+      "coord": [
+        113.85,
+        34.03
+      ],
+      "site": "许县（汉廷）",
+      "siteEn": "Xu, Han court",
+      "zh": "蔡文姬约此时被赎，许县仅标当时汉廷",
+      "en": "Cai Wenji is ransomed around this time. Xu marks the Han court only",
+      "persons": [
+        "caiyan"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 705,
+      "coord": [
+        112.47,
+        34.68
+      ],
+      "site": "洛阳（神龙复位）",
+      "siteEn": "Luoyang court",
+      "zh": "中宗复位，上官婉儿墓志系册昭容于此年",
+      "en": "Shangguan Wan’er’s epitaph dates her elevation to the year of restoration",
+      "persons": [
+        "shangguanwaner"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 709,
+      "coord": [
+        108.95,
+        34.26
+      ],
+      "site": "长安宫廷",
+      "siteEn": "Chang’an court",
+      "zh": "上官婉儿服丧中被起复，旁读宫廷诗",
+      "en": "Shangguan Wan’er is recalled to service during mourning",
+      "persons": [
+        "shangguanwaner"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 710,
+      "coord": [
+        108.79,
+        34.44
+      ],
+      "site": "咸阳洪渎原",
+      "siteEn": "Hongdu Plain, Xianyang",
+      "zh": "上官婉儿卒，墓志记八月葬于洪渎原",
+      "en": "Shangguan Wan’er is buried on the Hongdu Plain",
+      "persons": [
+        "shangguanwaner"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 785,
+      "coord": [
+        104.06,
+        30.66
+      ],
+      "site": "成都（西川幕府）",
+      "siteEn": "Chengdu, western circuit",
+      "zh": "韦皋镇蜀之始，借此读薛涛在蜀的送别诗",
+      "en": "Wei Gao takes office in Sichuan, a context for Xue Tao’s farewell poetry",
+      "persons": [
+        "xuetao"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 809,
+      "coord": [
+        105.09,
+        31.1
+      ],
+      "site": "梓州（东川治所）",
+      "siteEn": "Zizhou, circuit seat",
+      "zh": "元稹使东川之年，借读薛涛寄诗，不定会面地",
+      "en": "Yuan Zhen visits the circuit. Xue Tao’s poem does not locate a meeting",
+      "persons": [
+        "xuetao"
+      ]
+    },
+    {
+      "dynastyKey": "tang",
+      "datedReading": true,
+      "year": 831,
+      "coord": [
+        104.07,
+        30.67
+      ],
+      "site": "成都筹边楼",
+      "siteEn": "Choubian Tower, Chengdu",
+      "zh": "薛涛登楼诗写西川形势，作年有异说",
+      "en": "Xue Tao surveys the frontier in a tower poem of uncertain date",
+      "persons": [
+        "xuetao"
+      ]
+    },
+    {
+      "dynastyKey": "nansong",
+      "datedReading": true,
+      "year": 1129,
+      "coord": [
+        117.49,
+        30.66
+      ],
+      "site": "池阳（今安徽池州）",
+      "siteEn": "Chiyang, Chizhou",
+      "zh": "李清照在池阳舟中问赵明诚如何取舍藏品",
+      "en": "Li Qingzhao asks what to save if danger reaches Chiyang",
+      "persons": [
+        "liqingzhao"
+      ]
+    },
+    {
+      "dynastyKey": "nansong",
+      "datedReading": true,
+      "year": 1130,
+      "coord": [
+        120.65,
+        28.01
+      ],
+      "site": "温州",
+      "siteEn": "Wenzhou",
+      "zh": "李清照记由海道至温州，辗转赴越",
+      "en": "Li Qingzhao records a sea passage to Wenzhou and onward travel to Yue",
+      "persons": [
+        "liqingzhao"
+      ]
+    },
+    {
+      "dynastyKey": "nansong",
+      "datedReading": true,
+      "year": 1182,
+      "coord": [
+        120.16,
+        30.25
+      ],
+      "site": "武林（传诵地）",
+      "siteEn": "Wulin, reception",
+      "zh": "魏仲恭序记武林传诵朱淑真作品，非本人行迹",
+      "en": "Wei’s preface records the circulation of Zhu Shuzhen’s work in Wulin",
+      "persons": [
+        "zhushuzhen"
+      ]
+    },
+    {
+      "dynastyKey": "ming",
+      "datedReading": true,
+      "year": 1639,
+      "coord": [
+        120.15,
+        30.26
+      ],
+      "site": "杭州西湖",
+      "siteEn": "West Lake, Hangzhou",
+      "zh": "柳如是《湖上草》题己卯春，录湖上春景",
+      "en": "Liu Rushi’s West Lake collection bears a spring date",
+      "persons": [
+        "liurushi"
+      ]
+    },
+    {
+      "dynastyKey": "ming",
+      "datedReading": true,
+      "year": 1640,
+      "coord": [
+        120.75,
+        31.65
+      ],
+      "site": "常熟半野堂",
+      "siteEn": "Banye Hall, Changshu",
+      "zh": "柳如是冬访半野堂，题诗赠钱谦益",
+      "en": "Liu Rushi visits Banye Hall in winter and presents a poem",
+      "persons": [
+        "liurushi"
+      ]
+    },
+    {
+      "dynastyKey": "qing",
+      "datedReading": true,
+      "year": 1645,
+      "coord": [
+        118.79,
+        32.05
+      ],
+      "site": "南京",
+      "siteEn": "Nanjing",
+      "zh": "南京易手，柳如是经历明清鼎革",
+      "en": "Liu Rushi lives through the fall of Ming Nanjing",
+      "persons": [
+        "liurushi"
+      ]
+    },
+    {
+      "dynastyKey": "qing",
+      "datedReading": true,
+      "year": 1903,
+      "coord": [
+        116.4,
+        39.91
+      ],
+      "site": "北京",
+      "siteEn": "Beijing",
+      "zh": "秋瑾居京，中秋词写思浙与自许",
+      "en": "Qiu Jin writes of longing for Zhejiang and her ambitions in Beijing",
+      "persons": [
+        "qiujin"
+      ]
+    },
+    {
+      "dynastyKey": "qing",
+      "datedReading": true,
+      "year": 1905,
+      "coord": [
+        123.7,
+        34.5
+      ],
+      "site": "黄海（海域示意）",
+      "siteEn": "Yellow Sea, approximate",
+      "zh": "秋瑾舟中题诗写战图，海域依题示意",
+      "en": "Qiu Jin responds to a war map at sea. The title supplies the region",
+      "persons": [
+        "qiujin"
+      ]
+    },
+    {
+      "dynastyKey": "qing",
+      "datedReading": true,
+      "year": 1907,
+      "coord": [
+        121.47,
+        31.23
+      ],
+      "site": "上海",
+      "siteEn": "Shanghai",
+      "zh": "秋瑾创办《中国女报》，撰发刊词",
+      "en": "Qiu Jin launches a women’s journal in Shanghai",
+      "persons": [
+        "qiujin"
+      ]
     }
   ],
   "GUQIN_TRACKS": [
@@ -22592,6 +22928,134 @@ window.ATLAS_LORE_DATA = {
       ],
       "tokens": [
         "邓世昌"
+      ]
+    },
+    {
+      "key": "banzhao",
+      "zh": "班昭",
+      "en": "Ban Zhao",
+      "courtesyZh": "惠班 · 曹大家",
+      "courtesyEn": "Historian of the Han",
+      "dynastyKey": "donghan",
+      "span": [
+        45,
+        120
+      ],
+      "aliases": [
+        "曹大家"
+      ],
+      "tokens": [
+        "班昭"
+      ]
+    },
+    {
+      "key": "caiyan",
+      "zh": "蔡文姬",
+      "en": "Cai Wenji",
+      "courtesyZh": "蔡琰 · 汉末诗人",
+      "courtesyEn": "Poet of the late Han",
+      "dynastyKey": "donghan",
+      "span": [
+        170,
+        230
+      ],
+      "aliases": [
+        "蔡琰"
+      ],
+      "tokens": [
+        "蔡文姬"
+      ]
+    },
+    {
+      "key": "shangguanwaner",
+      "zh": "上官婉儿",
+      "en": "Shangguan Wan’er",
+      "courtesyZh": "上官昭容 · 掌诏诗人",
+      "courtesyEn": "Poet and imperial secretary",
+      "dynastyKey": "tang",
+      "span": [
+        664,
+        710
+      ],
+      "aliases": [
+        "上官昭容"
+      ],
+      "tokens": [
+        "上官婉儿"
+      ]
+    },
+    {
+      "key": "xuetao",
+      "zh": "薛涛",
+      "en": "Xue Tao",
+      "courtesyZh": "洪度 · 蜀中诗人",
+      "courtesyEn": "Poet of Sichuan",
+      "dynastyKey": "tang",
+      "span": [
+        768,
+        832
+      ],
+      "aliases": [
+        "薛洪度"
+      ],
+      "tokens": [
+        "薛涛"
+      ]
+    },
+    {
+      "key": "zhushuzhen",
+      "zh": "朱淑真",
+      "en": "Zhu Shuzhen",
+      "courtesyZh": "断肠词人",
+      "courtesyEn": "Song lyricist",
+      "dynastyKey": "nansong",
+      "span": [
+        1182,
+        1182
+      ],
+      "aliases": [
+        "朱淑贞"
+      ],
+      "tokens": [
+        "朱淑真"
+      ],
+      "recordOnly": true
+    },
+    {
+      "key": "liurushi",
+      "zh": "柳如是",
+      "en": "Liu Rushi",
+      "courtesyZh": "柳隐 · 河东君",
+      "courtesyEn": "Poet of the Ming–Qing transition",
+      "dynastyKey": "ming",
+      "span": [
+        1618,
+        1664
+      ],
+      "aliases": [
+        "柳隐",
+        "河东君"
+      ],
+      "tokens": [
+        "柳如是"
+      ]
+    },
+    {
+      "key": "qiujin",
+      "zh": "秋瑾",
+      "en": "Qiu Jin",
+      "courtesyZh": "竞雄 · 鉴湖女侠",
+      "courtesyEn": "Poet and revolutionary",
+      "dynastyKey": "qing",
+      "span": [
+        1875,
+        1907
+      ],
+      "aliases": [
+        "鉴湖女侠"
+      ],
+      "tokens": [
+        "秋瑾"
       ]
     }
   ],

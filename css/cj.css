@@ -235,7 +235,7 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-eight .cj-face {width:min(12vw,54px)}
 .cj-six .cj-face {width:min(13vw,60px)}
 .cj-eight strong,.cj-six strong {font-size:14px;line-height:1.3}
-#people .cj-open-qing,#people .cj-open-ming,#people .cj-open-nansong,#people .cj-open-han,#people .cj-open-sanguo,#people .cj-open-tang {background:#095ea8;color:#fff;padding:7px 11px;border-radius:6px}
+#people .cj-open-women,#people .cj-open-qing,#people .cj-open-ming,#people .cj-open-nansong,#people .cj-open-han,#people .cj-open-sanguo,#people .cj-open-tang {background:#095ea8;color:#fff;padding:7px 11px;border-radius:6px}
 @media(max-width:600px){
   .cj-eight {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px;margin:8px 0 13px}
   .cj-six {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px;margin:8px 0 13px}
@@ -307,7 +307,6 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-abroad strong {color:#104852;font-size:17px}
 .cj-abroad p {margin:0;font-size:15px;line-height:1.7;color:#2c454d}
 .cj-abroad-index .cj-feature {margin:6px 0}
-@media(max-width:600px){#people .cj-open-qing{grid-column:1/-1}}
 .cj-results {display:contents}
 @media(max-width:600px),(max-height:680px){
   #people .cj-results {display:block;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}

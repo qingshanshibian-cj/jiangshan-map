@@ -15,11 +15,18 @@
   sheets.forEach((sheet,n)=>sheet.split(' ').forEach((key,i)=>{
     portraits.set(key,{i,src:n?'assets/people/'+n+'.webp':'assets/portraits.webp'});
   }));
-  // Store the public-domain photos intact. Both views use the same square in original pixels.
+  // Store the historical images intact. Both views use the same square in original pixels.
   for(const [key,crop,file] of [
+    ['banzhao',[170, 54, 362, 636, 1578],'Ban_Zhao.jpg'],
+    ['caiyan',[210, 270, 215, 587, 980],'蔡文姬.png'],
+    ['shangguanwaner',[234, 335, 188, 1452, 2074],'Famous_Women,_1799_(F).jpg'],
+    ['xuetao',[130, 241, 120, 394, 694],'千秋絕豔圖_薛濤.jpg'],
+    ['zhushuzhen',[210, 180, 224, 591, 985],'朱淑真.png'],
+    ['liurushi',[257, 800, 449, 2000, 2000],'Portraits_of_Liu_Rushi.jpg'],
+    ['qiujin',[60, 5, 390, 550, 785],'Qiu_jin.jpg'],
     ['zhangzhidong',[174,0,358,600,860],'Zhang_Zhidong.jpg'],
     ['dengshichang',[133,47,149,307,447],'邓世昌便装照_Deng_Shichang.jpg']
-  ])portraits.set(key,{i:0,crop,src:'assets/people/'+key+'.jpg',credit:'https://commons.wikimedia.org/wiki/File:'+file});
+  ])portraits.set(key,{i:0,crop,src:'assets/people/'+key+'.'+file.split('.').pop(),credit:'https://commons.wikimedia.org/wiki/File:'+file});
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
@@ -51,6 +58,7 @@
       n.style.backgroundImage = 'url('+src+')';
       if(crop){
         const [x,y,w,iw,ih]=crop;
+        if(p.key==='shangguanwaner')n.style.filter='contrast(2.3) brightness(.73)';
         n.style.backgroundSize=iw/w*100+'% auto';
         n.style.backgroundPosition=x/(iw-w)*100+'% '+y/(ih-w)*100+'%';
         return n;
@@ -67,6 +75,10 @@
   const forPerson = p => readings.filter(r=>r.person===p.key).sort((x,y)=>x.year-y.year);
   const kindName = (a,k) => t(a,...({'诗':['诗词赏析','Poetry'],'文':['作品导读','Works'],'政':['政策解读','Policy'],'科':['科学发现','Science'],'旅':['旅行见闻','Travel'],'史':['史事专题','History'],'交':['人物交往','Connections']})[k]);
   const yearName = (a,y) => t(a,(y<0?'前':'')+Math.abs(y)+'年',y<0?-y+' BCE':String(y));
+  function readingDate(a,r){
+    const context=window.ATLAS_WOMEN.contexts[readingKey(r)];
+    return yearName(a,r.year)+(context?' · '+t(a,...context):'');
+  }
   const yearQuery = (a,y) => y<0?(a.locale==='en'?-y+' BCE':'前'+-y):String(y);
   // Preserve old stop numbers. Red Cliff was written during the Huangzhou stay.
   const stopYear = r => r.anchor??r.year;
@@ -110,7 +122,8 @@
     {id:'han',number:'04',title:'大汉雄风与丝路万里',en:'Han & the Silk Road',erasList:['xihan','donghan'],...window.ATLAS_HAN},
     {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG},
     {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING},
-    {id:'qing',number:'07',title:'晚清变局与近代中国',en:'China in the Late Qing',erasList:['qing'],...window.ATLAS_QING}
+    {id:'qing',number:'07',title:'晚清变局与近代中国',en:'China in the Late Qing',erasList:['qing'],...window.ATLAS_QING},
+    {id:'women',number:'08',title:'千古才女与她们的山河',en:'Women of Letters and Their Landscapes',erasList:[],...window.ATLAS_WOMEN}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -162,7 +175,7 @@
   function showText(a,title){
     const tr=(zh,en)=>t(a,zh,en);
     const top=el('div','cj-head');
-    const label=el('h2','',tr('诗词原文','Original texts'));
+    const label=el('h2','',tr('诗文原典','Original texts'));
     label.id='cj-verse-title';
     const close=button('×','cj-close',()=>verseDialog.close());
     close.setAttribute('aria-label',tr('关闭','Close'));
@@ -189,7 +202,7 @@
       bar.append(back,direct);
       page.replaceChildren(bar,original(a,key));
       for(const r of readings.filter(r=>forReading(r).includes(key))){
-        const link=el('a','cj-cite',yearName(a,r.year)+' · '+t(a,r.title,r.en)+' ↗');
+        const link=el('a','cj-cite',readingDate(a,r)+' · '+t(a,r.title,r.en)+' ↗');
         link.href='?reading='+readingKey(r)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
         link.target='_blank';link.rel='noopener';
         page.append(link);
@@ -313,6 +326,13 @@
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
+    if(v.id==='women'){
+      const index=el('details','cj-poem');
+      const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
+      index.append(el('summary','',tr('按作品读 · 全文 '+titles.size+' 篇','Full texts · '+titles.size)));
+      for(const title of titles)index.append(textButton(a,title));
+      tabs.before(index);
+    }
     if(v.world)tabs.before(worldIndex(a,v,worldYear));
     volume.replaceChildren(top,page);
     if(!volume.open)volume.showModal();
@@ -413,12 +433,12 @@
     summary.append(el('strong','',eraName(a,p)+' · '+desc(a,p)),
       el('small','',events.length+tr(' 条纪事',' events')+'   /   '+items.length+tr(' 篇解读',' readings')+'   /   '+connections.length+tr(' 组交往',' connections')));
     const action=el('div','cj-book-actions');
-    action.append(button(tr('全程地图','Map'),'cj-link',()=>locate(a,p,-1)),
+    action.append(button(p.recordOnly?tr('传诵地','Reception'):tr('全程地图','Map'),'cj-link',()=>locate(a,p,-1)),
       button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
     const credit=portraits.get(p.key)?.credit;
-    if(credit)page.append(cite(a,credit,'历史照片 · 维基共享资源（公有领域）'));
+    if(credit)page.append(cite(a,credit,'图像出处 · 维基共享资源'));
     const entry=bios.get(p.key);
     if(entry){
       const intro=el('section','cj-bio');
@@ -429,16 +449,21 @@
         details.append(el('summary','',tr('史料辨读 · '+entry.question,'A note on the evidence')),
           el('p','',tr(entry.note,entry.noteEn)),cite(a,entry.extraUrl));
         intro.append(details);
-        const path=items.map(routeFor).find(Boolean),v=owner.get(path);
-        if(v&&!volume.open)intro.append(button(tr(v.title+' · 主题联读 ›',v.en+' · Explore ›'),'cj-feature',()=>{
-          book.close();showVolume(a,path);
-        }));
+        const linked=new Set();
+        for(const path of items.map(routeFor).filter(Boolean)){
+          const v=owner.get(path);
+          if(linked.has(v))continue;
+          linked.add(v);
+          if(v&&!volume.open)intro.append(button(tr(v.title+' · 主题联读 ›',v.en+' · Explore ›'),'cj-feature',()=>{
+            book.close();showVolume(a,path);
+          }));
+        }
       } else if(entry.extraUrl)intro.append(cite(a,entry.extraUrl));
       page.append(intro);
     }
     if(items.length) {
       page.append(el('h3','',tr('按年精读','Read by year')));
-      for(const r of items) page.append(button(yearName(a,r.year)+'  ·  '+kindName(a,r.kind)+'  /  '+tr(r.title,r.en)+' ›','cj-feature',()=>read(a,p,r)));
+      for(const r of items) page.append(button(readingDate(a,r)+'  ·  '+kindName(a,r.kind)+'  /  '+tr(r.title,r.en)+' ›','cj-feature',()=>read(a,p,r)));
     }
     if(connections.length) {
       page.append(el('h3','',tr('有据可查的交往','Documented connections')));
@@ -738,7 +763,7 @@
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));
-        const alive=y!==null && (bios.get(p.key)?.dates
+        const alive=!p.recordOnly && y!==null && (bios.get(p.key)?.dates
           ? events.some(e=>e.year<=y) && events.some(e=>e.year>=y)
           : p.span[0]<=y&&y<=p.span[1]);
         const rank=exact?2:([p.zh,p.key,p.en].some(s=>s?.toLowerCase().replace(/\s/g,'')===q)?1:0);
@@ -765,7 +790,7 @@
 
       }
       if(!first&&!around&&!q&&!select.value&&!category){
-        status.append(button(tr('诗词原文','Original texts')+' ›','cj-link cj-library',()=>showText(a)));
+        status.append(button(tr('诗文原典','Original texts')+' ›','cj-link cj-library',()=>showText(a)));
         for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[0])));
       }
       worldBox.replaceChildren();
@@ -837,7 +862,7 @@
         }
         if(items.length && !first) {
           const r=items[0];
-          card.append(button(yearName(a,r.year)+' · '+tr(r.title,r.en)+(items.length>1?'  +'+(items.length-1):'')+' ›','cj-feature',()=>read(a,p,r)));
+          card.append(button(readingDate(a,r)+' · '+tr(r.title,r.en)+(items.length>1?'  +'+(items.length-1):'')+' ›','cj-feature',()=>read(a,p,r)));
         }
         grid.append(card);
       }

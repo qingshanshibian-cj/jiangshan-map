@@ -13,6 +13,7 @@ require('../js/han_silkroad.js');
 require('../js/southern_song.js');
 require('../js/ming.js');
 require('../js/late_qing.js');
+require('../js/women.js');
 require('../js/verse.js');
 const people = new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p=>!p.isRelic).map(p=>[p.key,p]));
 const yearCheck = (key,y) => {
@@ -41,7 +42,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING,window.ATLAS_WOMEN];
 const covered=new Set(bios.map(b=>b.person));
 const standaloneBios=window.ATLAS_BIOS||[];
 const standaloneKeys=new Set();
@@ -110,7 +111,7 @@ for(const c of window.ATLAS_CONNECTIONS){
 }
 console.log('Validated', people.size,'profiles,',ids.size,'readings,',Object.keys(window.ATLAS_POEMS).length,'poems,',window.ATLAS_CONNECTIONS.length,'connections.');
 const third=window.ATLAS_KINGDOMS;
-for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING]){
+for(const v of [third,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING,window.ATLAS_WOMEN]){
   const stops=new Set(v.paths.flatMap(path=>path.keys));
   for(const key of stops)assert(v.contexts[key]?.length===2,key);
   for(const [key,entry] of Object.entries(v.comparisons)){
@@ -161,3 +162,27 @@ assert.equal(pin('linzexu',1842),'西安');
 assert.equal(pin('lihongzhang',1895),'马关');
 assert.equal(pin('zuozongtang',1876),'迪化');
 console.log('World chronology:',years.size,'years.');
+
+const women=window.ATLAS_WOMEN;
+const womenKeys=women.paths.flatMap(p=>p.keys);
+assert.equal(women.bios.length,8);
+assert.equal(women.paths.length,7);
+assert.equal(womenKeys.length,21);
+const womenTexts=new Set();
+for(const key of womenKeys){
+  const reading=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===key);
+  const landmarks=window.ATLAS_LORE_DATA.PLACE_LANDMARK_EVENTS.filter(e=>
+    e.persons?.includes(reading.person) && e.year===reading.year && e.site.includes(reading.siteHint));
+  assert.equal(landmarks.length,1,key);
+  assert(women.contexts[key].every(Boolean),key);
+  if(reading.kind==='诗'||reading.kind==='文')assert(forReading(reading).length,key);
+  forReading(reading).forEach(t=>womenTexts.add(t));
+}
+assert.equal(womenTexts.size,13);
+for(const q of women.parallels.flatMap(p=>p.quotes)){
+  const t=forCitation(q.caption);
+  if(t)assert(womenTexts.has(t)&&works[t].lines.join('').includes(q.quote),q.caption);
+}
+assert.equal(works['悲愤诗·其二'].lines.length,18);
+assert(works['金石录后序'].lines.at(-1).endsWith('易安室题。'));
+assert(works['中国女报发刊词'].lines.at(-1).endsWith('吾愿与同胞共勉之！'));
