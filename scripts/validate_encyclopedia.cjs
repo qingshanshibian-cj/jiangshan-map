@@ -186,3 +186,33 @@ for(const q of women.parallels.flatMap(p=>p.quotes)){
 assert.equal(works['悲愤诗·其二'].lines.length,18);
 assert(works['金石录后序'].lines.at(-1).endsWith('易安室题。'));
 assert(works['中国女报发刊词'].lines.at(-1).endsWith('吾愿与同胞共勉之！'));
+
+// Ruler chronology is independent of the map's era-name spans.
+require('../js/ruler_data.js');
+const royal=window.ATLAS_RULERS;
+const rulerFiles=new Set();
+const tenures=new Set();
+for(const [court,start,end,title,name,bio,asset] of royal.records){
+  const key=[court,start,title,name].join('/');
+  assert(!tenures.has(key),key);
+  tenures.add(key);
+  assert(royal.sources[court]&&title&&name&&bio.length>=18,key);
+  assert(Number.isInteger(start)&&Number.isInteger(end)&&start&&end&&start<=end,key);
+  const life=royal.lives[name];
+  if(life)assert(life[0]<=start&&life[1]>=end,key);
+  if(asset){
+    assert(royal.portraits[asset] && /^\d+\.(jpg|png|gif)$/.test(asset),key);
+    assert(require('node:fs').statSync(__dirname+'/../assets/rulers/'+asset).size>0,key);
+    rulerFiles.add(asset);
+  }
+}
+assert.equal(rulerFiles.size,Object.keys(royal.portraits).length);
+const atYear=y=>royal.records.filter(([,start,end])=>start<=y&&y<=end);
+for(let y=-403;y<=1912;y++)if(y)assert(atYear(y).length,'Rulers missing '+y);
+for(const [year,names] of [[-403,['姬午','魏斯']], [383,['苻坚','司马曜']], [1639,['朱由检','皇太极']], [1900,['慈禧','载湉']]]){
+  for(const name of names)assert(atYear(year).some(r=>r[4]===name),name);
+}
+assert.equal(atYear(1620).filter(r=>r[0]==='明').length,3);
+assert.equal(atYear(1453).some(r=>r[4]==='朱祁镇'),false);
+assert.equal(atYear(1913).length,0);
+console.log('Rulers:',tenures.size,'periods,',Object.keys(royal.sources).length,'groups,',rulerFiles.size,'sourced images');

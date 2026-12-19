@@ -325,3 +325,37 @@ body,#scrubber-dock {background:#f7fafc}
   #genealogy-heading > .cj-face {width:38px}
   #genealogy-heading:has(> .cj-face) {gap:7px}
 }
+
+/* Historical year lookup */
+#scrubber-Bubble:has(#crown-open:not([hidden])) {display:flex;align-items:center;gap:6px;padding-right:4px}
+#bubble-text {min-width:0;overflow:hidden;text-overflow:ellipsis}
+#crown-open {pointer-events:auto;flex:none;font-weight:600;line-height:1.5;font-family:inherit;font-size:12px;background:#ffe6ad;color:#513302;border:none;border-radius:4px;padding:1px 6px;cursor:pointer}
+#crown-side {margin:8px 0;padding:8px;border-radius:6px;text-align:left}
+#crown-side[hidden],#crown-open[hidden] {display:none}
+.crown-book[open] {display:flex;flex-direction:column;width:min(640px,95vw);max-height:88dvh}
+.crown-tools {display:flex;gap:8px;padding:12px 18px;background:#eef5fb}
+.crown-tools :is(input,select) {min-width:0;font-size:14px;padding:9px;border:1px solid #bcd3e5;border-radius:6px;color:#173958;background:white}
+.crown-tools input {flex:1}
+.crown-tools select {max-width:39%}
+.crown-body {overflow:auto;overscroll-behavior:contain}
+.crown-note {display:block;margin-bottom:12px}
+.crown-card {display:grid;grid-template-columns:108px 1fr;gap:18px;padding:20px 0;border-top:1px solid #dbe6ed}
+.crown-art {text-align:center}
+.crown-art img {width:100%;display:block;max-height:182px;object-fit:contain;background:#f8f4e9;border-radius:5px;margin-bottom:5px}
+.crown-art small {display:block;font-size:12px}
+.crown-seal {display:grid;place-items:center;writing-mode:vertical-rl;margin:6px auto 10px;padding:7px 4px;border:3px double #ad4c38;color:#9c432d;font:600 23px/1.3 var(--serif-stack);letter-spacing:3px;background:#fffaf2}
+.crown-copy h3 {margin:0 0 4px;font-size:21px}
+.crown-copy h3 span {display:inline-block;margin-left:10px;font-size:16px;font-weight:500}
+.crown-copy strong,.crown-copy small {display:block;font-size:13px;color:#795526}
+.crown-copy small {color:#52718c}
+.crown-copy p {margin:9px 0;font-size:15px;line-height:1.8}
+.crown-court {float:right;border:0;color:#16598b;background:#eaf4fd;padding:4px 8px;border-radius:4px;cursor:pointer}
+.crown-links {display:flex;gap:4px 12px;flex-wrap:wrap}
+@media(max-width:600px){
+ .crown-card {grid-template-columns:74px 1fr;gap:12px}
+ .crown-copy h3 {font-size:18px;clear:both}
+ .crown-copy h3 span {margin-left:6px;font-size:15px}
+ .crown-court {float:none}
+ .crown-tools {padding:9px}
+ #crown-open {font-size:11px}
+}

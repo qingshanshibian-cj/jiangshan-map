@@ -8937,7 +8937,7 @@
           bubble.title = eraText;
         }
         const railW = this._scrubberRailWidth || 300;
-        const bW = Math.max(84, Math.round(this._estimateLocalTextWidth(eraText, 12, 0) + 20));
+        const bW = Math.max(84, Math.round(this._estimateLocalTextWidth(eraText, 12, 0) + (this.year<=1912 ? 78 : 20)));
         const handleX = (pct / 100) * railW;
         // Clamp bubble strictly inside [0, railW - bW] so text never clips off-screen
         const maxLeft = Math.max(0, railW - bW);

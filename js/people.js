@@ -27,6 +27,38 @@
     ['zhangzhidong',[174,0,358,600,860],'Zhang_Zhidong.jpg'],
     ['dengshichang',[133,47,149,307,447],'邓世昌便装照_Deng_Shichang.jpg']
   ])portraits.set(key,{i:0,crop,src:'assets/people/'+key+'.'+file.split('.').pop(),credit:'https://commons.wikimedia.org/wiki/File:'+file});
+  // Share the sourced portrait across the chronicle, map pin and exported card.
+  for(const [key,file,crop] of [
+    ['qinshihuang','173.jpg',[74, 16, 82, 250, 375]],
+    ['liubang','115.jpg',[25, 22, 195, 250, 286]],
+    ['hanwendi','116.jpg',[101, 8, 168, 330, 545]],
+    ['hanwudi','118.png',[92, 0, 145, 330, 444]],
+    ['liuxiu','125.jpg',[117, 18, 142, 330, 426]],
+    ['liubei','130.jpg',[81, 29, 108, 250, 361]],
+    ['sunquan','175.jpg',[78, 25, 110, 250, 339]],
+    ['yangjian','0.jpg',[80, 25, 110, 250, 369]],
+    ['yangguang','1.jpg',[79, 44, 98, 250, 392]],
+    ['lishimin','3.jpg',[70, 0, 115, 250, 479]],
+    ['wuzetian','94.jpg',[32, 22, 180, 250, 309]],
+    ['tangxuanzong','9.jpg',[31, 9, 182, 250, 278]],
+    ['licunxu','142.jpg',[59, 36, 118, 250, 528]],
+    ['chairong','147.jpg',[22, 0, 210, 250, 274]],
+    ['liyu_nt','161.gif',[30, 2, 185, 250, 263]],
+    ['zhaokuangyin','21.jpg',[112, 7, 99, 330, 370]],
+    ['genghiskhan','134.jpg',[19, 41, 208, 250, 318]],
+    ['kublaikhan','39.jpg',[22, 62, 205, 250, 312]],
+    ['zhuyuanzhang','51.jpg',[124, 130, 82, 330, 537]],
+    ['zhudi','52.jpg',[111, 78, 102, 330, 479]],
+    ['nurhaci','109.jpg',[114, 87, 102, 330, 580]],
+    ['huangtaiji','110.jpg',[112, 63, 106, 330, 594]],
+    ['kangxi','66.jpg',[112, 40, 106, 330, 522]],
+    ['yongzheng','67.jpg',[112, 33, 106, 330, 552]],
+    ['qianlong','68.jpg',[117, 74, 96, 330, 443]]
+  ]){
+    const source=window.ATLAS_RULERS.portraits[file];
+    portraits.set(key,{i:0,crop,src:'assets/rulers/'+file,
+      credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
+  }
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
@@ -48,7 +80,7 @@
   const name = (a,p) => t(a,p.zh,p.en);
   const desc = (a,p) => t(a,p.courtesyZh,p.courtesyEn);
   const eraName = (a,p) => a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
-  const note = a => t(a,'人物卡使用历史照片或示意插画。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','Portraits include historical photos and illustrative artwork. Connections show event locations, not verified journeys or meetings.');
+  const note = a => t(a,'人物卡使用历史照片、传世画像或示意插画。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','Portraits include historical photos and illustrative artwork. Connections show event locations, not verified journeys or meetings.');
   function face(a,p) {
     const {i,src,crop} = portraits.get(p.key) || {i:-1};
     const n = el('span','cj-face');
@@ -439,6 +471,7 @@
     page.append(summary,action);
     const credit=portraits.get(p.key)?.credit;
     if(credit)page.append(cite(a,credit,'图像出处 · 维基共享资源'));
+    else page.append(el('small','cj-disclaimer',tr('示意插画 · 无可核实的肖像依据','Illustration · no verified likeness')));
     const entry=bios.get(p.key);
     if(entry){
       const intro=el('section','cj-bio');
@@ -983,7 +1016,10 @@
       const event=events[focus];
       text(yearName(a,reading.year)+t(a,' · 关联地点  ',' · Related site  ')+t(a,event.siteZh,event.siteEn||event.siteZh),60,918,32,'#a23d26');
     } else text(stops.join('  ·  '),60,918,32);
-    text(t(a,'史事地点示意 · 现代省界仅供定位 · 艺术头像','Event sketch · Modern boundaries · Illustrative avatar'),60,980,26,'#496581');
+    const credit=portraits.get(p.key)?.credit;
+    text(t(a,'史事地点示意 · 现代省界仅供定位','Event sketch · Modern boundaries for orientation'),60,958,23,'#496581');
+    text(credit?'Wikimedia Commons · '+decodeURIComponent(credit.split('File:')[1]):
+      t(a,'示意插画 · 无可核实的肖像依据','Illustration · no verified likeness'),60,991,21,'#496581',780);
     const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
     if(reading) {
       ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,c.height-1010);
@@ -1056,6 +1092,7 @@
       lore.classList.remove('is-hidden');
     },
     updateYear(a) {
+      window.atlasRulers?.update(a);
       const b=document.getElementById('cj-this-year');
       if(b)b.textContent=yearName(a,a.year)+t(a,' · 同年天下 ›',' · Same year in the realm ›');
     },
@@ -1080,6 +1117,10 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
+      const rulers=el('button','cj-feature');
+      rulers.type='button';
+      rulers.id='crown-side';
+      panel.prepend(rulers);
       this.updateYear(a);
     },
     addText(a,node,zh){
@@ -1127,6 +1168,8 @@
       }
       bar.append(button(t(a,'百科','Profile'),'cj-link',()=>biography(a,p)));
       lore.prepend(bar);
+      const credit=portraits.get(p.key)?.credit;
+      if(credit)bar.append(cite(a,credit,'图像出处'));
       lore.append(el('small','cj-disclaimer',note(a)));
       lore.classList.remove('is-hidden');
     }
