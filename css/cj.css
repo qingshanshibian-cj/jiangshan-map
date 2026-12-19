@@ -359,3 +359,51 @@ body,#scrubber-dock {background:#f7fafc}
  .crown-tools {padding:9px}
  #crown-open {font-size:11px}
 }
+
+/* Imperial families share the ruler reader and its portrait credits. */
+.crown-book.is-tree[open] {width:min(1040px,96vw);height:88dvh}
+.is-tree .crown-tools {justify-content:space-between;padding-block:7px}
+.is-tree .crown-tools select {max-width:55%}
+.is-tree .crown-body {padding:0;display:grid;grid-template-columns:52% 48%;min-height:0;flex:1}
+.kin-pane {min-height:0;display:flex;flex-direction:column;background:#f5f9fc;border-right:1px solid #dbe6ed}
+.kin-tabs,.kin-links div {display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.kin-pane .kin-tabs {padding:0 14px}
+.kin-tab,.kin-person {border:1px solid #cddde9;color:#143e61;background:white;border-radius:7px;cursor:pointer;font:inherit;font-size:14px;padding:5px 10px}
+.kin-tab[aria-pressed=true],.kin-person[aria-current=true] {background:var(--navy);color:white;border-color:var(--navy)}
+.kin-pane .kin-tab:last-child {margin-left:auto}
+.kin-diagram,.kin-detail {min-width:0;overflow:auto;overscroll-behavior:contain}
+.kin-diagram {padding:4px 14px 14px;flex:1;scrollbar-gutter:stable}
+.kin-diagram ul {list-style:none;padding:0;margin:0}
+.kin-diagram li {position:relative;padding-top:6px}
+.kin-diagram li ul {margin-left:clamp(12px,1.35vw,20px)}
+.kin-diagram li li:before,.kin-diagram li li:after {content:'';position:absolute;left:-7px;top:0;width:7px;height:27px;border-left:1px solid #8eaabd;border-bottom:1px solid #8eaabd;border-radius:0 0 0 5px}
+.kin-diagram li li:not(:last-child):after {height:100%;border-bottom:none;border-radius:0}
+.kin-person {display:flex;align-items:center;gap:7px;width:100%;min-width:max-content;min-height:42px;padding:4px 9px;text-align:left}
+.kin-person img {width:27px;height:32px;border-radius:4px;object-fit:contain;background:#fbf4e5}
+.kin-person b {font:600 16px var(--serif-stack)}
+.kin-person small {margin-left:auto;color:inherit;font-variant-numeric:tabular-nums}
+.kin-person.relative {border-style:dashed}
+.kin-person.ancestor {border-left:3px solid #b58a4d;background:#fffaf1}
+.kin-person:hover,.kin-tab:hover {border-color:#987034}
+.kin-row {margin-top:6px}
+.kin-note {padding:8px 14px;border-top:1px solid #dbe6ed}
+.kin-detail {padding:10px 18px 20px}
+.kin-detail .crown-card {border:0;grid-template-columns:80px 1fr;gap:12px;padding:8px 0}
+.kin-detail .crown-copy h3 {clear:both;margin:4px 0}
+.kin-detail .crown-court {float:none}
+.kin-story {margin:8px 0;padding:10px 13px;background:#fff8eb;border-left:3px solid #b58a4d;color:#694521;font-size:14px}
+.kin-links {padding:4px 0}
+.kin-links small {min-width:3em}
+.kin-links button {font-size:14px;min-height:30px}
+@media(max-width:760px){
+ .is-tree .crown-body {display:block}
+ .kin-pane {height:39dvh;min-height:235px;border-bottom:1px solid #dbe6ed}
+ .kin-pane .kin-tabs {margin:5px 0}
+ .kin-note {padding:4px 12px;font-size:12px!important}
+ .kin-detail {padding:6px 12px 20px;overflow:visible}
+ .kin-detail .crown-card {grid-template-columns:65px 1fr}
+ .kin-diagram {padding-inline:8px;scrollbar-gutter:auto}
+ .kin-diagram li ul {margin-left:9px}
+ .kin-person {gap:5px;font-size:13px}
+ .kin-person b {font-size:14px}
+}

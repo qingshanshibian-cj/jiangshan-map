@@ -216,3 +216,42 @@ assert.equal(atYear(1620).filter(r=>r[0]==='明').length,3);
 assert.equal(atYear(1453).some(r=>r[4]==='朱祁镇'),false);
 assert.equal(atYear(1913).length,0);
 console.log('Rulers:',tenures.size,'periods,',Object.keys(royal.sources).length,'groups,',rulerFiles.size,'sourced images');
+
+require('../js/lineage.js');
+const lineage=window.ATLAS_LINEAGE;
+const reignData=royal.records.map(([court,start,end,title,name])=>({court,start,end,title,name}));
+const family=court=>lineage.build(reignData,court);
+let individuals=0,relatives=0,edges=0;
+for(const court of new Set(reignData.map(r=>r.court))){
+  const g=family(court);
+  if(g.group[0]!==court)continue;
+  const visited=new Set();
+  function visit(p){
+    assert(!visited.has(p),p.id);
+    visited.add(p);
+    if(p.terms.length)individuals++;
+    else {assert(p.children.length,p.id);relatives++;}
+    for(const child of p.children){
+      assert.equal(child.parent,p);
+      edges++;
+      visit(child);
+    }
+  }
+  g.roots.forEach(visit);
+  assert.equal(visited.size,g.people.size,court);
+  for(const r of g.periods)assert(g.people.get(lineage.key(r)).terms.includes(r));
+}
+const mingTree=family('明').people;
+assert.equal(mingTree.get('朱允炆').parent.id,'朱标');
+assert.deepEqual(mingTree.get('朱祁镇').terms.map(r=>r.start),[1435,1457]);
+assert.equal(lineage.relation(mingTree.get('朱允炆'),mingTree.get('朱棣')),'伯叔');
+assert.equal(lineage.relation(mingTree.get('朱厚照'),mingTree.get('朱厚熜')),'堂兄弟');
+assert.equal(family('后金·清').people.get('溥仪').parent.id,'载沣');
+assert.equal(family('南宋').people.get('赵昚').parent.id,'赵子偁');
+assert.equal(family('唐').people.get('武曌').terms.filter(lineage.regent).length,1);
+assert.equal(family('曹魏').people.get('曹芳').parent,null);
+console.log('Lineage:',individuals,'main nodes,',relatives,'connecting relatives,',edges,'edges');
+for(const [,,parent,child] of lineage.links){
+  const court=reignData.find(r=>r.name===child).court;
+  assert(family(court).people.has(parent),parent+' / '+child);
+}
