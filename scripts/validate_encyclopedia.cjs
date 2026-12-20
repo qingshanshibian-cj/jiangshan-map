@@ -285,3 +285,23 @@ assert(graph('唐').rows.some(row=>row.kind==='war'&&row.year===755));
 assert.equal(graph('明').terms.filter(r=>r.name==='朱祁镇').length,2);
 assert(graph('后金·清').rows.some(row=>row.year===1912&&row.label.includes('退位')));
 console.log('Power timeline:',chaptersCount,'reading periods across',Object.keys(royal.sources).length,'court timelines');
+
+require('../js/same_time.js');
+const moment=window.ATLAS_MOMENT;
+const parallels={...window.ATLAS_QING.world,...moment.world};
+assert.equal(Object.keys(parallels).length,Object.keys(window.ATLAS_QING.world).length+Object.keys(moment.world).length);
+for(const [y,entry] of Object.entries(parallels)){
+  assert(+y&&Number.isInteger(+y)&&+y>=-403&&+y<=2027);
+  assert.equal(entry.length,5);
+  assert(entry.every(Boolean));
+  link(entry[4]);
+}
+const sampleIndex=moment.index([{key:'a'}],new Map([['a',[{year:1},{year:1},{year:2}]]]),
+  [{year:1,person:'a'}],[{year:1,who:['a','b']}]);
+assert.deepEqual([...sampleIndex.get(1)],['a','b']);
+const sampleStats=moment.coverage([{key:'a',fromYear:-3,toYear:2},{key:'b',fromYear:2,toYear:3}],[],sampleIndex);
+assert.deepEqual(sampleStats.map(s=>[s.count,s.total,s.peak,s.longest]),[[1,4,1,3],[1,2,2,1]]);
+const fullStats=moment.coverage(window.DYNASTY_DATA,[...people.values()],new Map());
+assert.equal(fullStats.reduce((n,s)=>n+s.size,0),people.size);
+assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
+console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');

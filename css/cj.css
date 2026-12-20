@@ -492,3 +492,84 @@ body,#scrubber-dock {background:#f7fafc}
 .power-bands .power-bar.power-regent {height:5px;bottom:0;z-index:1}
 .power-legend .regency {--point:#805781}
 .power-key .power-key-title:before {display:none}
+
+/* 山河共此时 */
+#scrubber-Bubble:has(#moment-open) {display:flex;align-items:center;gap:5px;padding-right:4px}
+#moment-open {flex:none;pointer-events:auto;color:white;background:#26746f;border:0;border-radius:4px;font-family:inherit;font-size:12px;line-height:1.5;font-weight:600;padding:2px 5px;cursor:pointer}
+.moment-book[open] {display:flex;flex-direction:column;width:min(1050px,96vw);height:min(870px,93dvh);max-height:93dvh}
+.moment-book .cj-head {padding:12px 20px}
+.moment-book .cj-head h2 {letter-spacing:.12em;font-family:var(--serif-stack)}
+.moment-book .cj-close {margin:0}
+.moment-book button {cursor:pointer;font-family:inherit}
+.moment-stats {margin-left:auto;padding:5px 10px;border:1px solid #a3bdd4;background:transparent;border-radius:6px;color:white}
+.moment-nav,.moment-samples,.moment-info,.moment-person,.moment-court,.moment-others {display:flex;align-items:center;gap:7px}
+.moment-nav {padding:10px 18px;background:#eaf3fa}
+.moment-nav button,.moment-nav input {background:white;border:1px solid #c8dce9;color:var(--navy);font-size:14px;padding:7px 10px;border-radius:6px}
+.moment-nav .moment-step {font-size:21px;padding:2px 11px}
+.moment-step:disabled {opacity:.4}
+.moment-nav .moment-submit,.moment-nav button[aria-pressed=true] {background:#176364;color:white;border-color:#176364}
+.moment-nav input {width:96px;text-align:center;font-size:16px;padding-block:6px}
+.moment-samples {overflow:auto;white-space:nowrap;margin-left:auto;scrollbar-width:thin}
+.moment-page {min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 20px 24px}
+.moment-info {flex-wrap:wrap;color:#735124;font-size:14px;padding-bottom:10px}
+.moment-info b {color:var(--navy);font:600 21px var(--serif-stack)}
+.moment-info button {margin-left:auto}
+.moment-main {display:grid;grid-template-columns:55fr 45fr;gap:22px}
+.moment-main section {min-width:0}
+.moment-page h3 {margin:14px 0 8px;font:600 18px var(--serif-stack)}
+.moment-map {position:relative;isolation:isolate;background:#e9f4fa;border-radius:10px;overflow:hidden}
+.moment-map canvas {width:100%;display:block;filter:saturate(.78)}
+.moment-pin {transform:translate(-50%,-50%);position:absolute;display:grid;justify-items:center;gap:1px;background:transparent;border:0;padding:0;white-space:nowrap}
+.moment-pin .cj-face {width:38px;border:2px solid white;box-shadow:0 2px 5px #1239}
+.moment-pin span:last-child {background:#123553ed;color:white;font-size:12px;border-radius:4px;line-height:1.4;padding:0 5px}
+.moment-pin:hover,.moment-pin:focus-visible {z-index:3;transform:translate(-50%,-50%) scale(1.15)}
+.moment-caption {display:block;margin-top:6px}
+.moment-entry,.moment-connection {padding:9px 0;border-top:1px solid #dbe6ed}
+.moment-person,.moment-stop,.moment-ms,.moment-court,.moment-meter {background:transparent;color:var(--navy);border:none;text-align:left;font-size:14px;line-height:1.6}
+.moment-person {padding:0}
+.moment-person .cj-face {width:38px}
+.moment-person strong {font-size:16px}
+.moment-stop,.moment-ms {display:block;width:100%;padding:6px 0}
+.moment-stop b {color:#196561}
+.moment-right {border-left:1px solid #dbe6ed;padding-left:20px}
+.moment-right h3:first-child {margin-top:0}
+.moment-court {padding:8px;background:#f3f7fa;width:100%;border-radius:6px;margin-bottom:5px}
+.moment-court img {width:34px;height:43px;object-fit:contain}
+.moment-court small {margin-left:auto;flex:none}
+.moment-others {flex-wrap:wrap;margin:10px 0 16px}
+.moment-others .moment-person {padding:5px 9px 5px 5px;background:#f1f6fa;border-radius:22px}
+.moment-others .cj-face {width:30px}
+.moment-others strong {font-size:14px}
+.moment-meter {display:grid;grid-template-columns:155px 1fr 90px;gap:3px 12px;align-items:center;width:100%;padding:10px 6px;border-bottom:1px solid #dbe6ed}
+.moment-meter small {grid-column:2/-1}
+.moment-bar {height:9px;background:#e1edf4;border-radius:9px}
+.moment-bar i {display:block;height:100%;border-radius:inherit;background:#26817c}
+.moment-explain {font-size:14px;color:#4f6881}
+.moment-page button:not(.moment-pin):hover {background:#e2f1fc}
+@media(max-width:760px){
+ #moment-open {font-size:11px;padding:1px 3px}
+ .moment-book .cj-head {padding:8px 11px}
+ .moment-book .cj-head h2 {font-size:18px}
+ .moment-nav {flex-wrap:wrap;padding:7px 10px;justify-content:center}
+ .moment-samples {width:100%;margin:0}
+ .moment-samples button {font-size:13px;padding:5px 7px}
+ .moment-page {padding:9px 12px 18px}
+ .moment-info {font-size:13px;gap:5px}
+ .moment-info b {font-size:17px}
+ .moment-main {display:flex;flex-direction:column;gap:10px}
+ .moment-right {padding:0;border:none}
+ .moment-meter {grid-template-columns:auto 1fr auto;gap:4px 8px}
+ .moment-meter small {grid-column:1/-1}
+ .moment-pin .cj-face {width:30px}
+ .moment-pin span:last-child {font-size:11px;padding:0 3px}
+}
+.moment-abroad {min-width:0;width:155px;padding:8px 5px;border:1px solid #b9d9d7;background:#f7fffe;color:#175f61;border-radius:6px;font-size:14px}
+.moment-essay {margin-top:12px;color:#633e21;background:#fdf6eb;padding:12px;border-radius:7px}
+.moment-essay p {font-size:14px;line-height:1.7;margin:4px 0}
+@media(max-width:760px){
+ .moment-nav {gap:5px}
+ .moment-nav input {width:71px}
+ .moment-nav .moment-step {padding-inline:7px}
+ .moment-nav .moment-submit {padding-inline:7px}
+ .moment-abroad {width:90px;font-size:12px;flex:1}
+}

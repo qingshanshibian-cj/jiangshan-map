@@ -43,12 +43,12 @@
     ['魏国','韩国','楚国','赵国','燕国','东周'].includes(court)?
       'https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷016':'https://en.wikipedia.org/wiki/List_of_Chinese_monarchs';
 
-  function open(a,initial,chartCourt){
+  function open(a,initial,chartCourt,year=a.year){
     a.stopAutoplay();
     const t=(zh,en)=>a.locale==='en'?en:a._zh(zh);
     const date=y=>y<0?t('前'+(-y),(-y)+' BCE'):String(y);
     const range=(x,y)=>date(x)+(x===y?'':' — '+date(y))+t('年','');
-    const year=a.year;
+
     const active=at(year);
     const head=node('div','cj-head');
     const heading=node('h2','',range(year,year)+t(' · 在位君主',' · Rulers'));

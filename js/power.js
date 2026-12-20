@@ -46,15 +46,14 @@
     const rows=[...events,...terms.map(r=>({year:Math.max(start,r.start),label:r.title+(r.name==='—'||r.name===r.title?'':' · '+r.name),kind:'term',r}))].sort((a,b)=>a.year-b.year);
     return {start,end,terms,rows,phases,chapters:chapters[court]||[]};
   }
-  function miniature(snap,label){
+  function miniature(snap,label,project=([lon,lat])=>[(lon-60)*7,350-(lat-10)*7.7]){
     const canvas=document.createElement('canvas');
     canvas.width=600;
     canvas.height=360;
     canvas.setAttribute('role','img');
     canvas.setAttribute('aria-label',label);
     const ctx=canvas.getContext('2d');
-    // Fixed geographic frame. Neighbors are muted to keep attention on the period.
-    const project=([lon,lat])=>[(lon-60)*7,350-(lat-10)*7.7];
+    // Paired maps use the fixed default frame. The same-year map can zoom to its pins.
     for(const role of ['neighbor','main','rival','protectorate']){
       for(const p of snap.polities.filter(x=>x.role===role)){
         const {type,coordinates}=p.shape;
@@ -225,6 +224,7 @@
     }
     function go(y){
       host.closest('dialog').close();
+      document.querySelector('.moment-book[open]')?.close();
       a.jumpToYear(y);
     }
     function choose(y){
@@ -249,6 +249,7 @@
       if(!active.length)focus.append(node('small','',t('本年无在位记录','No recorded reign')));
       const actions=node('div','power-actions');
       actions.append(control(t('看地图','Map'),()=>go(selected),'power-go'),
+        control(t('山河共此时','Same year'),()=>{host.closest('dialog').close();window.atlasPeople.moment(a,selected)},'power-ruler'),
         link('?'+new URLSearchParams({power:court,year:selected}),t('分享链接','Permalink')));
       focus.append(actions);
       const idx=guide.findLastIndex(c=>c[0]<=selected);
@@ -282,5 +283,5 @@
     requestAnimationFrame(refresh);
     a._ensureFullSnapshots().then(refresh,refresh);
   }
-  window.ATLAS_POWER={build,ordinal,yearAt,mount};
+  window.ATLAS_POWER={build,ordinal,yearAt,mount,miniature};
 })();
