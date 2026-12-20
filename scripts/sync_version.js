@@ -39,6 +39,7 @@ const STATIC_TAG_ASSETS = [
   'js/verse.js',
   'js/ruler_data.js',
   'js/lineage.js',
+  'js/power.js',
   'js/rulers.js',
   'js/people.js',
   'js/china_geo_data.js',

@@ -407,3 +407,88 @@ body,#scrubber-dock {background:#f7fafc}
  .kin-person {gap:5px;font-size:13px}
  .kin-person b {font-size:14px}
 }
+
+/* The power timeline uses the same reading dialog as the family tree. */
+.crown-book.is-power[open] {width:min(1080px,96vw);height:min(910px,94dvh);max-height:94dvh}
+.is-power .cj-head {padding:12px 19px}
+.is-power .crown-tools {justify-content:space-between;padding:6px 16px}
+.is-power .crown-body {padding:0;flex:1;display:flex;flex-direction:column}
+.is-power .crown-body button {color:var(--navy);border:0;cursor:pointer;background:none;font:inherit;font-size:14px;line-height:1.45}
+.is-power .crown-body button:focus-visible {outline:2px solid #ca812c;outline-offset:-2px}
+.power-focus,.power-ruler,.power-actions,.power-stages,.power-years,.power-filters,.power-map-head {display:flex;align-items:center;gap:8px}
+.power-focus {flex-wrap:wrap;padding:9px 18px}
+.power-focus strong {font:600 25px var(--serif-stack);color:#95562e}
+.power-actions {margin-left:auto}
+.is-power button.power-ruler,.is-power button.power-go,.is-power button.power-stage,.is-power button.power-tab {padding:5px 10px;background:#edf4f8;border-radius:6px;white-space:nowrap}
+.is-power button.power-ruler {padding:3px 9px 3px 5px}
+.power-ruler img {width:25px;height:30px;object-fit:contain}
+.power-stages {overflow:auto;position:relative;padding:0 18px;flex:none;scrollbar-width:thin}
+.power-stages:empty {display:none}
+.is-power button.power-go,.is-power button[aria-pressed=true] {color:white;background:var(--navy)}
+.power-rail {padding:12px 28px 6px;flex:none;border-bottom:1px solid #dce8ee}
+.power-lanes {position:relative;isolation:isolate}
+.power-track,.power-bands {height:16px;position:relative;background:linear-gradient(transparent 48%,#dbe6ed 48% 54%,transparent 54%)}
+.power-bands {height:12px;margin-bottom:3px}
+.power-bands .power-bar,.power-track .power-dot {position:absolute;height:100%;padding:0;min-width:3px;border-radius:2px;box-shadow:inset -1px 0 white}
+.is-power .power-track .power-dot {width:12px;height:12px;top:2px;transform:translateX(-50%);background:var(--point);border-radius:50%;border:1px solid white}
+.power-track .power-dot:hover,.power-lanes button:focus-visible {z-index:3;outline:2px solid #986c36}
+.is-power .term {--point:#477897}
+.is-power .policy {--point:#218170}
+.is-power .war {--point:#b8513f}
+.is-power .event {--point:#b08840}
+.power-lanes .is-dim {opacity:.22}
+.power-cursor {pointer-events:none;position:absolute;top:-4px;bottom:-6px;width:2px;background:#192f48}
+.power-slider {display:block;accent-color:#173958;width:calc(100% + 14px);margin:3px -7px 0;cursor:ew-resize}
+.power-years {justify-content:space-between}
+.is-power button.power-mark {font-size:12px;color:#526a7d;padding:0}
+.power-grid {display:grid;grid-template-columns:55% 45%;flex:1;min-height:0}
+.power-left,.power-right {min-width:0;padding:12px 18px;overflow:auto;overscroll-behavior:contain}
+.power-right {background:#f4f8fb;display:flex;flex-direction:column;min-height:0}
+.power-story h3 {margin:0;font:600 19px var(--serif-stack)}
+.power-story p {font-size:15px;margin:5px 0 10px}
+.power-story p.power-now {border-left:3px solid #ae7635;padding:6px 10px;background:#fff8ec;font-size:14px}
+.power-map-head {font-weight:600;color:var(--navy);font-size:15px}
+.power-map-head small {margin-left:auto}
+.power-map-head select {padding:4px;color:inherit;border:1px solid #bcd3e5;background:white;border-radius:5px}
+.power-pair {display:flex;gap:9px;margin-top:7px}
+.is-power button.power-map {flex:1;min-width:0;padding:0 0 3px;background:#ecf4fc;border-radius:6px}
+.power-map canvas {display:block;width:100%}
+.power-maps>small {display:block;margin:5px 0}
+.power-filters {flex-wrap:wrap;gap:5px}
+.is-power button.power-tab {padding:5px 8px}
+.power-tab:not(.all):before,.power-row strong:before {content:'';display:inline-block;vertical-align:middle;border-radius:50%;width:8px;height:8px;background:var(--point);margin-right:5px}
+.power-caption {margin:6px 0}
+.power-list {overflow:auto;position:relative;scrollbar-width:thin}
+.is-power button.power-row:not([hidden]) {width:100%;display:grid;grid-template-columns:66px 1fr;align-items:baseline;padding:9px 7px;text-align:left;border-bottom:1px solid #dce8ee}
+.power-row small {grid-column:2}
+.is-power button.power-row[aria-current=true] {background:#fff3dc;box-shadow:inset 3px 0 #b27438}
+.is-power .crown-body button:hover {filter:brightness(.93);text-decoration:underline}
+@media(max-width:760px),(max-height:600px){
+ .is-power .crown-body {display:block}
+ .power-grid {display:flex;flex-direction:column}
+ .power-left,.power-right {padding:10px 12px;overflow:visible}
+ .power-list {max-height:47dvh}
+ .power-focus {padding:8px 11px;gap:5px}
+ .power-focus strong {font-size:21px}
+ .power-stages {padding:0 11px;gap:5px}
+ .power-rail {padding:10px 18px 4px}
+ .is-power button.power-tab {font-size:13px;padding:6px}
+ .is-power .cj-head {padding:9px 13px}
+ .power-story p {font-size:14px}
+ .is-power .crown-tools select {max-width:55%}
+}
+.power-legend,.power-key {display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}
+.power-legend {margin:-6px 0 6px}
+.power-key {margin-top:6px}
+.power-legend small:before,.power-key small:before {content:'';background:var(--point);width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:4px}
+.power-key small:before,.power-legend small.term:before {border-radius:2px}
+.power-slider {touch-action:pan-y}
+.power-rail button {touch-action:manipulation}
+@media(max-width:760px){
+ .power-legend {margin-top:0}
+ .is-power button.power-ruler {font-size:13px}
+ .power-actions {gap:6px}
+}
+.power-bands .power-bar.power-regent {height:5px;bottom:0;z-index:1}
+.power-legend .regency {--point:#805781}
+.power-key .power-key-title:before {display:none}

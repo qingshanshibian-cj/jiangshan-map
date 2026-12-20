@@ -255,3 +255,33 @@ for(const [,,parent,child] of lineage.links){
   const court=reignData.find(r=>r.name===child).court;
   assert(family(court).people.has(parent),parent+' / '+child);
 }
+
+require('../js/power.js');
+const power=window.ATLAS_POWER;
+const graph=court=>power.build(reignData,window.DYNASTY_DATA,court,-403);
+let chaptersCount=0;
+for(const court of new Set(reignData.map(r=>r.court))){
+  const {start,end,rows,phases,terms,chapters}=graph(court);
+  chaptersCount+=chapters.length;
+  assert.equal(phases[0].year,start,court);
+  assert(terms.every(r=>rows.some(row=>row.r===r)),court);
+  for(const [i,[year,label,copy]] of chapters.entries()){
+    assert(year>=start&&year<=end&&label&&copy,court);
+    assert(i===0?year===start:year>chapters[i-1][0],court);
+  }
+  for(const row of rows)assert(row.year&&row.year>=start&&row.year<=end&&row.label,court);
+  for(let i=power.ordinal(start);i<=power.ordinal(end);i++){
+    const y=power.yearAt(i);
+    assert(y!==0&&power.ordinal(y)===i);
+    const d=window.DYNASTY_DATA.findLast(x=>x.fromYear<=y);
+    const ph=d.phases.find(x=>y<x.until)||d.phases.at(-1);
+    assert.equal(phases.findLast(x=>x.year<=y).snap,ph.snap,court+' '+y);
+  }
+}
+assert.equal(power.yearAt(power.ordinal(-1)+1),1);
+assert(graph('唐').terms.some(r=>r.court==='武周'&&r.name==='武曌'));
+assert(graph('唐').rows.some(row=>row.kind==='policy'&&row.year===780));
+assert(graph('唐').rows.some(row=>row.kind==='war'&&row.year===755));
+assert.equal(graph('明').terms.filter(r=>r.name==='朱祁镇').length,2);
+assert(graph('后金·清').rows.some(row=>row.year===1912&&row.label.includes('退位')));
+console.log('Power timeline:',chaptersCount,'reading periods across',Object.keys(royal.sources).length,'court timelines');

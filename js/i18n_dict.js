@@ -445,12 +445,20 @@ window.EN_LOCALE = {
       "Guanggu · Kuaiji"
     ],
     "dongjin:404": [
-      "Liu Yu rises at Jingkou to crush usurper Huan Xuan; Qiao Zong founds Qiao Shu in Chengdu",
-      "Jingkou · Jiankang · Chengdu"
+      "Liu Yu rises at Jingkou against Huan Xuan and restores Jin",
+      "Jingkou · Jiankang"
+    ],
+    "dongjin:405": [
+      "Qiao Zong seizes Chengdu and establishes Qiao Shu",
+      "Chengdu"
     ],
     "dongjin:407": [
       "Helian Bobo founds Hu Xia at Tongwancheng; Feng Ba & Gao Yun found Northern Yan",
       "Tongwancheng · Longcheng"
+    ],
+    "dongjin:408": [
+      "Liu Jingxuan attacks Qiao Shu via Dianjiang but runs out of supplies at Huanghu",
+      "Dianjiang (modern Hechuan)"
     ],
     "dongjin:410": [
       "Liu Yu’s northern expedition captures Guanggu and destroys Southern Yan",
@@ -6798,7 +6806,7 @@ window.EN_LOCALE = {
     "邺城 · 棘城": "Ye · Jicheng",
     "乐都 · 张掖": "Ledu · Zhangye",
     "统万城 · 龙城": "Tongwancheng · Longcheng",
-    "京口 · 建康 · 成都": "Jingkou · Jiankang · Chengdu",
+    "京口 · 建康": "Jingkou · Jiankang",
     "冉魏": "Ran Wei",
     "南凉": "Southern Liang",
     "谯蜀": "Qiao Shu",

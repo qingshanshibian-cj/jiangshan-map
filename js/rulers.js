@@ -43,7 +43,7 @@
     ['魏国','韩国','楚国','赵国','燕国','东周'].includes(court)?
       'https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷016':'https://en.wikipedia.org/wiki/List_of_Chinese_monarchs';
 
-  function open(a,initial){
+  function open(a,initial,chartCourt){
     a.stopAutoplay();
     const t=(zh,en)=>a.locale==='en'?en:a._zh(zh);
     const date=y=>y<0?t('前'+(-y),(-y)+' BCE'):String(y);
@@ -113,6 +113,11 @@
       copy.append(text);
       const actions=node('div','crown-links');
       if(!inside)actions.append(control(t('帝王世系树 ›','Lineage ›'),()=>tree(r),'crown-court'));
+      actions.append(control(t('皇权兴衰图谱 ›','Power timeline ›'),
+        ()=>{
+          const y=Number(body.dataset.powerYear)||year;
+          power(r.court,y>=r.start&&y<=r.end?y:r.start);
+        },'crown-court'));
       const book=sources[r.court];
       actions.append(link('https://zh.wikisource.org/wiki/'+book,'《'+book+'》'),
         link(tableFor(r.court),t('核对年表','Chronology')));
@@ -130,7 +135,18 @@
     const {build,key,regent,relation,notes,links}=window.ATLAS_LINEAGE;
     const back=control(t('‹ 君主列表','‹ Rulers'),()=>showCourt(court.value),'crown-court');
     tools.prepend(back);
+    function power(value,y){
+      court.value=value;
+      search.hidden=true;
+      back.hidden=false;
+      dialog.classList.remove('is-tree');
+      dialog.classList.add('is-power');
+      heading.textContent=a._zh(value)+t(' · 皇权兴衰图谱',' · Power timeline');
+      window.ATLAS_POWER.mount({a,court:value,year:y,reigns,host:body,node,control,link,t,date,range,tree,book:sources[value]});
+      body.scrollTop=0;
+    }
     function tree(start, chronological=false,relative){
+      dialog.classList.remove('is-power');
       const {people,periods,group,chart,roots}=build(reigns,start.court);
       const zh=s=>a._zh(s);
       const panel=node('div','kin-pane');
@@ -275,6 +291,7 @@
       requestAnimationFrame(locate);
     }
     function render(){
+      dialog.classList.remove('is-power');
       dialog.classList.remove('is-tree');
       search.hidden=false;
       back.hidden=true;
@@ -291,14 +308,18 @@
       body.scrollTop=0;
     }
     court.onchange=()=>{
-      if(dialog.classList.contains('is-tree')&&court.value){
+      if(dialog.classList.contains('is-power')&&court.value){
+        const y=Number(body.dataset.powerYear)||year;
+        const list=reigns.filter(r=>r.court===court.value);
+        power(court.value,list.some(r=>r.start<=y&&y<=r.end)?y:Math.min(...list.map(r=>r.start)));
+      }else if(dialog.classList.contains('is-tree')&&court.value){
         const list=reigns.filter(r=>r.court===court.value);
         tree(list.find(r=>active.includes(r))||list[0],!!body.querySelector('.kin-row'));
       }else showCourt(court.value);
     };
     search.oninput=()=>{court.value='';render()};
     dialog.replaceChildren(head,tools,body);
-    if(initial)tree(initial);else render();
+    if(chartCourt)power(chartCourt,year);else if(initial)tree(initial);else render();
     if(!dialog.open)dialog.showModal();
     close.focus();
   }
@@ -321,8 +342,9 @@
   }
   dialog.onclose=()=>{
     const url=new URL(location.href);
-    if(!url.searchParams.has('rulers')&&!url.searchParams.has('lineage'))return;
+    if(!url.searchParams.has('power')&&!url.searchParams.has('rulers')&&!url.searchParams.has('lineage'))return;
     if(url.searchParams.has('lineage'))url.searchParams.delete('focus');
+    url.searchParams.delete('power');
     url.searchParams.delete('lineage');
     url.searchParams.delete('rulers');
     history.replaceState(history.state,'',url);
@@ -333,7 +355,8 @@
     update(a);
     const params=new URLSearchParams(location.search);
     const court=params.get('lineage');
-    if(court){
+    if(courts.includes(params.get('power')))open(a,null,params.get('power'));
+    else if(court){
       const focus=params.get('focus');
       const list=reigns.filter(r=>r.court===court);
       const matches=list.filter(r=>window.ATLAS_LINEAGE.key(r)===focus||r.title===focus);
