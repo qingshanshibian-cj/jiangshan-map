@@ -22,9 +22,9 @@
   function person(key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,source,lead,extra,
     bio,bioEn,question,note,noteEn,portrait,events,chapter,dates){
     const url=wiki(source),extraUrl=wiki(extra);
-    const stops=events.map(([year,place,titleZh,titleEn,descZh,descEn])=>{
+    const stops=events.map(([year,place,titleZh,titleEn,descZh,descEn,siteOnly=false])=>{
       const [ancientEn,lon,lat]=places[place];
-      const eventOnly=(key==='jikang'&&year===255)||(key==='simayan'&&year===280)||(key==='fanye'&&year===420);
+      const eventOnly=siteOnly||(key==='jikang'&&year===255)||(key==='simayan'&&year===280)||(key==='fanye'&&year===420);
       const skipInbound=key==='faxian'&&year===412;
       return {year,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
@@ -215,6 +215,122 @@
      [576,'平阳','争夺晋州','Campaign for Jinzhou','北周以平阳为重要进攻目标。','Pingyang was a major objective.'],
      [577,'邺城','北齐灭亡','End of Northern Qi','周军进入北齐都城。','Zhou forces entered the Northern Qi capital.']],
     [574,'政','一纸禁令怎样改变身份','When a decree changes social status','建德三年','Third year of Jiande','诏令涉及经像，也涉及人。令僧尼和道士还俗，意味着一批原本属于宗教组织的人重新回到世俗户籍和赋役体系。读本纪能看出朝廷希望改变什么，至于各地寺院实际如何执行，还需要地方材料作证。','Ordering clergy back to lay life altered the relationship between monasteries and registered households. An imperial decree shows policy intent. Local implementation requires separate evidence.','周書/卷05']);
+
+  // 百代群英 II. The last flag on a stop marks an event rather than a documented visit.
+  v.parts=[{route:0,portrait:0},{route:v.paths.length,portrait:v.bios.length}];
+  Object.assign(places,{
+    许县:['Xu',113.89,34.02],官渡:['Guandu',114.02,34.77],下邳:['Xiapi',117.96,34.13],黎阳:['Liyang',114.55,35.68],
+    柳城:['Liucheng',120.45,41.57],当阳长坂:['Changban',111.79,30.82],皖城:['Wan',116.58,30.63],益阳:['Yiyang',112.36,28.56],
+    武昌:['Wuchang (Ezhou)',114.89,30.4],荡阴:['Dangyin',114.36,35.92],郏县:['Jia',113.21,33.97],
+    寻阳:['Xunyang',115.96,29.72],石头城:['Shitou',118.74,32.05],樊溪:['Fanxi',114.84,30.39],
+    平城:['Pingcheng',113.3,40.09],信都:['Xindu',115.58,37.55],韩陵:['Hanling',114.48,36.16],
+    沙苑:['Shayuan',109.9,34.71],玉壁:['Yubi',111.01,35.56],平凉:['Pingliang',106.66,35.55],邙山:['Mount Mang',112.52,34.79]
+  });
+  const ink=(x,y)=>({...drawing(x,y),sheet:2});
+  path('帐中与阵前','Counsel and command','一封回信，一次轻装远征，一场两军之间的会谈。三个人如何在消息不足时判断对手？','Read a letter, a rapid march and a negotiation between armies as decisions under uncertainty.');
+  person('xunyu','荀彧','Xun Yu','sanguo',[163,212],'文若 · 汉尚书令','Han director of the secretariat',['文若','荀令君'],'三國志/卷10','《三国志·荀彧传》','三國志/卷01',
+    '荀彧字文若，颍川颍阴人。离开袁绍投奔曹操后，他在曹操东征时协助守住兖州的据点，又力主迎奉汉献帝。朝廷迁许，他任尚书令，常在后方参与军国决策。晚年反对曹操进爵国公，随军南下时病留寿春。',
+    'Xun Yu helped hold Yan Province for Cao Cao and urged him to receive Emperor Xian. He ran the Han secretariat at Xu and opposed making Cao Cao a duke.',
+    '荀彧在官渡前线吗？','本传明记曹操写信问计。官渡只标战场。寿春之死另有异说，不据裴注所引传闻断定死因。','The advice came by letter. Guandu marks the battle. Accounts of his death differ.',print('Portrait_of_Xun_Yu.jpg',255,12,341,857,1329),
+    [[196,'许县','天子都许','Court at Xu','献帝迁许，荀彧守尚书令。','He took charge of the Han secretariat.'],
+     [200,'官渡','前线来信','A letter from the front','曹操粮少，问是否退回许县。此处为战场。','Cao Cao asked whether to withdraw. This pin marks the front.',true],
+     [212,'寿春','病留寿春','Illness at Shouchun','南征途中留在寿春，卒于此。','He fell ill and died during the southern expedition.']],
+    [200,'史','粮尽之前，退不退兵','Whether to withdraw','建安五年 · 书信往还','A wartime exchange','曹操想退回许县，引袁绍继续南进。荀彧把信里的一道粮草难题换了个问法。两军相持已久，先动的一方还能守住阵势吗？他认为袁绍投入兵力虽多，迟迟不能取胜也会生变，劝曹操等候战机。后来的乌巢之袭另有许攸提供消息，不能把两件事并成一条妙计。','Cao Cao considered drawing Yuan Shao south. Xun Yu argued that retreat might break his own line and that a prolonged stalemate also strained Yuan. Later intelligence about Wuchao came separately.']);
+  person('guojia','郭嘉','Guo Jia','sanguo',[170,207],'奉孝 · 军师祭酒','Military adviser',['奉孝'],'三國志/卷14','《三国志·郭嘉传》','三國志/卷01',
+    '郭嘉字奉孝，颍川阳翟人。早年见袁绍，后来经荀彧推荐进入曹操幕府。围下邳时，他劝曹操继续进攻。袁绍死后，郭嘉又主张暂缓进军，等待袁氏兄弟的矛盾暴露。他从柳城返回时病重，英年早逝。',
+    'Recommended by Xun Yu, Guo Jia urged persistence at Xiapi and a pause against the heirs of Yuan Shao. He fell gravely ill returning from the Wuhuan campaign.',
+    '柳城是不是郭嘉的卒地？','本传只说从柳城返回时病重。图上标北征方向，未据此指定病卒地点。','Liucheng marks the campaign, not a verified place of death.',print('GuoJia.jpg',68,0,134,285,581),
+    [[198,'下邳','劝急攻吕布','Pressing the siege','军士疲倦，郭嘉仍劝继续进攻。','He advised persisting despite fatigue.'],
+     [203,'黎阳','留待袁氏生变','A pause','黎阳战后，主张暂缓进逼袁谭、袁尚。','He urged a pause after fighting the Yuan brothers.'],
+     [207,'柳城','北征乌桓','Northern expedition','标今朝阳一带，归途病重。','The campaign reached the Chaoyang area. He fell ill on the return.']],
+    [207,'史','轻兵赶在消息之前','Outrunning the news','建安十二年 · 柳城之役','The Liucheng campaign','从河北到辽西，运粮的车队也会把大军的去向告诉沿途的人。郭嘉在行至易地时提出留下辎重，轻兵兼道。这个选择把军队能够携带的给养换成时间。把地图往回翻到黎阳，他又曾劝曹操停下来，两次建议都取决于对手还需要多久才能有所准备。','On the road to Liaoxi, a baggage train could give warning. Guo Jia advised leaving it behind to gain time. At Liyang he had earlier recommended waiting for a split between the Yuan brothers.']);
+  person('lusu','鲁肃','Lu Su','sanguo',[172,217],'子敬 · 孙吴将领','General and envoy',['子敬'],'三國志/卷54','《三国志·鲁肃传》','三國志/卷47',
+    '鲁肃字子敬，临淮东城人。早年与周瑜相交，经他引见孙权。曹操南下时，鲁肃赶赴荆州，在长坂与刘备相遇，推动双方合兵。周瑜去世后，他接管部众，移驻陆口，既要维持与刘备的联盟，也要面对双方争夺荆州诸郡的冲突。',
+    'Zhou Yu introduced Lu Su to Sun Quan. Lu Su met Liu Bei at Changban, promoted an alliance, then inherited troops and negotiated a bitter territorial dispute.',
+    '谁邀谁赴会？','鲁肃本传记他邀关羽相见，双方兵马退开，将领佩刀赴会。对话细节另见裴注引《吴书》。','Lu Su invited Guan Yu. The commanders met armed while troops stood apart.',print('LuSu.jpg',34,0,164,329,639),
+    [[208,'当阳长坂','追及刘备','Meeting Liu Bei','在当阳长坂与刘备商议合力抗曹。','He discussed cooperation with Liu Bei.'],
+     [214,'皖城','从攻皖城','Taking Wan','随孙权攻破皖城，地在今安徽潜山一带。','He joined Sun Quan near modern Qianshan.'],
+     [215,'益阳','邀关羽相见','Meeting Guan Yu','两军相拒，双方约束兵马后会谈。','Troops kept their distance as the commanders met.']],
+    [215,'史','益阳会面，谁的荆州','Whose Jing Province?','建安二十年 · 湘水两岸','On the Xiang River','鲁肃把争端追溯到刘备兵败南来、需要立足之地的时候。裴松之注引《吴书》又记下关羽的答辩，刘备也曾冒险出兵，难道可以一无所得？把两种说法并读，争论的恰是联盟中一方看作借出的土地，另一方如何计算共同作战的代价。','Lu Su recalled territory granted in a crisis. In a version preserved by Pei Songzhi, Guan Yu countered with the cost of fighting together. The dispute exposed two understandings of the alliance.']);
+  path('竹林之后','Beyond the bamboo grove','同列竹林七贤，阮籍留下失眠的一夜，山涛写下举荐人才的评语，王戎却从军到了长江边。','One sleepless night, a file of appointments and a campaign across the Yangtze reveal three lives beyond the grove.');
+  person('ruanji','阮籍','Ruan Ji','sanguo',[210,263],'嗣宗 · 阮步兵','Poet of Wei',['嗣宗','阮步兵','竹林七贤'],'晉書/卷049','《晋书·阮籍传》','詠懷詩_(夜中不能寐)',
+    '阮籍字嗣宗，陈留尉氏人，父亲阮瑀以文章知名。他熟读《老子》《庄子》，善弹琴，与嵇康等人交游。曹爽用事时曾辞辟，后来先后在司马氏幕府任职，做过步兵校尉。传世五言《咏怀》组诗把许多难以明说的忧思留给了读者。',
+    'A reader of Laozi and Zhuangzi, Ruan Ji played the qin and knew Ji Kang. He served the Sima family and wrote a sequence of poems about inner life.',
+    '诗里的夜晚在哪一年？','首篇未署年月地点。以景元四年卒年收束生平，洛阳标魏廷背景，三处年标均不作写作地点或卒地的证据。','The opening poem is undated. Luoyang marks the court, not a proven setting for the poem or his death.',print('NAJDA-290-0047_古聖賢像伝略5_(阮籍).jpg',529,702,465,1539,2106),
+    [[251,'洛阳','幕府更替','A change of patron','司马懿去世，本传接叙阮籍转入司马师幕府。','His biography records service under Sima Shi after Sima Yi died.',true],
+     [254,'洛阳','魏廷授爵','A court title','曹髦即位，阮籍封关内侯。','He received a title on Cao Mao’s accession.',true],
+     [263,'洛阳','景元四年冬','Winter of 263','本传记此冬去世。借魏都读诗，不定作年。','He died that winter. The poem itself is undated.',true]],
+    [263,'诗','咏怀·夜中不能寐','Sleepless at night','卒年回读 · 诗无确年','Retrospective, poem undated','起身弹琴，原是人想为长夜添一点声音。隔着薄帷，月光照进来，风又吹动衣襟。等孤鸿与北林的鸟接过琴声，人的位置仿佛退到了画外。末句才落回一个“独”字。四周越有声，越显出无人应答。诗没有点出具体政敌，读到这里，不妨把那个问句再读一遍。','The speaker breaks the silence with a qin. Moonlight crosses the curtain, wind touches his collar and birds take up the sound. The final word of solitude makes us hear how little of this is an answer.']);
+  person('shantao','山涛','Shan Tao','xijin',[205,283],'巨源 · 晋司徒','Jin minister',['巨源','山公','竹林七贤'],'晉書/卷043','《晋书·山涛传》','晉書/卷003',
+    '山涛字巨源，河内怀人。早年与嵇康、阮籍相交，后来进入司马氏政权。魏晋易代时，他护送退位的曹奂前往邺城。入晋以后长期参与选官，为候选人分别写下评语，时称《山公启事》。晚年多次请求退职，拜司徒后不久去世。',
+    'A friend of Ji Kang and Ruan Ji, Shan Tao escorted the former Wei ruler to Ye and evaluated candidates for office under Jin. He died shortly after becoming minister of education.',
+    '《山公启事》写于一年吗？','本传将多次荐举合叙。太康三年是拜司徒之年，仅用来回顾此前选官经历。','The notices accrued over time. The year dates his appointment as situ.',print('NAJDA-290-0047_古聖賢像伝略5_(山濤).jpg',568,875,418,1536,2163),
+    [[265,'邺城','护送陈留王','Escorting Cao Huan','魏帝退位为陈留王，山涛护送至邺。','He escorted the former emperor to Ye.'],
+     [282,'洛阳','拜司徒','Appointed situ','《武帝纪》系于太康三年。','The annals date the appointment to 282.',true],
+     [283,'洛阳','朝廷赐葬具','Funeral honours','正月去世，诏赐葬具，标颁诏地。','The court granted funeral honours.',true]],
+    [282,'政','一份荐书，几位人选','A shortlist for office','太康三年 · 回看选官','Looking back at recruitment','一个职位出缺，山涛要揣摩皇帝的用意，也要列出可供选择的人。等任命下来，得官者有时并非名列最前的人，外间便怀疑他随意排定轻重。本传特别提到，他为所举的人各写评语。评语让人看见荐举的理由，也让荐举者的判断留在纸面上。','Appointments did not always follow the order of the shortlist. Shan Tao attracted criticism, but his written character sketches left a record of his judgments.']);
+  person('wangrong','王戎','Wang Rong','xijin',[234,305],'濬冲 · 安丰侯','Marquis of Anfeng',['浚冲','王安丰','竹林七贤'],'晉書/卷043','《晋书·王戎传》','晉書/卷004',
+    '王戎字濬冲，琅邪临沂人。年轻时与阮籍、嵇康往来，是竹林七贤中年纪最小的一位。入晋后历任地方长官，参与伐吴，进封安丰侯。晚年身逢八王之乱，随惠帝北行，兵败后辗转于邺城、洛阳之间，最后避乱郏县。',
+    'The youngest of the Seven Sages, Wang Rong commanded troops against Wu. In the civil wars he accompanied Emperor Hui north and eventually fled to Jia.',
+    '武昌是今天的武汉吗？','此处武昌在今湖北鄂州。王戎派罗尚、刘乔领前锋，图上标进攻目标。','This Wuchang is modern Ezhou. The pin marks the objective of his vanguard.',ink(0,0),
+    [[280,'武昌','遣前锋攻吴','Vanguard against Wu','王戎遣罗尚、刘乔进攻武昌。','Luo Shang and Liu Qiao led the advance.',true],
+     [304,'荡阴','随帝北行','Marching north','晋军在荡阴败绩，王戎又往邺城。','After defeat he went on to Ye.'],
+     [305,'郏县','避乱而终','Refuge at Jia','永兴二年，卒于郏县。','He died at Jia.']],
+    [280,'史','从竹林到长江北岸','From the grove to the river','太康元年 · 晋平吴','Jin conquers Wu','在地图上找武昌，要把目光从今天的武汉向东移到鄂州。王戎的前锋攻向这里，他本人督率大军临江，来降者带来了沿江城邑。渡江后，他又要安抚新附之人。把攻城、受降、安民分开看，便能读出一场战争怎样转入地方治理。','Find ancient Wuchang east of Wuhan. Wang Rong sent a vanguard ahead, received surrenders by the river and crossed to reassure new subjects. The sequence turns a campaign into a problem of government.','晉書/卷003']);
+  path('建康之围','Relief of Jiankang','回到咸和三年。沿江向东，温峤在寻阳调兵，陶侃进至建康城外，郗鉴还要守住通往三吴的路。','In 328 follow the relief fleets downstream, then look east at the supply routes beyond the capital.');
+  person('taokan','陶侃','Tao Kan','dongjin',[259,334],'士行 · 长沙郡公','Commander of the middle Yangtze',['士行','陶士行'],'晉書/卷066','《晋书·陶侃传》','晉書/卷007',
+    '陶侃字士行，出身寒微，由地方小吏起家。在长江中游平定杜弢等部后，一度远任广州刺史，又回到荆州。苏峻攻陷建康，陶侃之子陶瞻遇害。温峤等人推他为盟主，他率水军东下。晚年仍统领数州军务，病重时交还印节。',
+    'Tao Kan rose from local office to command on the middle Yangtze. After his son died in the fall of Jiankang he headed the relief coalition. He returned his seals before his death.',
+    '陶侃攻打的是哪座城？','石头城是建康西面的江防据点。此处标战事范围，不能按今天长江岸线复原船位。','Shitou guarded the west of the capital. Modern banks cannot locate the ships precisely.',print('任熊_人物山水册_6.jpg',499,499,223,1545,1219),
+    [[328,'石头城','水军东下','Fleet downstream','陶侃等进至蔡洲，又遣将进攻石头城，标战区。','The fleet reached Caizhou and attacked the Shitou sector.',true],
+     [330,'寻阳','擒郭默','Capturing Guo Mo','郭默杀江州刺史刘胤，陶侃率军讨平。','He suppressed Guo Mo after the killing of Liu Yin.'],
+     [334,'樊溪','归还印节','Returning the seals','交付军务后卒于樊溪，约标今鄂州一带。','He died near present-day Ezhou after handing over command.']],
+    [328,'史','盟主为何想过退兵','Why consider withdrawing?','咸和三年 · 石头城外','Outside Shitou','联军顺江抵达，战事却没有立刻结束。粮食紧张，陶侃一度打算退回上游。温峤举昆阳、官渡两次以少胜多的战例，劝他合力决战。把视线从石头城移向上游，就能明白盟主同时惦记的，还有远在身后的本镇。','As provisions dwindled Tao Kan considered withdrawing upriver. Wen Jiao recalled Kunyang and Guandu to urge a joint stand. Its leader also had distant bases to defend.','晉書/卷067']);
+  person('wenjiao','温峤','Wen Jiao','dongjin',[288,329],'太真 · 江州刺史','Governor of Jiang Province',['太真','温太真'],'晉書/卷067','《晋书·温峤传》','晉書/卷007',
+    '温峤字太真，太原祁人。早年跟随刘琨在北方作战，奉命渡江联络江左，后来留在东晋朝廷。王敦举兵时，他参与守卫建康。出任江州刺史后，苏峻之乱又起，温峤联络陶侃、郗鉴等人救援京师，平乱后不久病逝。',
+    'Wen Jiao served Liu Kun in the north before crossing the Yangtze as envoy. He defended Jiankang and later coordinated relief from Jiang Province.',
+    '寻阳这一站怎样定年？','本传把屯兵连在起兵之后叙述，依《成帝纪》咸和三年正月系于328年，位置约标今九江一带。','The annals place his halt near modern Jiujiang in the first month of 328.',ink(1,0),
+    [[326,'武昌','出任江州刺史','Governor of Jiang','受命镇武昌，约在今鄂州。','He took up command at ancient Wuchang.'],
+     [328,'寻阳','舟师赴援','Sending relief','驻军寻阳，先遣水军救援京师。','He sent ships ahead to relieve the capital.'],
+     [329,'石头城','迎回成帝','The emperor rescued','石头城战局逆转，成帝被护送至温峤船上。','The emperor was brought aboard his ship.']],
+    [328,'史','寻阳的船，等谁同行','Whom should the fleet await?','咸和三年 · 寻阳','Xunyang in 328','温峤先派船出发，自己还有一件更难的事。陶侃介意自己未受明帝托孤，京城陷落后，庾亮又到了温峤这里。温峤和庾亮起先互推对方，后来采纳温充的建议，推陶侃主持联军。这样一来，上游的军队才有了共同听令的人。沿江而下的那些船，也把原本难以共事的人载到了同一处战场。','Wen sent ships ahead. Yu Liang had fled to him, while Tao Kan resented exclusion from the late emperor’s council. Backing Tao as commander gave the fleets a common authority.']);
+  person('chijian','郗鉴','Chi Jian','dongjin',[269,339],'道徽 · 高平金乡人','Eastern Jin commander',['郗鑒','道徽','郗道徽'],'晉書/卷067','《晋书·郗鉴传》','晉書/卷007',
+    '郗鉴字道徽，高平金乡人。北方战乱时，他聚集乡人保守山险，后来南渡，镇守广陵。苏峻攻入京师，郗鉴主张控制建康以东的要道，截断叛军的粮运。乱平后经营京口，历任司空、太尉，成为东晋倚重的方面重臣。',
+    'Chi Jian sheltered displaced families in the north and later commanded at Guangling. He sought to close the eastern supply routes and strengthened Jingkou.',
+    '守京口和救建康有何关系？','京口是郗鉴提出的防守重心。交战还涉及丹徒、曲阿等地，不把几座营垒合为一处。','Jingkou was the focus of a plan extending to Dantu and Qu’e.',ink(2,0),
+    [[326,'广陵','兼领徐州','Additional command','镇广陵期间，兼领徐州刺史。','He added Xu Province to his responsibilities.'],
+     [328,'京口','筹划断粮','Supply routes','遣人告温峤，建议守京口、截东道。标防区。','He proposed securing Jingkou and blocking the eastern route.',true],
+     [329,'建康','论功授司空','Honours after victory','平乱后朝廷授司空，标授命朝廷。','The court appointed him sikong.',true],
+     [338,'建康','进太尉','Grand commandant','咸康四年，朝廷调整辅政重臣的职任。','The court promoted him to grand commandant.',true]],
+    [328,'史','守在都城的下游','Defending downstream','咸和三年 · 京口','Jingkou in 328','陶侃、温峤的船从上游赶来，郗鉴却把目光投向下游。倘若叛军挟持天子向会稽转移，既可逃出包围，又能就地获取粮食。郗鉴想用几处营垒扼住道路，再把附近物资收进城内。京口与建康之间的这段路，决定了叛军还能往哪里走。','While relief came downstream, Chi Jian looked farther east. Fortified routes and stores moved inside walls could block both a retreat with the emperor and access to grain.']);
+  path('平城与东西魏','Pingcheng and the two Wei courts','先看平城朝廷怎样清查户口，再到沙苑，对读东西魏两方史书如何解释同一场胜负。','Begin with household registration at Pingcheng. At Shayuan compare rival accounts of the same battle.');
+  person('fenghou','冯太后','Empress Dowager Feng','nanbei',[442,490],'文明太后 · 北魏','Northern Wei regent',['文明太后','文明皇后','冯太皇太后'],'魏書/卷13','《魏书·皇后列传》','魏書/卷7上',
+    '冯氏是北魏文成帝皇后。献文帝年幼即位，她在诛除乙浑后临朝听政，后来亲自抚养孝文帝。献文帝去世，她以太皇太后身份再次临朝。平城朝廷在此期间实行俸禄、均田和三长等制度。她去世后，孝文帝才将都城迁往洛阳。',
+    'Empress Feng governed twice and raised Emperor Xiaowen. Salaries, land allotments and a household administration system took shape under the regency at Pingcheng before the later move to Luoyang.',
+    '哪项制度能看到她的明确意见？','《魏书·李冲传》载她支持三长制的理由。均田诏见孝文帝纪，不把朝廷诏令一概署作太后亲拟。','Li Chong’s biography records her support for household heads. The land decree appears in the emperor’s annals.',ink(0,1),
+    [[476,'平城','再度临朝','Regency resumed','献文帝去世，尊为太皇太后，再次听政。','She resumed government as grand empress dowager.'],
+     [484,'平城','班俸禄','Official salaries','太和八年，朝廷颁行俸禄制度。','The court introduced salaries for officials.',true],
+     [485,'平城','诏令均田','Land allocation','太和九年，遣使与州郡长官办理授田。','Envoys were sent to oversee land allocation.',true],
+     [486,'平城','议立三长','Household heads','李冲提议，文明太后表示支持。','She backed Li Chong’s proposal.'],
+     [490,'平城','太后去世','Death at Pingcheng','太和十四年，崩于太和殿。','She died in Taihe Hall.']],
+    [486,'政','户籍里消失的人家','Households missing from the rolls','太和十年 · 三长制','Household reform in 486','有些人家依附豪强，官府的户籍上看不见他们。李冲提出设邻长、里长、党长，让基层有人清点户口。反对者担心农忙时查户扰民。冯太后支持此议，理由是赋役有了共同尺度，隐漏的户口也能查出。把它和前一年均田诏连读，便会追问，官府要按户口授田征役，先得知道谁住在哪里。','Li Chong proposed three levels of local heads to register households obscured by powerful patrons. Critics feared disruption to farming. Feng argued that registration could make obligations predictable and bring hidden households onto the rolls.','魏書/卷53']);
+  person('gaohuan','高欢','Gao Huan','nanbei',[496,547],'贺六浑 · 东魏权臣','Eastern Wei commander',['贺六浑','齐神武帝','高神武'],'北齊書/卷1','《北齐书·神武帝纪上》','北齊書/卷2',
+    '高欢成长于北方边镇，早年在尔朱荣部下任职。起兵信都后，他在韩陵击败尔朱氏联军，控制北魏朝政。北魏分裂，他拥立孝静帝，以晋阳为军事重镇，长期与关中的宇文泰对峙。儿子高洋代魏建齐后，高欢被追尊为帝。',
+    'Gao Huan rose in the northern garrisons, defeated the Erzhu forces and dominated Eastern Wei from Jinyang. His son Gao Yang founded Northern Qi after his death.',
+    '为何史书称东魏将领为神武帝？','《北齐书》用后来的追尊称号。高欢在世时没有登基。玉壁曾两次受围，这里取韦孝宽守城的一次。','The imperial title was posthumous. This entry follows the later siege defended by Wei Xiaokuan.',ink(1,1),
+    [[531,'信都','起兵信都','Rising at Xindu','以信都为据点，今河北冀州一带。','He established a base near modern Jizhou.'],
+     [532,'韩陵','击败尔朱氏','Victory at Hanling','在邺城附近击败尔朱氏联军。','He defeated the Erzhu coalition near Ye.'],
+     [537,'沙苑','西进受挫','Defeat at Shayuan','东魏军在今陕西大荔一带败退。','His army withdrew after defeat near Dali in Shaanxi.'],
+     [546,'玉壁','围城未克','Siege of Yubi','围攻韦孝宽所守玉壁，未能攻克。','Wei Xiaokuan held the fortress.']],
+    [537,'史','退了几步之后','A step back at Shayuan','东魏天平四年','Eastern Wei, 537','《北齐书》写东魏军受地形限制，稍稍后撤，西魏军趁势鼓噪而进。本纪没有细写高欢想怎样重新布阵，只说部伍随即大乱。再看宇文泰一篇，同一个瞬间换成了对方等待多时的战机。两书可以相互参照，战果数字仍要谨慎。','The Northern Qi history stresses constricted terrain and a small withdrawal. Western Wei pressed the opening. The rival narrative treats this moment as an opportunity prepared in advance.','北齊書/卷2']);
+  person('yuwentai','宇文泰','Yuwen Tai','nanbei',[507,556],'黑獭 · 西魏丞相','Western Wei statesman',['黑獭','周文帝','宇文黑獭'],'周書/卷01','《周书·文帝纪上》','周書/卷02',
+    '宇文泰出身武川，随贺拔岳进入关陇。贺拔岳遇害后，他赶到平凉接掌旧部，迎接西行的北魏孝武帝。西魏建立后，他掌握军政，凭关中与东魏抗衡，晚年推行六官制度。他去世的次年，儿子宇文觉建立北周。',
+    'Yuwen Tai took over Heba Yue’s troops at Pingliang. He governed Western Wei from the Guanzhong region. His son founded Northern Zhou the year after his death.',
+    '沙苑之战是谁在记述？','《周书》以北周先祖为中心，称宇文泰为太祖。与《北齐书》对读，沙苑标古战场区域。','The Zhou history looks back on him as a dynastic ancestor. The pin indicates the battlefield region.',ink(2,1),
+    [[534,'平凉','接掌旧部','Taking command','贺拔岳遇害，宇文泰驰赴平凉。','He rode to Pingliang after Heba Yue was killed.'],
+     [537,'沙苑','迎战东魏','Facing Eastern Wei','在沙苑一带击败高欢。','He defeated Gao Huan near Shayuan.'],
+     [543,'邙山','邙山失利','Reverse at Mount Mang','夜登邙山交战，西魏军先胜后退。','Initial gains gave way to a retreat.']],
+    [537,'史','芦苇间等来的战机','Waiting in the reeds','西魏大统三年','Western Wei, 537','《周书》把读者带到渭水附近的苇地。宇文泰采纳李弼的建议，利用地势隐蔽军队，约定闻鼓而起。东魏军逼近时，队伍渐乱，埋伏才发动。读到这里，再回看高欢本纪里的狭窄地形，便能理解同一片苇地为何一边写作障碍，一边写作掩护。','In the Zhou account Li Bi recommends concealment in reeds. The troops wait for drums as the approaching force loses order. Ground that one account treats as an obstacle becomes cover in the other.','周書/卷02']);
 
   for(const path of v.paths){
     path.keys.sort((a,b)=>Number(a.split('-')[1])-Number(b.split('-')[1]));

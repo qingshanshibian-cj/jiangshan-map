@@ -317,8 +317,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,6);
-assert.equal(nine.bios.length,18);
+assert.equal(nine.paths.length,10);
+assert.equal(nine.bios.length,30);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -326,7 +326,7 @@ const locs=nine.bios.flatMap(({person})=>{
   assert(x>=0&&y>=0&&len>0&&x+len<=width&&y+len<=height,person);
   if(portrait.file)assert(royal.portraits[portrait.file],person);
   else {
-    const img=portrait.sheet?'qunying.png':person+'.jpg';
+    const img=portrait.sheet===2?'qunying2.png':portrait.sheet?'qunying.png':person+'.jpg';
     assert(portrait.sheet||portrait.source,person);
     assert(require('node:fs').statSync(__dirname+'/../assets/people/'+img).size>0,img);
   }
@@ -345,7 +345,18 @@ const locs=nine.bios.flatMap(({person})=>{
 assert(people.get('faxian').stops.find(st=>st.year===412).skipInbound);
 assert(people.get('simayan').stops.find(st=>st.year===280).eventOnly);
 assert(people.get('caopi').stops.find(st=>st.year===220).coord[1]<34);
-for(const [title,n] of [['七步诗',30],['登池上楼',110],['寄王琳',20]]){
+for(const [title,n] of [['咏怀·夜中不能寐',40],['七步诗',30],['登池上楼',110],['寄王琳',20]]){
   assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,n,title);
 }
 console.log('Volume IX:',locs.length,'dated stops,',nine.readings.length,'chapters');
+for(const [n,start] of nine.parts.entries()){
+  const end=nine.parts[n+1];
+  const inRoutes=nine.paths.slice(start.route,end?.route).flatMap(path=>path.keys.map(k=>k.split('-')[0]));
+  assert.deepEqual(inRoutes.sort(),nine.bios.slice(start.portrait,end?.portrait).map(b=>b.person).sort());
+}
+const stopAt=(key,year)=>people.get(key).stops.find(e=>e.year===year);
+assert(stopAt('xunyu',200).eventOnly);
+assert(stopAt('wangrong',280).eventOnly);
+assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
+assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,11);

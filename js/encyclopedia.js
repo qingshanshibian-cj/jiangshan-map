@@ -546,3 +546,39 @@ window.ATLAS_CONNECTIONS.push(
     en:'When Xiao Yan ordered a labor levy for drainage works, his son Xiao Tong warned of the costs to households after flooding.',
     url:'https://zh.wikisource.org/wiki/梁書/卷08'}
 );
+
+// 百代群英 II. Dates belong to the event, including advice by letter.
+window.ATLAS_CONNECTIONS.push(
+  {year:200,who:['xunyu','caocao'],kind:'书信',title:'官渡前线的退兵之问',
+    body:'曹操担心军粮将尽，写信询问是否退回许县。荀彧回信劝他坚守，官渡是来信所述的战场。',
+    en:'Cao Cao wrote from Guandu about withdrawing. Xun Yu advised holding on.',
+    url:'https://zh.wikisource.org/wiki/三國志/卷10'},
+  {year:207,who:['guojia','caocao'],kind:'军议',title:'远征途中减去辎重',
+    body:'北征乌桓，郭嘉建议轻兵赶路，争在对方完成戒备之前。柳城是此役目的地。',
+    en:'Guo Jia urged Cao Cao to leave baggage behind on the march toward Liucheng.',
+    url:'https://zh.wikisource.org/wiki/三國志/卷14'},
+  {year:208,who:['lusu','liubei'],kind:'出使',title:'长坂相逢',
+    body:'鲁肃在当阳长坂追及刘备，商议与孙权合力拒曹。会面发生在赤壁交战之前。',
+    en:'Lu Su met Liu Bei at Changban to discuss cooperation before Red Cliffs.',
+    url:'https://zh.wikisource.org/wiki/三國志/卷54'},
+  {year:215,who:['lusu','guanyu'],kind:'会谈',title:'益阳两军之间',
+    body:'鲁肃约关羽会谈。两军各自后撤一段距离，将领佩刀相会，争论荆州诸郡的归属。',
+    en:'Lu Su and Guan Yu met at Yiyang while their troops stood back.',
+    url:'https://zh.wikisource.org/wiki/三國志/卷54'},
+  {year:280,who:['simayan','wangrong','duyu'],kind:'分进',title:'武昌与江陵',
+    body:'晋武帝部署多路伐吴。王戎一路进攻武昌，杜预一路进取江陵，两支军队各有目标。',
+    en:'The Jin offensive assigned separate objectives at Wuchang and Jiangling.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷003'},
+  {year:328,who:['wenjiao','taokan','chijian'],kind:'协同',title:'建康上下游',
+    body:'温峤推陶侃为盟主，郗鉴遣人传达截断东道的建议。三人各有驻地，书信与使者联络诸军。',
+    en:'Wen backed Tao as leader. Chi sent word on cutting eastern routes. The commanders coordinated across separate positions.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷067'},
+  {year:486,who:['fenghou','xiaowendi'],kind:'临朝',title:'太和年间的户籍改革',
+    body:'孝文帝太和十年，冯太皇太后仍在临朝。李冲提出三长制，太后在廷议中支持施行。',
+    en:'During Xiaowen’s reign the regent Feng backed Li Chong’s household reforms.',
+    url:'https://zh.wikisource.org/wiki/魏書/卷53'},
+  {year:537,who:['gaohuan','yuwentai'],kind:'交战',title:'两部史书写沙苑',
+    body:'高欢与宇文泰在沙苑交战。《北齐书》写东魏稍退而乱，《周书》写西魏伏兵闻鼓而起。可沿两人的专题对读。',
+    en:'The two court histories describe the same engagement from opposite sides.',
+    url:'https://zh.wikisource.org/wiki/周書/卷02'}
+);

@@ -60,7 +60,7 @@
       credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
   }
   for(const [key,{file,source,crop,sheet}] of Object.entries(window.ATLAS_QUNYING.portraits)){
-    const src=sheet?'assets/people/qunying.png':file?'assets/rulers/'+file:'assets/people/'+key+'.jpg';
+    const src=sheet===2?'assets/people/qunying2.png':sheet?'assets/people/qunying.png':file?'assets/rulers/'+file:'assets/people/'+key+'.jpg';
     const credit=sheet?null:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source||window.ATLAS_RULERS.portraits[file]);
     portraits.set(key,{i:0,src,crop,credit,sheet});
   }
@@ -95,6 +95,7 @@
       n.style.backgroundImage = 'url('+src+')';
       if(crop){
         const [x,y,w,iw,ih]=crop;
+        if(p.key==='shantao'||p.key==='ruanji')n.style.filter='contrast(1.35) brightness(.93)';
         if(p.key==='shangguanwaner')n.style.filter='contrast(2.3) brightness(.73)';
         n.style.backgroundSize=iw/w*100+'% auto';
         n.style.backgroundPosition=x/(iw-w)*100+'% '+y/(ih-w)*100+'%';
@@ -339,8 +340,23 @@
     }
     const tabs=el('div','cj-routes');
     const panel=el('section','cj-itinerary');
+    const parts=el('div','cj-parts');
+    if(v.parts) {
+      v.parts.forEach(({route,portrait},n)=>{
+        const count=(v.parts[n+1]?.portrait??v.bios.length)-portrait;
+        const label=tr('第'+(n+1)+'批 · '+count+' 人','Part '+(n+1)+' · '+count);
+        parts.append(button(label,'cj-link',()=>choose(v.paths[route])));
+      });
+    }
     function choose(current){
       const i=v.paths.indexOf(current);
+      if(v.parts){
+        const n=v.parts.findLastIndex(part=>part.route<=i);
+        const start=v.parts[n],end=v.parts[n+1];
+        [...parts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+        [...cast.children].forEach((b,j)=>b.hidden=j<start.portrait||j>=(end?.portrait??Infinity));
+        [...tabs.children].forEach((b,j)=>b.hidden=j<start.route||j>=(end?.route??Infinity));
+      }
       for(const [index,b] of [...tabs.children].entries()) b.setAttribute('aria-pressed',String(i===index));
       const share=el('a','cj-cite',tr('本线直达 ↗','Route link ↗'));
       share.href='?volume='+v.id+'&route='+(i+1)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
@@ -375,9 +391,10 @@
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
+    if(v.parts)cast.before(parts);
     if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
-      '13 幅传世图像均为后世绘本或摹本。法显、鸠摩罗什、范晔、沈约、庾信为 AI 示意插画，无可靠容貌依据。地图可标事件地，约年见各篇说明。',
-      'Thirteen later portraits or copies. Faxian, Kumarajiva, Fan Ye, Shen Yue and Yu Xin have AI illustrations with no verified likeness. Map pins may denote events.')));
+      '19 幅图像为后世绘像或摹本，其余 11 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
+      '19 later depictions and 11 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
     if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
@@ -1115,7 +1132,7 @@
       }
       if(!first&&!around&&!q&&!select.value&&!category){
         status.append(button(tr('诗文原典','Original texts')+' ›','cj-link cj-library',()=>showText(a)));
-        for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[0])));
+        for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[v.parts?.at(-1).route??0])));
       }
       worldBox.replaceChildren();
       if(y!==null&&!first&&!around){
@@ -1314,7 +1331,7 @@
     const credit=portraits.get(p.key)?.credit;
     text(t(a,'史事地点示意 · 现代省界仅供定位','Event sketch · Modern boundaries for orientation'),60,958,23,'#496581');
     text(credit?'Wikimedia Commons · '+decodeURIComponent(credit.split('File:')[1]):
-      t(a,'示意插画 · 无可核实的肖像依据','Illustration · no verified likeness'),60,991,21,'#496581',780);
+      (portraits.get(p.key)?.sheet?'AI ':'')+t(a,'示意插画 · 无可核实的肖像依据','Illustration · no verified likeness'),60,991,21,'#496581',780);
     const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
     if(reading) {
       ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,c.height-1010);

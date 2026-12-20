@@ -1,5 +1,10 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '咏怀·夜中不能寐':{
+    author:'阮籍',source:'https://zh.wikisource.org/wiki/詠懷詩_(夜中不能寐)',
+    preface:'五言《咏怀》第一首，作年未详。此据单篇本，衿、朔鸟另有异文。',
+    lines:['夜中不能寐，起坐弹鸣琴。','薄帷鉴明月，清风吹我衿。','孤鸿号外野，朔鸟鸣北林。','徘徊将何见？忧思独伤心。']
+  },
   '七步诗':{
     author:'曹植（传）',source:'https://zh.wikisource.org/wiki/七步詩',
     preface:'《世说新语》所传六句本。故事及归属存疑。',
