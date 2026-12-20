@@ -5850,6 +5850,8 @@
             isMapChange: Boolean(st.isMapChange),
             byPersonsTag: matchesPersonsTag(st),
             journeyStopIdx: sIdx,
+            eventOnly: st.eventOnly,
+            skipInbound: st.skipInbound,
             prio: 3,
           });
         });
@@ -6753,6 +6755,7 @@
         for (let i = 0; i < trEvs.length - 1; i++) {
           const prevEv = trEvs[i];
           const nextEv = trEvs[i + 1];
+          if (prevEv.eventOnly || nextEv.eventOnly || nextEv.skipInbound) continue;
           const keepsCuratedLeg =
             Boolean(nextEv.via || nextEv.fromCoord) &&
             nextEv.prevStopCoord &&

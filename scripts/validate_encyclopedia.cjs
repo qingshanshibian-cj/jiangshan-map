@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 global.window = {};
 require('../js/lore_data.js');
+require('../js/qunying.js');
 require('../js/map_data.js');
 require('../js/encyclopedia.js');
 require('../js/readings.js');
@@ -42,7 +43,7 @@ for(const r of bios){
   if(r.dates)assert(r.dates.length===2 && r.dates.every(s=>s.trim()),r.person);
 }
 const assigned=new Set();
-const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING,window.ATLAS_WOMEN];
+const volumes=[window.ATLAS_SONG,window.ATLAS_TANG,window.ATLAS_KINGDOMS,window.ATLAS_HAN,window.ATLAS_NANSONG,window.ATLAS_MING,window.ATLAS_QING,window.ATLAS_WOMEN,window.ATLAS_QUNYING];
 const covered=new Set(bios.map(b=>b.person));
 const standaloneBios=window.ATLAS_BIOS||[];
 const standaloneKeys=new Set();
@@ -67,6 +68,14 @@ for(const volume of volumes){
   }
   assert.equal(volume.parallels.length,volume.paths.length);
   volume.parallels.forEach((pair,i)=>{
+    if(volume===window.ATLAS_QUNYING){
+      assert.equal(pair.notes.length,2);
+      for(const item of pair.notes){
+        assert(volume.paths[i].keys.includes(item.key)&&item.summary&&item.summaryEn);
+        link(item.url);
+      }
+      return;
+    }
     assert.equal(pair.quotes.length,2);
     for(const q of pair.quotes){
       assert(volume.paths[i].keys.includes(q.key) && q.caption && q.quote,q.key);
@@ -305,3 +314,38 @@ const fullStats=moment.coverage(window.DYNASTY_DATA,[...people.values()],new Map
 assert.equal(fullStats.reduce((n,s)=>n+s.size,0),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
+
+// New reading routes must use the same dated stops as the portrait map.
+const nine=window.ATLAS_QUNYING;
+assert.equal(nine.paths.length,6);
+assert.equal(nine.bios.length,18);
+const locs=nine.bios.flatMap(({person})=>{
+  const p=people.get(person);
+  const portrait=nine.portraits[person];
+  const [x,y,len,width,height]=portrait.crop;
+  assert(x>=0&&y>=0&&len>0&&x+len<=width&&y+len<=height,person);
+  if(portrait.file)assert(royal.portraits[portrait.file],person);
+  else {
+    const img=portrait.sheet?'qunying.png':person+'.jpg';
+    assert(portrait.sheet||portrait.source,person);
+    assert(require('node:fs').statSync(__dirname+'/../assets/people/'+img).size>0,img);
+  }
+  assert(p.stops.length>=3,person);
+  for(const [i,st] of p.stops.entries()){
+    yearCheck(person,st.year);
+    assert(!i||p.stops[i-1].year<=st.year,person);
+    assert(st.coord.every(Number.isFinite)&&st.ancientEn&&st.descEn&&st.titleEn,person);
+  }
+  for(const r of nine.readings.filter(r=>r.person===person)){
+    assert(nine.contexts[person+'-'+r.year].every(Boolean));
+    assert.equal(p.stops.filter(e=>e.year===r.year&&e.ancientZh===r.siteHint).length,1,person);
+  }
+  return p.stops;
+});
+assert(people.get('faxian').stops.find(st=>st.year===412).skipInbound);
+assert(people.get('simayan').stops.find(st=>st.year===280).eventOnly);
+assert(people.get('caopi').stops.find(st=>st.year===220).coord[1]<34);
+for(const [title,n] of [['七步诗',30],['登池上楼',110],['寄王琳',20]]){
+  assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,n,title);
+}
+console.log('Volume IX:',locs.length,'dated stops,',nine.readings.length,'chapters');

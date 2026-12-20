@@ -1,5 +1,6 @@
 // anchor is the year of the map stop when different from the date of the text.
 window.ATLAS_READINGS = [
+  ...(window.ATLAS_QUNYING?.readings || []),
   {
     "person": "libai",
     "year": 759,

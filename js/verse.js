@@ -1,5 +1,18 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '七步诗':{
+    author:'曹植（传）',source:'https://zh.wikisource.org/wiki/七步詩',
+    preface:'《世说新语》所传六句本。故事及归属存疑。',
+    lines:['煮豆持作羹，漉菽以为汁。','萁在釜下然，豆在釜中泣。','本是同根生，相煎何太急？']
+  },
+  '登池上楼':{
+    author:'谢灵运',source:'https://zh.wikisource.org/wiki/登池上樓',
+    lines:['潜虬媚幽姿，飞鸿响远音。','薄霄愧云浮，栖川怍渊沈。','进德智所拙，退耕力不任。','徇禄反穷海，卧疴对空林。','衾枕昧节候，褰开暂窥临。','倾耳聆波澜，举目眺岖嵚。','初景革绪风，新阳改故阴。','池塘生春草，园柳变鸣禽。','祁祁伤豳歌，萋萋感楚吟。','索居易永久，离群难处心。','持操岂独古，无闷征在今。']
+  },
+  '寄王琳':{
+    author:'庾信',source:'https://zh.wikisource.org/wiki/寄王琳',
+    lines:['玉关道路远，金陵信使疏。','独下千行泪，开君万里书。']
+  },
   "东征赋": {
     "author": "班昭",
     "source": "https://zh.wikisource.org/wiki/東征賦_(班昭)",

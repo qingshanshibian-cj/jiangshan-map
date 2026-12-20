@@ -37,6 +37,7 @@ function main() {
     'atlas_snapshots.js',
     'map_data.js',
     'lore_data.js',
+    'qunying.js',
     'i18n_dict.js',
     'zh_hant.js',
   ];
@@ -3921,7 +3922,7 @@ function main() {
 
     // Verify every thematic volume chapter resolves to a concrete _collectPersonEvents stop (so Follow-on-map never drops a step)
     {
-      const encBox = { window: { ATLAS_LORE_DATA: loreData, DYNASTY_DATA: dynasties } };
+      const encBox = { window: { ATLAS_LORE_DATA: loreData, DYNASTY_DATA: dynasties, ATLAS_QUNYING: sandbox.window.ATLAS_QUNYING } };
       vm.createContext(encBox);
       for (const f of [
         'encyclopedia.js',

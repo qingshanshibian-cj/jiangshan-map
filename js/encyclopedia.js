@@ -514,3 +514,35 @@ window.ATLAS_BIOS = [
     "extraUrl": "https://www.humen1839.com.cn/"
   }
 ];
+
+// 百代群英 · documented ties. A joint entry need not imply a face-to-face meeting.
+window.ATLAS_CONNECTIONS.push(
+  {year:217,who:['caocao','caopi','caozhi'],kind:'父子',title:'魏国的继承人',
+    body:'曹操立曹丕为魏太子。曹植本传也记下了围绕储位的竞争。兄弟二人的政治道路从此分开，这年并非《七步诗》的可考写作时间。',
+    en:'Cao Cao designated Cao Pi as heir. Cao Zhi’s biography describes competition for the succession. This does not date the poem attributed to him.',
+    url:'https://zh.wikisource.org/wiki/三國志/卷19'},
+  {year:279,who:['simayan','duyu'],kind:'君臣',title:'伐吴前的奏议',
+    body:'杜预在荆州整军，向晋武帝司马炎陈述伐吴的时机。前线与洛阳靠奏疏往来，读图时可以对照两地。',
+    en:'Du Yu argued from Jingzhou that the moment had come to attack Wu. His memorials linked the frontier with the imperial court.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷034'},
+  {year:307,who:['simarui','wangdao'],kind:'辅政',title:'建业延揽士人',
+    body:'司马睿初镇建业，王导建议主动争取顾荣、贺循等当地名士。两人要在江南立足，需要得到江东士人的支持。',
+    en:'Wang Dao urged Sima Rui to win the support of local leaders such as Gu Rong and He Xun at Jianye.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷065'},
+  {year:354,who:['huanwen','wangmeng'],kind:'会谈',title:'关中问答',
+    body:'桓温北伐入关，王猛前往军中议论形势。传记借这场问答表现双方对进军长安时机的看法。会谈地点只作区域定位。',
+    en:'Wang Meng met Huan Wen during the northern campaign. Their reported exchange concerns the timing of an advance on Chang’an. The site is approximate.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷114'},
+  {year:357,who:['fujian','wangmeng'],kind:'君臣',title:'前秦用人',
+    body:'苻坚夺取政权后，王猛成为他倚重的辅臣。两人合作的难处，从是否追究权贵及其亲族的违法行为就能看出。',
+    en:'After Fu Jian took power, Wang Meng became a trusted minister. Enforcement against privileged families tested their partnership.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷113'},
+  {year:502,who:['xiaoyan','shenyue'],kind:'君臣',title:'梁初朝廷',
+    body:'沈约与范云等人参与萧衍受禅前后的筹议。沈约后来以修史闻名，此时他也是亲历改朝换代的朝臣。',
+    en:'Shen Yue and Fan Yun advised Xiao Yan at the transition from Southern Qi to Liang. The historian was also a participant.',
+    url:'https://zh.wikisource.org/wiki/梁書/卷13'},
+  {year:530,who:['xiaoyan','xiaotong'],kind:'父子与政务',title:'太子上疏论开渠',
+    body:'萧衍下诏征发三郡民丁开渠，太子萧统上疏陈述灾后农户的负担。父子也是诏令的发布者与进言者。',
+    en:'When Xiao Yan ordered a labor levy for drainage works, his son Xiao Tong warned of the costs to households after flooding.',
+    url:'https://zh.wikisource.org/wiki/梁書/卷08'}
+);

@@ -47,6 +47,7 @@ const STATIC_TAG_ASSETS = [
   'js/atlas_boot.js',
   'js/map_data.js',
   'js/lore_data.js',
+  'js/qunying.js',
   'js/zh_hant.js',
   ...CONTROLLER_SCRIPTS,
 ];

@@ -573,3 +573,14 @@ body,#scrubber-dock {background:#f7fafc}
  .moment-nav .moment-submit {padding-inline:7px}
  .moment-abroad {width:90px;font-size:12px;flex:1}
 }
+
+.cj-cast-qunying {grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 4px}
+.cj-cast-qunying .cj-face {width:min(11vw,58px)}
+.cj-cast-qunying strong {font-size:14px}
+#people .cj-open-qunying {background:#176364;color:white;border-radius:6px}
+@media(max-width:600px){
+ .cj-cast-qunying {gap:9px 2px}
+ .cj-cast-qunying strong {font-size:12px}
+ .cj-cast-qunying .cj-portrait {padding:0;gap:3px}
+ #people .cj-status .cj-open-qunying {grid-column:1/-1}
+}

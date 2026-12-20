@@ -59,6 +59,11 @@
     portraits.set(key,{i:0,crop,src:'assets/rulers/'+file,
       credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
   }
+  for(const [key,{file,source,crop,sheet}] of Object.entries(window.ATLAS_QUNYING.portraits)){
+    const src=sheet?'assets/people/qunying.png':file?'assets/rulers/'+file:'assets/people/'+key+'.jpg';
+    const credit=sheet?null:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source||window.ATLAS_RULERS.portraits[file]);
+    portraits.set(key,{i:0,src,crop,credit,sheet});
+  }
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
@@ -155,7 +160,8 @@
     {id:'nansong',number:'05',title:'南宋词人与山河防线',en:'Southern Song',erasList:['nansong'],...window.ATLAS_NANSONG},
     {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING},
     {id:'qing',number:'07',title:'晚清变局与近代中国',en:'China in the Late Qing',erasList:['qing'],...window.ATLAS_QING},
-    {id:'women',number:'08',title:'千古才女与她们的山河',en:'Women of Letters and Their Landscapes',erasList:[],...window.ATLAS_WOMEN}
+    {id:'women',number:'08',title:'千古才女与她们的山河',en:'Women of Letters and Their Landscapes',erasList:[],...window.ATLAS_WOMEN},
+    {id:'qunying',number:'09',title:'百代群英 · 魏晋南北朝',en:'Lives across the divided realm',erasList:['xijin','dongjin','nanbei'],...window.ATLAS_QUNYING}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -289,6 +295,17 @@
     const v=owner.get(path);
     const group=v.parallels[v.paths.indexOf(path)];
     const block=el('details','cj-parallel');
+    if(group.notes){
+      block.append(el('summary','',tr('首尾对读 · '+group.title,'Compare · '+group.en)));
+      const pair=el('div','cj-pair');
+      for(const item of group.notes){
+        const card=el('section','');
+        card.append(el('strong','',tr(item.caption,item.captionEn)),el('p','',tr(item.summary,item.summaryEn)),cite(a,item.url));
+        pair.append(card);
+      }
+      block.append(pair);
+      return block;
+    }
     block.append(el('summary','',tr('原文对读 · '+group.title,'Read together · '+group.en)));
     const pair=el('div','cj-pair');
     for(const q of group.quotes){
@@ -358,7 +375,10 @@
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
-    if(v.id==='women'){
+    if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
+      '13 幅传世图像均为后世绘本或摹本。法显、鸠摩罗什、范晔、沈约、庾信为 AI 示意插画，无可靠容貌依据。地图可标事件地，约年见各篇说明。',
+      'Thirteen later portraits or copies. Faxian, Kumarajiva, Fan Ye, Shen Yue and Yu Xin have AI illustrations with no verified likeness. Map pins may denote events.')));
+    if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
       index.append(el('summary','',tr('按作品读 · 全文 '+titles.size+' 篇','Full texts · '+titles.size)));
@@ -383,7 +403,7 @@
     const tr=(zh,en)=>t(a,zh,en);
     const i=path.keys.indexOf(readingKey(r));
     const v=owner.get(path);
-    if(v.parallels[v.paths.indexOf(path)].quotes.some(q=>q.key===readingKey(r))){
+    if(v.parallels[v.paths.indexOf(path)].quotes?.some(q=>q.key===readingKey(r))){
       article.append(parallels(a,path));
     }
     const panel=el('nav','cj-continue');
@@ -470,7 +490,8 @@
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
     const credit=portraits.get(p.key)?.credit;
-    if(credit)page.append(cite(a,credit,'图像出处 · 维基共享资源'));
+    if(credit)page.append(cite(a,credit,window.ATLAS_QUNYING.portraits[p.key]?'后世绘像 · 图像出处':'图像出处 · 维基共享资源'));
+    else if(portraits.get(p.key)?.sheet)page.append(el('small','cj-disclaimer',tr('AI 示意插画 · 无可核实的肖像依据','AI illustration · no verified likeness')));
     else page.append(el('small','cj-disclaimer',tr('示意插画 · 无可核实的肖像依据','Illustration · no verified likeness')));
     const entry=bios.get(p.key);
     if(entry){
@@ -1269,7 +1290,11 @@
     }
     ctx.restore();
     ctx.strokeStyle=blue; ctx.lineWidth=4; ctx.beginPath();
-    points.forEach(pt=>ctx.lineTo(...pt)); ctx.stroke();
+    points.forEach((pt,i)=>{
+      if(!i||events[i].skipInbound||events[i].eventOnly||events[i-1].eventOnly)ctx.moveTo(...pt);
+      else ctx.lineTo(...pt);
+    });
+    ctx.stroke();
     const focus=reading?events.findIndex(e=>matchesStop(reading,e)):points.length-1;
     points.forEach((pt,j)=>{
       ctx.beginPath(); ctx.arc(...pt,8,0,2*Math.PI);
@@ -1447,6 +1472,7 @@
       lore.prepend(bar);
       const credit=portraits.get(p.key)?.credit;
       if(credit)bar.append(cite(a,credit,'图像出处'));
+      else if(portraits.get(p.key)?.sheet)bar.append(el('small','',t(a,'AI 示意 · 无肖像依据','AI illustration')));
       lore.append(el('small','cj-disclaimer',note(a)));
       lore.classList.remove('is-hidden');
     }
