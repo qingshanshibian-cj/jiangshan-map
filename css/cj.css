@@ -586,6 +586,7 @@ body,#scrubber-dock {background:#f7fafc}
 }
 .cj-parts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#eaf3f4;border-radius:10px;margin-top:10px}
 .cj-parts .cj-link {padding:9px 3px;color:#175b60}
+.cj-parts button:last-child:nth-child(3n+1){grid-column:1/-1}
 .cj-parts [aria-pressed=true] {background:#176364;color:white}
 .cj-cast-qunying [hidden],.cj-routes [hidden] {display:none}
 .cj-cast-qunying~.cj-routes .cj-link {white-space:normal}

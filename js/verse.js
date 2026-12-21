@@ -1,5 +1,17 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '望月怀远':{
+    author:'张九龄',source:'https://zh.wikisource.org/zh-hant/望月懷遠',
+    lines:['海上生明月，天涯共此时。','情人怨遥夜，竟夕起相思。','灭烛怜光满，披衣觉露滋。','不堪盈手赠，还寝梦佳期。']
+  },
+  '逢入京使':{
+    author:'岑参',source:'https://zh.wikisource.org/wiki/逢入京使',
+    lines:['故园东望路漫漫，双袖龙钟泪不干。','马上相逢无纸笔，凭君传语报平安。']
+  },
+  '哥舒歌':{
+    author:'西鄙人（佚名）',source:'https://zh.wikisource.org/zh-hant/全唐詩/卷784',
+    lines:['北斗七星高，哥舒夜带刀。','至今窥牧马，不敢过临洮。']
+  },
   '垓下歌':{
     author:'项羽（据《史记·项羽本纪》）',source:'https://zh.wikisource.org/wiki/史記/卷007',
     preface:'汉军与诸侯兵围楚军于垓下，项羽在帐中作歌。题名从通称。',
@@ -1200,7 +1212,7 @@ window.ATLAS_VERSE = {
       "忽如一夜春风来，千树万树梨花开。",
       "散入珠帘湿罗幕，狐裘不暖锦衾薄。",
       "将军角弓不得控，都护铁衣冷难著。",
-      "瀚海阑干百丈冰，愁云惨淡万里凝。",
+      "瀚海阑干百丈冰，愁云惨澹万里凝。",
       "中军置酒饮归客，胡琴琵琶与羌笛。",
       "纷纷暮雪下辕门，风掣红旗冻不翻。",
       "轮台东门送君去，去时雪满天山路。",

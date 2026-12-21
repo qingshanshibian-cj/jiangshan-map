@@ -345,6 +345,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const tangGroup=el('details','cj-poem cj-grove');
     const qinGroup=el('details','cj-poem cj-grove');
     const statesGroup=el('details','cj-poem cj-grove');
     const hanGroup=el('details','cj-poem cj-grove');
@@ -361,7 +362,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang);
+        tangGroup.hidden=!start.tang;
         qinGroup.hidden=!start.qinHan;
         statesGroup.hidden=!start.states;
         hanGroup.hidden=!start.han;
@@ -384,6 +386,9 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      if(v.parts?.findLast(part=>part.route<=i)?.tang){
+        panel.append(el('small','cj-volume-note',tr('诗篇随相关经历合读，未定年的作品不列入同年检索。天宝十四载十二月已跨入公元756年。','Poems are paired with related postings. Undated works are excluded from year searches. The last month of Tianbao 14 extended into 756.')));
       }
       if(v.parts?.findLast(part=>part.route<=i)?.qinHan){
         panel.append(el('small','cj-volume-note',tr('秦与汉初以十月为岁首。公元纪年沿用通行年表，岁首数月与公历年份未必重合。','Qin and early Han years began in month ten. Conventional BCE labels may differ from individual calendar dates.')));
@@ -410,6 +415,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [tangGroup,tr('唐人合读 · 从贞观到天宝','Related lives · the Tang court and beyond'),['lishimin','weizheng','wuzetian','direnjie','tangxuanzong','wangwei','libai','dufu','gaoshi','guoziyi','yanzhenqing','anlushan']],
         [qinGroup,tr('秦楚汉合读 · 从咸阳宫到未央宫','From Xianyang to Weiyang Palace'),['qinshihuang','lisi','mengtian','chensheng','xiangyu','liubang','zhangliang','hanxin','xiaohe','chenping','zhoubo','hanwendi']],
         [statesGroup,tr('列国合读 · 诸子与将相','Further lives · philosophers and statesmen'),['mozi','zhuangzi','mengzi','shangyang','sunbin','quyuan','baiqi','lianpo','linxiangru']],
         [hanGroup,tr('两汉合读 · 从张骞到班勇','Han biographies · Zhang Qian to Ban Yong'),['zhangqian','suwu','changhui','zhengji','bangu','banzhao','banchao','banyong']]
@@ -1567,9 +1573,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan'].includes(d.key)){
+      if(['zhanguo','qin','xihan','tang'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const part=heroes.parts.find(item=>d.key==='zhanguo'?item.states:item.qinHan);
+        const part=heroes.parts.find(item=>d.key==='zhanguo'?item.states:d.key==='tang'?item.tang:item.qinHan);
         panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

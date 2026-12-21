@@ -16627,8 +16627,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "tagZh": "天山北麓 · 新疆首府",
       "tagEn": "Northern Tianshan Hub · Capital of Xinjiang",
-      "descZh": "古称轮台（唐北庭轮台县）、迪化，居天山博格达峰北麓与准噶尔盆地南缘通道。唐代于乌拉泊筑轮台城征丝路商税（岑参“轮台东门送君去”即此），清乾隆二十八年筑迪化城，光绪十年（1884年）新疆建省定为省会。",
-      "descEn": "Guarding the pass between Bogda Peak and the Dzungarian Basin, Urumqi encompasses Tang-era Luntai (celebrated in Cen Shen's frontier poetry) and Qing Dihua, becoming provincial capital when Xinjiang Province was established in 1884."
+      "descZh": "地处天山博格达峰北麓与准噶尔盆地南缘通道。岑参《白雪歌送武判官归京》中的唐轮台通常系于今乌鲁木齐一带，具体城址尚有争议，清乾隆二十八年筑迪化城，光绪十年（1884年）新疆建省定为省会。",
+      "descEn": "Guarding the pass between Bogda Peak and the Dzungarian Basin, Urumqi is associated with Tang Luntai in Cen Shen’s poetry (exact site debated) and Qing Dihua, becoming provincial capital when Xinjiang Province was established in 1884."
     },
     {
       "modern": "贵阳",

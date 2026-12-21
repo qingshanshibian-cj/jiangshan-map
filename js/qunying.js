@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!v.parts?.at(-1)?.qinHan,
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -38,9 +38,9 @@
   function addChapter(key,chapter){
     const {lead,url,extraUrl}=v.bios.find(b=>b.person===key);
     const {stops}=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(p=>p.key===key);
-    const [year,kind,title,english,context,contextEn,body,bodyEn,workSource,chapterSite]=chapter;
+    const [year,kind,title,english,context,contextEn,body,bodyEn,workSource,chapterSite,readingPeriod]=chapter;
     const {ancientZh:siteHint,period}=stops.find(s=>s.year===year&&(!chapterSite||s.ancientZh===chapterSite));
-    v.readings.push({person:key,year,period,kind,essayTitle:kind==='文'&&(v.parts?.at(-1)?.states||key==='lvbuwei'),title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
+    v.readings.push({person:key,year,period:readingPeriod||period,kind,essayTitle:kind==='文'&&(v.parts?.at(-1)?.states||key==='lvbuwei'),title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
     const id=key+'-'+year;
     v.contexts[id]=[context,contextEn];
     route.keys.push(id);
@@ -858,6 +858,145 @@
      [-180,'长安','入掌北军','Taking command','高后去世，周勃接掌北军，参与迎立代王。','Zhou secured the Northern Army and backed Liu Heng.'],
      [-177,'绛县','免相就国','Back to Jiang','标封地大致区域，未指认住宅。','Approximate area of his fief.',['文帝时','Under Emperor Wen']]],
     [-180,'史','太尉为什么进不了军门','A commander outside the gate','高后八年 · 长安北军','The succession crisis','周勃已经是太尉，却进不了北军。先有人持节让他入营，接着吕禄交出将印。直到周勃命军士用袒露哪一侧手臂来表示拥护谁，读者才看见普通士卒的选择。与此同时，未央宫门前另有一场争夺。把两处地点分开，才看得清陈平、周勃、刘章各自接手的是哪一步。','Zhou had the title but could not enter. A credential, a surrendered seal and a test of allegiance followed. At Weiyang Palace a different participant, Liu Zhang, led the troops.',hans(9)],['生年未详—前169','?–169 BCE']);
+
+
+  // VII. Dates on period stops order the chapters only.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,tang:true,
+    title:['盛唐气象与帝国山河','High Tang · court and frontiers']});
+  const tangArt=(x,y)=>({sheet:7,crop:[512*x,512*y,512,1536,1024]});
+  const oldTang=n=>trad('舊唐書/卷'+n);
+  Object.assign(places,{
+    玉华宫:['Yuhua Palace',108.93,35.15],陕州:['Shanzhou',111.16,34.77],黔州:['Qianzhou',108.17,29.3],
+    新丰驿:['Xinfeng region',109.27,34.43],汴州:['Bianzhou',114.35,34.8],桂州:['Guizhou (Guilin)',110.29,25.28],
+    华清宫:['Huaqing Palace',109.21,34.36],马嵬驿:['Mawei',108.29,34.32],
+    蜀郡:['Shu Commandery',104.07,30.66],常山郡:['Changshan',114.57,38.15],土门:['Tumen pass',114.31,38.07],
+    北庭:['Beiting',89.21,44.0],嘉州:['Jiazhou',103.76,29.55],陕郡:['Shan Commandery',111.16,34.77],
+    潼关:['Tong Pass',110.3,34.61],石堡城:['Shibao region',101.15,36.53],灵宝西原:['West of Lingbao',110.8,34.57]
+  });
+  path('贞观的三位辅臣','Three advisers of Taizong','一纸调令、一场宫变、一次远征，三次考验秦王府旧人的判断。从宫门走到尚书省，再看皇帝离京后，谁能替他作主。','Follow three decisions in Chang’an, from the succession struggle to governing in the emperor’s absence.');
+  person('fangxuanling','房玄龄','Fang Xuanling','tang',[579,648],'齐州临淄人 · 梁国公','Duke of Liang',['房乔','梁国公'],oldTang(66),'《旧唐书·房玄龄传》',oldTang(3),
+    '房玄龄在渭北投奔李世民。秦王府每到一处，他留心访求人才，又替秦王起草文书。贞观年间任尚书左仆射，与杜如晦共掌朝政。太宗亲征辽东时，留他坐镇京师。晚年病重，仍上表劝太宗罢兵。',
+    'Fang recruited talent and drafted documents for Li Shimin. He later shared the direction of government with Du Ruhui and held the capital during the eastern campaign. His last memorial urged peace.',
+    '房玄龄卒于哪一年？','《旧唐书》本传写贞观二十三年，本纪将玉华宫之行和房玄龄之死同记于二十二年。这里取本纪的648年。','The biography gives Zhenguan 23. We follow the annals, which place the palace visit and his death in year 22 (648).',print('房玄龄.jpg',23,93,438,515,721),
+    [[626,'长安','重入秦王府','Back in the household','被逐后秘密返回，参与谋划。','Fang returned secretly to advise the prince.'],
+     [629,'长安','任左仆射','Left director','与杜如晦共掌朝政。','He shared authority with Du.'],
+     [645,'长安','京城留守','Holding the capital','太宗亲征，军需与政务交房玄龄处理。','He oversaw supplies and civil affairs.'],
+     [648,'玉华宫','病中进谏','A final memorial','奉召赴宫，病中谏止再征高丽。','Summoned to the palace, he urged an end to campaigns against Goguryeo.']],
+    [645,'政','皇帝远征，谁从长安调拨军粮','Who supplied the army?','贞观十九年 · 留守','Zhenguan 19','太宗在手诏中把房玄龄比作萧何。接下来，传记列出两件实事，前线用的兵器和士卒吃的军粮，都交给他调拨。从长安望向辽东，隔着漫长的运输线。房玄龄一边为远征供给物资，一边屡次上言提醒太宗，切勿轻敌。','Fang arranged the dispatch of weapons and provisions over a long supply line, while repeatedly warning the emperor against underestimating the enemy.']);
+  person('duruhui','杜如晦','Du Ruhui','tang',[585,630],'字克明 · 京兆杜陵人','Keming of Duling',['杜克明','莱国公'],oldTang(66),'《旧唐书·杜如晦传》','新唐書/卷096',
+    '杜如晦早年做过滏阳尉，入秦王府后曾面临外调。房玄龄力劝李世民把他留下，此后杜如晦随军参与谋议，名列文学馆学士。贞观三年任尚书右仆射，仍掌选官事务，次年病逝。',
+    'A former county officer, Du stayed in the prince’s service at Fang’s urging. He advised on campaigns and continued overseeing appointments as right director until illness ended his career.',
+    '陕州这一步走成了吗？','本传先记任命，接着写秦王奏请留用。地图标出调令的目的地，不把它画成一次到任。','The appointment was followed by a successful request to retain him. The pin marks the proposed post.',print('杜如晦.jpg',84,215,665,780,1116),
+    [[619,'陕州','一纸外调令','Proposed transfer','拟调陕州总管府长史，获留秦府。','The prince retained him.',['秦王府时期','Princely service']],
+     [626,'长安','参与密谋','Secret deliberations','与房玄龄同被逐，又秘密返回。','He and Fang returned after dismissal.'],
+     [629,'长安','右仆射知选事','Appointments','任右仆射，继续参与选官。','His new office retained personnel duties.'],
+     [630,'长安','病卒','Death','太宗曾亲临问疾。','Taizong visited him during his illness.']],
+    [629,'政','房杜共事，选官归谁','Who chose the officials?','贞观三年 · 尚书省','Zhenguan 3','杜如晦升任右仆射，传记特意说明他还管选官。接下来写房、杜共同厘定官署规制和用人办法。把这两句连起来读，便能看到一项制度落地的两面。朝廷要先定各司的职掌，还得挑出可以承担这些事的人。','Du retained appointments after promotion. Together the ministers shaped offices and chose the officials who would make those offices work.']);
+  person('zhangsunwuji','长孙无忌','Zhangsun Wuji','tang',[594,659],'字辅机 · 文德皇后兄','Fuji, brother of Empress Wende',['赵国公','长孙辅机'],oldTang(65),'《旧唐书·长孙无忌传》',trad('新唐書/卷105'),
+    '长孙无忌少年时就与李世民交好，唐军渡河后入幕，随秦王征讨。武德九年参与玄武门之变。太宗临终，召他与褚遂良受遗命。高宗朝，他反对改立武昭仪为后，后来遭许敬宗等构陷，流放黔州，被逼自缢。',
+    'An early friend and adviser of Li Shimin, Zhangsun took part in the Xuanwu Gate coup and received Taizong’s last instructions. He opposed the change of empress and died under duress in exile.',
+    '扬州为何没有画进路线？','本传有遥领扬州都督的记载。官衔所指的辖区和本人所在之处要分开读。黔州约当今重庆彭水一带。','He held the Yangzhou title in absentia. His exile was in Qianzhou, near modern Pengshui.',print('Zhangsun_Wuji.jpg',54,99,165,266,400),
+    [[626,'长安','玄武门之变','Xuanwu Gate','参与谋划，随秦王入玄武门。','He entered the gate with the prince.'],
+     [651,'长安','监修国史','Official history','永徽二年，监修国史。','Supervision of official history.'],
+     [659,'黔州','流放与追讯','Exile','使者追至流所，逼令自缢。','An envoy forced him to take his own life.']],
+    [626,'史','宫门内外，谁在何处','Inside and outside the gate','武德九年 · 玄武门','Wude 9','《资治通鉴》先写长孙无忌怎样设法召回房玄龄和杜如晦，再写长孙无忌等人随秦王入玄武门。把前后两段分开，能看出参与事前谋议和亲自到宫门埋伏是两件事。事后论功时，三人都被列在前面。','The chronicle distinguishes those recalled to advise the prince from those who entered the gate. All three advisers ranked high when rewards were allotted.',trad('資治通鑑/卷191')],['生年未详—659','?–659']);
+
+
+  path('开元三相','Three ministers of Kaiyuan','从广州店铺的屋顶到汴州田里的蝗虫，再到东都筹划的稻田，沿着地方官收到的三道难题，读开元政事。末尾留一轮明月，读张九龄的另一面。','Read the reign through roof tiles, locust control and rice fields, then turn to Zhang Jiuling’s moonlit verse.');
+  person('yaochong','姚崇','Yao Chong','tang',[651,721],'本名元崇 · 陕州硖石人','Originally Yuanchong',['姚元之','姚元崇'],oldTang(96),'《旧唐书·姚崇传》',oldTang(8),
+    '姚崇历仕武后、睿宗和玄宗等朝，曾用名元之。玄宗在新丰讲武时再度起用他。开元初年蝗灾连年，地方官对捕杀蝗虫有顾虑，他派御史分道督办，留下了从朝廷争论到州县执行的一段详细记录。去相时推荐宋璟自代。',
+    'Yao served several sovereigns. Recalled at Xinfeng, he pushed for coordinated locust control despite local resistance and recommended Song Jing to succeed him.',
+    '两次捕蝗是否同一年？','本纪在开元三年、四年都记蝗灾。三年记派御史的奏请，传中把与汴州刺史的争论系于四年。','The annals record outbreaks in both 715 and 716. The biography places the Bianzhou dispute in the latter year.',historical('《三才图会》姚元之像.png',129,198,246,500,738),
+    [[713,'新丰驿','讲武时再拜相','Recalled at Xinfeng','玄宗讲武，召姚元之任兵部尚书、同中书门下三品。','Xuanzong recalled Yao to high office.'],
+     [715,'长安','请遣御史','Inspectors requested','奏请派御史督促地方捕蝗，标朝廷决策。','Court decision to supervise control efforts.',true],
+     [716,'汴州','刺史拒命','Local resistance','倪若水起初不肯执行。标政策实施地。','Ni Ruoshui initially resisted. Site of implementation.',true]],
+    [716,'政','一封公文怎样改变汴州的田野','A dispute over locusts','开元四年 · 地方执行','Kaiyuan 4','汴州刺史倪若水认为天灾应靠修德化解，还举出捕蝗失败的先例。姚崇回文反问，眼看庄稼被吃光，饥荒来了怎么办？他主张趁夜点火，在火旁掘坑焚埋。传中写下了刺史从拒绝到动手的转折，也让人看见政令到达地方后还要经过一场辩论。','Ni cited past failures and urged moral reform. Yao asked how the governor would face famine and proposed fires and pits at night. The exchange shows how a central order was contested locally.'],['650或651—721','650 or 651–721']);
+  person('songjing','宋璟','Song Jing','tang',[663,737],'邢州南和人 · 广平郡公','From Nanhe in Xingzhou',['宋广平'],oldTang(96),'《旧唐书·宋璟传》',oldTang(8),
+    '宋璟早年任御史，敢于追究权贵。外任广州都督时，他教人烧瓦，改建容易失火的店铺。开元四年末接替姚崇，与苏颋共掌朝政。后来玄宗东巡，他留守京城。晚年退居洛阳，皇帝到东都时仍派人送药慰问。',
+    'Song investigated powerful figures as censor and promoted tile roofing in Guangzhou. He and Su Ting headed the government after Yao. Song later guarded the capital and retired to Luoyang.',
+    '能给烧瓦这件事定年吗？','本传按任职先后叙述，未给这项措施标明年月。这里以广州都督任内为限，也不把改造店铺扩大到全城民宅。','The biography dates the measure only by his posting and specifically mentions shops.',tangArt(0,0),
+    [[712,'广州','教民烧瓦','Making tiles','改造店铺，防止火势蔓延。','Tile roofs helped limit the spread of fire.',['任广州都督时','Guangzhou posting']],
+     [716,'长安','接掌政事','Appointment','任吏部尚书兼黄门监。','Appointed to the personnel ministry and chancellery.'],
+     [724,'长安','东巡留守','Staying behind','玄宗东巡，宋璟留守京城。','He held the capital during the eastern tour.'],
+     [734,'洛阳','道旁迎驾','A roadside greeting','退休后在东都迎见玄宗。','He greeted the emperor after retirement.']],
+    [712,'政','从一间店铺的屋顶读广州','Roofs above the shops','火灾与街市','Fire in the market','广州人用竹茅盖屋，店铺挨着店铺，起火后最怕延烧。宋璟的办法有两步，先教人烧瓦，再改建店铺。传记赞他使火势不再蔓延。这个说法记下了地方对他的评价，至于当时改了几条街、花费多少，传中没有交代。','Bamboo and thatch let fires spread. Song taught tile making and had shops rebuilt. The biography praises the result but gives no budget or count of streets.']);
+  person('zhangjiuling','张九龄','Zhang Jiuling','tang',[678,740],'字子寿 · 韶州曲江人','Zishou of Qujiang',['张子寿','张曲江'],oldTang(99),'《旧唐书·张九龄传》',oldTang(8),
+    '张九龄从岭南入仕，曾因母亲年老，希望在南方任职，后来出任桂州都督。开元二十一年入相，次年任中书令，奉命在河南诸州兴办水屯。罢知政事后，又因举荐周子谅受牵连，贬荆州长史。诗文传有《曲江集》。',
+    'Zhang sought a southern post to be closer to his mother. He became chief minister, oversaw irrigated farming and was later demoted to Jingzhou for recommending Zhou Ziliang.',
+    '诗中的海是哪片海？','《望月怀远》没有地名和纪年。荆州是贬官经历的落点，附诗供合读，不能据此断定写于江陵或贬后。','The poem specifies no location or year. Its association with the Jingzhou post is editorial.',print('Zhang_Jiuling.jpg',140,55,520,823,1665),
+    [[720,'桂州','南方任职','A southern post','转任桂州都督，兼岭南道按察使。','He also inspected Lingnan.',['入相前','Before the chancellorship']],
+     [734,'洛阳','奉命开稻田','Rice cultivation','玄宗在东都，命张九龄充河南开稻田使。','The emperor commissioned rice farming in Henan.',true],
+     [736,'长安','罢知政事','Loss of authority','转尚书右丞相，罢知政事。','A new title accompanied a loss of authority.'],
+     [737,'江陵','贬荆州长史','Demotion','因曾荐周子谅而贬官。','Demoted for having recommended Zhou Ziliang.'],
+     [738,'江陵','客中读诗','Reading in exile','借荆州经历读诗，作年作地未详。','A reading alongside his exile, not a composition site.',['作年未详','Poem undated']]],
+    [734,'政','洛阳发令，稻田开在哪里','Where were the fields?','开元二十二年 · 水屯','Kaiyuan 22','本纪先写玄宗在东都任命张九龄为河南开稻田使，八月又列出许、豫、陈、亳等州，命他设置水屯。顺着这些州名向南看，才知道这项差遣跨过多少河流。洛阳是任命的背景，田地分散在今天河南、安徽一带。','The commission came from the eastern capital. The annals name Xu, Yu, Chen and Bo among the prefectures for irrigated farming across modern Henan and Anhui.',oldTang(8)]);
+  addChapter('zhangjiuling',[738,'诗','望月怀远','Watching the Moon, Thinking of Someone Far Away','荆州经历合读 · 作地未详','A thematic pairing','诗的开头把海面与天涯同时收入眼中。随后，视线一点点收回来，落在烛火、衣襟，最后停在两手之间。月光照满一室，却没有一捧可以寄给远人。诗人只好回去睡下，把白日里做不到的相会托付给梦。','The gaze narrows from the sea to a candle, a robe and two hands. Moonlight fills a room yet cannot be gathered as a gift. Only sleep offers a meeting.',trad('望月懷遠')]);
+
+
+  path('从长安到常山','From Chang’an to Changshan','同是选官，李林甫主持的征才无人入选，杨国忠却要求当日定去留。战事一起，常山郡又有一位由安禄山提拔的官员，起兵反抗旧日上司。','Two experiments in selecting officials lead to a governor who defied his former patron when war broke out.');
+  person('lilinfu','李林甫','Li Linfu','tang',[683,752],'唐宗室 · 晋国公','Tang imperial clan',['李哥奴','晋国公'],oldTang(106),'《旧唐书·李林甫传》',oldTang(8),
+    '李林甫出身唐宗室，历任御史中丞、黄门侍郎等职。开元二十二年与张九龄同在政事堂，后来接任中书令。天宝年间久居相位，屡次参与排挤政敌。一次面向天下的征才，经过层层筛选，最后竟无一人入选。',
+    'A member of the imperial clan, Li served alongside Zhang Jiuling and later succeeded him as head of the Secretariat. His long tenure saw repeated moves against rivals and a recruitment drive that selected no one.',
+    '哪一年入相？','《旧唐书》本传把这次拜相系于开元二十三年，玄宗本纪记在二十二年。这里依本纪，取734年。','The annals place the appointment in 734, one year earlier than the biography.',tangArt(1,0),
+    [[734,'洛阳','入相','Entering government','玄宗驻东都，李林甫同中书门下三品。','Appointment during the court’s stay at Luoyang.',true],
+     [736,'长安','任中书令','Heading the Secretariat','张九龄罢知政事，李林甫任中书令。','Li took over the Secretariat.'],
+     [747,'长安','征才无人及第','An empty list','限于此次特别征选。','A special recruitment only.',true],
+     [752,'华清宫','病卒于行在','Death at the travelling court','标玄宗驻跸区域。','Approximate location of the court.',true]],
+    [747,'政','一场没有录取者的考试','No successful candidates','天宝六载 · 特诏求才','Tianbao 6','玄宗下诏，身有一技之长的人都可应征。李林甫担心有人借机议论政事，请地方先选，再由尚书省复试。到京者要考诗、赋、论。结果无人及第，他反而上表祝贺，说民间再没有被遗漏的人才。读到这里要留意范围，这次特诏不能代表当年全部科举。','The call invited people with a single skill. Local selection and literary tests followed. Li celebrated the empty list as proof that no talent remained undiscovered. This was one special call.',trad('資治通鑑/卷215')],['生年未详—752','?–752']);
+  person('yangguozhong','杨国忠','Yang Guozhong','tang',[700,756],'本名钊 · 蒲州永乐人','Originally Yang Zhao',['杨钊'],oldTang(106),'《旧唐书·杨国忠传》',oldTang(9),
+    '杨国忠早年在蜀地谋生，受剑南节度使章仇兼琼引荐，进京后经手财赋、转运等事。李林甫死后，他继任右相，兼掌选官。安禄山起兵时以讨伐他为名。潼关失守，杨国忠随玄宗西行，在马嵬驿被军士杀死。',
+    'Yang rose through a Sichuan patron and financial offices to succeed Li Linfu. An Lushan invoked his name to justify rebellion. Soldiers killed Yang on the flight west.',
+    '兼领剑南就已经离京了吗？','本纪记天宝十载兼领剑南节度使，传中另记后来赴镇的争论。蜀郡点标辖区，不以兼领之日为抵达之日。','The appointment and the later debate over travel were separate. The Shu pin marks jurisdiction.',tangArt(2,0),
+    [[751,'蜀郡','兼领剑南','Jiannan command','标剑南治所，不据此推断到达日期。','Seat of command, not an arrival date.',true],
+     [752,'华清宫','继任右相','Right minister','李林甫死后，杨国忠拜相。标行在。','Appointment at the travelling court.',true],
+     [753,'长安','尚书省唱名','Names read aloud','在都堂向左相和各司长官唱名。','Names were proclaimed before senior officials.'],
+     [756,'马嵬驿','西行遇害','Death at Mawei','随驾出京，死于军变。','Killed by mutinous troops.']],
+    [753,'政','选官的名单何时公布','When to announce appointments','天宝十二载 · 都堂','Tianbao 12','上年十二月，杨国忠奏请两京候选官员在铨选当天就定去留。新年正月，本纪又记他在尚书省拟定授官名单，接着在都堂当着左相和各司长官唱名。前一条说的是等待多久，后一条让人看见，宣布结果时有哪些人在场。','In the preceding month Yang proposed same-day decisions. In the new year the annals describe names being called before the left minister and department heads.',oldTang(9)],['生年未详—756','?–756']);
+  person('yangaoqing','颜杲卿','Yan Gaoqing','tang',[692,756],'常山太守 · 颜真卿从兄','Governor of Changshan',['颜常山'],oldTang('187下'),'《旧唐书·忠义传下》',oldTang(9),
+    '颜杲卿曾在安禄山部下任职，受其荐引，代理常山太守。安禄山攻陷东都后，平原太守颜真卿派人来联络。颜杲卿与袁履谦等谋开土门，河北多地响应。常山兵少援绝，城破后他被押往洛阳，当面斥责安禄山，遇害。',
+    'Appointed with An Lushan’s support, Yan joined his cousin’s resistance. He sought to open Tumen, was captured at Changshan and died after confronting An in Luoyang.',
+    '两位颜太守是否同城守御？','颜杲卿守常山，颜真卿守平原。使者在两地之间传信，传中没有说两人在城头会面。','The cousins communicated by messenger between two commanderies.',print('唐名臣像-12-顔杲卿.jpg',110,507,1115,1300,1791),
+    [[755,'常山郡','平原来使','A messenger','颜真卿遣使联络。','Yan Zhenqing sent word.',['天宝十四载十二月','Tianbao 14, month 12']],
+     [755,'土门','谋开关道','Opening a pass','标计策所指的关口，不认定本人到场。','Target of the plan, not a personal visit.',['天宝十四载十二月','Tianbao 14, month 12']],
+     [756,'常山郡','城陷被俘','Fall of Changshan','守备耗尽，与袁履谦同被俘。','Both officials were captured.'],
+     [756,'洛阳','被押至东都','Taken to Luoyang','当面斥责安禄山，遇害。','He denounced An Lushan and was killed.']],
+    [756,'史','常山为什么要打开土门','Why open Tumen?','天宝十五载正月 · 回望举兵','Tianbao 15, month 1','从常山向西，越过太行山，才是唐军可能来援的方向。颜杲卿一方设法调开守关将领，又派人向太原求援。平原在东，两郡举兵，威胁到叛军的归路。关口打开了，援军却没有及时赶到。再读常山城破，便知道争的是哪几天。','Tumen offered a route west to potential relief. With Pingyuan to the east, the two commands threatened the rebels’ rear, but relief came too late.',null,'常山郡']);
+
+
+  path('从天山到潼关','From the Tianshan to Tong Pass','先随岑参两度出塞，再跟着封常清东返。潼关前后两任主将，一人因退守获罪，一人奉命出关兵败。回头再听边地传唱的《哥舒歌》，歌声已有另一层意味。','Follow Cen Shen west and Feng Changqing east. One general was punished for retreating to Tong Pass, another lost after being ordered out.');
+  person('censhen','岑参','Cen Shen','tang',[715,770],'边塞诗人 · 曾任嘉州刺史','Poet and prefect of Jiazhou',['岑嘉州','岑參'],trad('全唐詩/卷198'),'《全唐诗》卷一九八·岑参小传','https://www.chinawriter.com.cn/n1/2023/0804/c442005-40050033.html',
+    '岑参天宝三载登进士第。两度出塞，先在高仙芝幕府任掌书记，后在封常清幕府任判官。安西与北庭分处天山南北，他的诗里既有军中宴饮，也有行旅中的偶遇。回朝后任右补阙，后来出任嘉州刺史，晚年留在蜀中。',
+    'Cen passed the examinations in 744. He served Gao Xianzhi and Feng Changqing on opposite sides of the Tianshan, then held court office and governed Jiazhou. He spent his final years in Shu.',
+    '两首诗都能落到一座城吗？','龟兹和北庭分别标两次出塞的军府背景。途中相遇的地点未详，白雪送别诗中的轮台也不能与北庭治所等同。','Kucha and Beiting mark military headquarters. The encounter is unlocated and Luntai is distinct from the Beiting seat.',tangArt(0,1),
+    [[744,'长安','进士及第','Passing the examinations','《全唐诗》小传记天宝三载登第。','The anthology dates his degree to 744.'],
+     [749,'龟兹','安西幕府','Anxi headquarters','第一次出塞，入高仙芝幕府。龟兹标军府治所。','First journey west to Gao Xianzhi’s staff at Kucha.'],
+     [752,'长安','同登慈恩寺塔','Climbing the pagoda','与杜甫、高适等登塔赋诗，依通行系年。','With Du Fu and Gao Shi, following the conventional dating.'],
+     [754,'北庭','封常清幕府','Feng’s staff','第二次出塞，入封常清幕府任判官。','Second journey west to serve on Feng Changqing’s staff.'],
+     [767,'嘉州','出任刺史','Prefect of Jiazhou','嘉州治所在今四川乐山。','Jiazhou was centred on modern Leshan.',['代宗时','Under Daizong']]],
+    [749,'诗','逢入京使','Meeting a Messenger Bound for the Capital','安西幕府背景 · 相逢处未详','Anxi background','题目里的使者向京城去，诗人偏偏回头向东望。两个人赶路的方向相反，留给他们说话的时间也短。前面湿透两袖，后面托人带回家的却只有报平安的口信。想让家人知道和舍不得让家人知道的，都藏在这四句里。','The messenger rides toward home while the speaker looks back. His sleeves are wet with tears, yet the only message he sends is reassurance. The brevity of their meeting shapes the poem.', '逢入京使',null,['初次出塞合读','First posting']],['约715—770，生卒年有异说','c. 715–770, dates disputed']);
+  addChapter('censhen',[754,'诗','白雪歌送武判官归京','White Snow · Farewell to Judge Wu','北庭幕府背景 · 诗中写轮台','Beiting posting, Luntai in the poem','先看风吹草折，再看帐中的帘幕、弓箭和铠甲，雪一步步逼近人的身体。中军的乐声响过，镜头又移出辕门。风急，冻硬的红旗却不动。到了结尾，山路转弯，行人也消失了，只有送行者还站在原地，目光沿着马蹄印往前走。','Snow moves from grass to curtains and armour. Music gives way to a flag frozen stiff in the wind. When the rider vanishes around a bend, hoofprints carry the gaze onward.',trad('白雪歌送武判官歸京'),null,['再度出塞合读','Second posting']]);
+  person('fengchangqing','封常清','Feng Changqing','tang',[700,756],'蒲州猗氏人 · 安西将领','Commander in Anxi',['封大夫'],oldTang(104),'《旧唐书·封常清传》',oldTang(9),
+    '封常清幼年随外祖父在安西读书，自荐做高仙芝的随从，靠起草军报显露才干，后来主持安西军务，又兼管北庭。安禄山起兵，他临时在东都招募兵士，兵败西退，劝高仙芝退守潼关。两人随后同被处死。',
+    'Feng studied in Anxi and won recognition drafting dispatches for Gao Xianzhi. Later in command himself, he raised troops at Luoyang and urged retreat to Tong Pass. Both commanders were executed.',
+    '从洛阳直接退到潼关吗？','本传在两地之间写了陕郡。封常清先在那里见到高仙芝，说明战况。图上保留这次会合。','Feng first met Gao in Shan Commandery and reported what had happened. The map retains that intermediate stop.',tangArt(1,1),
+    [[752,'龟兹','主持安西军务','Anxi command','王正见死后，封常清知节度事。','He assumed duties after Wang Zhengjian died.'],
+     [754,'北庭','权北庭都护','Beiting command','暂掌北庭都护事务。','Acting protector-general at Beiting.'],
+     [755,'洛阳','东都募兵','Raising troops','安禄山起兵后，在东都仓促募兵。','He raised a force in the eastern capital.'],
+     [756,'陕郡','与高仙芝会合','Meeting Gao','战败西退，向高仙芝说明敌情。','He reported the defeat to Gao.',['天宝十四载十二月','Tianbao 14, month 12']],
+     [756,'潼关','退守后被斩','Execution','与高仙芝同被处死。','Both commanders were executed.',['天宝十四载十二月','Tianbao 14, month 12']]],
+    [755,'史','东都新募的兵能守多久','An army raised in haste','天宝十四载 · 东都','Tianbao 14','封常清在西域有多年领兵经验，来到洛阳却要从街市上重新招人。沿着传中记下的战地向西读，他在城门附近还试图伐树阻路。退到陕郡，他向高仙芝说明正面迎战的困难。潼关因此成了两人想保住的下一道防线。','Feng’s experience in the west could not supply trained troops in Luoyang. He tried blocking the approach with trees, then urged Gao to preserve the next line at Tong Pass.'],['生年未详—756','?–756']);
+  person('geshuhan','哥舒翰','Geshu Han','tang',[699,757],'河陇将领 · 西平郡王','Commander in the northwest',['哥舒','西平郡王'],oldTang(104),'《旧唐书·哥舒翰传》',trad('新唐書/卷135'),
+    '哥舒翰家世与安西军镇相连，壮年从军，在青海一带与吐蕃交战，攻取石堡城。安史之乱爆发时，他已因病休养，朝廷再次起用他镇守潼关。奉诏东出后，唐军在灵宝西原大败，他被部下劫持，送往洛阳。',
+    'Geshu made his reputation fighting near Qinghai. Recalled from illness to hold Tong Pass, he was ordered east, defeated near Lingbao and handed over to the rebels.',
+    '《哥舒歌》是谁写的？','《全唐诗》卷七八四将它收在西鄙人名下，作者姓名未详。诗中称颂哥舒翰，不能据此归入他的作品。卒年依《新唐书》系于唐军收复洛阳之后，《旧唐书》对遇害经过另有记载。','The anthology attributes the song to an unnamed westerner. Geshu is its subject. His death follows the New Tang History. The older account differs.',tangArt(2,1),
+    [[749,'石堡城','取石堡城','Taking Shibao','标今青海日月山附近战区。','Approximate battle area near the Riyue Mountains.',true],
+     [750,'石堡城','边地歌声','A frontier song','借河陇战事合读，歌中写临洮。','A regional pairing. The song names Lintao.',['歌谣作年未详','Song undated']],
+     [756,'潼关','据险守关','Holding the pass','主张坚守，朝廷催促出兵。','Geshu urged holding while the court demanded action.'],
+     [756,'灵宝西原','出关兵败','Defeat near Lingbao','南有险地，北临黄河，官军中伏。','Caught between steep terrain and the Yellow River.'],
+     [756,'洛阳','被押至洛阳','Taken to Luoyang','被部下劫持，送交安禄山。','His men handed him over to An Lushan.']],
+    [750,'诗','哥舒歌','Song of Geshu','西鄙人 · 河陇边事合读','Anonymous frontier voice','北斗在上，佩刀的人在下。短短十个字把整片夜空和一个守边人的身影放到了一起。后两句换到对面去看，用牧马者不敢越过的一条界线，写出边地百姓想象中的平安。歌里没有交战的过程，也没有为某一次战役纪年。','Stars above, a watchman below. In the second couplet the gaze crosses the frontier. The imagined limit of the horsemen’s advance measures security without naming a battle.',trad('全唐詩/卷784')],['生年未详—757','?–757']);
+  addChapter('geshuhan',[756,'史','出潼关后，黄河在哪一边','Which side was the river on?','天宝十五载六月 · 灵宝','Tianbao 15, month 6','从潼关向东走，黄河在左，险峻的山地在右。前面传来的消息说敌人没有防备，哥舒翰却怀疑这是诱兵。朝廷接连催促，他终于出关。到灵宝西原，唐军被压在山河之间，前队遇伏，后队难以展开。回望潼关，才明白他为什么一再请求等待。','Marching east meant the river on the left and steep slopes on the right. Geshu suspected a trap but was ordered forward. The terrain left little room to recover when the attack came.',null,'灵宝西原']);
+
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
