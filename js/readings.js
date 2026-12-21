@@ -2,6 +2,12 @@
 window.ATLAS_READINGS = [
   ...(window.ATLAS_QUNYING?.readings || []),
   {
+    person:'xiangyu',year:-202,siteHint:'垓下',kind:'诗',title:'垓下歌',en:'Song at Gaixia',
+    lead:'《史记·项羽本纪》',url:'https://zh.wikisource.org/wiki/史記/卷007',
+    body:'先听帐外，再听帐内。四面传来楚歌，项羽吃惊，以为汉军已经得到楚地。等他自己唱起来，声音却只落在一匹马和一个人身上。司马迁接着写左右的人都流泪，谁也不敢抬头看他。唱歌的人问了两遍怎么办，听歌的人没有给出答案。',
+    bodyEn:'Outside the tent Xiang hears Chu songs on every side. Inside he sings of one horse and one person. His followers shed tears and cannot meet his gaze. Neither question receives an answer.'
+  },
+  {
     "person": "libai",
     "year": 759,
     "kind": "诗",
@@ -442,11 +448,11 @@ window.ATLAS_READINGS = [
     "year": -195,
     "kind": "诗",
     "title": "大风歌",
-    "lead": "大风起兮云飞扬。",
+    "lead": "《史记·高祖本纪》高祖十二年十月",
     "body": "刘邦回到沛县，在父老面前唱起这首歌。第一句写天地，第二句把天下与故乡并在一起，第三句忽然转成问话。从已经得到的天下，唱到还需要谁来守护它，气势中便有了忧虑。",
     "en": "Song of the Great Wind",
     "bodyEn": "At a homecoming banquet the song moves from weather to empire and then to a question: who will safeguard it?",
-    "url": "https://zh.wikisource.org/zh-hans/大風歌_(劉邦)"
+    "url": "https://zh.wikisource.org/wiki/史記/卷008"
   },
   {
     "person": "liuyuxi",

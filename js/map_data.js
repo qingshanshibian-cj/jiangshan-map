@@ -368,7 +368,7 @@ window.DYNASTY_DATA = [
       },
       {
         "year": -238,
-        "headline": "秦王政亲政，平嫪毐、罢吕不韦，部署灭六国方略",
+        "headline": "秦王政亲政，平定嫪毐之乱。次年吕不韦免相",
         "site": "咸阳",
         "coord": [
           108.71,
@@ -1026,8 +1026,8 @@ window.DYNASTY_DATA = [
         "headline": "陈胜吴广大泽乡起义",
         "site": "大泽乡",
         "coord": [
-          116.601,
-          33.601
+          117.06,
+          33.53
         ]
       },
       {
@@ -1598,7 +1598,7 @@ window.DYNASTY_DATA = [
     "milestones": [
       {
         "year": -202,
-        "headline": "垓下之战十面埋伏灭项羽，汉高祖刘邦称帝定都长安",
+        "headline": "垓下楚军败，刘邦称帝，后入关中，汉都终定长安",
         "site": "垓下 · 长安",
         "coord": [
           108.941,

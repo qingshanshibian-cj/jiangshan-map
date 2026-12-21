@@ -7477,8 +7477,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "上郡（绥德）",
       "siteEn": "Shangjun (Suide, Shaanxi)",
-      "zh": "胡亥赵高矫诏赐死公子扶苏与大将蒙恬于上郡",
-      "en": "Prince Fusu and General Meng Tian are forced to die by forged edict at frontier Shangjun",
+      "zh": "沙丘矫诏传至上郡，扶苏自尽，蒙恬被囚后死于阳周",
+      "en": "A forged order reached Shangjun. Fusu took his life, while Meng Tian later died in Yangzhou.",
       "persons": [
         "qinshihuang",
         "lisi",
@@ -7566,8 +7566,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "垓下·乌江",
       "siteEn": "Gaixia & Wujiang",
-      "zh": "垓下之战：韩信十面埋伏、四面楚歌围困楚军，项羽突围至乌江拒渡自刎",
-      "en": "Battle of Gaixia: Surrounded by Han Xin and Chu songs, Xiang Yu takes his life by the Wu River",
+      "zh": "垓下之战：汉军与诸侯兵围楚，项羽闻四面楚歌，突围至乌江自刎",
+      "en": "After escaping the encirclement at Gaixia, Xiang Yu took his life at Wujiang.",
       "persons": [
         "xiangyu",
         "liubang",
@@ -7617,8 +7617,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "陈仓（宝鸡）",
       "siteEn": "Chencang (Baoji)",
-      "zh": "韩信明修褒斜栈道惑章邯，暗度故道袭取陈仓，一举平定三秦之地",
-      "en": "Han Xin feints along plank roads while secretly seizing Chencang to conquer the Three Qin",
+      "zh": "汉王用韩信计，从故道还定三秦，章邯战败后退守废丘",
+      "en": "Following Han Xin’s plan, Liu returned via Gudao. Zhang Han fell back to Feiqiu.",
       "month": 8
     },
     {
@@ -7671,7 +7671,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "沛宫（沛县）",
       "siteEn": "Peixian",
-      "zh": "汉高祖刘邦讨英布归过故乡沛县，击筑歌《大风歌》",
+      "zh": "刘邦击败英布，另遣将领追击，归过沛县击筑歌《大风歌》",
       "en": "Returning from crushing Ying Bu, Emperor Gaozu feasts in hometown Peixian singing Great Wind",
       "month": 10
     },
@@ -13296,8 +13296,8 @@ window.ATLAS_LORE_DATA = {
           "labelPos": "bottom",
           "titleZh": "亲政平乱·蓄势东出",
           "titleEn": "Assuming Personal Rule & Grand Strategy",
-          "descZh": "二十二岁的秦王政在故都雍城蕲年宫行冠礼亲政，旋即发兵平定长信侯嫪毐之乱，次年罢免相邦吕不韦。随后采纳大梁人尉缭、楚人李斯“远交近攻、先弱后强、各个击破”之策，倾关中与巴蜀之力，蓄势东出函谷关。",
-          "descEn": "At age 22, King Zheng of Qin assumed personal rule, crushed Lao Ai’s rebellion, dismissed Chancellor Lü Buwei, and adopted Li Si and Wei Liao’s grand strategy to annex the six eastern states one by one.",
+          "descZh": "二十二岁的秦王政在故都雍城蕲年宫行冠礼亲政，旋即发兵平定长信侯嫪毐之乱，次年罢免相邦吕不韦。据《秦始皇本纪》，李斯建议先取韩国，尉缭则建议用财物拉拢诸侯重臣，破坏合纵。",
+          "descEn": "King Zheng suppressed Lao Ai’s revolt and dismissed Lü Buwei the next year. Li Si proposed taking Han first. Wei Liao proposed disrupting alliances through payments to ministers.",
           "quoteZh": "《史记·秦始皇本纪》引尉缭语：“秦王为人，蜂准，长目，挚鸟膺，豺声，少恩而虎狼之心……诚得志于天下，天下皆为虏矣。”",
           "quoteEn": "“The King of Qin is a man with a prominent nose, elongated eyes, the breast of a bird of prey, and the voice of a jackal; he possesses little kindness and the heart of a tiger or wolf... If he truly achieves his ambitions in the realm, all under Heaven will become his captives.” — Records of the Grand Historian (Shiji)",
           "persons": [

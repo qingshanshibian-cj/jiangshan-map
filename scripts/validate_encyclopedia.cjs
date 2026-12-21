@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,22);
-assert.equal(nine.bios.length,66);
+assert.equal(nine.paths.length,26);
+assert.equal(nine.bios.length,78);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,22);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,29);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -391,7 +391,7 @@ assert(!datedIndex.get(-106)?.has('liuxijun'));
 for(const key of ['jieyou','changhui','zhaochongguo'])assert(datedIndex.get(-72)?.has(key));
 const statesPart=nine.parts.find(p=>p.states);
 assert.equal(statesPart.route,18);
-const statesKeys=nine.bios.slice(statesPart.portrait).map(b=>b.person);
+const statesKeys=nine.bios.slice(statesPart.portrait,nine.parts[5].portrait).map(b=>b.person);
 assert.equal(statesKeys.length,12);
 assert(statesKeys.every(k=>nine.portraits[k].source));
 assert.deepEqual(nine.paths[21].keys,['yueyi--284','linxiangru--279','lianpo--279']);
@@ -401,3 +401,23 @@ for(const key of ['linxiangru','lianpo'])assert(datedIndex.get(-279).has(key));
 assert(stopAt('lianpo',-279).eventOnly);
 assert(stopAt('sunwuqi',-506).eventOnly);
 assert(people.get('zhuangzi').siteMap&&people.get('suqin').siteMap);
+const qinHan=nine.parts.find(p=>p.qinHan);
+assert.deepEqual([qinHan.route,qinHan.portrait],[22,66]);
+const qinKeys=nine.bios.slice(qinHan.portrait).map(b=>b.person);
+assert.equal(qinKeys.length,12);
+assert.equal(nine.readings.filter(r=>qinKeys.includes(r.person)).length,14);
+assert.deepEqual(nine.paths[25].keys,['pengyue--202','yingbu--202','yingbu--195','zhoubo--180']);
+for(const [title,person,lines,count] of [['垓下歌','项羽',4,28],['大风歌','刘邦',3,23]]){
+  assert(works[title].author.startsWith(person));
+  assert.equal(works[title].lines.length,lines);
+  assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,count);
+  const readers=window.ATLAS_READINGS.filter(r=>forReading(r).includes(title));
+  assert.equal(readers.length,2);
+  assert(readers.some(r=>people.get(r.person).zh===person));
+}
+assert.equal(nine.readings.find(r=>r.person==='yingbu'&&r.year===-195).siteHint,'沛县');
+assert(people.get('yingbu').stops.find(e=>e.ancientZh==='沛县').eventOnly);
+assert.deepEqual(people.get('zhanghan').stops.filter(e=>e.year===-207).map(e=>e.ancientZh),['巨鹿','洹水南岸']);
+assert.deepEqual(stopAt('wuguang',-209).coord,window.DYNASTY_DATA.find(d=>d.key==='qin').milestones.find(m=>m.year===-209).coord);
+assert(!datedIndex.get(-238)?.has('lvbuwei'));
+assert(datedIndex.get(-237).has('lvbuwei'));

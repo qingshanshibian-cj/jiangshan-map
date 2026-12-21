@@ -5809,7 +5809,7 @@
         item.persons.includes(profile.key) &&
         item.persons.some((pk) => pk !== profile.key && peerKeys.includes(pk));
       // A literary association in the general gazetteer cannot date a curated site.
-      const tokens = profile.isRelic || profile.siteMap
+      const tokens = profile.isRelic || profile.siteMap || profile.curatedStops
         ? []
         : Array.from(new Set([profile.zh, ...(profile.tokens || [])].filter(Boolean)));
       const [minY, maxY] = profile.span || [-403, 2026];

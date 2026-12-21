@@ -345,6 +345,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const qinGroup=el('details','cj-poem cj-grove');
     const statesGroup=el('details','cj-poem cj-grove');
     const hanGroup=el('details','cj-poem cj-grove');
     if(v.parts) {
@@ -360,7 +361,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states);
+        grove.hidden=!!(start.han||start.states||start.qinHan);
+        qinGroup.hidden=!start.qinHan;
         statesGroup.hidden=!start.states;
         hanGroup.hidden=!start.han;
         [...parts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
@@ -382,6 +384,9 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      if(v.parts?.findLast(part=>part.route<=i)?.qinHan){
+        panel.append(el('small','cj-volume-note',tr('秦与汉初以十月为岁首。公元纪年沿用通行年表，岁首数月与公历年份未必重合。','Qin and early Han years began in month ten. Conventional BCE labels may differ from individual calendar dates.')));
       }
       panel.append(button(tr('沿地图逐站读 ›','Follow on map ›'),'cj-tour',()=>mapChapter(a,chapters.get(current.keys[0]))));
       for(const key of current.keys){
@@ -405,6 +410,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [qinGroup,tr('秦楚汉合读 · 从咸阳宫到未央宫','From Xianyang to Weiyang Palace'),['qinshihuang','lisi','mengtian','chensheng','xiangyu','liubang','zhangliang','hanxin','xiaohe','chenping','zhoubo','hanwendi']],
         [statesGroup,tr('列国合读 · 诸子与将相','Further lives · philosophers and statesmen'),['mozi','zhuangzi','mengzi','shangyang','sunbin','quyuan','baiqi','lianpo','linxiangru']],
         [hanGroup,tr('两汉合读 · 从张骞到班勇','Han biographies · Zhang Qian to Ban Yong'),['zhangqian','suwu','changhui','zhengji','bangu','banzhao','banchao','banyong']]
       ]){
@@ -420,9 +426,13 @@
         tabs.before(box);
       }
     }
-    if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
-      '44 幅图像取自历史绘像、摹本或砖画拓本，其余 22 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
-      '44 historical depictions and 22 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
+    if(v.id==='qunying'){
+      const artCount=Object.values(v.portraits).filter(p=>p.sheet).length;
+      const historicalCount=v.bios.length-artCount;
+      page.append(el('small','cj-volume-note',tr(
+      '全卷 '+historicalCount+' 幅历史绘像、摹本或拓本，另有 '+artCount+' 幅 AI 示意插画，无可靠容貌依据。各篇小传标明图源。地图可标事件地，约年见各篇说明。',
+      historicalCount+' historical depictions and '+artCount+' AI illustrations without verified likenesses. See biographies for credits. Map pins may denote events.')));
+    }
     if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
@@ -733,7 +743,7 @@
       show(y);
     };
     const samples=el('div','moment-samples');
-    for(const [y,z,e] of [[-279,'渑池','Mianchi'],[208,'赤壁','Red Cliffs'],[755,'安史','An Lushan'],[1069,'变法','Reform'],[1644,'明清','Ming–Qing'],[1898,'戊戌','Reform']]){
+    for(const [y,z,e] of [[-279,'渑池','Mianchi'],[-206,'鸿门','Hongmen'],[-180,'北军','Northern Army'],[208,'赤壁','Red Cliffs'],[755,'安史','An Lushan'],[1069,'变法','Reform'],[1644,'明清','Ming–Qing'],[1898,'戊戌','Reform']]){
       const b=button((y<0?yearName(a,y):y)+' '+tr(z,e),'',()=>show(y));
       b.dataset.year=y;samples.append(b);
     }
@@ -1050,6 +1060,25 @@
       if(a.locale!=='en')article.append(el('small','cj-sourceline',t(a,'参阅 · ','')+a._zh(r.lead)));
     } else if(a.locale!=='en'||r.kind==='诗') article.append(el('blockquote','',a._zh(r.lead)));
     article.append(commentary);
+    // These songs appear both with their authors and in the opposing camp’s story.
+    const songPairs=[
+      ['xiangyu--202','pengyue--202'],
+      ['liubang--195','yingbu--195']
+    ];
+    const pair=songPairs.find(row=>row.includes(readingKey(r)));
+    if(pair){
+      const links=el('div','cj-book-actions cj-song-links');
+      const fromAuthor=pair[0]===readingKey(r);
+      const other=songPairs.find(row=>row!==pair);
+      for(const key of [pair[fromAuthor?1:0],other[0]]){
+        const chapter=chapters.get(key),peer=byKey.get(chapter.person);
+        const label=key===other[0]?tr('对读 · '+peer.zh+'《'+chapter.title+'》','Read with '+peer.en):fromAuthor?tr('从'+peer.zh+'的经历读','Read with '+peer.en):tr('作歌者 · '+peer.zh,'Author · '+peer.en);
+        const link=button('','cj-link',()=>read(a,peer,chapter));
+        link.append(face(a,peer),document.createTextNode(label+' ›'));
+        links.append(link);
+      }
+      article.append(links);
+    }
     if(comparison(r))article.append(evidence(a,comparison(r),v));
     extendArticle(a,r,article);
     if(r.check && (r.checkEn||a.locale!=='en')){
@@ -1072,6 +1101,7 @@
     }
     if(!r.period&&globalYears[r.year])article.append(worldCard(a,r.year));
     if(!r.period)sameYearInReader(a,p,r,article);
+    else if(r.period[0]==='高祖十二年')article.append(el('small','cj-volume-note',tr('本纪记高祖十二年十月，时以十月为岁首。地图沿用汉十二年的前195年年标。','The annals place this in month ten, the start of Han year twelve. The map uses its conventional label of 195 BCE.')));
     else if(p.siteMap)article.append(el('small','cj-volume-note',tr('本条未定确年。地点图按史传或作品标示，不推定实际路线。','Undated. Sites follow the source and do not establish an itinerary.')));
     else article.append(el('small','cj-volume-note',tr('地图年份仅用于选择这一时期的底图，史料未定确年。','The map year selects a period map only. The event is not securely dated.')));
     continueRoute(a,r,article);
@@ -1537,9 +1567,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(d.key==='zhanguo'){
+      if(['zhanguo','qin','xihan'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const part=heroes.parts.find(item=>item.states);
+        const part=heroes.parts.find(item=>d.key==='zhanguo'?item.states:item.qinHan);
         panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

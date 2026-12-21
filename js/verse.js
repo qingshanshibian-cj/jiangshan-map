@@ -1,5 +1,11 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '垓下歌':{
+    author:'项羽（据《史记·项羽本纪》）',source:'https://zh.wikisource.org/wiki/史記/卷007',
+    preface:'汉军与诸侯兵围楚军于垓下，项羽在帐中作歌。题名从通称。',
+    lines:['力拔山兮气盖世，','时不利兮骓不逝。','骓不逝兮可柰何，','虞兮虞兮柰若何！'],
+    note:'骓是项羽的马名。柰，通奈。底本只记美人和歌，未录和辞。'
+  },
   '秦风·无衣':{
     author:'《诗经》· 佚名',source:'https://zh.wikisource.org/wiki/詩經/無衣_(秦風)',
     preface:'《左传》定公四年记秦哀公为申包胥赋《无衣》。这里录《秦风》全篇，成诗年月未详。',
@@ -1209,7 +1215,7 @@ window.ATLAS_VERSE = {
   const people=new Map(window.ATLAS_LORE_DATA.PERSON_PROFILES.map(p=>[p.key,p.zh]));
   for(const r of window.ATLAS_READINGS){
     const annotated=window.ATLAS_POEMS[r.title];
-    if(annotated)works[r.title]={...annotated,author:people.get(r.person)};
+    if(annotated)works[r.title]={...annotated,author:annotated.author||people.get(r.person)};
   }
   const related={
     'zhushuzhen-1182':['谒金门·春已半','减字木兰花·独行独坐'],
@@ -1229,6 +1235,7 @@ window.ATLAS_VERSE = {
     '望湖楼醉书':'六月二十七日望湖楼醉书·其一'
   };
   const fragments={
+    '力拔山兮':'垓下歌','大风起兮':'大风歌',
     '一夫当关':'蜀道难','楼船夜雪':'书愤·其一','春风不度':'凉州词二首·其一',
     '劝君更尽':'送元二使安西','轮台东门':'白雪歌送武判官归京','清风两袖':'入京',
     '随君直到夜郎西':'闻王昌龄左迁龙标遥有此寄','何意百炼钢':'重赠卢谌',

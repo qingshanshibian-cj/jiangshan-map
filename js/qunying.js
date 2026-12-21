@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!v.parts?.at(-1)?.qinHan,
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -38,9 +38,9 @@
   function addChapter(key,chapter){
     const {lead,url,extraUrl}=v.bios.find(b=>b.person===key);
     const {stops}=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(p=>p.key===key);
-    const [year,kind,title,english,context,contextEn,body,bodyEn,workSource]=chapter;
-    const {ancientZh:siteHint,period}=stops.find(s=>s.year===year);
-    v.readings.push({person:key,year,period,kind,essayTitle:kind==='文'&&!!v.parts?.at(-1)?.states,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
+    const [year,kind,title,english,context,contextEn,body,bodyEn,workSource,chapterSite]=chapter;
+    const {ancientZh:siteHint,period}=stops.find(s=>s.year===year&&(!chapterSite||s.ancientZh===chapterSite));
+    v.readings.push({person:key,year,period,kind,essayTitle:kind==='文'&&(v.parts?.at(-1)?.states||key==='lvbuwei'),title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
     const id=key+'-'+year;
     v.contexts[id]=[context,contextEn];
     route.keys.push(id);
@@ -716,6 +716,148 @@
      [-245,'大梁','出奔魏国','Flight to Wei','离赵投魏，居大梁。','He took refuge in Daliang.'],
      [-243,'寿春','客死于楚','Final years in Chu','列传记卒于寿春，未明卒年。','He died at Shouchun, date uncertain.',['晚年','Last years']]],
     [-279,'史','三十天以后怎么办','What if the king did not return?','赵惠文王二十年 · 送王至境','Farewell at the border','廉颇算了一笔时间账。赵王往返，加上会见礼节，三十天应当足够。若到时还不回来，就请允许拥立太子。秦国即使扣住赵王，也难再拿王位空缺作筹码。蔺相如在席上争取对等，廉颇在国境上想的是，怎样让对方扣人也无利可图。','Lian allowed thirty days for travel and ceremony. After that Zhao would enthrone the heir. The plan reduced the value of holding a king hostage while Lin negotiated at the summit.'],['战国后期，生卒未详','Late Warring States, dates uncertain']);
+
+  // VI. Regnal years are conventional BCE labels. A literary setting may belong to another participant.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,qinHan:true,
+    title:['大秦帝国与楚汉风云','Qin and the struggle between Chu and Han']});
+  Object.assign(places,{
+    阳翟:['Yangdi',113.47,34.16],新郑:['Xinzheng',113.74,34.4],云阳:['Yunyang region',108.8,34.65],
+    辽东:['Liaodong',123.18,41.27],代地:['Dai region',114.14,39.83],大泽乡:['Dazexiang',117.06,33.53],
+    蕲县:['Qi county',116.964,33.647],荥阳:['Xingyang',113.42,34.86],骊山:['Mount Li',109.27,34.37],
+    定陶:['Dingtao',115.57,35.07],巨鹿:['Julu',115.03,37.22],洹水南岸:['South bank of the Huan',114.32,36.13],
+    废丘:['Feiqiu region',108.49,34.31],沙丘:['Shaqiu',115.05,37.06],望夷宫:['Wangyi Palace area',108.89,34.5],
+    居巢:['Juchao',117.87,31.61],薛:['Xue',117.16,34.9],鸿门:['Hongmen',109.21,34.37],
+    修武:['Xiuwu region',113.43,35.23],钜野泽:['Juye marsh',116.1,35.45],睢阳:['Suiyang',115.62,34.39],
+    垓下:['Gaixia region',117.52,33.42],六县:['Lu',116.5,31.75],蕲西:['West of Qi',116.94,33.48],
+    番阳:['Poyang region',116.68,29.01],沛县:['Pei',116.94,34.73],绛县:['Jiang region',111.57,35.49]
+  });
+  const qinArt=(x,y)=>({sheet:6,crop:[418*x,418*y,418,1254,1254]});
+  const hanPrint=(name,...crop)=>print('WUL-he21_01467_新鐫繪像東西漢全傳_01_('+name+').jpg',...crop);
+  const qinAnnals=shiji(6),chuAnnals=shiji(7),gaoAnnals=shiji(8);
+  const hans=i=>'https://zh.wikisource.org/zh-hans/'+shiji(i);
+  const atQin=['入秦后','In Qin'],atHan=['高祖十二年','Gaozu, year 12'];
+  path('咸阳的三位客人','Three visitors to Xianyang','商人把宾客的文章挂到市门，魏人向秦王算起合纵的代价，韩国公子却没能说服读过他文章的人。','A merchant published a book, a strategist priced an alliance and a writer faced a reader with the power to detain him.');
+  person('lvbuwei','吕不韦','Lü Buwei','zhanguo',[-300,-235],'文信侯 · 秦相国','Chancellor of Qin',['吕氏春秋','文信侯','仲父','吕览'],trad(shiji(85)),'《史记·吕不韦列传》',qinAnnals,
+    '吕不韦是阳翟商人。在邯郸经商时，他结识了留在赵国为质的秦公子子楚，入秦为其谋求继承人的地位。子楚即位后任他为相。吕不韦招揽宾客，汇集众说编成《吕氏春秋》。秦王政亲政后，他因嫪毐案免相，后来接到迁蜀的命令，饮毒而死。',
+    'A merchant from Yangdi, Lü backed the Qin hostage Zichu in Handan and became his chancellor. His retainers compiled the Lüshi Chunqiu. After dismissal he died by suicide when ordered to Shu.',
+    '平嫪毐与免相在同一年吗？','《秦始皇本纪》把平乱记在秦王政九年，免相在十年，吕不韦死在十二年。迁蜀是命令，不能据此在蜀地补画一站。','The annals place the revolt, dismissal and death in years nine, ten and twelve. The order to go to Shu does not attest a journey.',historical('吕不韦.png',204,159,212,683,914),
+    [[-270,'阳翟','商人出身','A merchant','列传称阳翟大贾，图示今河南禹州。','The biography associates him with Yangdi.',origin],
+     [-260,'邯郸','结识子楚','Meeting Zichu','子楚在赵为质，相识年月未详。','Zichu was a hostage in Zhao.',['经商时','Trading years']],
+     [-249,'咸阳','拜相封侯','Appointment','庄襄王元年，任丞相，封文信侯。','Zichu appointed Lü chancellor.'],
+     [-237,'咸阳','因嫪毐案免相','Dismissal','秦王政十年，相国免职。','The king dismissed his chancellor.'],
+     [-235,'洛阳','就国后的死讯','Death after retirement','标河南封地，本纪未指明死亡地点。','His fief, not a verified death site.',true]],
+    [-249,'文','市门上的千金','The reward at the market gate','拜相之年回读 · 悬赏未确年','Read at his appointment, publication undated','先看《吕氏春秋》的目录。十二纪以时令为序，另有八览、六论。这样一部书，许多人各写一部分，最后怎样让天下知道？列传说，吕不韦把书公布在咸阳市门，谁能增删一字就赏千金。故事留下了赏格，没留下领赏人的名字。读者倒可以从目录入手，看看众人的文章怎样合成了一部书。','Twelve seasonal records, eight surveys and six discussions brought many writers together. The biography records an offer for a one-character improvement at the market gate, but names no winner.'],['生年未详—前235','?–235 BCE']);
+  person('weiliao','尉缭','Wei Liao','zhanguo',[-280,-220],'大梁人 · 秦国尉','Military adviser in Qin',['尉繚','尉缭子','国尉'],qinAnnals,'《史记·秦始皇本纪》','漢書/卷030',
+    '尉缭来自魏都大梁。《史记》把他的入秦安排在秦王政十年。他担心各国突然联合，建议以财物拉拢诸侯身边的权臣。秦王待他十分优厚，他却因观察秦王的为人而试图离开。秦王察觉后执意挽留，任他为国尉。',
+    'From Daliang, Wei Liao advised the king of Qin to disrupt hostile alliances by courting influential ministers. The king persuaded him to stay as a military officer.',
+    '今本《尉缭子》能都算在他名下吗？','《汉书·艺文志》杂家和兵形势家分别著录《尉缭》，篇数不同。仅凭书名不能断定今本各篇都出自秦国尉。','The Han bibliography lists two works under the name Wei Liao with different chapter counts. The title alone cannot settle authorship.',qinArt(1,0),
+    [[-255,'大梁','来自魏都','From Wei','《史记》称大梁人。','The biography names Daliang.',origin],
+     [-237,'咸阳','向秦王献计','Advice at court','十年条记献计，图标秦廷。','The annals record his proposal in year ten.',true],
+     [-236,'咸阳','被挽留为国尉','Retained in office','本纪接叙其事，未另记任命年月。','The narrative gives no separate date for the appointment.',atQin]],
+    [-237,'政','秦王该把钱花在哪里','The price of a coalition','秦王政十年 · 游说','Royal year ten','秦国兵强，尉缭反而先谈最坏的情形。几个对手若突然一齐出手，强弱就要重算。他建议秦王舍得花钱，让各国有分量的大臣在本国朝堂上拆散合纵。说辞中提到的三十万金，是他为游说开出的估算。秦廷究竟付给谁、付了多少，这段本纪没有账目。','The adviser feared a sudden coalition. His figure of three hundred thousand in gold was an estimate in a proposal. The annals supply no ledger of actual payments.'],['秦王政时，生卒未详','Dates uncertain, active under King Zheng']);
+  person('hanfei','韩非','Han Fei','zhanguo',[-290,-233],'韩国公子 · 《说难》','Prince and writer of Han',['韩非子','说难','五蠹','孤愤'],trad(shiji(63)),'《史记·老子韩非列传》',qinAnnals,
+    '韩非是韩国公子，与李斯同学于荀卿。他见本国日益削弱，屡次上书劝谏，未受重用。《孤愤》《五蠹》传到秦国，引起秦王注意。等到韩国危急，韩非奉命出使秦国，却遭谗下狱，死于云阳。司马迁在传中大段抄录了他谈游说之难的文字。',
+    'A prince of Han and fellow pupil of Li Si, Han Fei wrote advice his own ruler ignored. His writings reached Qin before he arrived as an envoy. He died in custody at Yunyang.',
+    '书到了秦国，人就到了吗？','列传先记作品传秦，再记出使。本纪把出使和死于云阳系在秦王政十四年。云阳只标今陕西泾阳一带。','The biography separates the arrival of his writings from his embassy. The annals date the embassy and death to year fourteen.',qinArt(0,0),
+    [[-245,'新郑','上书韩王','Advising Han','以韩都标示进谏背景，未详作书处。','The capital represents the court.',['在韩时','In Han']],
+     [-240,'咸阳','书先入秦','His works reach Qin','《孤愤》《五蠹》传到秦廷，未记传书者姓名。','An unnamed intermediary brought his works.',['出使之前','Before the embassy']],
+     [-233,'云阳','使秦遇害','Death in Qin','本纪记韩非使秦，死云阳。','He died at Yunyang during his mission.']],
+    [-233,'文','说难','The difficulties of persuasion','出使之年回读 · 篇成未详','An earlier essay read against the embassy','弥子瑕与卫君游果园，吃到甜桃，舍不得独享，把余下的递给卫君。得宠时，这叫体贴。失宠以后，同一枚桃子却成了他冒犯君主的罪证。韩非让读者看清一件事：说话的人可以反复斟酌言辞，却不能决定听话的人明天还愿不愿意相信他。','A half-eaten peach shared with a ruler first proves affection, then becomes evidence of disrespect. The act stays the same while the listener’s feelings change.'],['生年未详—前233','?–233 BCE']);
+
+  path('围城与决水','Walls and water','王贲引水破大梁，吴广在荥阳城下进退两难。后来守在废丘城里的人，是曾经率秦军东出的章邯。','Wang Ben flooded Daliang. Wu Guang stalled at Xingyang. At Feiqiu the Qin commander Zhang Han found himself on the other side of the walls.');
+  person('wangben','王贲','Wang Ben','qin',[-265,-210],'通武侯 · 秦将','General of Qin',['王賁','通武侯'],qinAnnals,'《史记·秦始皇本纪》',trad(shiji(73)),
+    '王贲是秦将王翦之子。他攻下魏都大梁，随后奉命进军辽东，俘燕王喜，回师又俘代王嘉。秦王政二十六年，王贲由燕地南下攻齐，俘齐王建。统一后，琅邪台刻石的随从名单中还可以读到他的名字。',
+    'Wang Ben, son of Wang Jian, took Daliang, captured the rulers of Yan and Dai and advanced south into Qi. His title appears in the Langya inscription preserved by the annals.',
+    '大梁是哪位王将军攻下的？','《白起王翦列传》概述父子战功，逐年分辨以《秦始皇本纪》为据。辽东、代地各标战事区域，未定俘获地点。','The annals identify the son as the commander at Daliang. Liaodong and Dai are regional markers.',qinArt(2,0),
+    [[-225,'大梁','引水灌城','Flooding Daliang','大梁城坏，魏王请降。','The king of Wei surrendered.'],
+     [-222,'辽东','俘燕王喜','Capture of the Yan ruler','奉命攻燕于辽东。','Campaign in Liaodong.',true],
+     [-222,'代地','还攻代','Return against Dai','转攻代地，俘代王嘉。','The king of Dai was captured.',true],
+     [-221,'临淄','从燕南下','South from Yan','齐王建被俘，图标齐都。','The capital marks the fall of Qi.',true]],
+    [-225,'史','水从哪一面来','The water outside Daliang','秦王政二十二年 · 魏亡','The fall of Wei','把地图移到大梁，先找黄河，再看城外平原。守军原可凭城墙抵挡进攻，王贲却把河水引向城池。司马迁只用几笔，便从引水写到城坏、魏王请降。两千多年来黄河屡次改道，今天的河道能帮助辨认方向，却不能照着它画出秦军当年的引水渠。','Water turned the walls into a liability. The river has shifted repeatedly since the siege. Its modern course cannot locate the diversion channel.'],['秦统一前后，生卒未详','Active during unification, dates uncertain']);
+  person('wuguang','吴广','Wu Guang','qin',[-250,-208],'字叔 · 张楚假王','Acting king of Zhang Chu',['吴叔','吳廣'],shiji(48),'《史记·陈涉世家》',qinAnnals,
+    '吴广字叔，阳夏人，与陈胜同为戍卒屯长。大雨阻路，两人在大泽乡发动戍卒起事。陈胜在陈县称王后，任吴广为假王，督诸将西攻荥阳。城久攻不下，秦军逼近，部将田臧等假传陈王命令杀死吴广。',
+    'Wu Guang and Chen Sheng led conscripts at Dazexiang. As acting king Wu directed the siege of Xingyang. His officers killed him under a forged order as Qin troops approached.',
+    '两个“假”是同一个意思吗？','假王的假指代理。田臧等矫命杀吴广，才是假托君命。失期的后果依《陈涉世家》的叙述理解，不能外推到秦代一切徭役。','Acting king was a delegated office. The order used against Wu was forged. The account of delay does not describe every Qin labour levy.',qinArt(2,1),
+    [[-209,'大泽乡','与陈胜起事','Rising with Chen Sheng','二世元年七月，大雨阻路。','Rain stopped the conscripts.'],
+     [-209,'蕲县','进攻蕲县','Taking Qi','大泽乡起事后攻下蕲县。','The insurgents took Qi.'],
+     [-209,'荥阳','围攻荥阳','Siege of Xingyang','受命西进，李由守城，未能攻下。','Li You held the city.'],
+     [-208,'荥阳','田臧矫命','A forged command','围城后期被部将杀害，未钉定公历月日。','His officers killed him during the siege.',['围城后期','Late in the siege']]],
+    [-209,'史','九百人为什么肯跟他走','How the conscripts rallied','秦二世元年 · 大泽乡','Dazexiang','陈胜和吴广商量起事时，读者已经知道雨下得多大。可是要让同行的人都站出来，还缺一个当众表态的时刻。《陈涉世家》特意先写吴广平日爱护士卒，再写他故意几次提起逃亡，激怒将尉。正因为大家认识这个人，眼前的鞭打才牵动了整支队伍。','Rain explains the delay. To explain solidarity the narrative first establishes Wu’s care for his men, then shows him deliberately provoking a public beating.'],['秦末，生卒年未详','Late Qin, dates uncertain']);
+  person('zhanghan','章邯','Zhang Han','qin',[-255,-205],'少府 · 雍王','Qin commander and king of Yong',['雍王'],qinAnnals,'《史记·秦始皇本纪》',chuAnnals,
+    '章邯原任少府。起义军迫近关中时，他请赦骊山刑徒，发给兵器，率军反击。定陶一战，项梁败死。巨鹿战局逆转后，章邯在洹水南岸与项羽订盟，降楚受封雍王。汉军还定三秦，他退守废丘，城破后自尽。',
+    'Zhang Han mobilized convicts at Mount Li, defeated Xiang Liang and later surrendered to Xiang Yu. As ruler of Yong he held Feiqiu until the city fell.',
+    '章邯是在巨鹿城下投降的吗？','《项羽本纪》先写王离围城、章邯运粮，后写棘原相持和洹水南岸订盟。废丘结局又见《高祖本纪》，图示今兴平一带。','The siege and the later surrender are distinct. Zhang’s final stand is recorded in the Gaozu annals. Feiqiu is approximate.',qinArt(0,1),
+    [[-209,'骊山','赦徒授兵','Arming convicts','标征集兵员地，非交战点。','Recruitment area only.',true],
+     [-208,'定陶','击破项梁','Defeat of Xiang Liang','秦军增援后击破楚军。','Qin reinforcements helped defeat Chu.'],
+     [-207,'巨鹿','甬道运粮','A supply corridor','王离等围城，章邯军驻城南输粮。','Zhang supplied the besiegers from the south.',true],
+     [-207,'洹水南岸','与项羽订盟','Agreement with Xiang Yu','洹水南殷虚一带，标今安阳附近。','An approximate location near Anyang.'],
+     [-206,'废丘','受封雍王','King of Yong','以废丘为都。','Feiqiu became his capital.'],
+     [-205,'废丘','城陷自尽','Last stand','汉军引水灌城，章邯自杀。','Han flooded Feiqiu and Zhang took his life.']],
+    [-207,'史','巨鹿城外的运粮道','The road that fed a siege','秦二世三年 · 巨鹿','Julu','要找章邯在这场战事中的位置，可以顺着粮车往回走。围住巨鹿的是王离等人，章邯在南面筑起有遮护的甬道，给围城军队送粮。项羽渡河后截断了甬道。地图上围着一座城的那一圈军队，原来还要靠圈外的一条线才能站住。','Wang Li’s troops encircled Julu. South of them Zhang supplied the army through a protected corridor. Cutting it attacked the condition that made the siege possible.',chuAnnals],['生年未详—前205','?–205 BCE']);
+
+  path('从沙丘到鸿门','From Shaqiu to Hongmen','一封没有交给使者的信，一枚举了三次的玉玦，一桌临时撤走的饭菜。看赵高、范增和陈平怎样把消息送到人前，又怎样让人猜疑。','An undelivered letter, a jade signal and a meal taken away. Three incidents turn on what a recipient knows.');
+  person('zhaogao','赵高','Zhao Gao','qin',[-260,-207],'中车府令 · 秦相','Keeper of the carriages and chancellor',['中车府令','指鹿为马'],qinAnnals,'《史记·秦始皇本纪》',trad(shiji(87)),
+    '赵高曾任中车府令，兼管符玺。始皇最后一次出巡时，他随行在侧。按《史记》的叙述，始皇死后，他与胡亥、李斯改变了继承安排。二世在位，赵高由郎中令升至丞相，又策动阎乐等逼死二世，后来被子婴一方所杀。',
+    'Zhao Gao handled seals on the last imperial tour. The Shiji links him with the succession intrigue, his rise to chancellor and the coercion of the second emperor. Ziying’s party killed him.',
+    '是谁带兵闯入望夷宫？','《秦始皇本纪》记赵高参与谋划，率吏卒入宫的是咸阳令阎乐。此站标事发地点。有关沙丘密谋的对话按《史记》叙事阅读。','Yan Le led the men into the palace. Zhao helped plan the action. The private dialogues at Shaqiu are the historian’s account.',qinArt(1,1),
+    [[-210,'沙丘','符玺与封书','Seals and a letter','始皇在沙丘平台去世，标今河北广宗一带。','The emperor died in the Shaqiu area.'],
+     [-209,'咸阳','任郎中令','Office under Huhai','二世元年，赵高任郎中令。','Zhao held office under the second emperor.'],
+     [-207,'望夷宫','二世之死','Death of the second emperor','阎乐率人入宫，图示泾水附近。','Yan Le led the palace incursion.',true],
+     [-207,'咸阳','死于斋宫','Death at the ritual residence','子婴称病，赵高亲往催请，被杀。以秦都示意。','Ziying feigned illness and Zhao came in person.',true]],
+    [-210,'史','封好的信为什么没有送出','A letter under seal','始皇三十七年 · 沙丘','The last imperial tour','始皇写给扶苏的信已经封好，司马迁却还要交代一道手续：信在兼管符玺的赵高手里，尚未交给使者。信里的内容和信能否到达，从这一刻起分开了。再读李斯列传里的长篇游说，就能看出，先控制了传递文书的这一步，才有时间去改变旁人的决定。','The letter for Fusu was sealed but had not reached a courier. That small administrative detail explains how those controlling dispatch gained time to alter the succession.'],['生年未详—前207','?–207 BCE']);
+  person('fanzeng','范增','Fan Zeng','qin',[-280,-204],'亚父 · 楚军谋臣','Adviser to Xiang Yu',['亚父','鴻門宴','鸿门宴'],chuAnnals,'《史记·项羽本纪》',hans(56),
+    '范增是居巢人，年老时出而游说项梁，主张寻找楚怀王的后人，借旧楚民心聚众。后来他随军救赵，被项羽尊为亚父。在鸿门宴上，他几次示意项羽采取行动。荥阳相持时，项羽起疑，范增请求归乡，未到彭城便病逝。',
+    'Fan urged Xiang Liang to restore a descendant of the Chu royal house. He advised Xiang Yu at Hongmen, lost his confidence at Xingyang and died before reaching Pengcheng.',
+    '为什么不把彭城标作病逝地？','本纪明确说尚未到彭城。最后一站保留为荥阳军中辞行。鸿门宴据汉元年通行纪年，秦汉之际以十月为岁首。','He died before reaching Pengcheng. The last pin marks his departure. The banquet follows the conventional label for Han year one.',hanPrint('范增',339,342,255,990,1440),
+    [[-220,'居巢','居巢人','Home region','今安徽巢湖一带。','Near modern Chaohu.',origin],
+     [-208,'薛','劝立楚后','A royal descendant','项梁会诸将于薛，范增进言。标会盟背景。','The council at Xue provides the setting.',true],
+     [-206,'鸿门','举玦示意','A signal in jade','宴上范增三次举起玉玦。','Fan raised his jade ring three times.'],
+     [-204,'荥阳','辞别项羽','Departure from Chu service','项羽渐夺其权，范增请归。','Fan resigned after losing authority.']],
+    [-206,'史','项羽看见那枚玉玦了吗','Did Xiang Yu see the jade signal?','汉元年 · 鸿门宴','Hongmen banquet','把视线从舞剑的项庄移回席间。范增先是向项羽使眼色，再三举起佩在身上的玉玦。司马迁写下项羽的沉默，随后才让范增离席去找项庄。读者知道信号发出了几次，却不知道项羽当时怎么想。正是这段沉默，让席间的主动权换了手。','Fan glanced at Xiang Yu and raised his jade ring three times. The narrator records silence, then Fan’s decision to leave and find Xiang Zhuang. We see the signal but never hear its recipient’s thoughts.'],['秦末楚汉之际，卒于汉三年','Died in Han year three']);
+  person('chenping','陈平','Chen Ping','xihan',[-260,-178],'曲逆侯 · 汉丞相','Marquis of Quni and chancellor',['曲逆侯','陈丞相'],hans(56),'《史记·陈丞相世家》',hans(9),
+    '陈平是阳武户牖乡人，先后事魏王咎、项羽，后来离楚归汉。荥阳被围，他建议离间楚军君臣，平城被围时也参与解困。高后去世后，他与周勃等迎立代王刘恒。由军中谋士做到丞相，陈平还留下了一场关于官员分工的问答。',
+    'After serving Wei and Chu, Chen Ping joined Liu Bang. He advised him at Xingyang and Pingcheng, then helped bring Liu Heng to the throne. As chancellor he discussed the division of duties.',
+    '白登解围的奇计究竟是什么？','《陈丞相世家》提到单于阏氏，随即说具体计策保密。后人补出的细节不作为本传实录。平城标大同附近。','The biography mentions the chanyu’s consort but calls the plan secret. Later details cannot be read back into it.',print('Chen_Ping,_Marquis_of_Quni.jpg',286,26,228,590,661),
+    [[-205,'修武','渡河归汉','Joining Han','经魏无知引荐，得见汉王。','Wei Wuzhi arranged an audience.'],
+     [-204,'荥阳','离间楚营','Undermining trust','汉军被围，陈平出计。','Chen advised the besieged king.'],
+     [-200,'平城','随军被围','Besieged at Pingcheng','本传记陈平参与解围。','The biography credits Chen with helping secure release.'],
+     [-180,'长安','参与迎立代王','A new emperor','与太尉周勃等共议迎立。','Chen and Zhou backed the king of Dai.'],
+     [-179,'长安','丞相答问','Duties of a chancellor','文帝问狱讼与钱谷，未详问答年月。','The emperor asked about cases and revenue.',['文帝初年','Early reign of Wen']]],
+    [-204,'史','一桌撤下去的饭菜','A feast withdrawn','汉三年 · 荥阳','Xingyang','楚使进门时，汉方已备好丰盛的饭菜。听说来人是项王的使者，接待者故作诧异，说原以为是亚父的人，随即撤掉盛馔，换上粗饭。使者回去只消如实说出亲眼所见，就足以加重项羽的怀疑。再对读范增辞行的记载，便能看到这顿饭在另一座军营里的后果。','A lavish meal was removed when the envoy identified himself as Xiang Yu’s man rather than Fan’s. The envoy needed only to report what he saw to deepen suspicion.'],['生年未详—前178','?–178 BCE']);
+  addChapter('chenping',[-179,'政','丞相应该知道多少数字','Which figures must a chancellor know?','文帝初年 · 未详确年','Early reign of Wen','文帝问一年判了多少案子，又问一年出入多少钱粮。周勃答不上来，陈平却分别指出廷尉与治粟内史。皇帝追问，既然都有主管，丞相又管什么？陈平的回答把目光从账册移向百官：让每个人都能尽自己的职责，也是需要有人担负的工作。','Chen referred legal questions to the judicial officer and accounts to the fiscal officer. Pressed to explain his own job, he described making it possible for each officer to perform his duties.']);
+
+  path('垓下之后，谁守天下','After Gaixia','彭越、英布都曾会师垓下，后来先后身死。把项羽与刘邦的两首歌读完，再随周勃走到长安北军的营门前。','Peng Yue and Ying Bu both fought at Gaixia. Read the songs of Xiang Yu and Liu Bang, then follow Zhou Bo to the Northern Army gate.');
+  person('pengyue','彭越','Peng Yue','xihan',[-255,-196],'字仲 · 梁王','King of Liang',['梁王彭越','彭仲'],hans(90),'《史记·魏豹彭越列传》',chuAnnals,
+    '彭越字仲，昌邑人，早年在钜野泽捕鱼。秦末聚众，楚汉相争时往来梁地，袭扰楚军粮道。汉王许地之后，他率部会师垓下。项羽死后，彭越受封梁王，定都定陶。后来他因谋反案被捕，先获赦为庶人，继而再遭告发被杀。',
+    'A fisherman from Changyi, Peng Yue disrupted Chu supplies in Liang and joined the forces at Gaixia. As king of Liang he ruled from Dingtao. Accused of rebellion, he was pardoned, accused again and executed.',
+    '固陵未到，垓下也未到吗？','《项羽本纪》记固陵失约，又记汉王许地。《魏豹彭越列传》明记彭越引兵会垓下。垓下暂标今安徽固镇濠城一带，歌声出自楚营。','Peng missed the Guling rendezvous but subsequently came to Gaixia. The regional pin near Guzhen cannot identify the tent where Xiang sang.',hanPrint('彭越',229,142,162,500,718),
+    [[-210,'钜野泽','泽中捕鱼','Fishing in the marsh','古泽范围有变，标今巨野附近。','The ancient marsh lay near Juye.',['起兵前','Before mobilization']],
+     [-203,'睢阳','袭楚后方','Raiding the rear','汉四年，彭越攻下睢阳、外黄等城。','Peng took Suiyang and other towns.'],
+     [-202,'垓下','引兵会师','Joining the armies','彭越率部会师。此站对读项羽营中之歌。','Peng joined the allies. Xiang sang in the opposing camp.'],
+     [-202,'定陶','封为梁王','King of Liang','受封后以定陶为都。','Dingtao became his capital.'],
+     [-196,'洛阳','再遭告发','A renewed accusation','本传记吕后与彭越俱至洛阳，未标处刑点。','Empress Lü brought Peng back to Luoyang.']],
+    [-202,'诗','垓下歌','Song at Gaixia','汉五年 · 彭越会师，项羽作歌','Peng joined the allies, Xiang Yu sang','彭越传写的是各路军队终于到齐，项羽本纪却把人带进一顶帐篷。第一句还有移山的力气，第二句连一匹马都不能使它前行。第三句把上句末尾的三个字重新唱了一遍，仿佛人也被困在原地。到末句，项羽喊了两声虞，天下的得失都收进了对一个人的问话里。','Peng’s biography gathers armies. Xiang’s annals enter a tent. The man who could lift mountains cannot move his horse. Three repeated syllables arrest the song before he calls twice to Yu.',chuAnnals],['生年未详—前196','?–196 BCE']);
+  person('yingbu','英布','Ying Bu','xihan',[-255,-195],'黥布 · 九江王、淮南王','King of Jiujiang and later Huainan',['黥布','当阳君','九江王'],hans(91),'《史记·黥布列传》',trad('漢書/卷001'),
+    '英布是六县人，受过黥刑，史书也称黥布。他在秦末起兵，随项羽救巨鹿，受封九江王。汉使随何劝他转向刘邦，后来他受封淮南王，参加垓下决战。韩信、彭越相继被杀后，英布起兵反汉，战败逃往江南，在番阳遇害。',
+    'Ying Bu, also called Qing Bu after a tattooing sentence, fought for Chu and then Han. King of Huainan, he rebelled after the deaths of Han Xin and Peng Yue and was killed near Poyang.',
+    '英布也参加了沛县的宴饮吗？','《高祖本纪》写刘邦击败英布后还过沛，另遣将领追击。番阳见《黥布列传》。沛县标作歌地点，英布的行迹止于番阳。','Liu returned through Pei while other commanders pursued Ying. Pei marks the song only. Ying’s last attested region was Poyang.',hanPrint('英布',300,342,262,998,1440),
+    [[-207,'巨鹿','先渡河救赵','Crossing to relieve Zhao','当阳君英布、蒲将军领兵先渡。','Ying and General Pu crossed in advance.'],
+     [-206,'六县','九江王都','Capital of Jiujiang','九江国都六，在今安徽六安一带。','The seat was near modern Lu’an.'],
+     [-202,'垓下','与汉击楚','Battle at Gaixia','随汉军破楚。','He fought alongside Han.'],
+     [-196,'蕲西','与汉军交战','Facing Han','起兵后与汉军交战，标蕲县以西的大致区域。','The battlefield lay west of Qi.',['起兵后','During the revolt']],
+     [-195,'番阳','败走江南','Flight south','英布在番阳被杀，今江西鄱阳一带。','Ying was killed near Poyang.',atHan],
+     [-195,'沛县','刘邦归乡作歌','Liu Bang’s homecoming','仅标刘邦宴饮地，与追击英布分线读。','Song setting only. No visit by Ying is implied.',atHan]],
+    [-202,'史','随何替谁说出了决定','A decision spoken aloud','垓下会师回读 · 归汉在前','Looking back from Gaixia','随何来劝英布归汉，英布私下答应，却还不愿公开。偏在这时楚使也来催兵。随何径直坐到楚使上座，替英布宣布已经归汉。楚使一走，消息就会传回项羽那里。原先尚能拖延的选择，被随何一句话变成了必须立即处理的危局。','Ying agreed privately to change sides. When a Chu envoy came to demand troops, Sui He announced the defection in front of him. Delay was suddenly impossible.'],['生年未详，卒于高祖十二年','Died in Gaozu’s twelfth year']);
+  addChapter('yingbu',[-195,'诗','大风歌','Liu Bang returns to Pei','高祖十二年十月 · 刘邦《大风歌》','Song of the Great Wind by Liu Bang','先把两件事分开。追赶英布的是别将，回沛县置酒的是刘邦。父老子弟围坐，刘邦击筑，教孩子们跟着唱。前两句从云天唱到故乡，声势越来越大，最后却问，哪里还有人能替他守住四方？曾经同他在垓下并肩作战的人，如今有的已经被杀，有的正被追赶。','While other officers pursued Ying, Liu taught children in Pei to sing. A triumphant homecoming ends with a question about defenders. Some former allies were already dead, others hunted.',gaoAnnals,'沛县']);
+  person('zhoubo','周勃','Zhou Bo','xihan',[-255,-169],'绛侯 · 太尉','Marquis of Jiang',['绛侯','周太尉'],hans(57),'《史记·绛侯周勃世家》',hans(9),
+    '周勃是沛人，早年靠编织蚕箔等谋生，也替人吹箫送丧。刘邦起兵，他从军攻城，后来受封绛侯。高后死后，周勃以太尉身份接掌北军，参与迎立文帝。罢相归封地后，他一度被告谋反而入狱，获释后回到绛地。',
+    'Zhou Bo made woven screens and played music at funerals before joining Liu Bang. He took charge of the Northern Army during the succession crisis. Later accused of rebellion, he was released and returned to his fief.',
+    '谁带兵进入了未央宫？','《吕太后本纪》分写两处。周勃取得北军指挥权，朱虚侯刘章向他请兵后入未央宫。图中长安点概括两地，不标周勃亲入宫门。','Zhou secured the Northern Army. Liu Zhang obtained troops from him and entered Weiyang Palace. The city pin does not put Zhou inside the palace.',qinArt(2,2),
+    [[-209,'沛县','随沛公起兵','Joining Liu Bang','沛公初起，周勃即随军。','Zhou joined the initial rising.'],
+     [-200,'平城','击胡骑','Cavalry at Pingcheng','本传记周勃在平城下作战。','Zhou fought near Pingcheng.'],
+     [-180,'长安','入掌北军','Taking command','高后去世，周勃接掌北军，参与迎立代王。','Zhou secured the Northern Army and backed Liu Heng.'],
+     [-177,'绛县','免相就国','Back to Jiang','标封地大致区域，未指认住宅。','Approximate area of his fief.',['文帝时','Under Emperor Wen']]],
+    [-180,'史','太尉为什么进不了军门','A commander outside the gate','高后八年 · 长安北军','The succession crisis','周勃已经是太尉，却进不了北军。先有人持节让他入营，接着吕禄交出将印。直到周勃命军士用袒露哪一侧手臂来表示拥护谁，读者才看见普通士卒的选择。与此同时，未央宫门前另有一场争夺。把两处地点分开，才看得清陈平、周勃、刘章各自接手的是哪一步。','Zhou had the title but could not enter. A credential, a surrendered seal and a test of allegiance followed. At Weiyang Palace a different participant, Liu Zhang, led the troops.',hans(9)],['生年未详—前169','?–169 BCE']);
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){

@@ -229,7 +229,8 @@ window.ATLAS_POEMS = {
     ]
   },
   "大风歌": {
-    "source": "https://zh.wikisource.org/zh-hans/大風歌_(劉邦)",
+    "author": "刘邦",
+    "source": "https://zh.wikisource.org/wiki/史記/卷008",
     "lines": [
       "大风起兮云飞扬，",
       "威加海内兮归故乡，",
@@ -646,3 +647,26 @@ window.ATLAS_CONNECTIONS.push({
   en:'Both advised attendance. Lian proposed a succession plan at the border. Lin accompanied the king to Mianchi. The later apology is undated.',
   url:'https://zh.wikisource.org/wiki/史記/卷081'
 });
+
+window.ATLAS_CONNECTIONS.push(
+  {year:-209,who:['chensheng','wuguang'],kind:'共同起事',title:'大泽乡的两位屯长',
+    body:'两人在大泽乡起兵，进至陈县后分担不同任务。陈胜称王，吴广受命西击荥阳。',
+    en:'After the rising at Dazexiang, Chen became king and Wu took command in the west.',
+    url:'https://zh.wikisource.org/wiki/史記/卷048'},
+  {year:-206,who:['fanzeng','xiangyu','liubang','zhangliang'],kind:'同席',title:'鸿门宴上的四个人',
+    body:'项羽东向，范增南向，刘邦北向，张良西向侍。座次与举玦的动作，都出自《项羽本纪》。',
+    en:'Xiang faced east, Fan south, Liu north and Zhang west. The annals record the seating and the jade signal.',
+    url:'https://zh.wikisource.org/wiki/史記/卷007'},
+  {year:-204,who:['chenping','fanzeng'],kind:'隔营用计',title:'从汉营撤席到楚营辞行',
+    body:'楚使把在汉营受到的差别招待带回楚军，项羽疑范增。两人通过使者卷入同一事件，史书没有说陈平和范增当面交谈。',
+    en:'An envoy carried news from the Han camp. The accounts do not report a meeting between the two advisers.',
+    url:'https://zh.wikisource.org/zh-hans/史記/卷056'},
+  {year:-202,who:['pengyue','yingbu','xiangyu','liubang','hanxin'],kind:'交战',title:'垓下的合围与突围',
+    body:'彭越、英布引兵会合，韩信领兵迎战。项羽夜闻楚歌，率骑突围。垓下标示战场区域，不能据此还原各人的营帐位置。',
+    en:'The allies converged at Gaixia. Xiang broke out at night. The map cannot locate individual tents.',
+    url:'https://zh.wikisource.org/wiki/史記/卷007'},
+  {year:-180,who:['chenping','zhoubo','hanwendi'],kind:'迎立',title:'从北军营门到未央宫',
+    body:'陈平、周勃等谋定局势，迎代王刘恒入京。周勃掌北军，入未央宫进击吕产的是刘章，刘恒随后入宫。',
+    en:'Chen and Zhou supported Liu Heng. Zhou held the Northern Army, Liu Zhang entered the palace against Lü Chan, and Liu Heng arrived later.',
+    url:'https://zh.wikisource.org/zh-hans/史記/卷009'}
+);
