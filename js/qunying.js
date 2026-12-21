@@ -29,7 +29,8 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops});
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,
+      siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
     addChapter(key,chapter);
@@ -39,7 +40,7 @@
     const {stops}=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(p=>p.key===key);
     const [year,kind,title,english,context,contextEn,body,bodyEn,workSource]=chapter;
     const {ancientZh:siteHint,period}=stops.find(s=>s.year===year);
-    v.readings.push({person:key,year,period,kind,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
+    v.readings.push({person:key,year,period,kind,essayTitle:kind==='文'&&!!v.parts?.at(-1)?.states,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
     const id=key+'-'+year;
     v.contexts[id]=[context,contextEn];
     route.keys.push(id);
@@ -590,6 +591,131 @@
      [139,'洛阳','征拜尚书后去世','Final appointment','征拜尚书，永和四年卒。图标任命朝廷。','He died in 139. The pin denotes the court.',true]],
     [132,'科','落下一颗铜丸，能知道什么','What could a falling ball tell us?','阳嘉元年','132 CE','按《后汉书》的叙述，铜丸落下发出声音，守候的人循声查看哪条龙的机关发动。另一次记录特别有意思，京师的人没有感觉到地动，过了几天才有驿使从陇西带来消息。把落丸、听见、远方来报按先后排好，就能分清仪器的反应与事后的核实。','The sound directed an observer to the triggered dragon. In one account people in the capital felt nothing and news arrived from Longxi days later. Detection and confirmation were separate events.']);
   addChapter('zhangheng',[136,'诗','四愁诗','Four sorrows','河间任职背景 · 作年有异说','Hejian context, date uncertain','四章的脚步依次向东、向南、向西、向北。每次都是先想到一个人，继而遇上险路，再想起对方的赠礼，盘算如何回报。礼物一件比一件具体，送达的可能却越来越小。四方都望过一遍，人仍留在原处。这正是重章复唱让读者亲身走过的距离。','The speaker turns east, south, west and north. Each stanza finds an obstacle, recalls a gift and imagines a reply. By the last line we have faced every direction without leaving the starting point.',trad('四愁詩並序')]);
+
+  // V. Years attached to period labels are ordering keys, never dated attestations.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,states:true,
+    title:['春秋战国·诸子与列国','Thinkers and rival states']});
+  Object.assign(places,{
+    临淄:['Linzi',118.35,36.83],召陵:['Shaoling',114.15,33.59],葵丘:['Kuiqiu region',115.15,34.65],
+    新田:['Xintian',111.36,35.62],遄台:['Chuantai region',118.32,36.86],齐地:['Qi region',118.35,36.83],
+    吴都:['Wu capital',120.62,31.31],郢:['Ying',112.18,30.43],宋都:['Song capital',115.61,34.39],
+    郑都:['Zheng capital',113.73,34.4],鲁都:['Lu capital',116.99,35.6],西河:['Xihe region',110.2,35.48],
+    蒙地:['Meng region',115.69,34.5],濮水:['Pu River region',115.28,35.68],濠梁:['Hao River region',117.56,32.87],
+    咸阳:['Xianyang',108.87,34.42],大梁:['Daliang',114.35,34.8],蓟:['Ji',116.35,39.89],
+    观津:['Guanjin',115.98,37.53],邯郸:['Handan',114.47,36.59],渑池:['Mianchi',111.77,34.77],
+    长平:['Changping',112.93,35.86],鄗:['Hao',114.61,37.61]
+  });
+  const shiji=n=>'史記/卷'+String(n).padStart(3,'0');
+  const zuo=d=>trad('春秋左氏傳/'+d+'公');
+  const qiHistory=shiji(32),wuHistory=shiji(65),zhaoHistory=shiji(81);
+  path('齐国的三种本领','Three arts of Qi','管仲替国君找出兵的理由，晏婴当面指出君臣的分歧。齐人孙武把另一个问题带到吴国：怎样让一支军队听懂命令？','From diplomacy to dissent to the clarity of orders, follow two ministers of Qi and a strategist remembered in Wu.');
+  person('guanzhong','管仲','Guan Zhong','chunqiu',[-730,-645],'夷吾 · 齐相','Minister of Qi',['管夷吾','管子','仲父'],qiHistory,'《史记·齐太公世家》',zuo('僖'),
+    '管仲名夷吾，原先辅佐公子纠。小白即位为齐桓公后，鲍叔牙举荐了这位旧日对手。管仲主持齐政，因地利发展渔盐贸易，又随桓公经营诸侯关系。召陵的谈判和葵丘的会盟，让人看见齐国怎样借周王室的名义召集各国。',
+    'Once an adviser to Jiu, Guan Zhong entered the service of his rival Duke Huan through Bao Shuya. Trade and alliances strengthened Qi.',
+    '管仲是在召陵说起包茅的吗？','《左传》先记管仲答楚使，后记联军退至召陵、屈完来盟。地图标谈判的结果。葵丘暂按今民权一带标示。','Guan spoke before the withdrawal to Shaoling. The pin locates the eventual agreement. Kuiqiu is approximate.',historical('Guan_Zhong.png',146,217,185,476,680),
+    [[-685,'临淄','由囚徒到执政','A rival recruited','桓公即位后用管仲，标齐都。','Duke Huan recruited Guan after his accession.',['桓公初立','Early reign of Huan']],
+     [-656,'召陵','齐楚订盟','An agreement with Chu','鲁僖公四年，诸侯之师退至召陵，屈完与诸侯盟。','The coalition withdrew and made terms with Qu Wan.',true],
+     [-651,'葵丘','受赐要不要拜','Receiving royal gifts','据《齐太公世家》，管仲劝桓公拜受周王所赐。','Guan advised Huan to bow for the royal gifts.']],
+    [-656,'史','一束茅草为何牵动诸侯','A bundle of tribute grass','鲁僖公四年 · 齐楚交涉','Negotiations with Chu','楚使问，齐楚相隔这样远，齐军为什么越境？管仲举出两件旧事。楚国少交了周王祭祀滤酒用的包茅，周昭王南征又一去不返。楚使承认欠贡，至于昭王的下落，请齐人去问水边。一件可以补交，一件无从查问，答话给两军留下了议和的余地。','Chu accepted responsibility for missing ritual grass but referred the fate of a long-dead king to the riverside. The two answers left room for negotiation.',zuo('僖')],['生年未详—前645','?–645 BCE']);
+  person('yanying','晏婴','Yan Ying','chunqiu',[-590,-500],'晏平仲 · 齐大夫','Counsellor of Qi',['晏子','晏平仲'],shiji(62),'《史记·管晏列传》',zuo('昭'),
+    '晏婴历事齐灵公、庄公、景公。庄公被崔杼杀害后，他到崔氏门前，入内哭祭。出使晋国时，他向叔向谈起齐国的赋税和民心。回到景公身边，他常从君主眼前的小事说起，一碗羹汤也可以用来谈进谏。',
+    'Yan served three rulers of Qi. He mourned Duke Zhuang, discussed public burdens with Shuxiang in Jin and advised Duke Jing through everyday analogies.',
+    '遄台谈话见于哪一年？','《左传》昭公二十年记遄台问答，昭公三年记使晋。前一场政变另见《史记·齐太公世家》。遄台只标临淄附近。','The Zuo tradition places the visit to Jin in year three of Duke Zhao and the conversation in year twenty. The terrace is approximate.',historical('Yan_Ying.png',142,182,180,450,605),
+    [[-548,'临淄','哭庄公','Mourning Duke Zhuang','崔杼弑君，晏婴入哭而出。','Yan mourned the murdered duke.'],
+     [-539,'新田','访晋论齐政','A visit to Jin','与叔向谈齐政，图标晋都一带。','Yan discussed Qi with Shuxiang in Jin.'],
+     [-522,'遄台','论和与同','Harmony and agreement','景公猎归，晏婴以羹为喻。','After a hunt Yan spoke of seasoning soup.']],
+    [-522,'政','给国君调一碗羹','Seasoning a ruler’s soup','鲁昭公二十年 · 遄台','Chuantai','景公喜欢梁丘据，觉得他与自己最合得来。晏婴请他想一想厨师的手艺。汤淡了要添味，浓了要调开。国君有可取的主张，臣子要能说出其中行不通的部分。若把赞成的话原样再说一遍，就像拿水去调水，谁愿意喝呢？','A cook corrects excess and supplies what is missing. Yan asked what a minister adds by repeating the ruler’s opinion. Who would season water with water?',zuo('昭')],['生年未详—前500','?–500 BCE']);
+  person('sunwuqi','孙武','Sun Wu','chunqiu',[-560,-480],'孙子 · 兵家','Military thinker',['孙子','孙武子','孙子兵法','Sun Tzu'],wuHistory,'《史记·孙子吴起列传》',zuo('定'),
+    '《史记》称孙武是齐人，以兵法求见吴王阖闾，书中用宫中试兵的故事讲他如何发令、如何追究将领的责任。传世《孙子兵法》十三篇讨论谋略、地形与军需。关于孙武的生平，现存的早期记录远比兵书简略。',
+    'The Shiji presents Sun Wu as a man of Qi who offered his military writings to the king of Wu. The received thirteen chapters discuss strategy, terrain and logistics.',
+    '柏举之战能标出孙武的指挥位置吗？','《史记》把破楚入郢之功部分归于孙武。《左传》定公四年详记战事，没有点他的名。地图只标吴军战果。','The Shiji credits Sun in part. The Zuo account does not name him. Ying marks the campaign outcome.',print('吴司马孙武.jpg',42,11,212,276,300),
+    [[-540,'齐地','齐人','From Qi','本传只说齐人，以国都示意。','The capital represents his state of origin.',origin],
+     [-510,'吴都','以兵法见吴王','Audience in Wu','据《史记》所述，未确年。','An undated audience in the Shiji.',['阖闾时','Under Helü']],
+     [-506,'郢','吴师入郢','Wu took Ying','战事关联地，孙武的具体部署无从复原。','Campaign site only. His precise role is unclear.',true]],
+    [-510,'文','为什么把攻城放在最后','Why besiege a city last?','《孙子兵法·谋攻》 · 成篇年代未定','Planning attacks, undated','把一座城交给将领，他要先算时间。造攻城器械，《谋攻》算三个月。再堆土山，又三个月。将领若等不及，驱使士兵攀城，可能损兵而城仍在。读到这里再回看篇首，便知道保全一城有什么分量。城墙还在，城里城外的人也可能活下来。','Siege equipment takes three months in this reckoning and earthworks another three. An impatient assault can cost lives without taking the city. The chapter values an intact victory.',trad('孫子兵法')],['春秋末年，生卒未详','Late Spring and Autumn, dates uncertain']);
+
+  path('郢城内外','Inside and outside Ying','沿江陵一带的同一个地点，读吴军入郢、墨家守城推演与吴起变法。三则材料分别来自编年、诸子和列传。','One capital, three accounts. Read an invasion, a simulated siege and a reform through annals, philosophical dialogue and biography.');
+  person('wuzixu','伍子胥','Wu Zixu','chunqiu',[-560,-484],'伍员 · 楚人仕吴','From Chu to Wu',['伍员','伍子胥'],shiji(66),'《史记·伍子胥列传》',zuo('定'),
+    '伍员字子胥，父兄被楚平王杀害后，他辗转宋、郑，逃亡到吴，参与阖闾谋划国事。吴军攻入楚都时，他昔日的朋友申包胥奔秦求救。到夫差在位，伍子胥屡次提醒吴王防备越国，渐失信任，终被赐剑自尽。',
+    'Wu Zixu fled Chu through Song and Zheng to Wu. When Wu captured Ying, his friend Shen Baoxu sought help in Qin. His later warnings about Yue alienated King Fuchai.',
+    '求援的是伍子胥吗？','赴秦的是申包胥。《左传》定公四年载秦哀公为他赋《无衣》。此处取《秦风》篇与之合读，图上不画伍子胥去秦的路线。','Shen Baoxu sought help in Qin. The poem is read alongside the Zuo account. No journey to Qin is attributed to Wu.',historical('Wu_Yun_(Wu_Zixu).png',220,96,220,712,960),
+    [[-522,'宋都','投奔太子建','Joining Jian','据本传，伍员往宋寻建。','He joined Jian in Song.',['出亡初期','Early exile']],
+     [-521,'郑都','由宋奔郑','Flight to Zheng','宋乱，与建往郑。','They left Song for Zheng.',['出亡途中','In exile']],
+     [-520,'吴都','入吴','Arrival in Wu','携建之子胜奔吴，标吴都一带。','He fled with Jian’s son to Wu.',['入吴时','Arrival in Wu']],
+     [-506,'郢','吴军入楚都','The capture of Ying','吴军攻入郢都，申包胥赴秦乞师。','Shen Baoxu sought help as Wu took Ying.',true],
+     [-484,'吴都','赐剑','The king’s sword','夫差遣人赐剑，伍员自尽。','Fuchai sent a sword and Wu took his life.']],
+    [-506,'诗','秦风·无衣','No clothes · Airs of Qin','鲁定公四年 · 赋诗背景，非作年','A performance, not the date of composition','城破之后，两个旧友站到了两边。伍子胥随吴军入郢，申包胥在秦庭连日哭求援兵。把这首诗放回求援的场景，最动人的是每章最后一步。先有共同的敌人，继而一起起身，终于并肩出发。答复藏在一连串动作里，听诗的人已经知道，自己不用独自回去了。','As Wu entered Ying, Shen begged Qin for help. Each stanza closes a step further along the road from a common enemy to rising together to marching side by side.',zuo('定')],['生年未详—前484','?–484 BCE']);
+  person('mozi','墨子','Mozi','chunqiu',[-490,-380],'墨翟 · 墨家','Mohist teacher',['墨翟','公输','非攻'],'墨子/公輸','《墨子·公输》',shiji(74),
+    '墨翟是墨家学派的代表人物，主张兼爱、非攻，重视节用和守御。《公输》把这些主张放进一场危机：楚国准备攻宋，墨子赶到郢都，与公输般演练攻防，又告诉楚王，弟子已经带着守城器械在宋国等候。',
+    'Mozi advocated inclusive care, opposition to aggressive war and economy. In Gongshu he counters a planned attack on Song with both argument and preparations for defence.',
+    '从哪里出发去郢？','所链《公输》本作起于齐。这里按该本叙事分列三地，齐、宋以国都代指。《史记》对墨子生活年代已存异说，三站均无确年。','This edition starts in Qi. Capitals stand for states. The Shiji already gives alternatives for his lifetime. All three stops follow the text.',print('Философ_Мо-Цзы.jpg',240,0,720,1080,1080),
+    [[-420,'齐地','闻讯动身','News in Qi','据本篇，墨子听说公输般造了云梯。','He heard of the siege ladders.',['篇中起程','Departure in the text']],
+     [-419,'郢','解带为城','A belt for a wall','用衣带围成城，以木片作器械。','His belt represented a wall.',['篇中推演','Debate in the text']],
+     [-418,'宋都','归途遇雨','Rain on the way home','篇末写墨子路过宋国，求避雨而不得。','A guard refused him shelter in Song.',['篇中归途','Return in the text']]],
+    [-419,'文','守住一座没人知道有危险的城','An invisible defence','《公输》 · 篇中叙事','Gongshu, undated','墨子把腰带解下来，围成一座小城。公输般一再变换攻法，墨子一一挡住。真正让楚王收回成命的，还有远在宋城的弟子。故事到这里本可结束，作者偏又写了一场雨。归途中的墨子想进闾门避雨，守门人把他挡在门外。危机既已消失，城里人又从何认识救城的人？','A belt stands for a wall, but defenders also wait in Song. On his way back the man who saved the city is denied shelter. How could a guard recognize a danger that never arrived?'],['春秋战国之际，生卒有异说','Spring and Autumn to Warring States, uncertain']);
+  person('wuqi','吴起','Wu Qi','zhanguo',[-450,-381],'卫人 · 魏将楚相','General and reformer',['吴子'],wuHistory,'《史记·孙子吴起列传》',shiji(40),
+    '吴起是卫人，先后在鲁、魏、楚任事。在魏国，他领兵攻秦，出任西河守，曾与魏武侯在船上讨论山河之险。到了楚国，悼王任用他整顿官制，削减疏远公族的待遇。悼王死后，吴起在宗室大臣发动的变乱中被杀。',
+    'Wu Qi served Lu, Wei and Chu. He defended Xihe in Wei and later reduced offices and aristocratic privileges in Chu. His opponents killed him when King Dao died.',
+    '变法各条都能系在前381年吗？','前381年是楚悼王去世之年。《史记》把多项措施合叙，不能据此排出逐年法令。西河仅标黄河西岸一带。','381 BCE dates the death of King Dao. The measures are grouped in the biography. Xihe is a regional marker.',print('Wu_Qi.jpg',201,321,414,779,1026),
+    [[-410,'鲁都','为鲁将','Command in Lu','本传记为鲁将击齐。','He led troops against Qi.',['在鲁时','Service in Lu']],
+     [-400,'西河','守魏西境','Guarding Xihe','任西河守，防备秦、韩。','He guarded against Qin and Han.',['在魏时','Service in Wei']],
+     [-386,'郢','整顿官制','Reform in Chu','裁减不急之官，集中财用养兵。','He reduced offices to support troops.',['楚悼王时','Under King Dao']],
+     [-381,'郢','悼王死后遇害','Death in Chu','宗室大臣作乱，吴起被杀。','Aristocrats attacked and killed Wu Qi.']],
+    [-386,'政','裁掉的俸禄给了谁','Who received the savings?','楚悼王时 · 各条未详颁年','Reforms under King Dao','在西河船上，魏武侯赞叹山川险固，吴起却提醒他，船里的人也可能成为敌人。后来他在楚国裁撤官职，把省下的财用转向战士。哪些人会拥护新法，哪些人会等待时机推翻它？回看悼王身后的变乱，那条船上的问答便有了另一层意味。','Wu warned that enemies might be aboard the ruler’s own boat. In Chu he shifted resources from officeholders to soldiers. The backlash after his patron died gives that warning a bitter echo.'],['生年有异说—前381','?–381 BCE']);
+  path('游说与拒绝','Offers and refusals','庄子拒绝楚王的聘请，张仪向楚王许诺土地，苏秦则要在燕与齐之间取得信任。话说出口以后，谁有能力兑现？','Zhuangzi refuses an appointment, Zhang Yi offers land and Su Qin negotiates trust. Who can deliver on a promise?');
+  person('zhuangzi','庄子','Zhuangzi','zhanguo',[-380,-280],'庄周 · 蒙人','Philosopher from Meng',['庄周','庄子','南华经'],shiji(63),'《史记·老子韩非列传》',trad('莊子/秋水'),
+    '庄周是蒙人，《史记》说他做过漆园吏，与梁惠王、齐宣王同时。楚威王以相位相邀，他用祭祀的牛作比，辞谢不往。传世《庄子》一书还写到钓鱼的庄周和与惠子辩论的庄周。那些鲜活的对话，给读者留下了思考的余地。',
+    'The Shiji describes Zhuang Zhou as a minor official from Meng who declined an offer from Chu. The Zhuangzi stages his arguments in memorable settings.',
+    '漆园、濮水和濠梁是一条行程吗？','蒙的地望有争议，暂标今商丘一带。《秋水》两则故事按篇中次序标出水域，不能据此认定到访顺序或古桥原址。','Meng is tentatively marked near Shangqiu. The rivers follow literary order, not a documented itinerary or an identified bridge.',historical('Zhuangzi.png',252,134,225,714,960),
+    [[-350,'蒙地','曾为漆园吏','An official in Meng','据《史记》，漆园确址未定。','The precise site remains uncertain.',origin],
+     [-330,'濮水','垂钓辞聘','Fishing by the Pu','《秋水》写楚使来访，标古濮水大致流域。','Literary setting on the Pu River.',['寓言场景','Literary setting']],
+     [-329,'濠梁','与惠子论鱼','A debate with Huizi','标今安徽凤阳濠水一带。','The Hao River near Fengyang.',['篇中对话','Literary dialogue']]],
+    [-329,'文','站在桥上，能知道鱼快乐吗','Can a spectator know a fish’s joy?','《庄子·秋水》 · 寓言地点','A scene from Autumn Floods','惠子问的是凭什么知道，庄子最后回答的却是从哪里知道。一个“安”字，从追问根据变成追问地点。再把眼光移回水面，鱼游得从容，两个人也正闲步桥上。人能否懂得鱼，争论还没结束。他们为什么谈起快乐，桥上的风景已经给了线索。','Huizi asks how one can know. Zhuangzi answers where he came to know. The shifting sense of a word brings us back to the bridge, where the friends are as unhurried as the fish.',trad('莊子/秋水')],['战国中期，生卒未详','Mid-Warring States, dates uncertain']);
+  person('zhangyi','张仪','Zhang Yi','zhanguo',[-380,-309],'魏人 · 秦相','Diplomat of Qin',['连横','武信君'],shiji(70),'《史记·张仪列传》',shiji(5),
+    '张仪是魏人，游说入秦，曾任秦相，也曾在魏国为相。秦想拆散齐楚之交，他以商於之地为条件劝楚怀王与齐断交。秦惠文王死后，张仪离秦赴魏。他在列国间的进退，与各国君主的更替紧密相连。',
+    'Zhang Yi of Wei held office in Qin and Wei. His offer of land to Chu aimed to break its ties with Qi. He left Qin after his patron died.',
+    '六百里是实际交割的土地吗？','六百里和六里的反差见于列传说辞，不能据此画出割地边界。相秦和卒于魏分别参校《秦本纪》惠文君十年、武王二年。','The territorial offers belong to a reported exchange. They cannot establish a new border. The Qin annals date his appointment and death.',historical('张仪.png',153,96,200,649,881),
+    [[-328,'咸阳','为秦相','Minister of Qin','《秦本纪》记惠文君十年张仪相秦。','The Qin annals record his appointment.'],
+     [-313,'郢','劝楚绝齐','An offer to Chu','据列传，张仪劝怀王先与齐绝交，标楚廷。','He urged Chu to break with Qi.',['楚怀王时','Under King Huai']],
+     [-309,'大梁','卒于魏','Death in Wei','秦武王二年，张仪死于魏，以魏都示意。','The capital stands for the state of Wei.',true]],
+    [-313,'史','六百里怎么变成了六里','Six hundred or six?','《张仪列传》 · 商於之约','The offer of Shangyu','把两国需要做的事写在纸上，先后次序就显出来了。楚国先要公开与齐绝交，秦国随后才交出土地。等楚使来接收时，张仪却只肯拿出六里封邑。陈轸早已提醒怀王，齐楚一旦断交，秦国还有什么理由拿六百里地来换？','Chu had to sever its alliance first. By the time its envoy came to collect, Qin already had what it wanted. Chen Zhen had warned of precisely this risk.'],['生年未详—前309','?–309 BCE']);
+  person('suqin','苏秦','Su Qin','zhanguo',[-380,-280],'东周洛阳人 · 纵横家','Diplomat from Luoyang',['合纵','蘇秦'],shiji(69),'《史记·苏秦列传》','https://xb.hsu.edu.cn/_upload/article/files/57/28/3894139b489182e3b9676de45df5/56c761e3-83c0-4a38-8556-2f26d55a4af3.pdf',
+    '苏秦是东周洛阳人。传世列传写他游说各国，倡议合纵，又写他周旋于燕、齐之间，最终在齐国遇刺。马王堆帛书《战国纵横家书》保存了一组涉及苏秦的书信和说辞，使人得以重新讨论他为谁效力、活动于何时。',
+    'The received biography casts Su Qin as an advocate of alliances and a go-between for Yan and Qi. Silk manuscripts from Mawangdui have prompted new readings of his career.',
+    '苏秦与张仪一定是同时较量的对手吗？','司马迁已指出异时相似的事也会附在苏秦名下。帛书出土后，苏秦行年仍有讨论。此处只标列传关联地，不把二人的对话排入同年纪事。','Sima Qian warns of conflated stories. The chronology remains debated. These places are associations, not dated encounters with Zhang Yi.',historical('苏秦.png',202,208,168,587,873),
+    [[-340,'洛阳','东周人','From Eastern Zhou','据列传，籍贯雒阳。','The biography names Luoyang.',origin],
+     [-310,'蓟','游说燕国','At the court of Yan','以蓟代表燕廷，未定会见处。','Ji represents the Yan court.',['说燕故事','Yan narrative']],
+     [-290,'临淄','在齐遇刺','Assassinated in Qi','据列传，以齐都示意。','The capital stands for Qi.',['在齐时期','Service in Qi']]],
+    [-310,'史','为什么要从列传末尾读起','Start with the historian’s warning','燕齐之间 · 行年有争议','Yan and Qi, chronology debated','列传开头，一个游说失意的人回家，家人都讥笑他。等他显贵再过洛阳，家人又不敢抬头。这样的前后照应很容易让人相信，故事都有清楚的顺序。可是读到篇末，司马迁自己却提醒读者，不同时候的相似经历，也有人归到了苏秦一人名下。','His family mocks the unsuccessful traveller and later bows before him. The story has a satisfying shape, yet the historian himself warns that anecdotes from different times have gathered around one name.'],['战国时期，行年有争议','Warring States, chronology disputed']);
+
+  path('燕赵之间','Between Yan and Zhao','乐毅离燕投赵，蔺相如随赵王赴会，廉颇留在国境送行。一次换将、两本史册、一场送别，怎样改变两国的选择？','A change of command, rival court records and a farewell at the border show how decisions were made in Yan and Zhao.');
+  person('yueyi','乐毅','Yue Yi','zhanguo',[-340,-260],'昌国君 · 望诸君','General of Yan',['昌国君','望诸君','樂毅'],shiji(80),'《史记·乐毅列传》',shiji(5),
+    '乐毅从赵国到魏国，又以魏使的身份来到燕国，受燕昭王礼遇，留下任职。他率诸国联军在济水以西击败齐军，随后独率燕军进入临淄。燕惠王即位后改用骑劫，乐毅转往赵国，后来又与燕国恢复往来。',
+    'Yue Yi came to Yan as an envoy of Wei, led a coalition against Qi and entered Linzi with Yan troops. Replaced by Qi Jie, he sought refuge in Zhao.',
+    '进入临淄的还是整支联军吗？','《秦本纪》记济西破齐。《乐毅列传》分两步写，先是诸侯合兵，随后各军撤回，乐毅率燕军独追。','The Qin annals record the coalition victory. The biography distinguishes it from the pursuit by Yan alone.',print('乐毅像（清人绘）.jpg',326,188,960,1500,1668),
+    [[-295,'大梁','由赵适魏','From Zhao to Wei','沙丘之乱后去赵，标魏都。','Wei after the Shaqiu crisis.',['离赵后','After leaving Zhao']],
+     [-290,'蓟','由使者到燕臣','Envoy turned minister','燕昭王任以亚卿，图示燕廷。','King Zhao offered him office.',['燕昭王时','Under King Zhao']],
+     [-284,'临淄','燕军入齐都','Entering Linzi','济西战后，燕军追至临淄。','Yan pursued the defeated army to Linzi.'],
+     [-279,'观津','受封望诸君','Enfeoffed in Zhao','乐毅奔赵，受封观津。图标封地。','Guanjin marks his fief in Zhao.',['奔赵后','After flight to Zhao']]],
+    [-284,'史','盟友在哪里停了下来','Where did the allies stop?','周赧王三十一年 · 伐齐','Campaign against Qi','齐国刚刚吞并宋国，周边国家都感到威胁。乐毅说服燕王借各国之力攻齐。联军打赢济西一战，各国军队便陆续离开。追到临淄、接管城邑、继续围攻莒和即墨，成了燕军自己的事。地图上最后这一段路，走的人已经少了许多。','Alarm over Qi brought a coalition together. Victory west of the Ji River was enough for the allies. Occupying the capital and taking the remaining cities became Yan’s burden.'],['战国后期，生卒未详','Late Warring States, dates uncertain']);
+  person('linxiangru','蔺相如','Lin Xiangru','zhanguo',[-320,-255],'赵国上卿 · 奉璧使秦','Envoy of Zhao',['藺相如','完璧归赵'],zhaoHistory,'《史记·廉颇蔺相如列传》',shiji(43),
+    '蔺相如原是赵国宦者令缪贤的舍人。秦王提出以城易璧，他奉璧出使，设法将璧送回赵国。后来他陪同赵惠文王赴渑池会，回国后位居廉颇之上。列传又写他避让廉颇，担心两人争胜会削弱赵国。',
+    'A retainer of Miao Xian, Lin protected Zhao’s jade in Qin and accompanied his ruler to Mianchi. He later avoided a quarrel with General Lian Po.',
+    '完璧归赵也在渑池吗？','献璧与渑池会是两次交涉。《赵世家》惠文王二十年记两王会于西河外，列传补出渑池。献璧另作未确年处理。','The jade mission and the summit are separate. The Zhao annals date the encounter and the biography names Mianchi.',historical('Lin_Xiangru_(a_general_of_the_State_of_Zhao).png',246,99,226,705,960),
+    [[-283,'咸阳','奉璧入秦','A mission with jade','标秦廷，未定献璧宫殿位置。','The pin represents the Qin court.',['奉璧时','Jade mission']],
+     [-279,'渑池','随赵王赴会','At the summit','秦赵两王相会，双方史官各有所书。','Both courts kept records.'],
+     [-278,'邯郸','将相释嫌','Reconciliation','廉颇负荆请罪，标赵都。','Lian Po came to apologize.',['会后','After the summit']]],
+    [-279,'史','两位史官各记下了什么','What did the two scribes write?','赵惠文王二十年 · 渑池会','Summit at Mianchi','秦王请赵王鼓瑟。乐声刚落，秦国史官已上前，记成秦王命赵王演奏。蔺相如捧来一件瓦制乐器，逼秦王也敲了一下，再请赵国史官记下来。酒席上只多了一声响，留给后世的记录却从一边下令变成了双方都有回应。','Qin recorded an order to play the zither. Lin obtained a single answering beat on an earthen instrument and called Zhao’s scribe. Each court now had a performance to record.'],['战国后期，生卒未详','Late Warring States, dates uncertain']);
+  person('lianpo','廉颇','Lian Po','zhanguo',[-330,-240],'信平君 · 赵将','General of Zhao',['信平君','廉頗'],zhaoHistory,'《史记·廉颇蔺相如列传》',shiji(43),
+    '廉颇以伐齐有功升为上卿。赵王赴渑池时，他送到边境，替国中安排最坏的打算。长平之战中他曾坚守营垒，后来赵括接替了他。长平败后，廉颇又率军击退燕国，晚年离赵投魏，后往楚国，死于寿春。',
+    'Lian Po helped plan for his king’s possible detention, defended Changping before Zhao Kuo replaced him and later repelled Yan. He spent his last years in Wei and Chu.',
+    '廉颇在渑池酒席上吗？','列传写他送到国境，与赵王约定归期。地图以邯郸标立太子的预案，随王入会的是蔺相如。','Lian escorted the king to the border. Handan marks the succession plan. Lin went on to Mianchi.',print('廉頗.jpg',433,141,484,1278,1588),
+    [[-279,'邯郸','约定归期','A deadline for return','国都标示继位预案，送行地点在边境。','The capital marks the contingency plan.',true],
+     [-260,'长平','坚壁与换将','Holding the line','赵括代廉颇为将。','Zhao Kuo replaced Lian Po.'],
+     [-251,'鄗','击退燕军','Repelling Yan','赵孝成王十五年，燕军攻鄗，廉颇破之。','Lian defeated the invading Yan army.'],
+     [-245,'大梁','出奔魏国','Flight to Wei','离赵投魏，居大梁。','He took refuge in Daliang.'],
+     [-243,'寿春','客死于楚','Final years in Chu','列传记卒于寿春，未明卒年。','He died at Shouchun, date uncertain.',['晚年','Last years']]],
+    [-279,'史','三十天以后怎么办','What if the king did not return?','赵惠文王二十年 · 送王至境','Farewell at the border','廉颇算了一笔时间账。赵王往返，加上会见礼节，三十天应当足够。若到时还不回来，就请允许拥立太子。秦国即使扣住赵王，也难再拿王位空缺作筹码。蔺相如在席上争取对等，廉颇在国境上想的是，怎样让对方扣人也无利可图。','Lian allowed thirty days for travel and ceremony. After that Zhao would enthrone the heir. The plan reduced the value of holding a king hostage while Lin negotiated at the summit.'],['战国后期，生卒未详','Late Warring States, dates uncertain']);
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){

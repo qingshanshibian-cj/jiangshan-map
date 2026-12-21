@@ -85,7 +85,7 @@
   const t = (a, zh, en) => a.locale === 'en' ? en : a._zh(zh);
   const name = (a,p) => t(a,p.zh,p.en);
   const desc = (a,p) => t(a,p.courtesyZh,p.courtesyEn);
-  const eraName = (a,p) => a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
+  const eraName = (a,p) => p.key==='mozi'?t(a,'春秋战国之际','Early Warring States'):p.dynastyKey==='chunqiu'?t(a,'春秋','Spring and Autumn era'):a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
   const note = a => t(a,'人物卡使用历史照片、传世画像或示意插画。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','Portraits include historical photos and illustrative artwork. Connections show event locations, not verified journeys or meetings.');
   function face(a,p) {
     const {i,src,crop} = portraits.get(p.key) || {i:-1};
@@ -345,6 +345,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const statesGroup=el('details','cj-poem cj-grove');
     const hanGroup=el('details','cj-poem cj-grove');
     if(v.parts) {
       v.parts.forEach(({route,portrait},n)=>{
@@ -359,7 +360,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!start.han;
+        grove.hidden=!!(start.han||start.states);
+        statesGroup.hidden=!start.states;
         hanGroup.hidden=!start.han;
         [...parts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
         [...cast.children].forEach((b,j)=>b.hidden=j<start.portrait||j>=(end?.portrait??Infinity));
@@ -403,6 +405,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [statesGroup,tr('列国合读 · 诸子与将相','Further lives · philosophers and statesmen'),['mozi','zhuangzi','mengzi','shangyang','sunbin','quyuan','baiqi','lianpo','linxiangru']],
         [hanGroup,tr('两汉合读 · 从张骞到班勇','Han biographies · Zhang Qian to Ban Yong'),['zhangqian','suwu','changhui','zhengji','bangu','banzhao','banchao','banyong']]
       ]){
         box.append(el('summary','',label));
@@ -418,8 +421,8 @@
       }
     }
     if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
-      '32 幅图像取自历史绘像、摹本或砖画拓本，其余 22 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
-      '32 historical depictions and 22 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
+      '44 幅图像取自历史绘像、摹本或砖画拓本，其余 22 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
+      '44 historical depictions and 22 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
     if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
@@ -479,6 +482,7 @@
     if(idx<0)return;
     a.stopAutoplay();
     locate(a,p,idx);
+    if(p.siteMap){guide.replaceChildren();return;}
     if(a.year!==r.year)a.jumpToYear(r.year);
     const path=routeFor(r);
     guide.replaceChildren();
@@ -527,7 +531,7 @@
     summary.append(el('strong','',eraName(a,p)+' · '+desc(a,p)),
       el('small','',events.length+tr(' 条纪事',' events')+'   /   '+items.length+tr(' 篇解读',' readings')+'   /   '+connections.length+tr(' 组交往',' connections')));
     const action=el('div','cj-book-actions');
-    action.append(button(p.recordOnly?tr('传诵地','Reception'):tr('全程地图','Map'),'cj-link',()=>locate(a,p,-1)),
+    action.append(button(p.siteMap?tr('地点图','Sites'):p.recordOnly?tr('传诵地','Reception'):tr('全程地图','Map'),'cj-link',()=>locate(a,p,-1)),
       button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
@@ -643,7 +647,7 @@
     return m ? Number(m[2])*(m[1]||m[3]==='bce'?-1:1) : null;
   }
   function worldAtYear(a,y,excludeKey=null,eraFilter=''){
-    const dIdx=typeof a._findDynastyIndex==='function'?a._findDynastyIndex(y):-1;
+    const dIdx=y>=a.minYear&&typeof a._findDynastyIndex==='function'?a._findDynastyIndex(y):-1;
     const dyn=dIdx>=0?a.dynasties[dIdx]:null;
     const eraLabel=dyn&&typeof a.formatEraLabel==='function'?a.formatEraLabel(y,dyn):'';
     const milestones=(a.dynasties||[])
@@ -729,8 +733,8 @@
       show(y);
     };
     const samples=el('div','moment-samples');
-    for(const [y,z,e] of [[208,'赤壁','Red Cliffs'],[755,'安史','An Lushan'],[1069,'变法','Reform'],[1644,'明清','Ming–Qing'],[1898,'戊戌','Reform']]){
-      const b=button(y+' '+tr(z,e),'',()=>show(y));
+    for(const [y,z,e] of [[-279,'渑池','Mianchi'],[208,'赤壁','Red Cliffs'],[755,'安史','An Lushan'],[1069,'变法','Reform'],[1644,'明清','Ming–Qing'],[1898,'戊戌','Reform']]){
+      const b=button((y<0?yearName(a,y):y)+' '+tr(z,e),'',()=>show(y));
       b.dataset.year=y;samples.append(b);
     }
     nav.append(prev,field,next,submit,abroad,samples);
@@ -766,6 +770,8 @@
       const total=summary.reduce((sum,x)=>sum+x.total,0);
       heading(page,people.length+' 位百科人物 · '+count+' / '+total+' 年有纪事',people.length+' profiles · '+count+' / '+total+' years with records');
       page.append(el('p','moment-explain',tr('人物数按百科所属时期统计。覆盖年份按地图分期，至少有一条人物地点、专题或交往记录才计入。生卒推算、单独的君主表和大事记不计入。点击各行可读人物记录最丰富的一年。','Profiles use their catalog period. Years count dated sites, readings or relationships, excluding inferred lifespans, standalone ruler records and milestones. Select a period to read its busiest year.')));
+      const early=people.filter(p=>p.dynastyKey==='chunqiu');
+      page.append(button(tr('春秋至战国之交 · '+early.length+' 人 · 地点图另列，不计入逐年统计 ›','Early figures · '+early.length+' profiles outside yearly coverage ›'),'cj-feature',()=>{dismiss();gallery(a,'chunqiu')}));
       const exportBar=el('div','moment-info');
       const download=button(tr('下载逐年明细 CSV','Download yearly CSV'),'cj-link',()=>{
         const lines=[['公元年（负数为公元前）','地图分期','有纪事人数','人物','有同年世界条目']];
@@ -1029,7 +1035,7 @@
     if(v?.eras && a.locale!=='en' && v.eras[r.year]){
       byline.append(el('small','cj-era-note',a._zh('年号对照 · '+v.eras[r.year])));
     }
-    const label=t(a,['诗','文'].includes(r.kind)?'《'+r.title+'》':r.title,r.en);
+    const label=t(a,(r.kind==='诗'||r.kind==='文'&&!r.essayTitle)?'《'+r.title+'》':r.title,r.en);
     article.append(byline,el('h3','',label));
     const titles=forReading(r);
     const commentary=el('p','cj-commentary',t(a,r.body,r.bodyEn));
@@ -1066,6 +1072,7 @@
     }
     if(!r.period&&globalYears[r.year])article.append(worldCard(a,r.year));
     if(!r.period)sameYearInReader(a,p,r,article);
+    else if(p.siteMap)article.append(el('small','cj-volume-note',tr('本条未定确年。地点图按史传或作品标示，不推定实际路线。','Undated. Sites follow the source and do not establish an itinerary.')));
     else article.append(el('small','cj-volume-note',tr('地图年份仅用于选择这一时期的底图，史料未定确年。','The map year selects a period map only. The event is not securely dated.')));
     continueRoute(a,r,article);
     reader.replaceChildren(heading,tabs,article);
@@ -1093,6 +1100,7 @@
     const select = el('select','');
     select.setAttribute('aria-label',tr('朝代','Period'));
     select.add(new Option(tr('全部朝代','All periods'),''));
+    select.add(new Option(tr('春秋至战国之交','Spring and Autumn and transition'),'chunqiu'));
     a.dynasties.forEach(d=>select.add(new Option(a.dynastyName(d),d.key)));
     select.value = era;
     tools.append(input,select);
@@ -1180,10 +1188,10 @@
             dismiss();
             if(a.mobileChronicleOpen)a.toggleMobileChronicle(false);
             a.openPersonChronicle(cohort,-1);
-            if(a.year!==y)a.jumpToYear(y);
+            if(!cohort.some(p=>p.siteMap)&&y>=a.minYear&&a.year!==y)a.jumpToYear(y);
           }));
         }
-        acts.append(button(tr('看当年舆图 →','View map →'),'cj-link',()=>{
+        if(y>=a.minYear&&y<=a.maxYear)acts.append(button(tr('看当年舆图 →','View map →'),'cj-link',()=>{
           dismiss();
           if(a.year!==y)a.jumpToYear(y);
         }));
@@ -1245,6 +1253,112 @@
     if (window.innerWidth>700 && !initial) input.focus();
   }
 
+  // Earlier or undated sites cannot reliably use a dated political snapshot.
+  function earlyMap(a,profiles,initialIdx){
+    a.stopAutoplay();
+    const tr=(zh,en)=>t(a,zh,en);
+    const entries=profiles.flatMap(p=>catalog(a).get(p.key).map(e=>({p,e}))).filter(({e})=>e.coord);
+    const events=entries.map(({e})=>e);
+    if(!entries.length)return false;
+    const modal=el('dialog','cj-reader cj-book cj-early');
+    modal.setAttribute('aria-label',tr('先秦地点图','Early sites'));
+    modal.onkeydown=e=>e.stopPropagation();
+    const head=el('div','cj-head');
+    const exit=button('×','cj-close',()=>modal.close());
+    exit.setAttribute('aria-label',tr('关闭','Close'));
+    const page=el('div','cj-page');
+    const chart=el('div','cj-early-chart');
+    const canvas=el('canvas','');
+    canvas.width=780;canvas.height=318;
+    const ctx=canvas.getContext('2d');
+    ctx.translate(-60,-540);
+    const detail=el('div','cj-early-detail');
+    const list=el('div','cj-early-list');
+    page.append(chart,el('small','',tr('地点示意 · 上北下南，现代省界仅供定位。主图疆域始于前403年。','North up. Modern outlines for orientation. Political maps start in 403 BCE.')),detail,list);
+    function choose(i){
+      const {p,e}=entries[i];
+      head.replaceChildren(face(a,p),el('h2','',name(a,p)+' · '+site(a,e)),exit);
+      chart.replaceChildren(canvas);
+      const points=drawSites(ctx,events,i);
+      const ordered=points.map((_,j)=>j).filter(j=>j!==i).concat(i);
+      for(const j of ordered){
+        const [x,y]=points[j];
+        const pin=button('','cj-early-pin',()=>choose(j));
+        pin.style.left=(x-60)/7.8+'%';pin.style.top=(y-540)/3.18+'%';
+        pin.setAttribute('aria-label',name(a,entries[j].p)+' · '+site(a,events[j]));
+        if(j===i)pin.append(face(a,p));
+        else pin.textContent=j+1;
+        chart.append(pin);
+      }
+      detail.replaceChildren(el('strong','',recordDate(a,e)+' · '+site(a,e)),el('p','',tr(e.textZh,e.textEn)));
+      const r=forPerson(p).find(item=>matchesStop(item,e));
+      const path=r&&routeFor(r);
+      if(path){
+        const next=chapters.get(path.keys[path.keys.indexOf(readingKey(r))+1]);
+        if(next)detail.append(button(tr('下一站 · ','Next · ')+name(a,byKey.get(next.person))+' ›','cj-link',()=>{modal.close();mapChapter(a,next)}));
+        else detail.append(button(tr('返回卷目','Contents'),'cj-link',()=>{modal.close();showVolume(a,path)}));
+      }
+      detail.append(button(tr('人物小传','Profile'),'cj-link',()=>{modal.close();biography(a,p)}));
+      if(r)detail.append(button(tr(r.title,r.en)+' ›','cj-link',()=>{modal.close();read(a,p,r)}));
+      [...list.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    }
+    entries.forEach(({p,e},i)=>list.append(button((i+1)+' · '+(profiles.length>1?name(a,p)+' · ':'')+site(a,e)+' · '+recordDate(a,e),'cj-link',()=>choose(i))));
+    choose(initialIdx>=0&&initialIdx<events.length?initialIdx:0);
+    modal.append(head,page);
+    modal.onclose=()=>modal.remove();
+    document.body.append(modal);
+    modal.showModal();
+    return true;
+  }
+  function drawSites(ctx,events,focus){
+    const blue="#0a5ca8";
+    ctx.fillStyle='#e3f2fe'; ctx.fillRect(60,540,780,318);
+    for(let x=60;x<840;x+=39) {
+      ctx.fillStyle='#cfe5f6';ctx.fillRect(x,540,1,318);
+    }
+    for(let y=540;y<858;y+=39) ctx.fillRect(60,y,780,1);
+    // North-up Mercator sketch. Keep both axes at the same scale.
+    const xs=events.map(e=>e.coord[0]);
+    const ys=events.map(e=>-Math.asinh(Math.tan(e.coord[1]*Math.PI/180))*180/Math.PI);
+    const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
+    const scale=Math.min(680/Math.max(dx,3),240/Math.max(dy,2));
+    const points=xs.map((x,j)=>[450+(x-Math.min(...xs)-dx/2)*scale,699+(ys[j]-Math.min(...ys)-dy/2)*scale]);
+    const cx=Math.min(...xs)+dx/2, cy=Math.min(...ys)+dy/2;
+    ctx.save();
+    ctx.beginPath();ctx.rect(60,540,780,318);ctx.clip();
+    ctx.fillStyle='#fbfdff';ctx.strokeStyle='#adcbde';ctx.lineWidth=1.4;
+    for(const province of window.PROVINCE_OUTLINES) {
+      for(const polygon of province.rings) {
+        ctx.beginPath();
+        for(const ring of polygon) {
+          ring.forEach(([lon,lat],k)=>{
+            const x=450+(lon-cx)*scale;
+            const y=699+(-Math.asinh(Math.tan(lat*Math.PI/180))*180/Math.PI-cy)*scale;
+            if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+          });
+          ctx.closePath();
+        }
+        ctx.fill('evenodd');ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.strokeStyle=blue; ctx.lineWidth=4; ctx.beginPath();
+    points.forEach((pt,i)=>{
+      if(!i||events[i].skipInbound||events[i].eventOnly||events[i-1].eventOnly)ctx.moveTo(...pt);
+      else ctx.lineTo(...pt);
+    });
+    ctx.stroke();
+    points.forEach((pt,j)=>{
+      ctx.beginPath(); ctx.arc(...pt,8,0,2*Math.PI);
+      ctx.fillStyle=blue; ctx.fill();
+      ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
+    });
+    if(focus>=0){
+      ctx.beginPath();ctx.arc(...points[focus],12,0,2*Math.PI);
+      ctx.fillStyle='#c74a2e';ctx.fill();ctx.stroke();
+    }
+    return points;
+  }
   async function save(a,p,reading=null) {
     const events = a._buildPersonTracksAndEvents([p]).events.filter(e=>e.coord?.every(Number.isFinite));
     const c = document.createElement('canvas');
@@ -1302,52 +1416,8 @@
     text(name(a,p),360,265,80,navy,490);
     text(eraName(a,p)+' '+lifeSpan(a,p),360,330,33,blue,480);
     text(desc(a,p),60,490,36);
-    ctx.fillStyle='#e3f2fe'; ctx.fillRect(60,540,780,318);
-    for(let x=60;x<840;x+=39) {
-      ctx.fillStyle='#cfe5f6';ctx.fillRect(x,540,1,318);
-    }
-    for(let y=540;y<858;y+=39) ctx.fillRect(60,y,780,1);
-    // North-up Mercator sketch. Keep both axes at the same scale.
-    const xs=events.map(e=>e.coord[0]);
-    const ys=events.map(e=>-Math.asinh(Math.tan(e.coord[1]*Math.PI/180))*180/Math.PI);
-    const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
-    const scale=Math.min(680/Math.max(dx,3),240/Math.max(dy,2));
-    const points=xs.map((x,j)=>[450+(x-Math.min(...xs)-dx/2)*scale,699+(ys[j]-Math.min(...ys)-dy/2)*scale]);
-    const cx=Math.min(...xs)+dx/2, cy=Math.min(...ys)+dy/2;
-    ctx.save();
-    ctx.beginPath();ctx.rect(60,540,780,318);ctx.clip();
-    ctx.fillStyle='#fbfdff';ctx.strokeStyle='#adcbde';ctx.lineWidth=1.4;
-    for(const province of window.PROVINCE_OUTLINES) {
-      for(const polygon of province.rings) {
-        ctx.beginPath();
-        for(const ring of polygon) {
-          ring.forEach(([lon,lat],k)=>{
-            const x=450+(lon-cx)*scale;
-            const y=699+(-Math.asinh(Math.tan(lat*Math.PI/180))*180/Math.PI-cy)*scale;
-            if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-          });
-          ctx.closePath();
-        }
-        ctx.fill('evenodd');ctx.stroke();
-      }
-    }
-    ctx.restore();
-    ctx.strokeStyle=blue; ctx.lineWidth=4; ctx.beginPath();
-    points.forEach((pt,i)=>{
-      if(!i||events[i].skipInbound||events[i].eventOnly||events[i-1].eventOnly)ctx.moveTo(...pt);
-      else ctx.lineTo(...pt);
-    });
-    ctx.stroke();
-    const focus=reading?events.findIndex(e=>matchesStop(reading,e)):points.length-1;
-    points.forEach((pt,j)=>{
-      ctx.beginPath(); ctx.arc(...pt,8,0,2*Math.PI);
-      ctx.fillStyle=blue; ctx.fill();
-      ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
-    });
-    if(focus>=0){
-      ctx.beginPath();ctx.arc(...points[focus],12,0,2*Math.PI);
-      ctx.fillStyle='#c74a2e';ctx.fill();ctx.stroke();
-    }
+    const focus=reading?events.findIndex(e=>matchesStop(reading,e)):events.length-1;
+    drawSites(ctx,events,focus);
     const sites=[...new Set(events.map(e=>t(a,e.siteZh,e.siteEn||e.siteZh)).filter(Boolean))];
     const stops=sites.length>5?[...sites.slice(0,2),'…',...sites.slice(-2)]:sites;
     if(reading && focus>=0) {
@@ -1390,7 +1460,7 @@
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
   };
   window.atlasPeople = {
-    lifeSpan,moment,
+    lifeSpan,moment,earlyMap,
     addPortrait(a,host,key){
       if(portraits.has(key))host.prepend(face(a,byKey.get(key)));
     },
@@ -1466,6 +1536,11 @@
         }
       } else {
         panel.replaceChildren(h,row,when);
+      }
+      if(d.key==='zhanguo'){
+        const heroes=volumes.find(book=>book.id==='qunying');
+        const part=heroes.parts.find(item=>item.states);
+        panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');
       rulers.type='button';

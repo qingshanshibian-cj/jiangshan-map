@@ -1,5 +1,12 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '秦风·无衣':{
+    author:'《诗经》· 佚名',source:'https://zh.wikisource.org/wiki/詩經/無衣_(秦風)',
+    preface:'《左传》定公四年记秦哀公为申包胥赋《无衣》。这里录《秦风》全篇，成诗年月未详。',
+    breaks:[2,4],
+    lines:['岂曰无衣？与子同袍。','王于兴师，修我戈矛，与子同仇！','岂曰无衣？与子同泽。','王于兴师，修我矛戟，与子偕作！','岂曰无衣？与子同裳。','王于兴师，修我甲兵，与子偕行！'],
+    note:'泽，通襗，贴身衣。底本“脩”写作“修”。《唐风》另有同名篇。'
+  },
   '悲愁歌':{
     author:'刘细君（据《汉书》）',source:'https://zh.wikisource.org/wiki/漢書/卷096下',
     preface:'又称《乌孙公主歌》。依《汉书·西域传下》所录，后世题名，作年未详。',

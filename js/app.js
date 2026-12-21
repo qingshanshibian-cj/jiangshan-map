@@ -5808,7 +5808,8 @@
         Array.isArray(item && item.persons) &&
         item.persons.includes(profile.key) &&
         item.persons.some((pk) => pk !== profile.key && peerKeys.includes(pk));
-      const tokens = profile.isRelic
+      // A literary association in the general gazetteer cannot date a curated site.
+      const tokens = profile.isRelic || profile.siteMap
         ? []
         : Array.from(new Set([profile.zh, ...(profile.tokens || [])].filter(Boolean)));
       const [minY, maxY] = profile.span || [-403, 2026];
@@ -6305,6 +6306,9 @@
     openPersonChronicle(personOrQuery, initialIdx = -1) {
       const profiles = this._resolvePersonProfiles(personOrQuery);
       if (!profiles.length) return false;
+      if (profiles.some(p => p.siteMap)) {
+        return window.atlasPeople?.earlyMap(this, profiles, initialIdx) || false;
+      }
       const state = this._buildPersonTracksAndEvents(profiles);
       if (!state || !state.events.length) return false;
       const { events } = state;
@@ -12687,7 +12691,9 @@
           const mainText = this.locale === 'en' ? item.titleEn : this._zh(item.titleZh);
           const subText = this.locale === 'en' ? item.subEn : this._zh(item.subZh);
           const tagText =
-            item.personProfile && item.personProfile.isRelic
+            item.personProfile?.dynastyKey === 'chunqiu'
+              ? this.locale === 'en' ? 'Pre-Qin · Person' : this._zh('先秦 · 人物')
+              : item.personProfile && item.personProfile.isRelic
               ? this.locale === 'en'
                 ? 'Warring–5 Dyn · Relic'
                 : this._zh('战国—五代 · 国器')

@@ -638,3 +638,11 @@ window.ATLAS_CONNECTIONS.push(
     en:'Ma Yuan mounted a horse to demonstrate his fitness to Liu Xiu. His expedition stalled the following year.',
     url:'https://zh.wikisource.org/wiki/後漢書/卷24'}
 );
+
+// 《赵世家》惠文王二十年与《廉颇蔺相如列传》对读。
+window.ATLAS_CONNECTIONS.push({
+  year:-279,who:['linxiangru','lianpo'],kind:'共议赴会',title:'一个送到国境，一个随王赴会',
+  body:'廉颇与蔺相如都主张赵王赴会。廉颇送至国境，提出逾期立太子的预案。蔺相如随王赴渑池。负荆请罪见于会后叙事，未单独纪年。',
+  en:'Both advised attendance. Lian proposed a succession plan at the border. Lin accompanied the king to Mianchi. The later apology is undated.',
+  url:'https://zh.wikisource.org/wiki/史記/卷081'
+});

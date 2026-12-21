@@ -311,14 +311,17 @@ assert.deepEqual([...sampleIndex.get(1)],['a','b']);
 const sampleStats=moment.coverage([{key:'a',fromYear:-3,toYear:2},{key:'b',fromYear:2,toYear:3}],[],sampleIndex);
 assert.deepEqual(sampleStats.map(s=>[s.count,s.total,s.peak,s.longest]),[[1,4,1,3],[1,2,2,1]]);
 const fullStats=moment.coverage(window.DYNASTY_DATA,[...people.values()],new Map());
-assert.equal(fullStats.reduce((n,s)=>n+s.size,0),people.size);
+const early=[...people.values()].filter(p=>p.dynastyKey==='chunqiu');
+assert.equal(early.length,5);
+assert(early.every(p=>p.siteMap&&p.stops.every(e=>e.year < -403)));
+assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,18);
-assert.equal(nine.bios.length,54);
+assert.equal(nine.paths.length,22);
+assert.equal(nine.bios.length,66);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -345,7 +348,7 @@ const locs=nine.bios.flatMap(({person})=>{
 assert(people.get('faxian').stops.find(st=>st.year===412).skipInbound);
 assert(people.get('simayan').stops.find(st=>st.year===280).eventOnly);
 assert(people.get('caopi').stops.find(st=>st.year===220).coord[1]<34);
-for(const [title,n] of [['悲愁歌',48],['咏史诗',80],['四愁诗',196],['拟行路难·其四',50],['晚登三山还望京邑',70],['怨诗',40],['咏怀·夜中不能寐',40],['七步诗',30],['登池上楼',110],['寄王琳',20]]){
+for(const [title,n] of [['秦风·无衣',60],['悲愁歌',48],['咏史诗',80],['四愁诗',196],['拟行路难·其四',50],['晚登三山还望京邑',70],['怨诗',40],['咏怀·夜中不能寐',40],['七步诗',30],['登池上楼',110],['寄王琳',20]]){
   assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,n,title);
 }
 console.log('Volume IX:',locs.length,'map stops,',nine.readings.length,'chapters');
@@ -376,7 +379,7 @@ const sages=['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxi
 assert(sages.every(key=>nine.bios.some(b=>b.person===key)));
 const hanPart=nine.parts.find(part=>part.han);
 assert.equal(hanPart.route,14);
-const hanLives=nine.bios.slice(hanPart.portrait).map(b=>b.person);
+const hanLives=nine.bios.slice(hanPart.portrait,nine.parts[4].portrait).map(b=>b.person);
 assert.equal(hanLives.length,12);
 const hanChapters=nine.readings.filter(r=>hanLives.includes(r.person));
 assert.equal(hanChapters.length,13);
@@ -386,3 +389,15 @@ assert.deepEqual(works['四愁诗'].breaks,[4,8,12]);
 assert(works['四愁诗'].preface.endsWith('其辞曰：'));
 assert(!datedIndex.get(-106)?.has('liuxijun'));
 for(const key of ['jieyou','changhui','zhaochongguo'])assert(datedIndex.get(-72)?.has(key));
+const statesPart=nine.parts.find(p=>p.states);
+assert.equal(statesPart.route,18);
+const statesKeys=nine.bios.slice(statesPart.portrait).map(b=>b.person);
+assert.equal(statesKeys.length,12);
+assert(statesKeys.every(k=>nine.portraits[k].source));
+assert.deepEqual(nine.paths[21].keys,['yueyi--284','linxiangru--279','lianpo--279']);
+assert.deepEqual(works['秦风·无衣'].breaks,[2,4]);
+assert.deepEqual(works['秦风·无衣'].lines.map(s=>s.slice(-3)),['同袍。','同仇！','同泽。','偕作！','同裳。','偕行！']);
+for(const key of ['linxiangru','lianpo'])assert(datedIndex.get(-279).has(key));
+assert(stopAt('lianpo',-279).eventOnly);
+assert(stopAt('sunwuqi',-506).eventOnly);
+assert(people.get('zhuangzi').siteMap&&people.get('suqin').siteMap);

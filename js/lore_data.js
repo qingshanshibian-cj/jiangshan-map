@@ -10564,8 +10564,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "邯郸回车巷（今河北邯郸）",
       "siteEn": "Huiche Lane, Handan (Hebei)",
-      "zh": "蔺相如完璧归赵、渑池会挫秦王，老将廉颇肉袒负荆请罪成将相和",
-      "en": "Lin Xiangru outwits Qin at Mianchi; general Lian Po bears thorns on his back to reconcile in Handan"
+      "zh": "蔺相如赴渑池。回车巷传为避让廉颇处，负荆请罪确年未详。",
+      "en": "Lin attended Mianchi. The lane is a local tradition and Lian Po’s apology is undated."
     },
     {
       "dynastyKey": "zhanguo",
@@ -11976,8 +11976,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "宋国蒙邑",
       "siteEn": "Meng (Shangqiu)",
-      "zh": "道家宗师庄周诞于宋国蒙邑，任漆园吏著《庄子》逍遥游",
-      "en": "Daoist philosopher Zhuangzi is born at Meng in the State of Song and authors the Zhuangzi"
+      "zh": "庄子曾任漆园吏，生年前369年为推定，蒙地有异说。",
+      "en": "Zhuang Zhou served in Meng. Its location and the proposed birth year of 369 BCE are uncertain."
     },
     {
       "dynastyKey": "zhanguo",
@@ -11988,8 +11988,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "曲阜",
       "siteEn": "Qufu",
-      "zh": "鲁穆公于曲阜推行变法抑三桓，尊礼子思、墨子等大儒名贤",
-      "en": "Duke Mu of Lu reforms the Three Huan clans in Qufu and honors Zisi and Mozi"
+      "zh": "《孟子·万章下》记鲁穆公与子思交往，确年未详。",
+      "en": "Mencius records contact between Zisi and Duke Mu of Lu. The date is uncertain."
     },
     {
       "dynastyKey": "zhanguo",
@@ -23190,8 +23190,8 @@ window.ATLAS_LORE_DATA = {
         "子姓宋",
         "商宋"
       ],
-      "summaryZh": "周初封殷商后裔微子启于商丘，为礼乐大邦，墨子、庄子皆宋人。战国中期戴氏剔成司城专政；前318年宋王偃自立为王，东败齐、南败楚、西败魏，迁都彭城，号“五千乘之劲宋”。前286年齐湣王合魏、楚之师灭宋，三分其地。",
-      "summaryEn": "Enfeoffed at Shangqiu for the descendants of the Shang royal house and homeland of Mozi and Zhuangzi, Song rose briefly under King Yan (proclaimed 318 BCE), who defeated Qi, Chu and Wei from Pengcheng before a coalition of Qi, Wei and Chu conquered and partitioned Song in 286 BCE."
+      "summaryZh": "周初封殷商后裔微子启于商丘，为礼乐大邦，墨子、庄子与宋地渊源甚深，籍贯地望有异说。战国中期戴氏剔成司城专政；前318年宋王偃自立为王，东败齐、南败楚、西败魏，迁都彭城，号“五千乘之劲宋”。前286年齐湣王合魏、楚之师灭宋，三分其地。",
+      "summaryEn": "Enfeoffed at Shangqiu for the descendants of the Shang royal house and associated with Mozi and Zhuangzi, Song rose briefly under King Yan (proclaimed 318 BCE), who defeated Qi, Chu and Wei from Pengcheng before a coalition of Qi, Wei and Chu conquered and partitioned Song in 286 BCE."
     },
     {
       "key": "yiqu",
@@ -23272,7 +23272,7 @@ window.ATLAS_LORE_DATA = {
         "姬姓鲁",
         "邹鲁"
       ],
-      "summaryZh": "周公旦长子伯禽受封于曲阜，秉“周礼尽在鲁”之传统，为儒家发源地。战国初鲁穆公礼遇子思、墨子，改革三桓世卿制；后国势日蹙于齐、楚之间，前249年楚考烈王遣春申君黄歇东征灭鲁，鲁顷公迁于莒，鲁亡。",
+      "summaryZh": "周公旦长子伯禽受封于曲阜，秉“周礼尽在鲁”之传统，为儒家发源地。战国初鲁穆公与子思有往来，改革三桓世卿制；后国势日蹙于齐、楚之间，前249年楚考烈王遣春申君黄歇东征灭鲁，鲁顷公迁于莒，鲁亡。",
       "summaryEn": "Founded at Qufu for Boqin, son of the Duke of Zhou, Lu preserved Zhou ritual traditions and was the cradle of Confucianism. Duke Mu reformed the Three Huan lineages and patronized Zisi, but squeezed between Qi and Chu, Lu was annexed by Chu in 249 BCE."
     },
     {
