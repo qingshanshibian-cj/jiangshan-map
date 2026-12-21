@@ -22,8 +22,8 @@
       if(!years.has(year))years.set(year,new Set());
       years.get(year).add(key);
     }
-    for(const p of people)for(const e of tracks.get(p.key)||[])add(e.year,p.key);
-    for(const r of readings)add(r.year,r.person);
+    for(const p of people)for(const e of tracks.get(p.key)||[])if(!e.period)add(e.year,p.key);
+    for(const r of readings)if(!r.period)add(r.year,r.person);
     for(const c of ties)for(const key of c.who)add(c.year,key);
     return years;
   }

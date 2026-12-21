@@ -582,3 +582,27 @@ window.ATLAS_CONNECTIONS.push(
     en:'The two court histories describe the same engagement from opposite sides.',
     url:'https://zh.wikisource.org/wiki/周書/卷02'}
 );
+
+// 百代群英 III. Only dated associations enter the same-year view.
+window.ATLAS_CONNECTIONS.push(
+  {year:385,who:['wangxianzhi','xiean'],kind:'身后议礼',title:'为故人上疏',
+    body:'谢安去世，朝廷对追赠礼遇有不同意见。曾任谢安长史的王献之上疏，陈述谢安的功勋。',
+    en:'When honours for the late Xie An were debated, his former chief clerk Wang Xianzhi wrote a memorial on his behalf.',
+    url:'https://zh.wikisource.org/wiki/晉書/卷080'},
+  {year:412,who:['liuyu','zongbing'],kind:'征辟',title:'荆州的邀请',
+    body:'刘裕平刘毅后领荆州，征宗炳为主簿。宗炳自陈长年隐居，未应征。',
+    en:'After defeating Liu Yi, Liu Yu invited Zong Bing into his service. Zong declined.',
+    url:'https://zh.wikisource.org/wiki/宋書/卷93'},
+  {year:486,who:['lichong','fenghou'],kind:'廷议',title:'三长制的提议者与支持者',
+    body:'李冲上议，文明太后召集公卿讨论。围绕核户时机，各方在农时和赋役之间权衡。',
+    en:'Li Chong proposed local household heads. Empress Dowager Feng convened a debate on when to register households.',
+    url:'https://zh.wikisource.org/wiki/魏書/卷53'},
+  {year:493,who:['lichong','xiaowendi'],kind:'营建',title:'定都之后，谁来筹建洛京',
+    body:'孝文帝确定迁都计划后，诏穆亮、李冲、董爵筹建洛京。此年标记筹建命令。',
+    en:'Xiaowen commissioned Mu Liang, Li Chong and Dong Jue to begin planning Luoyang.',
+    url:'https://zh.wikisource.org/wiki/魏書/卷7下'},
+  {year:531,who:['xiaotong','xiaogang','xiaoyan'],kind:'储位更替',title:'昭明太子身后的东宫',
+    body:'昭明太子萧统去世，梁武帝萧衍改立萧纲为皇太子。三人的关联是同年先后发生的两件事。',
+    en:'After Xiao Tong died, Emperor Wu named Xiao Gang heir. These events were successive.',
+    url:'https://zh.wikisource.org/wiki/梁書/卷04'}
+);

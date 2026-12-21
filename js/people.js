@@ -59,8 +59,9 @@
     portraits.set(key,{i:0,crop,src:'assets/rulers/'+file,
       credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
   }
-  for(const [key,{file,source,crop,sheet}] of Object.entries(window.ATLAS_QUNYING.portraits)){
-    const src=sheet===2?'assets/people/qunying2.png':sheet?'assets/people/qunying.png':file?'assets/rulers/'+file:'assets/people/'+key+'.jpg';
+  for(const [key,{file,source,crop,sheet,asset}] of Object.entries(window.ATLAS_QUNYING.portraits)){
+    const filename=asset||(sheet?'qunying'+(sheet===true?'':sheet)+'.png':key+'.jpg');
+    const src=file?'assets/rulers/'+file:'assets/people/'+filename;
     const credit=sheet?null:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source||window.ATLAS_RULERS.portraits[file]);
     portraits.set(key,{i:0,src,crop,credit,sheet});
   }
@@ -95,7 +96,7 @@
       n.style.backgroundImage = 'url('+src+')';
       if(crop){
         const [x,y,w,iw,ih]=crop;
-        if(p.key==='shantao'||p.key==='ruanji')n.style.filter='contrast(1.35) brightness(.93)';
+        if(p.key==='shantao'||p.key==='ruanji'||p.key==='xiangxiu'||p.key==='liuling')n.style.filter='contrast(1.35) brightness(.93)';
         if(p.key==='shangguanwaner')n.style.filter='contrast(2.3) brightness(.73)';
         n.style.backgroundSize=iw/w*100+'% auto';
         n.style.backgroundPosition=x/(iw-w)*100+'% '+y/(ih-w)*100+'%';
@@ -113,9 +114,10 @@
   const forPerson = p => readings.filter(r=>r.person===p.key).sort((x,y)=>x.year-y.year);
   const kindName = (a,k) => t(a,...({'诗':['诗词赏析','Poetry'],'文':['作品导读','Works'],'政':['政策解读','Policy'],'科':['科学发现','Science'],'旅':['旅行见闻','Travel'],'史':['史事专题','History'],'交':['人物交往','Connections']})[k]);
   const yearName = (a,y) => t(a,(y<0?'前':'')+Math.abs(y)+'年',y<0?-y+' BCE':String(y));
+  const recordDate=(a,item)=>item.period?t(a,...item.period):yearName(a,item.year);
   function readingDate(a,r){
     const context=window.ATLAS_WOMEN.contexts[readingKey(r)];
-    return yearName(a,r.year)+(context?' · '+t(a,...context):'');
+    return recordDate(a,r)+(context?' · '+t(a,...context):'');
   }
   const yearQuery = (a,y) => y<0?(a.locale==='en'?-y+' BCE':'前'+-y):String(y);
   // Preserve old stop numbers. Red Cliff was written during the Huangzhou stay.
@@ -341,6 +343,7 @@
     const tabs=el('div','cj-routes');
     const panel=el('section','cj-itinerary');
     const parts=el('div','cj-parts');
+    const partTitle=el('strong','cj-part-title');
     if(v.parts) {
       v.parts.forEach(({route,portrait},n)=>{
         const count=(v.parts[n+1]?.portrait??v.bios.length)-portrait;
@@ -353,6 +356,7 @@
       if(v.parts){
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
+        partTitle.textContent=start.title?tr(...start.title):'';
         [...parts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
         [...cast.children].forEach((b,j)=>b.hidden=j<start.portrait||j>=(end?.portrait??Infinity));
         [...tabs.children].forEach((b,j)=>b.hidden=j<start.route||j>=(end?.route??Infinity));
@@ -382,7 +386,7 @@
         const context=r.context||v.contexts?.[key];
         const qualifier=context?tr(...context):'';
         caption.append(el('small','',[name(a,p),e?site(a,e):'',qualifier].filter(Boolean).join(' · ')),el('strong','',tr(r.title,r.en)));
-        row.append(el('b','',yearName(a,r.year)),caption,el('span','','›'));
+        row.append(el('b','',recordDate(a,r)),caption,el('span','','›'));
         panel.append(row);
       }
       if(v.eras)panel.append(el('small','cj-volume-note',tr('年龄按公元纪年相减估算，生年有争议时省略。年号对应整年，标有“约年”或任期的章节只作时间定位。','Ages use calendar-year differences. Approximate years and postings are guides, not exact dates.')));
@@ -391,10 +395,23 @@
     for(const item of v.paths)tabs.append(button(tr(item.title,item.en),'cj-link',()=>choose(item)));
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
-    if(v.parts)cast.before(parts);
+    if(v.parts){
+      cast.before(parts,partTitle);
+      const grove=el('details','cj-poem cj-grove');
+      grove.append(el('summary','',tr('竹林七贤 · 合读七人小传','Seven sages · all biographies')));
+      const group=el('div','cj-cast');
+      for(const key of ['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']){
+        const p=byKey.get(key);
+        const b=button('','cj-portrait',()=>biography(a,p));
+        b.append(face(a,p),el('strong','',name(a,p)));
+        group.append(b);
+      }
+      grove.append(group);
+      tabs.before(grove);
+    }
     if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
-      '19 幅图像为后世绘像或摹本，其余 11 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
-      '19 later depictions and 11 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
+      '27 幅图像取自历史绘像、摹本或砖画拓本，其余 15 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
+      '27 historical depictions and 15 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
     if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
@@ -433,7 +450,7 @@
       const chapter=chapters.get(path.keys[i+step]);
       if(!chapter)continue;
       const p=byKey.get(chapter.person);
-      panel.append(button((step<0?'‹ ':'› ')+yearName(a,chapter.year)+' · '+name(a,p)+' · '+tr(chapter.title,chapter.en),'cj-feature',()=>read(a,p,chapter)));
+      panel.append(button((step<0?'‹ ':'› ')+recordDate(a,chapter)+' · '+name(a,p)+' · '+tr(chapter.title,chapter.en),'cj-feature',()=>read(a,p,chapter)));
     }
     article.append(panel);
   }
@@ -470,7 +487,7 @@
     next.setAttribute('aria-label',i+1===path.keys.length?tr('返回卷目','Contents'):tr('主题下一站','Next chapter'));
     const main=button('','cj-current',()=>read(a,p,r));
     main.append(el('small','',tr('卷中 · '+path.title,path.en)+' · '+(i+1)+' / '+path.keys.length),
-      el('strong','',yearName(a,r.year)+' · '+tr(r.title,r.en)));
+      el('strong','',recordDate(a,r)+' · '+tr(r.title,r.en)));
     guide.setAttribute('aria-label',tr('主题阅读路线','Reading itinerary'));
     guide.append(back,main,next);
   }
@@ -507,7 +524,7 @@
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
     const credit=portraits.get(p.key)?.credit;
-    if(credit)page.append(cite(a,credit,window.ATLAS_QUNYING.portraits[p.key]?'后世绘像 · 图像出处':'图像出处 · 维基共享资源'));
+    if(credit)page.append(cite(a,credit,window.ATLAS_QUNYING.portraits[p.key]?(window.ATLAS_QUNYING.portraits[p.key].asset?'砖画拓本 · 图像出处':'后世绘像 · 图像出处'):'图像出处 · 维基共享资源'));
     else if(portraits.get(p.key)?.sheet)page.append(el('small','cj-disclaimer',tr('AI 示意插画 · 无可核实的肖像依据','AI illustration · no verified likeness')));
     else page.append(el('small','cj-disclaimer',tr('示意插画 · 无可核实的肖像依据','Illustration · no verified likeness')));
     const entry=bios.get(p.key);
@@ -564,10 +581,10 @@
       }
     }
     page.append(el('h3','',tr('生平纪事 · 点地看图','Life events · Open map')),
-      el('small','',tr('取自本站纪事库，含人物相关事件。地点不一定是本人足迹。','Atlas entries include associated events, not necessarily visits.')));
+      el('small','',tr('地点含相关事件地。未定确年的纪事按时期标示，地图年份仅供定位。','Atlas entries include associated events, not necessarily visits.')));
     events.forEach((e,i)=>{
       const b=button('','cj-stop',()=>locate(a,p,i));
-      b.append(el('strong','',yearName(a,e.year)+'  ·  '+site(a,e)+'  ›'),el('span','',tr(e.textZh,e.textEn||e.textZh)));
+      b.append(el('strong','',recordDate(a,e)+'  ·  '+site(a,e)+'  ›'),el('span','',tr(e.textZh,e.textEn||e.textZh)));
       page.append(b);
       const work=forCitation(e.quoteZh||e.textZh||'');
       if(work)page.append(textButton(a,work));
@@ -628,8 +645,8 @@
     const datedPeers=[];
     for(const other of ordered){
       if(other.key===excludeKey||eraFilter&&other.dynastyKey!==eraFilter)continue;
-      const rs=forPerson(other).filter(item=>item.year===y);
-      const pins=(index.get(other.key)||[]).map((e,i)=>({e,i})).filter(({e})=>e.year===y);
+      const rs=forPerson(other).filter(item=>!item.period&&item.year===y);
+      const pins=(index.get(other.key)||[]).map((e,i)=>({e,i})).filter(({e})=>!e.period&&e.year===y);
       if(rs.length||pins.length)datedPeers.push({p:other,readings:rs,pins});
     }
     return {dyn,eraLabel,milestones,datedPeers};
@@ -660,7 +677,7 @@
   };
   function contemporary(p,events,y){
     return !p.recordOnly && (bios.get(p.key)?.dates
-      ? events.some(e=>e.year<=y)&&events.some(e=>e.year>=y)
+      ? events.some(e=>!e.period&&e.year<=y)&&events.some(e=>!e.period&&e.year>=y)
       : p.span[0]<=y&&y<=p.span[1]);
   }
   function moment(a,initial,report=false){
@@ -951,7 +968,7 @@
     const box=el('section','cj-sameyear');
     const head=el('div','cj-sameyear-head');
     head.append(
-      el('strong','',tr('同年天下 · ','Same year · ')+yearName(a,r.year)+(world.eraLabel?' · '+world.eraLabel:'')),
+      el('strong','',tr('同年天下 · ','Same year · ')+recordDate(a,r)+(world.eraLabel?' · '+world.eraLabel:'')),
       button(tr('当年全览 ›','Explore year ›'),'cj-link',()=>{dismiss();gallery(a,'',null,yearQuery(a,r.year));})
     );
     box.append(head);
@@ -988,12 +1005,12 @@
     heading.append(face(a,p),title,el('span','cj-count',lifeSpan(a,p)),close);
     const tabs=el('div','cj-years');
     for (const item of entries) {
-      const b=button(yearName(a,item.year),'cj-link',()=>read(a,p,item));
+      const b=button(recordDate(a,item),'cj-link',()=>read(a,p,item));
       b.setAttribute('aria-pressed',String(item===r));
       tabs.append(b);
     }
     const article=el('article','cj-article');
-    const byline=el('div','cj-byline',kindName(a,r.kind)+'  ·  '+yearName(a,r.year));
+    const byline=el('div','cj-byline',kindName(a,r.kind)+'  ·  '+recordDate(a,r));
     const v=owner.get(routeFor(r));
     if(v?.eras){
       const age=(r.year>0&&p.span[0]<0)?r.year-p.span[0]-1:r.year-p.span[0];
@@ -1032,15 +1049,16 @@
     const events=a._buildPersonTracksAndEvents([p]).events;
     const idx=events.findIndex(e=>matchesStop(r,e));
     if(idx>=0) {
-      const locate=button(t(a,'查看'+yearName(a,r.year)+'地图','View map · '+yearName(a,r.year))+(r.siteHint?' · '+site(a,events[idx]):'')+' →','cj-locate',()=>{
+      const locate=button(t(a,'查看'+recordDate(a,r)+'地图','View map · '+recordDate(a,r))+(r.siteHint?' · '+site(a,events[idx]):'')+' →','cj-locate',()=>{
         mapChapter(a,r);
       });
       const actions=el('div','cj-read-actions');
       actions.append(button(t(a,'保存解读卡','Save PNG'),'cj-link',()=>save(a,p,r)),locate);
       article.append(actions);
     }
-    if(globalYears[r.year])article.append(worldCard(a,r.year));
-    sameYearInReader(a,p,r,article);
+    if(!r.period&&globalYears[r.year])article.append(worldCard(a,r.year));
+    if(!r.period)sameYearInReader(a,p,r,article);
+    else article.append(el('small','cj-volume-note',tr('地图年份仅用于选择这一时期的底图，史料未定确年。','The map year selects a period map only. The event is not securely dated.')));
     continueRoute(a,r,article);
     reader.replaceChildren(heading,tabs,article);
     if(!reader.open) reader.showModal();
@@ -1099,10 +1117,10 @@
         const named=[p.key,p.zh,p.en,p.courtesyZh,p.courtesyEn,...(p.aliases||[])].some(match);
         const events=index.get(p.key);
         const pins=events.map((e,i)=>({e,i,km:around&&e.coord?a.projector.greatCircleKm(around,e.coord):Infinity}))
-          .filter(({e,km})=>(!around||km<=30)&&(y!==null?e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
+          .filter(({e,km})=>(!around||km<=30)&&(y!==null?!e.period&&e.year===y:named||[e.siteZh,e.siteEn,e.modernZh,e.modernEn].some(match)));
         if(around)pins.sort((x,z)=>x.km-z.km);
         const items=forPerson(p).filter(r=>(!category||r.kind===category) &&
-          (y!==null?r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...forReading(r).flatMap(title=>[title,...works[title].lines]),bios.get(p.key)?.bio,bios.get(p.key)?.bioEn,bios.get(p.key)?.question,bios.get(p.key)?.note,bios.get(p.key)?.noteEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
+          (y!==null?!r.period&&r.year===y:named || [r.title,r.en,comparison(r)?.title,comparison(r)?.en,r.lead,r.bio,r.body,r.bodyEn,r.check,...forReading(r).flatMap(title=>[title,...works[title].lines]),bios.get(p.key)?.bio,bios.get(p.key)?.bioEn,bios.get(p.key)?.question,bios.get(p.key)?.note,bios.get(p.key)?.noteEn].some(match) || pins.some(({e})=>matchesStop(r,e))));
         const exact=items.find(r=>r.title===q||r.en.toLowerCase().replace(/\s/g,'')===q);
         if(exact)items.unshift(...items.splice(items.indexOf(exact),1));
         const connections=ties(p).filter(c=>y!==null?c.year===y:named||match(c.title)||c.who.some(k=>match(name(a,byKey.get(k)))));
@@ -1197,7 +1215,7 @@
           const c=connections[0];
           card.append(button(yearName(a,c.year)+' · '+tr(c.title,c.who.map(k=>byKey.get(k).en).join(' · '))+' ›','cj-feature',()=>biography(a,p)));
         } else if(!first && (around||q) && pins.length) {
-          for(const {e,i,km} of pins) card.append(button(yearName(a,e.year)+' · '+site(a,e)+(around?' · ≈'+km.toFixed(1)+' km':'')+' ›','cj-pin',()=>locate(a,p,i)));
+          for(const {e,i,km} of pins) card.append(button(recordDate(a,e)+' · '+site(a,e)+(around?' · ≈'+km.toFixed(1)+' km':'')+' ›','cj-pin',()=>locate(a,p,i)));
         } else if(!first && !items.length && y!==null) {
           card.append(el('span','cj-only',tr('生卒年推算 · 当年暂无纪事','Lifespan only · No event recorded')));
         }
@@ -1326,7 +1344,7 @@
     const stops=sites.length>5?[...sites.slice(0,2),'…',...sites.slice(-2)]:sites;
     if(reading && focus>=0) {
       const event=events[focus];
-      text(yearName(a,reading.year)+t(a,' · 关联地点  ',' · Related site  ')+t(a,event.siteZh,event.siteEn||event.siteZh),60,918,32,'#a23d26');
+      text(recordDate(a,reading)+t(a,' · 关联地点  ',' · Related site  ')+t(a,event.siteZh,event.siteEn||event.siteZh),60,918,32,'#a23d26');
     } else text(stops.join('  ·  '),60,918,32);
     const credit=portraits.get(p.key)?.credit;
     text(t(a,'史事地点示意 · 现代省界仅供定位','Event sketch · Modern boundaries for orientation'),60,958,23,'#496581');
@@ -1335,7 +1353,7 @@
     const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
     if(reading) {
       ctx.fillStyle='#fff'; ctx.fillRect(0,1010,c.width,c.height-1010);
-      text(yearName(a,reading.year)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1076,40);
+      text(recordDate(a,reading)+' · '+kindName(a,reading.kind)+' · '+t(a,reading.title,reading.en),60,1076,40);
       let curY=1122;
       for(const row of rows){
         curY+=row.gap;
@@ -1463,7 +1481,7 @@
           const ctx=r.context||v?.contexts?.[readingKey(r)];
           const ctxTag=ctx?' ['+t(a,...ctx)+']':'';
           const whoTag=isMulti?name(a,p)+' · ':'';
-          const caption=whoTag+yearName(a,r.year)+' · '+kindName(a,r.kind)+ctxTag+' › '+t(a,r.title,r.en);
+          const caption=whoTag+recordDate(a,r)+' · '+kindName(a,r.kind)+ctxTag+' › '+t(a,r.title,r.en);
           li.querySelector('.t-val').append(button(caption,'cj-feature',e=>{
             e.stopPropagation();
             read(a,p,r);
@@ -1490,6 +1508,8 @@
       const credit=portraits.get(p.key)?.credit;
       if(credit)bar.append(cite(a,credit,'图像出处'));
       else if(portraits.get(p.key)?.sheet)bar.append(el('small','',t(a,'AI 示意 · 无肖像依据','AI illustration')));
+      if(p.stops?.some(e=>e.period))lore.append(el('small','cj-disclaimer',t(a,
+        '标为时期或籍贯的节点没有确年，地图年份仅用于选取底图。','Period and origin pins use a map year only to choose the background.')));
       lore.append(el('small','cj-disclaimer',note(a)));
       lore.classList.remove('is-hidden');
     }

@@ -5851,6 +5851,7 @@
             byPersonsTag: matchesPersonsTag(st),
             journeyStopIdx: sIdx,
             eventOnly: st.eventOnly,
+            period: st.period,
             skipInbound: st.skipInbound,
             prio: 3,
           });
@@ -7193,7 +7194,7 @@
         if (idx === curIdx) activeLi = li;
         if (isShared && !firstSharedLi) firstSharedLi = li;
 
-        const yrStr = isEn
+        const yrStr = ev.period ? (isEn ? ev.period[1] : this._zh(ev.period[0])) : isEn
           ? this.formatYear(ev.year)
           : `${ev.year <= 0 ? '前' + -ev.year : ev.year}年`;
         const siteLabel = isEn

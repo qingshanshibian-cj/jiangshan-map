@@ -24,16 +24,17 @@
     const url=wiki(source),extraUrl=wiki(extra);
     const stops=events.map(([year,place,titleZh,titleEn,descZh,descEn,siteOnly=false])=>{
       const [ancientEn,lon,lat]=places[place];
-      const eventOnly=siteOnly||(key==='jikang'&&year===255)||(key==='simayan'&&year===280)||(key==='fanye'&&year===420);
+      const period=Array.isArray(siteOnly)?siteOnly:null;
+      const eventOnly=!!siteOnly||(key==='jikang'&&year===255)||(key==='simayan'&&year===280)||(key==='fanye'&&year===420);
       const skipInbound=key==='faxian'&&year===412;
-      return {year,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
+      return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
     window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
     const [year,kind,title,english,context,contextEn,body,bodyEn,workSource]=chapter;
-    const siteHint=stops.find(s=>s.year===year).ancientZh;
-    v.readings.push({person:key,year,kind,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
+    const {ancientZh:siteHint,period}=stops.find(s=>s.year===year);
+    v.readings.push({person:key,year,period,kind,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
     const id=key+'-'+year;
     v.contexts[id]=[context,contextEn];
     route.keys.push(id);
@@ -332,12 +333,131 @@
      [543,'邙山','邙山失利','Reverse at Mount Mang','夜登邙山交战，西魏军先胜后退。','Initial gains gave way to a retreat.']],
     [537,'史','芦苇间等来的战机','Waiting in the reeds','西魏大统三年','Western Wei, 537','《周书》把读者带到渭水附近的苇地。宇文泰采纳李弼的建议，利用地势隐蔽军队，约定闻鼓而起。东魏军逼近时，队伍渐乱，埋伏才发动。读到这里，再回看高欢本纪里的狭窄地形，便能理解同一片苇地为何一边写作障碍，一边写作掩护。','In the Zhou account Li Bi recommends concealment in reeds. The troops wait for drums as the approaching force loses order. Ground that one account treats as an obstacle becomes cover in the other.','周書/卷02']);
 
+  // 百代群英 III. Period-only stops use a sorting/map anchor, not an asserted date.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,
+    title:['乱世风骨与文明传承','Integrity and inheritance in an age of division']});
+  Object.assign(places,{
+    怀县:['Huai County',113.36,35.04],沛国:['Pei',116.94,34.72],姑孰:['Gushu',118.49,31.56],始平:['Shiping',108.49,34.3],吴兴:['Wuxing',120.09,30.87],庐山:['Mount Lu',115.98,29.56],
+    衡山:['Mount Heng',112.7,27.27],三山:['Sanshan',118.63,31.91],罗浮山:['Mount Luofu',114.06,23.26]
+  });
+  const lateWei=['魏末','Late Wei'],earlyJin=['西晋初','Early Western Jin'],wudi=['晋武帝时','Under Emperor Wu of Jin'];
+  const silk=(x,y)=>({sheet:3,crop:[627*x,627*y,627,1254,1254]});
+  const relief=(x,y,w)=>({asset:'bamboo.jpg',source:'Seven_Sages_in_Bamboo_Glove2.JPG',crop:[x,y,w,1513,691]});
+  const jin49='晉書/卷049',song93='宋書/卷93',monks='https://zh.wikisource.org/zh-hant/梁高僧傳/卷六';
+  const uncertain=['生卒年未详','Dates uncertain'];
+  path('故人、酒与弦声','Friends, wine and strings','从山阳旧居的笛声读到阮咸的琵琶。向秀、刘伶、阮咸与前两批四位合读，竹林七贤至此齐聚。','A flute, a wine vessel and a lute complete the circle of seven sages across three parts.');
+  person('xiangxiu','向秀','Xiang Xiu','sanguo',[227,272],'子期 · 注庄学者','Commentator on Zhuangzi',['子期','竹林七贤'],jin49,'《晋书·向秀传》','思舊賦',
+    '向秀字子期，河内怀人。少年时受山涛赏识，爱读老庄。他给嵇康打铁做过帮手，也曾与吕安在山阳灌园。嵇康死后，他随郡中上计之役入洛，后来任黄门侍郎。他为《庄子》作注，郭象又有增广，今本中两人的文字已很难逐句分开。',
+    'Xiang Xiu helped Ji Kang at the forge and gardened with Lü An. After Ji Kang died he entered government service. Guo Xiang later expanded his work on the Zhuangzi.',
+    '旧居的笛声响在哪一年？','赋序写明旧庐与笛声，正文点出山阳。本传把作赋与入洛相联，未记确年。地图按魏末定位。','The preface and text locate the house at Shanyang. The biography connects the work with travel to Luoyang without fixing a year.',relief(1210,236,182),
+    [[250,'怀县','籍贯河内怀','Home county','本传所记籍贯，约今河南武陟一带。不定出生年月或出生地。','His recorded home county near Wuzhi, not a dated birthplace.',['籍贯','Origin']],
+     [262,'山阳','过故人旧居','The old house','嵇康、吕安身后，向秀经过旧居，听见邻人吹笛。','He heard a neighbour’s flute after the deaths of Ji Kang and Lü An.',lateWei],
+     [264,'洛阳','随郡计入洛','To Luoyang','本传记司马昭问及他的隐居之志。','Sima Zhao questioned him about his wish for seclusion.',lateWei]],
+    [262,'文','思旧赋','Remembering old friends','含序 · 作年未详','With preface, undated','开篇是邻人的笛声，写到中间，却听见了嵇康临刑前的琴声。一声来自此刻，一声只能在记忆里听见。屋子还在，向秀一步步走到空巷，偏偏没有写进门后的情景。直到笛声断而复起，他才停下车，拿起笔。这篇赋保留了一个人迟迟不愿离开的时间。','A neighbour’s flute gives way to the memory of Ji Kang’s last qin performance. The house survives, but we never go inside. When the tune resumes the traveller halts to write.'],uncertain);
+  person('liuling','刘伶','Liu Ling','xijin',[221,300],'伯伦 · 建威参军','Writer and former military aide',['伯伦','竹林七贤'],jin49,'《晋书·刘伶传》','酒德頌',
+    '刘伶字伯伦，沛国人。《晋书》说他平时话少，择友谨慎，与阮籍、嵇康却一见相契。他做过建威参军，西晋泰始初参加对策，力陈无为而治，未获调任。传记写了许多饮酒轶事，他笔下的大人先生则把争论引向礼法和人的尺度。',
+    'A quiet man who befriended Ruan Ji and Ji Kang, Liu Ling served as a military aide. His argument for minimal intervention did not win him a new post under Jin.',
+    '可以把颂中的先生当作刘伶本人吗？','大人先生是作品中的人物。泰始初是本传记载的对策时期，洛阳标朝廷，颂的作年和地点不详。','The speaker is a literary character. The date refers to an examination at the start of Taishi, not the undated work.',relief(642,216,177),
+    [[250,'沛国','籍贯沛国','Home region','本传仅记沛国，借曹魏治所沛县示意，不指认出生地。','The Wei administrative seat at Pei represents the region, not his birthplace.',['籍贯','Origin']],
+     [260,'山阳','竹林交游','Friends in the grove','与嵇康、阮籍交游，标竹林传统所系地区，不定聚会日期。','The traditional region of the grove, not a dated gathering.',lateWei],
+     [266,'洛阳','对策论无为','On nonintervention','本传只记泰始初，标西晋朝廷。','His response is dated only to early Taishi.',['泰始初','Early Taishi']]],
+    [266,'文','酒德颂','In praise of wine','对策时期回读 · 颂无确年','An undated work','先把天地缩到一天，把日月安在门窗上。读者跟着大人先生把视野放远，再回头看两位怒气冲冲的说教者，原本声势惊人的礼法争论，竟小到像两只虫子。题目里最出人意料的字是“德”。通常拿来褒扬品行的颂体，竟给了一个不肯循规蹈矩的人。','The sun and moon become windows and two angry moralists dwindle to insects. The surprise lies in the genre itself, a formal tribute to a man who refuses convention.'],uncertain);
+  person('ruanxian','阮咸','Ruan Xian','xijin',[230,290],'仲容 · 音乐家','Musician and official',['仲容','阮仲容','竹林七贤'],jin49,'《晋书·阮籍传附阮咸》','晉書/卷043',
+    '阮咸字仲容，阮籍的侄子。叔侄二人同列竹林七贤。阮咸历任散骑侍郎等职，山涛曾荐他主管选官，晋武帝没有采纳。他精通音律，善弹琵琶，与荀勖讨论乐律，后来出任始平太守。传中还写到他与晚辈阮脩的音乐交往。',
+    'A nephew of Ruan Ji, Ruan Xian played the lute and discussed pitch with Xun Xu. Shan Tao proposed him for personnel duties. He later governed Shiping.',
+    '本传能证明他发明了阮琴吗？','本传记他善弹琵琶，没有记他发明某种乐器。始平标郡治槐里一带，任职年份未详。','The biography records his playing, not an invention. The date of his Shiping appointment is unknown.',print('晋阮咸.jpg',58,80,310,400,550),
+    [[260,'山阳','叔侄同游','Uncle and nephew','与阮籍同为竹林之游，图示传统关联地。','The grove is a traditional association.',lateWei],
+     [275,'洛阳','山涛荐才','A recommendation','山涛荐他典选，武帝未用，标朝廷。','The emperor declined Shan Tao’s proposal.',wudi],
+     [280,'始平','出补太守','Governor of Shiping','郡治约在今陕西兴平一带，未详到任年。','The commandery seat was near modern Xingping.',['西晋 · 年未详','Western Jin, undated']]],
+    [275,'史','听得清浊，能否识人','From pitch to judgment','武帝在位时 · 荐举未确年','Undated recommendation','山涛推荐阮咸时，说他辨得清浊，外物难以使他动摇。这个评价落在一位精通音律的人身上，读来仿佛在说听觉，山涛却是要请他选官。晋武帝在意的是他的饮酒与放达。两人看的是同一个人，心目中值得托付人事的标准却相去甚远。','Shan Tao’s praise of discrimination sounds almost musical. He wanted Ruan to assess officials. Emperor Wu instead worried about his drinking and disregard for convention.'],uncertain);
+
+  path('笔下见山河','The landscape of the brush','从顾恺之笔下的眼神、王献之没有题写的匾额，到宗炳画在居室里的群山，看笔墨怎样留住人的选择。','A painted gaze, a blank plaque and mountains on a wall tell us what artists chose to leave behind.');
+  person('gukaizhi','顾恺之','Gu Kaizhi','dongjin',[345,406],'长康 · 画家','Painter',['长康','顾长康'],'晉書/卷092','《晋书·文苑·顾恺之传》','晉書/卷098',
+    '顾恺之字长康，晋陵无锡人。先后在桓温、殷仲堪幕府任参军，义熙初为散骑常侍。《晋书》既写他的谈谐，也记他如何替裴楷、谢鲲等人造像。他画人物时，会想这个人适合放在什么地方，又该让他的目光投向何处。',
+    'Gu Kaizhi served Huan Wen and Yin Zhongkan. Accounts of his portraits consider where a subject belongs and where the eyes should look.',
+    '传记里的作画故事就是画作年表吗？','点睛等故事没有确年。以荆州幕府为阅读背景，不能据此给传世摹本确定作者和年代。','The anecdotes are undated and do not authenticate surviving copies.',print('Gu_Kaizhi.jpg',357,4,326,991,1357),
+    [[373,'姑孰','桓温幕府旧事','Huan Wen’s staff','曾任桓温参军。此标桓温驻镇地，非墓址。','Huan Wen’s base, not a tomb site.',['桓温在世时','Before Huan Wen died']],
+     [395,'江陵','殷仲堪幕中','In Jing Province','任参军，曾借布帆归去，途中遭风。','He borrowed sails from Yin Zhongkan and ran into a storm.',['太元后期','Late Taiyuan']],
+     [405,'建康','入为散骑常侍','Court service','本传系于义熙初，未记确年。','The appointment dates to early Yixi.',['义熙初','Early Yixi']]],
+    [395,'史','为什么迟迟不画眼睛','Why leave the eyes blank?','荆州幕府时期回读','An undated painting anecdote','画完一个人，顾恺之有时会把眼睛空上几年。读《晋书》所记另外两件事，就能明白他等待的是什么。他给裴楷颊上添了三根毛，又把谢鲲放到山岩间。极少的几笔，甚至人物身外的一块石头，都可能比端正齐全的五官更贴近一个人。','A few hairs on Pei Kai’s cheek and rocks around Xie Kun help explain the unfinished eyes. A minute detail or a setting can carry the sitter’s character.'],['约345—406年，生卒有异说','c. 345–406, disputed']);
+  person('wangxianzhi','王献之','Wang Xianzhi','dongjin',[344,386],'子敬 · 书法家','Calligrapher',['子敬','王大令','二王'],'晉書/卷080','《晋书·王羲之传附王献之》','晉書/卷009',
+    '王献之字子敬，王羲之之子，后人合称父子为二王。他自幼习书，也擅绘画。谢安赏识他，请他担任长史。王献之后任吴兴太守、中书令。谢安去世，朝中议论应当如何追赠，王献之上疏陈述谢安的功劳。',
+    'The son of Wang Xizhi, Wang Xianzhi was a calligrapher and painter. He served Xie An and later defended his record at court.',
+    '太极殿榜是他的传世作品吗？','本传记谢安试探他的意愿，最后没有勉强。385年所系的是谢安身后议礼。','Xie An sounded him out and did not press him. The honours debate dates to 385.',print('Du_Jin_-_Wang_Xianzhi_(Wang_Hsien-Chih)_and_Two_Wives_Among_Willows_and_Rocks_-_Walters_355.jpg',627,1000,185,1101,1799),
+    [[380,'建康','谢安试问题榜','A request for calligraphy','新起太极殿，谢安借旧事探问。','Xie An raised the matter indirectly.',['太元年间','Taiyuan era']],
+     [383,'吴兴','出守吴兴','Governing Wuxing','本传记出任吴兴太守，随后征拜中书令。','He governed Wuxing before heading the secretariat.',['太元年间','Taiyuan era']],
+     [385,'建康','上疏论谢安','Memorial for Xie An','谢安去世，王献之上疏申明其功。','He argued for honours after Xie An died.',true]],
+    [385,'史','一块未题的匾，一封主动写的疏','The plaque and the memorial','太元十年 · 回看题榜旧事','After Xie An’s death','谢安想请王献之为新殿题榜，先讲了一个前代书家悬身高处写字的故事。王献之听出用意，反问朝廷怎能这样对待大臣。谢安便收住话头。后来要为故去的谢安争取应有的礼遇，王献之却主动提笔。两次动笔与否，写出了他们相处的分寸。','Xie An tested a request with an anecdote about a calligrapher working at a dangerous height. Wang objected and Xie let it drop. After Xie died, Wang took up his brush unasked to defend him.']);
+  person('zongbing','宗炳','Zong Bing','nanbei',[375,443],'少文 · 山水画家','Landscape painter',['少文','宗少文'],song93,'《宋书·隐逸·宗炳传》',monks,
+    '宗炳字少文，南阳涅阳人，通琴书，喜游山。他多次谢绝征辟，曾到庐山随慧远研习佛理，也曾游荆山、巫山，南登衡山。患病回到江陵后，他将游历过的景物画在居室里，从此足不出户也能重游山水。',
+    'Zong Bing declined court posts, studied with Huiyuan and travelled to Mount Heng. Illness brought him back to Jiangling, where he painted landscapes he remembered.',
+    '画在室内的群山还在吗？','《宋书》记其作画之事，本文不为这些图像指认现存真迹。443年是卒年。','The biography describes the pictures. No surviving original is identified here.',silk(0,0),
+    [[412,'江陵','辞刘裕征辟','Declining Liu Yu','刘裕平刘毅后领荆州，征为主簿，宗炳未就。标征辟地。','Liu Yu invited him to serve in Jing Province.',true],
+     [415,'庐山','从慧远问学','Study on Mount Lu','本传记他就慧远研习文义。','He studied texts with Huiyuan.',['东晋末','Late Eastern Jin']],
+     [420,'建康','再辞太子舍人','An invitation at court','刘宋建立，朝廷征为太子舍人，未赴任。','He declined a position in the crown prince’s household.',true],
+     [435,'衡山','结屋衡山','A mountain retreat','曾于衡山结屋，游历次序依本传，未详确年。','He built a retreat here. The year is unknown.',['游年未详','Undated journey']],
+     [443,'江陵','病归后的山水','Mountains at home','晚年病归江陵，元嘉二十年卒。标晚年居处。','He returned to Jiangling in illness and died in 443.',true]],
+    [443,'史','不出屋门，怎样再游名山','Travelling without leaving home','卒年回读 · 作画无确年','Looking back at the end of his life','宗炳先有一张用双脚走出来的地图。到年老生病，他把走过的地方一一画在室内。传记还保留了声音的线索，他弹起琴，希望群山都能回应。把画、琴和人的位置合在一起看，他设想的山水画可以让观者身在其中。','Zong first mapped the mountains on foot. Later he surrounded himself with their images and imagined them answering his qin. The room joined painting, sound and remembered travel.']);
+
+  path('诗里的去与留','Parting in three poems','鲍照写水流四散，谢朓回望京城，萧纲从秋扇写起。读三首完整的诗，看人怎样面对身不由己的离别。','Read three complete poems through a stream, a receding city and a fan put aside in autumn.');
+  person('baozhao','鲍照','Bao Zhao','nanbei',[414,466],'明远 · 鲍参军','Liu Song poet',['明远','鲍参军'],'https://zh.wikisource.org/zh-hant/宋書/卷51','《宋书·临川烈武王道规传附鲍照》','宋書/卷80',
+    '鲍照字明远，曾受临川王刘义庆延揽，宋孝武帝时任中书舍人。他善写乐府，常让一个具体的人在诗里开口，讲路途、贫困和难以排遣的愁绪。后来入临海王刘子顼幕，任前军参军，掌管文书，兵败时死于乱军。',
+    'Bao Zhao served Liu Yiqing and later the court. A master of yuefu verse, he died in the defeat of the prince whose correspondence he managed.',
+    '诗中的不平可以坐实为某次遭遇吗？','取《拟行路难》十八首中的第四首全文。篇中无年款，466年依本传与临海王传系其卒年，不定为写作年。','This is the complete fourth poem. The date marks Bao’s death, not composition.',print('Chinese_poet_Bao_Zhao_of_the_Northern_and_Southern_Dynasties.jpg',131,258,78,303,468),
+    [[440,'寻阳','临川王幕府','A princely household','刘义庆任江州时延揽文士，标幕府背景。','Liu Yiqing gathered writers in Jiang Province.',['元嘉年间','Yuanjia era']],
+     [460,'建康','任中书舍人','Court service','孝武帝时任中书舍人。','He served Emperor Xiaowu.',['孝武帝时','Under Xiaowu']],
+     [466,'江陵','荆州兵败','Defeat in Jing Province','临海王一方兵败，鲍照遇害。标荆州治所，不定遇害地点。','The provincial capital stands for the campaign, not a precise death site.',true]],
+    [466,'诗','拟行路难·其四','The hard road, IV','卒年回读 · 作年未详','Retrospective, undated poem','水泼在平地上，竟会各往一方。开头似乎已经替人生找到了一个可以接受的解释。接下来诗人劝自己别愁，倒酒，举杯，歌声却断了。到最后，最初的反问又回来一次，方向完全变了。第一次问自己为什么要愁，第二次问自己怎么可能无动于衷。','Water runs apart even on level ground. The first question tries to dismiss sorrow. A cup interrupts the song, and a second question makes indifference impossible.','擬行路難'],['约414—466年，生年有异说','c. 414–466']);
+  person('xietiao','谢朓','Xie Tiao','nanbei',[464,499],'玄晖 · 谢宣城','Southern Qi poet',['谢脁','玄晖','谢宣城','小谢'],'南齊書/卷47','《南齐书·谢朓传》','https://zh.wikisource.org/zh-hant/晚登三山還望京邑',
+    '谢朓字玄晖，陈郡阳夏人。他在随王萧子隆幕中以文才受到赏识，曾掌文书，出任宣城太守，后任尚书吏部郎。卷入南齐末年宫廷纷争，下狱而死。他把舟行、登临时眼前景色的细微变化写进五言诗，后人常称他小谢。',
+    'Xie Tiao served Xiao Zilong, governed Xuancheng and worked in the personnel ministry. He died in prison. His poetry catches changing perspectives during travel.',
+    '三山是安徽的三山吗？','此处取建康西南江边的三山，江岸变迁，图为约位。常联系赴宣城之行来读，本传未为这首诗系年。','The site is approximate, southwest of Jiankang. The association with a posting to Xuancheng is not a dated colophon.',silk(1,0),
+    [[495,'三山','还望京邑','Looking back','以赴宣城任前后的通行说定位，作年未详。','The posting provides context, not a secure date.',['约495年','c. 495']],
+     [496,'宣城','出守宣城','Governor of Xuancheng','本传记任宣城太守，故有谢宣城之称。','The post gave him his later literary name.',['建武年间','Jianwu era']],
+     [497,'京口','行南徐州事','Regional duties','建武四年，任南东海太守，行南徐州事。','He administered Southern Xu Province.',true],
+     [499,'建康','下狱而死','Death in prison','南齐政局动荡中下狱身亡。','He died in prison amid political upheaval.']],
+    [495,'诗','晚登三山还望京邑','Looking back at the capital from Sanshan','赴宣城前后 · 系年未定','Date uncertain','视线从屋脊移到江面，再落到洲上的鸟与花。诗人越往前走，回望时看得越细。写晚霞的绮有花纹，写澄江的练是白绢，一动一静，两种织物把天空与江水缝在了一起。等写到流泪，读者才发现，前半篇每一样看得清楚的东西都将离他远去。','Rooflines give way to river and flowers. Patterned silk in the sky meets plain silk on the water. Only the tears tell us why he looks so carefully at everything he is leaving.']);
+  person('xiaogang','萧纲','Xiao Gang','nanbei',[503,551],'世缵 · 梁简文帝','Emperor Jianwen of Liang',['世缵','梁简文帝','晋安王'],'梁書/卷04','《梁书·简文帝纪》','怨詩_(蕭綱)',
+    '萧纲字世缵，梁武帝之子，昭明太子萧统之弟。早年封晋安王，出镇襄阳。萧统去世后改立为皇太子。侯景攻入台城，武帝去世，萧纲在受制于侯景的处境中即位，后来被废遇害。他的诗常从器物、光色和人的动作写起。',
+    'Xiao Gang succeeded his late brother as heir. He became emperor under Hou Jing’s control and was deposed and killed. His verse often begins with small domestic objects.',
+    '可以用这首诗解释他被废的遭遇吗？','《玉台新咏》所收《怨诗》不署作年。531年标立储，不能据末年遭际反推诗中人就是作者。','The anthology supplies no year. The date marks his appointment as heir, not the voice or date of the poem.',silk(0,1),
+    [[523,'襄阳','任雍州刺史','Governor of Yong','普通四年徙任雍州，标州治。','Appointed governor of Yong Province.',true],
+     [531,'建康','入主东宫','Named crown prince','昭明太子去世后，萧纲被立为皇太子。','He succeeded Xiao Tong as heir.'],
+     [549,'建康','即皇帝位','Accession','梁武帝去世，萧纲即位，受制于侯景。','He took the throne under Hou Jing’s control.'],
+     [551,'建康','被废遇害','Deposition','大宝二年被废为晋安王，后遇害。','He was deposed and killed.']],
+    [531,'诗','怨诗','Lament','立储年回读 · 作年未详','Heirship, poem undated','开头把秋风和白团扇放在一处。天气一凉，扇子就失了用处，人的处境也随之显出来。第三联写金铃、玉盘，物件越华贵，末尾的空对就越冷清。短短八句，读者看见的全是身边器物，偏偏见不到那位已经移情的人。','Autumn makes a round fan redundant. A gold bell and a jade dish sharpen the loneliness of their owner. The person whose affections have changed remains out of sight.']);
+  path('山中与朝堂','Mountain and court','葛洪寻书，慧远请人重译，李冲把户籍改革带进朝堂。知识怎样走出书本，改变一座山、一间译场和一座都城？','Follow books to Luofu, translations to Mount Lu and a register of households to the Wei court.');
+  person('gehong','葛洪','Ge Hong','dongjin',[283,363],'稚川 · 抱朴子','Scholar and alchemist',['稚川','抱朴子','葛稚川'],'晉書/卷072','《晋书·葛洪传》','晉書/卷004',
+    '葛洪字稚川，丹阳句容人。少年时家贫，靠砍柴换取纸笔。他随郑隐学习，兼习医术，平石冰之乱后到洛阳访书。晚年请求出任句漏令，行至广州被留，转居罗浮山。他在《抱朴子》中既讨论炼丹与养生，也议论人事与政治。',
+    'Ge Hong exchanged firewood for paper, studied with Zheng Yin and sought books in Luoyang. He settled at Mount Luofu. His writings range from alchemy to government.',
+    '罗浮山的年代能定到哪一年？','本传记到广州、止罗浮的先后，未明记入山之年。卒年有异说，图上仅按先后定位。','The biography gives a sequence rather than an exact date for the move. Accounts of his death differ.',print('葛洪.jpg',203,27,226,820,1227),
+    [[304,'洛阳','平乱后访书','Seeking books','平石冰后赴洛阳寻找异书，非确切到达年。','He sought uncommon books after the revolt.',['太安末前后','Around 304']],
+     [331,'广州','南行受留','South to Guangzhou','请求出任句漏令，途中为广州刺史邓岳所留。','Deng Yue persuaded him to stay.',['东晋 · 年未详','Eastern Jin, undated']],
+     [333,'罗浮山','居山著述','Writing at Luofu','居罗浮山多年，持续著述。','He spent years writing on the mountain.',['晚年','Later years']]],
+    [333,'科','葛洪为何要去句漏','Why ask for a distant posting?','晚年回读 · 入山年未详','Later life, year uncertain','朝廷觉得以葛洪的资历，不该去做偏远小县的县令。他看中的是当地出产的丹砂。顺着地图读，能看出材料的产地怎样影响一个学者对仕途的选择。他终究没有到任，研究和著述落在罗浮山。阅读这些材料时，要把他对矿物的观察和他对长生的信念分开。','Ge Hong wanted access to cinnabar. The geography of a mineral shaped his choice of office, though he never reached the post. His observations about materials and his hopes of immortality deserve separate scrutiny.'],['约生于三世纪末，卒年有争议','Born late 3rd century, death disputed']);
+  person('huiyuan','慧远','Huiyuan','dongjin',[334,416],'庐山慧远 · 东晋僧人','Monk of Mount Lu',['庐山慧远','释慧远','远公'],monks,'《高僧传》卷六·释慧远',song93,
+    '慧远本姓贾，雁门楼烦人。少年研习儒家典籍与老庄，后从道安出家。移居庐山后，他延请译师，组织讲学，与长安的鸠摩罗什书信往还。僧人是否应向君主行俗礼，也成为他与桓玄讨论的问题。他晚年一直住在庐山。',
+    'Huiyuan studied under Dao’an. At Mount Lu he encouraged translation, corresponded with Kumarajiva in Chang’an and debated monastic obligations with Huan Xuan.',
+    '通信就意味着两人曾见面吗？','《高僧传》保存往还书信，罗什复信说两人未曾谋面。地图不为此次通信画出往返长安的路线。','The reply says the two had not met. Letters do not establish a journey to Chang’an.',print('Hui_Yuan.jpg',352,12,350,1057,1222),
+    [[391,'寻阳','请译师重译','A second translation','僧伽提婆至寻阳，慧远请其重译论书。标译师到达地。','Sanghadeva reached Xunyang. Huiyuan asked for new translations.',true],
+     [402,'庐山','精舍立誓','A gathering','依传中刘遗民誓文所系寅年，通行系于元兴元年。','The vow is conventionally dated to 402.'],
+     [416,'庐山','卒于庐山','Death on Mount Lu','义熙十二年，慧远病逝。','He died in the twelfth year of Yixi.']],
+    [391,'史','有了译本，为何还要重译','Why translate a text twice?','太元十六年 · 译师抵寻阳','The translator arrives','《高僧传》先说旧译的困难，译者尚不熟悉当地语言，读者遇到不少疑滞。僧伽提婆来到寻阳，慧远便请他重译《阿毗昙心》和《三法度论》，又为学习者写序提示要旨。把两次译事放在一起，才能看清一部外来典籍从有人译到有人读懂，中间还需要多少工作。','Earlier translations left questions because of linguistic difficulties. Huiyuan asked Sanghadeva to translate two treatises again and supplied introductions for students.']);
+  person('lichong','李冲','Li Chong','nanbei',[450,498],'思顺 · 北魏尚书','Northern Wei minister',['李沖','李思顺'],'魏書/卷53','《魏书·李冲传》','魏書/卷7下',
+    '李冲字思顺，陇西人。他在北魏平城朝廷提出三长制，希望让依附豪强的民户重新进入官府的户籍。孝文帝定迁洛阳之议，李冲与穆亮、董爵受命筹建新都。后来孝文帝南征，李冲还承担了留守洛阳的职责。',
+    'Li Chong proposed household registration through local heads. He helped plan Luoyang as a new capital and remained there during imperial campaigns.',
+    '谁提出三长制，谁推动施行？','《魏书·李冲传》记李冲上议、文明太后召集廷议并支持施行。营建洛京另见《高祖纪下》。','Li proposed the scheme and Empress Dowager Feng backed it. The annals record a separate commission for Luoyang.',silk(1,1),
+    [[486,'平城','上三长之议','Household reform','建议设置邻、里、党三长，清查隐漏民户。','He proposed three levels of local heads.'],
+     [493,'洛阳','经始洛京','Planning the capital','与穆亮、董爵奉诏筹建洛京。标工程所在地。','He was commissioned with Mu Liang and Dong Jue.',true],
+     [498,'洛阳','留守生涯终结','End of service','太和二十二年去世，标任职背景。','He died in 498. The pin marks his sphere of office.',true]],
+    [486,'政','查户口，为什么不能等到冬天','Why not wait until winter?','太和十年 · 三长之议','The reform debate','廷议中，有人主张等到冬闲再核对民户，免得耽误农时。李冲担心的是另一层麻烦。若把登记和征调拆开，百姓先看到的是查户的辛劳，迟迟看不到分担赋役的变化。他希望让两件事接在一起办。这是提议者预期的好处，各地究竟执行得怎样，还得另找材料。','Some officials preferred winter to avoid disturbing farm work. Li argued that registration should coincide with assessment so households could see the intended benefit. The speech gives his expectation, not measured results.']);
+
   for(const path of v.paths){
     path.keys.sort((a,b)=>Number(a.split('-')[1])-Number(b.split('-')[1]));
     const pair=[path.keys[0],path.keys.at(-1)].map(key=>{
       const r=v.readings.find(item=>item.person+'-'+item.year===key);
       const p=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(item=>item.key===r.person);
-      return {key,caption:p.zh+' · '+r.siteHint,captionEn:p.en+' · '+r.year,summary:r.body,summaryEn:r.bodyEn,url:r.url};
+      return {key,caption:p.zh+' · '+r.siteHint,captionEn:p.en+' · '+(r.period?.[1]||r.year),summary:r.body,summaryEn:r.bodyEn,url:r.url};
     });
     v.parallels.push({title:path.title,en:path.en,notes:pair});
   }
