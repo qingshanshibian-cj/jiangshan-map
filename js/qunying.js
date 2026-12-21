@@ -32,6 +32,11 @@
     window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
+    addChapter(key,chapter);
+  }
+  function addChapter(key,chapter){
+    const {lead,url,extraUrl}=v.bios.find(b=>b.person===key);
+    const {stops}=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(p=>p.key===key);
     const [year,kind,title,english,context,contextEn,body,bodyEn,workSource]=chapter;
     const {ancientZh:siteHint,period}=stops.find(s=>s.year===year);
     v.readings.push({person:key,year,period,kind,title,en:english,body,bodyEn,lead,siteHint,reference:true,url:workSource?wiki(workSource):url,extraUrl:workSource?url:extraUrl});
@@ -452,12 +457,147 @@
      [498,'洛阳','留守生涯终结','End of service','太和二十二年去世，标任职背景。','He died in 498. The pin marks his sphere of office.',true]],
     [486,'政','查户口，为什么不能等到冬天','Why not wait until winter?','太和十年 · 三长之议','The reform debate','廷议中，有人主张等到冬闲再核对民户，免得耽误农时。李冲担心的是另一层麻烦。若把登记和征调拆开，百姓先看到的是查户的辛劳，迟迟看不到分担赋役的变化。他希望让两件事接在一起办。这是提议者预期的好处，各地究竟执行得怎样，还得另找材料。','Some officials preferred winter to avoid disturbing farm work. Li argued that registration should coincide with assessment so households could see the intended benefit. The speech gives his expectation, not measured results.']);
 
+  // 百代群英 IV. BCE years stay signed. An approximate region is not an itinerary.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,
+    title:['汉家雄风与丝路传奇','Han lives along the Silk Road'],han:true});
+  Object.assign(places,{
+    居延塞:['Juyan',101.15,41.95],江都国:['Jiangdu',119.44,32.4],楚国:['Chu',117.18,34.26],乌孙:['Wusun region',81.3,43.9],
+    赤谷城:['Chigu region',78.3,42.45],太原郡:['Taiyuan',112.45,37.7],交河城:['Jiaohe',89.06,42.95],
+    酒泉:['Jiuquan',98.51,39.74],乌垒城:['Wulei region',84.25,41.78],柳中:['Liuzhong',90.25,42.74],
+    楼兰地区:['Loulan region',89.9,40.5],云中:['Yunzhong',111.34,40.31],雁门:['Yanmen',112.24,39.53],
+    右北平:['Youbeiping',119.34,41.59],定襄郡:['Dingxiang',111.8,40.4],金城郡:['Jincheng',103.21,36.14],
+    湟水流域:['Huangshui valley',101.61,36.65],陇西郡:['Longxi',104.63,35.0],浪泊:['Langbo region',105.86,21.08],
+    壶头山:['Hutou region',110.6,28.64],安陵:['Anling',108.84,34.42],西鄂:['Xi’e',112.55,33.25],
+    河间国:['Hejian',116.14,38.18],桂阳郡:['Guiyang Commandery',113.01,25.8]
+  });
+  const historical=(source,...crop)=>({source,crop,ext:'png'});
+  const hanArt=(col,row)=>({sheet:4,crop:[Math.round(443.5*col),444*row,443,1774,887]});
+  const origin=['籍贯','Origin'],xuandi=['宣帝时','Under Emperor Xuan'],wusun=['在乌孙时','In Wusun'];
+  const hanshu='漢書/卷096下',west='漢書/卷096上',envoys='漢書/卷070';
+  const trad=x=>'https://zh.wikisource.org/zh-hant/'+x;
+  const isles='https://www.neac.gov.cn/seac/c103547/201007/1012202.shtml';
+  const xuan=trad('漢書/卷008'),wu=trad('漢書/卷006');
+  path('乌孙的三位女性','Three women in Wusun','细君把归乡的愿望写进歌里，解忧等到了回长安的车马，冯嫽又请求西行。三种去留，都见于《汉书·西域传》。','Xijun sang of home, Jieyou returned to Chang’an, and Feng Liao asked to go west again. Read the three accounts together.');
+  person('liuxijun','刘细君','Liu Xijun','xihan',[-140,-95],'江都公主 · 乌孙和亲','Han princess in Wusun',['细君公主','乌孙公主','江都公主'],hanshu,'《汉书·西域传下·乌孙国》',isles,
+    '细君是江都王刘建之女。乌孙遣使求婚，汉武帝封她为公主，送往乌孙。她来到异域，自建宫室，在宴饮时将财帛分赠给昆莫身边的贵人。语言不通，生活习惯又相去甚远，她作歌思乡。她后来与岑陬成婚，生女少夫，卒于乌孙。',
+    'A daughter of Liu Jian, Xijun was sent to Wusun as a Han princess. She kept her own household, distributed gifts and sang of home. Her daughter was named Shaofu.',
+    '《汉书》给这首歌题名了吗？','本传只说她自作歌。这里用后世通称《悲愁歌》。元封中是出嫁的时间范围，伊犁河谷标乌孙活动区域，不定宫室位置。','The song has no title in the account. Yuanfeng dates the marriage mission. The Ili valley represents a region, not a known palace.',hanArt(0,0),
+    [[-113,'江都国','江都王之女','Family background','以江都国治所标示父家封国，不作出生地。','Her father’s principality, not a claimed birthplace.',['家世','Family']],
+     [-108,'长安','受封出嫁','Marriage mission','元封年间，汉廷封细君为公主，标决策地。','The court granted her a title during Yuanfeng.',['元封年间','110–105 BCE']],
+     [-106,'乌孙','异乡作歌','A song abroad','本传记其在乌孙作歌，作年不详。','Her song in Wusun is undated.',wusun]],
+    [-106,'诗','悲愁歌','Song of sorrow','《汉书》所载六句 · 作年未详','Six lines, undated','开头两个句尾，一个是远得望不见的天边，一个是陌生的乌孙王。接着，目光收回到身边，落在毡墙、肉食和乳酪上。读者这才明白，所谓远方，原来就是每天起居的一间屋、每顿饭。最后她想变成一只黄鹄，六句中只有这一次，归途由自己决定。','The first two lines measure distance. The next two bring it indoors, to felt walls and food. Only in the final wish to become a bird can the speaker choose her own route home.'],['汉武帝时，生卒年未详','Active under Emperor Wu']);
+  person('jieyou','解忧公主','Princess Jieyou','xihan',[-125,-49],'楚王之孙 · 汉使往来的联络人','Han princess in Wusun',['刘解忧','楚主','乌孙公主'],hanshu,'《汉书·西域传下·乌孙国》',xuan,
+    '解忧是楚王刘戊的孙女。细君去世后，汉廷又将解忧嫁往乌孙。她与乌孙昆弥翁归靡育有三子二女，家族关系延伸到龟兹、莎车等国。匈奴进攻乌孙时，她与昆弥遣使向汉朝求援。晚年上书希望归葬汉地，终于回到长安。',
+    'Jieyou married into the Wusun ruling house. Her family had ties to Kucha and Yarkand. She sought Han assistance with the Wusun ruler and eventually secured a return home.',
+    '她回到长安时多大？','本传说年近七十，未详出生年份。甘露三年归京有帝纪互证，卒年据归后两年推算。','The account says nearly seventy. The annals confirm her return. Her death is placed two years later.',hanArt(1,0),
+    [[-104,'楚国','楚王家世','Royal ancestry','以楚国都彭城标家世，不作出发地。','Pengcheng represents her ancestry.',['家世','Family']],
+     [-72,'乌孙','会同昆弥请援','An appeal for aid','本始二年，公主与昆弥通过使者向汉廷求援。标乌孙地区。','The princess and ruler sought Han intervention.',true],
+     [-51,'长安','归抵京师','Homecoming','甘露三年冬，公主与三名乌孙男女到京。','She reached the capital with three companions.'],
+     [-49,'长安','归后两年','Two years later','本传记归后两年去世，标晚年居处。','Her last residence. The year is inferred.',['约前49年','c. 49 BCE']]],
+    [-51,'史','一封请求归葬的书信','A request to return home','甘露三年冬','Winter, 51 BCE','早年的上书说的是乌孙遭受进攻，牵动两地军队。晚年的上书只为一件私事，她想把自己的遗骨留在汉地。班固把回京后的田宅、供养、朝见礼遇逐一记下，又写三名孙辈留下守墓。看似已经结束的远嫁，在下一代身上留下了一条反向的路。','Her earlier appeals concerned armies. The last was personal, a request to be buried at home. The account ends with three grandchildren remaining to tend her grave.'],['生年未详，约前49年卒','Died c. 49 BCE']);
+  person('fengliao','冯嫽','Feng Liao','xihan',[-110,-45],'冯夫人 · 汉朝使者','Diplomatic envoy',['冯夫人','馮嫽'],hanshu,'《汉书·西域传下·乌孙国》',envoys,
+    '冯嫽原是解忧公主的侍者，擅长文书，熟悉事务。她代表公主出使西域诸国，颁行赏赐，人称冯夫人。她嫁给乌孙右大将后，在王位之争中受郑吉委托劝说乌就屠。汉宣帝召她面询，随后让她持节再赴乌孙。',
+    'A skilled writer and envoy for Jieyou, Feng Liao was married to a Wusun general. Zheng Ji enlisted her in negotiations. Emperor Xuan interviewed her and sent her back with credentials.',
+    '乌孙两位昆弥的地界由谁划分？','冯嫽参与劝说与传诏。传文把其后分定人民地界的任务记在常惠名下。赤谷城仅标伊塞克湖附近的约略区域。','Feng negotiated and conveyed orders. Chang Hui handled the subsequent division of territory. Chigu is approximate.',hanArt(2,0),
+    [[-55,'乌孙','劝说乌就屠','Negotiating','据传文先后定位，未给谈判指定某座营帐。','The meeting’s precise site and year are not given.',xuandi],
+     [-54,'长安','宣帝面询','Imperial interview','奉召向宣帝说明局势，标朝廷。','The emperor asked her about conditions.',xuandi],
+     [-53,'赤谷城','锦车持节','Returning with credentials','诏乌就屠至赤谷城，图标会合区域，非精确城址。','Chigu was the appointed meeting region.',xuandi]],
+    [-53,'史','锦车上的使节','The envoy’s carriage','宣帝时 · 出使未定确年','Under Emperor Xuan, date uncertain','郑吉找冯嫽劝说乌就屠，有一层切实的考虑。她的丈夫与对方交好，消息有可能递到。回到汉廷，她又能亲自回答皇帝的问题。等她带着符节和副使再度出发，熟人之间的谈话已经变成两边都要认真对待的正式交涉。','Feng’s husband knew the claimant. Her first approach could use that relationship. Her return with an imperial token and deputies gave the mission a different authority.'],uncertain);
+
+  path('使节与都护','Envoys and protectors','常惠借一次夜访打开僵局，郑吉的驻地随军粮而变，班勇在几代人之后重回柳中。沿途看消息、粮食和人员如何往来。','Follow a secret conversation, an army’s grain supply and the return to Liuzhong generations later.');
+  person('changhui','常惠','Chang Hui','xihan',[-135,-47],'长罗侯 · 汉使','Envoy and Marquis of Changluo',['长罗侯'],envoys,'《汉书·常惠传》','漢書/卷054',
+    '常惠是太原人。家贫时主动应募，随苏武出使匈奴，被拘多年。汉使再次到来时，他设法夜见来使，帮助揭穿苏武已死的说法。归汉后，常惠又数次出使乌孙，参与汉与乌孙的军事合作，受封长罗侯，后来接任右将军。',
+    'Chang Hui volunteered for Su Wu’s mission and shared his captivity. A secret meeting helped secure their return. He later coordinated military action with Wusun and became a general.',
+    '真有一只大雁把信带到了长安吗？','《苏武传》记雁足帛书是常惠教给汉使的说辞。夜见汉使在归国之前，具体年份没有单列。','The goose and letter were a story Chang advised the envoy to tell, not a recorded postal flight.',hanArt(3,0),
+    [[-100,'长安','随苏武出使','Leaving with Su Wu','天汉元年随使团出行，标遣使朝廷。','He joined the mission sent by the court.',true],
+     [-81,'长安','获释归汉','Return from captivity','苏武一行归汉，常惠拜光禄大夫。','Chang returned with Su Wu.'],
+     [-72,'乌孙','再奉使节','Envoy to Wusun','公主及昆弥借常惠向汉廷陈情，标地区。','He carried an appeal from Wusun.',true],
+     [-71,'长安','封长罗侯','Ennoblement','本始三年因护乌孙兵有功受封，标朝廷。','The court rewarded his service.',true]],
+    [-81,'史','雁足传书背后的夜访','Behind the wild goose story','始元六年 · 归国回读','Return in 81 BCE','匈奴一方告诉汉使，苏武已经死了。常惠若是公开露面，未必能把消息传出去。他请看守陪自己夜见使者，再让使者声称天子在上林苑射得一只足系帛书的雁。故事里最难办到的那一步，其实是让两个活着的人在夜里见上一面。','Chang arranged a meeting at night and advised the envoy to claim that the emperor had found a letter tied to a goose. The difficult feat was getting two people into the same room.','漢書/卷054'],['生年未详，前47年卒','Died 47 BCE']);
+  person('zhengji','郑吉','Zheng Ji','xihan',[-105,-49],'安远侯 · 西域都护','Protector-General',['安远侯','西域都护'],envoys,'《汉书·郑吉传》',west,
+    '郑吉是会稽人，从普通士卒起家，多次前往西域。他与司马喜在渠犁屯田，率军进攻车师。后来他率西域诸国军队迎接匈奴日逐王归汉，受封安远侯。原先由他负责的南道之外，又增加北道事务，西域都护由此得名。',
+    'Zheng Ji rose from the ranks. He farmed at Quli, campaigned at Jushi and received the Xiongnu Rizhu king. His authority extended from the southern route to the northern one.',
+    '乌垒城能精确落到一座遗址吗？','《西域传上》记都护治乌垒。图上仅标今轮台一带，不指认某一处遗址。地节二年的车师战事与神爵年间兼护北道分列。','The seat at Wulei is marked near Luntai without identifying a particular ruin. The Jushi campaign and later expansion were separate.',hanArt(0,1),
+    [[-68,'交河城','出兵车师','Campaign at Jiaohe','地节二年，郑吉、司马喜率军攻交河城。','Zheng Ji and Sima Xi attacked Jiaohe.'],
+     [-67,'酒泉','东行奏事','East to Jiuquan','行至酒泉，又奉诏返回屯田。确年未详。','He was ordered back to the farming garrisons.',xuandi],
+     [-60,'长安','迎日逐王归汉','Receiving the Rizhu king','本纪记受封，本传记送至京师。','He escorted the king to the capital and was ennobled.'],
+     [-59,'乌垒城','兼护南北道','Both routes','以乌垒标治所，神爵年间为制度背景。','Wulei represents the office, not a dated arrival.',['神爵年间','Shenjue era']]],
+    [-60,'政','从一条路到两条路','Responsibility for both routes','神爵二年 · 迎日逐王','60 BCE, reception of the king','郑吉最早承担的任务之一，是在渠犁种粮。等到交河城攻下，军粮用尽，部队还要回来收获。后来他的职权扩及南北两道，都护治所也设在靠近屯田官的乌垒。把城址与粮食放在一张图上，便能看出维持远方往来需要怎样的日常供给。','Zheng’s troops had to return for a harvest during the Jushi campaign. Wulei was close to farming officials. Supply helps explain the geography of an office responsible for both routes.',xuan],['生年未详，前49年卒','Died 49 BCE']);
+  person('banyong','班勇','Ban Yong','donghan',[85,130],'宜僚 · 西域长史','Chief clerk of the Western Regions',['宜僚','班宜僚'],trad('後漢書/卷47'),'《后汉书·班梁列传附班勇》',trad('後漢書/卷88'),
+    '班勇字宜僚，班超少子。东汉撤回西域都护时，他与兄长班雄出敦煌接应。其后，他在朝议中主张恢复与西域诸国的联系。出任西域长史后，他率军屯驻柳中，又出兵车师。后来因出征焉耆失期获罪，免官归家。',
+    'A younger son of Ban Chao, Ban Yong helped evacuate Han personnel, later argued for renewed contact and commanded a garrison at Liuzhong. He lost office after a delayed campaign.',
+    '班勇和父亲担任同一个职务吗？','班超曾任西域都护，班勇在延光二年受命为西域长史。《后汉书》另说明《西域传》取材于班勇所记。','Ban Yong served as chief clerk, distinct from his father’s protector-generalship. The history credits his records as a source.',hanArt(1,1),
+    [[107,'敦煌','出迎归军','Receiving the returning forces','与兄班雄出敦煌，迎都护及甲卒。','The brothers helped bring the protector and troops back.'],
+     [123,'柳中','五百人出屯','A garrison of five hundred','延光二年，任西域长史，驻柳中，约今鄯善县鲁克沁一带。','He took up command near modern Lukqun.'],
+     [124,'楼兰地区','抵楼兰','In the Loulan region','本传称至楼兰，标罗布泊周边区域，不指定城址。','The pin denotes the Lop Nur region.',true]],
+    [123,'史','同一座敦煌，两次出发','Two departures from the frontier','延光二年','123 CE','第一次从敦煌出塞，班勇要把人接回来。十六年后，他带着五百人去柳中驻守。后来他到楼兰，又返回柳中屯田。对读两个年份，便能看见同一条道路怎样先承担撤离，随后又靠驻军与耕作恢复联系。','In 107 he helped bring people home. Sixteen years later he took five hundred men west. A return to farming at Liuzhong followed his visit to Loulan.'],uncertain);
+  path('边塞的三道难题','Three frontier decisions','箭快用完，粮食难运，前面的水路又太急。李广、赵充国、马援在不同的边地面对各自的难题。','Three commanders confronted shrinking supplies of arrows, costly grain transport and a river too swift for boats.');
+  person('liguang','李广','Li Guang','xihan',[-184,-119],'飞将军 · 陇西成纪人','The Flying General',['飞将军','李将军'],'史記/卷109','《史记·李将军列传》',wu,
+    '李广出身陇西成纪，汉文帝时从军，多次担任边郡太守。他善射，守右北平时有飞将军之称。出雁门兵败被俘，他夺马脱身。后来与张骞分路出右北平，部众损失惨重。最后一次随卫青北征，所部失道，李广在被问责前自尽。',
+    'Li Guang served in several frontier commands. Captured after leaving Yanmen, he escaped on horseback. He survived an encirclement but died by suicide after losing his way on his last campaign.',
+    '右北平是今天的北京吗？','图示辽西一带的出兵区域。军队损失，《史记》记几乎全军覆没，《汉书·武帝纪》记四千人尽失。本文叙事从《史记》。','The pin marks the departure region. The two histories differ on losses. This account follows the Shiji.',print('冥山射虎.jpg',372,367,150,800,1171),
+    [[-134,'云中','屯驻云中','Garrison at Yunzhong','元光元年，以骁骑将军屯云中。','He commanded the garrison at Yunzhong.'],
+     [-129,'雁门','出雁门失利','Defeat beyond Yanmen','出雁门作战，兵败被俘后逃归。','He escaped captivity after defeat.'],
+     [-123,'定襄郡','随卫青出塞','With Wei Qing','元朔六年，以后将军出定襄。','He served as rear general.'],
+     [-121,'右北平','与张骞分路','Separate columns','率四千骑出右北平。标出兵地区。','He led four thousand cavalry from the commandery.']],
+    [-121,'史','最后的箭要留给谁','Saving the last arrows','元狩二年 · 右北平出兵','121 BCE','张骞和李广从同一边郡出发，走的却是两条路。李广被围，箭将用尽。他令士卒把弓拉满，暂不放箭，自己用强弩射击对方将领。援军第二天才到。读到传末的军功核算，再回看这一夜，便能体会在战场突围和达到封赏标准之间的距离。','Zhang Qian took another route. With arrows running out, Li ordered his men to draw and hold while he singled out enemy officers. Reinforcements arrived the next day. Saving survivors brought no reward.'],['生年未详，前119年卒','Died 119 BCE']);
+  person('zhaochongguo','赵充国','Zhao Chongguo','xihan',[-137,-52],'翁孙 · 后将军','General and strategist',['翁孙','营平侯'],'漢書/卷069','《汉书·赵充国传》',xuan,
+    '赵充国字翁孙，陇西上邽人，后迁金城令居。他从骑士起家，熟悉西北边情。宣帝时，他参加汉与乌孙合击匈奴的军事行动。年过七十又到金城处理羌事，主张区分各部，减少远距离追击，以驻军耕作减轻运输负担。',
+    'A cavalryman from Longxi, Zhao Chongguo took part in the Wusun alliance and later advocated a smaller force farming in the Huangshui valley.',
+    '奏疏里列出的数字是实收吗？','本传所录面积、人力、月粮是赵充国建议留田时的估算。次年请撤屯兵，另有奏报。','The figures are estimates in a proposal. The request to withdraw belongs to a subsequent report.',historical('Zhao_Chongguo,_Gu_Shengxian_Xiang_Zhuanlüe.png',193,243,183,507,712),
+    [[-72,'长安','受命蒲类将军','Appointed general','本始二年秋征调人马，标任命朝廷。','Mobilisation began in autumn.',true],
+     [-71,'长安','五将军出兵','Five armies depart','本始三年正月，五将军师发长安。','The five commands departed from Chang’an.'],
+     [-61,'金城郡','渡河前的准备','Preparing to cross','兵至金城，侦察渡口，安排夜渡。','He prepared a night crossing in Jincheng.'],
+     [-60,'湟水流域','请罢屯兵','Withdrawal proposed','次年五月奏请撤屯，标河湟战区。','He requested withdrawal the following May.',true]],
+    [-61,'政','一万多人，怎样在河湟过冬','Feeding the garrison','神爵元年 · 屯田奏议','61 BCE','赵充国把一场军事争论写成了粮食账。他估计留田一万零二百八十一人，每月需要谷二万七千三百六十三斛。人留下来，还得修邮亭、疏渠道、整治道路桥梁。冰解以后，木材可以顺水运下。把这份奏议放回湟水两岸，能看出一条河在不同季节承担的不同任务。','Zhao budgeted 27,363 hu of grain per month for 10,281 people. His plan included posts, canals, bridges and floating timber after the thaw. These were proposed requirements.']);
+  person('mayuan','马援','Ma Yuan','donghan',[-14,49],'文渊 · 伏波将军','General Ma Yuan',['文渊','伏波将军'],'後漢書/卷24','《后汉书·马援列传》','後漢書/卷24',
+    '马援字文渊，扶风茂陵人。两汉之际，他先后接触隗嚣、公孙述和刘秀，最终为光武帝效力。任陇西太守时参与西北军政，随后率军南下镇压徵侧、徵贰姐妹起事。晚年再请出征武陵，在壶头山受阻，病死军中。',
+    'Ma Yuan served Emperor Guangwu in Longxi and later led Han forces against the Trưng sisters. He died during a subsequent campaign in Wuling.',
+    '壶头与充道，差别只在远近吗？','《后汉书》同时记马援与耿舒的判断。壶头水急，充道较平却需远运。标示沅水沿线大致区域。','The two routes differed in navigability and supply costs. The pin is regional.',historical('MaYuanSancaiTuhui.png',79,183,351,500,778),
+    [[35,'陇西郡','任陇西太守','Governor of Longxi','建武十一年夏拜陇西太守，图标郡治狄道一带。','The commandery seat was in the Didao region.'],
+     [42,'浪泊','南征交趾','War in Jiaozhi','与徵侧、徵贰一方交战。约标今越南北部，战场位置有异说。','Han forces fought the Trưng sisters. The site in northern Vietnam is approximate.',true],
+     [48,'洛阳','再请出征','Volunteering again','刘尚军败后请行，标朝廷决策。','He sought command after Liu Shang’s defeat.',true],
+     [49,'壶头山','船不得上','Boats halted','水急受阻，暑疫流行，马援病逝军中。','Swift water stopped the boats. He died during the campaign.']],
+    [49,'史','近路为什么走得更慢','When the shorter route took longer','建武二十五年 · 沅水','49 CE','从充道走，地势平缓，运粮路远。从壶头进，路程短，却要逆着急流。马援想抢占要地，耿舒更看重部队能否展开。最终船只被急水挡住，天气渐热，病者越来越多。传里同时保留了两人的意见，读者可以先遮住结局，自己沿河选一次路。','The longer route offered easier ground. Ma favoured the shorter river passage while Geng Shu wanted room to deploy. Rapids stopped the boats as summer illness spread.']);
+
+  path('史书、纸与星辰','History, paper and stars','班固怎样把一段历史写成诗？蔡伦的纸用什么做？张衡留下的仪器记载和四方之思，又各能告诉我们什么？','Read Ban Gu as a poet, Cai Lun as a workshop official and Zhang Heng as both an observer and a poet.');
+  const banHistory=trad('後漢書/卷40下'),zhangHistory=trad('後漢書/卷59');
+  person('bangu','班固','Ban Gu','donghan',[32,92],'孟坚 · 《汉书》作者','Historian and poet',['孟坚','班孟坚'],banHistory,'《后汉书·班彪列传下》',trad('後漢書/卷40上'),
+    '班固字孟坚，扶风安陵人，班彪之子，班超之兄。他在父亲史稿基础上继续修史，奉诏撰述，编成《汉书》的主体。班昭后来参与续成未竟部分。班固还写赋和诗，曾奉命整理白虎观议论，晚年随窦宪出征，窦氏失势后死于狱中。',
+    'Ban Gu continued his father’s historical work. Ban Zhao later helped finish the Han history. He compiled court debates and served Dou Xian before dying in prison.',
+    '诗中的缇萦和班固生活在同一时代吗？','缇萦救父是西汉文帝时的故事。79年标白虎观会议，借此读班固的写史与咏史，未把诗系于当年。','The poem looks back to Emperor Wen of Western Han. The White Tiger Hall conference supplies a biographical date, not the poem’s date.',print('Ban_Gu.jpg',248,6,405,924,1517),
+    [[60,'安陵','扶风班氏','Family background','史传所记籍贯，不定出生地点。','His recorded home county.',origin],
+     [79,'洛阳','撰集白虎观议论','White Tiger Hall','章帝召集诸儒讲论五经，命班固整理。','He compiled the court discussions of the classics.',true],
+     [90,'居延塞','出塞迎使','Beyond Juyan','出居延塞迎北单于，闻变引还。','He turned back after news of unrest.',['永元初','Early Yongyuan']],
+     [92,'洛阳','死于狱中','Death in prison','窦氏败后，班固被捕，死于狱中。','Ban died in prison after Dou Xian fell.']],
+    [79,'诗','咏史诗','On history','白虎观议论之年回读 · 诗无确年','An undated poem','前两句把刑罚放进漫长的历史里。到第三句，镜头忽然转向一个被押往长安的父亲。他慨叹家中无子，读者却马上听到女儿的心声。诗的结尾把百个男子和一个缇萦并列，既回答了父亲的埋怨，也把一场刑制变动写成女儿争取来的转机。','The poem starts with the history of punishment, then turns to a father lamenting his lack of sons. Its last contrast puts one daughter against a hundred men.','詠史詩_(班固)']);
+  person('cailun','蔡伦','Cai Lun','donghan',[50,121],'敬仲 · 尚方令','Supervisor of imperial workshops',['敬仲','龙亭侯'],trad('後漢書/卷78'),'《后汉书·宦者列传·蔡伦》',trad('後漢書/卷78'),
+    '蔡伦字敬仲，桂阳人，东汉宦官。早年入宫，和帝时任中常侍，后兼尚方令，负责宫廷器物的制造。他因奏上用树皮、麻头、旧布、渔网制成的纸而闻名，后来受封龙亭侯，也曾奉命监督东观校书。安帝亲政后，他受旧案牵连，自尽身亡。',
+    'Cai Lun supervised imperial workshops and presented paper made from bark, hemp remnants, rags and fishing nets. He later oversaw textual collation and died during a court investigation.',
+    '105年是纸最早出现的年份吗？','本传明确给出的是奏上之年。仅凭这一条，不能判定纸第一次出现的时间，更不能把整个工艺归给一个人。','The record dates a presentation to court. It does not establish the first paper or a sole inventor.',print('Cai-lun.jpg',99,70,158,375,469),
+    [[75,'桂阳郡','桂阳人','Origins','郡治标示籍贯范围，不指定出生县。','The pin represents the commandery.',origin],
+     [97,'洛阳','监督尚方制作','Imperial workshops','永元九年，监制宫廷器物。','He supervised manufacture for the palace.',true],
+     [105,'洛阳','奏上所造纸张','Presenting paper','元兴元年奏上，标东汉朝廷。','He presented the paper to the court.',true],
+     [117,'洛阳','监督东观校书','Collating texts','元初四年，奉命监督经传校勘。','He supervised the collation of classical texts.',true]],
+    [105,'科','蔡侯纸的四种原料','Four sources of fibre','元兴元年 · 奏上之年','Presented in 105','把《后汉书》的清单分成两边，一边是树皮与麻头，一边是旧布与渔网。后两样已经有过一次用途，如今又可以成为书写材料。传记先提到简牍笨重、缣帛昂贵，才写到蔡伦奏纸。沿着这一顺序读，衡量纸的价值还要看它能替人省下什么。','Bark and hemp remnants sit beside discarded cloth and nets. The biography sets this reuse against the weight of slips and expense of silk before recording the presentation.'],['生年未详，121年卒','Died 121 CE']);
+  person('zhangheng','张衡','Zhang Heng','donghan',[78,139],'平子 · 太史令','Astronomer and writer',['平子','张平子'],zhangHistory,'《后汉书·张衡列传》',trad('四愁詩並序'),
+    '张衡字平子，南阳西鄂人。少年游学，入太学研习经籍，擅长辞赋，后来两任太史令，研究天文历算和器械。他在洛阳任职期间制作候风地动仪，后来出任河间相。史传里的观测者，也在《四愁诗》里写出了望向四方的牵挂。',
+    'Zhang Heng studied the classics, wrote poetry and served twice as grand historian. His astronomical and mechanical work included a device for detecting earth motion. He later administered Hejian.',
+    '地动仪能预报地震吗？','本传描述地动引发机关、铜丸落下。原器未存，内部构造的复原有不同方案。诗中的四处远方也不作为旅行记录。','The account describes a response to motion, not a forecast. The poem’s four destinations are not treated as visits.',hanArt(2,1),
+    [[78,'西鄂','南阳西鄂人','Home county','以故里标人物籍贯，不确定出生旧址。','His home county, not a precise birthplace.',origin],
+     [132,'洛阳','造候风地动仪','Detecting earth motion','阳嘉元年造仪，标任职都城。','The biography dates the instrument to 132.',true],
+     [136,'河间国','出任河间相','Administrator of Hejian','本传系于永和初，标郡国治所附近。','The biography says early Yonghe.',['永和初','Early Yonghe']],
+     [139,'洛阳','征拜尚书后去世','Final appointment','征拜尚书，永和四年卒。图标任命朝廷。','He died in 139. The pin denotes the court.',true]],
+    [132,'科','落下一颗铜丸，能知道什么','What could a falling ball tell us?','阳嘉元年','132 CE','按《后汉书》的叙述，铜丸落下发出声音，守候的人循声查看哪条龙的机关发动。另一次记录特别有意思，京师的人没有感觉到地动，过了几天才有驿使从陇西带来消息。把落丸、听见、远方来报按先后排好，就能分清仪器的反应与事后的核实。','The sound directed an observer to the triggered dragon. In one account people in the capital felt nothing and news arrived from Longxi days later. Detection and confirmation were separate events.']);
+  addChapter('zhangheng',[136,'诗','四愁诗','Four sorrows','河间任职背景 · 作年有异说','Hejian context, date uncertain','四章的脚步依次向东、向南、向西、向北。每次都是先想到一个人，继而遇上险路，再想起对方的赠礼，盘算如何回报。礼物一件比一件具体，送达的可能却越来越小。四方都望过一遍，人仍留在原处。这正是重章复唱让读者亲身走过的距离。','The speaker turns east, south, west and north. Each stanza finds an obstacle, recalls a gift and imagines a reply. By the last line we have faced every direction without leaving the starting point.',trad('四愁詩並序')]);
+
+  const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
-    path.keys.sort((a,b)=>Number(a.split('-')[1])-Number(b.split('-')[1]));
+    path.keys.sort((a,b)=>chapterYear(a)-chapterYear(b));
     const pair=[path.keys[0],path.keys.at(-1)].map(key=>{
       const r=v.readings.find(item=>item.person+'-'+item.year===key);
       const p=window.ATLAS_LORE_DATA.PERSON_PROFILES.find(item=>item.key===r.person);
-      return {key,caption:p.zh+' · '+r.siteHint,captionEn:p.en+' · '+(r.period?.[1]||r.year),summary:r.body,summaryEn:r.bodyEn,url:r.url};
+      return {key,caption:p.zh+' · '+r.siteHint,captionEn:p.en+' · '+(r.period?.[1]||(r.year<0?-r.year+' BCE':r.year)),summary:r.body,summaryEn:r.bodyEn,url:r.url};
     });
     v.parallels.push({title:path.title,en:path.en,notes:pair});
   }

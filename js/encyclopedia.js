@@ -606,3 +606,35 @@ window.ATLAS_CONNECTIONS.push(
     en:'After Xiao Tong died, Emperor Wu named Xiao Gang heir. These events were successive.',
     url:'https://zh.wikisource.org/wiki/梁書/卷04'}
 );
+
+// 百代群英 IV. The same mobilisation can link people without placing them together.
+window.ATLAS_CONNECTIONS.push(
+  {year:-129,who:['liguang','weiqing'],kind:'分道出兵',title:'雁门与上谷',
+    body:'元光六年，李广出雁门，卫青出上谷。两人分属不同方向，战果也不同。',
+    en:'Li Guang left Yanmen while Wei Qing took a separate route from Shanggu.',
+    url:'https://zh.wikisource.org/zh-hant/漢書/卷006'},
+  {year:-121,who:['liguang','zhangqian'],kind:'分路行军',title:'从右北平分头出发',
+    body:'李广与张骞分路出兵。李广被围，次日张骞军到，围解。事后张骞因后期获罪。',
+    en:'The two forces left separately. Zhang Qian arrived the next day and was penalised for delay.',
+    url:'https://zh.wikisource.org/wiki/史記/卷109'},
+  {year:-100,who:['suwu','changhui'],kind:'同使',title:'同一份使团名册',
+    body:'《汉书·苏武传》记载，天汉元年的使团有苏武、副使张胜、假吏常惠等人。',
+    en:'Chang Hui joined Su Wu’s mission as a temporary official.',
+    url:'https://zh.wikisource.org/wiki/漢書/卷054'},
+  {year:-81,who:['suwu','changhui'],kind:'归汉',title:'夜访之后，等到归期',
+    body:'常惠设法让汉使知道苏武仍然在世。始元六年春使团幸存者归汉，夜访本身没有单列日期。',
+    en:'Chang helped establish that Su Wu was alive. The year dates the return, not the secret meeting.',
+    url:'https://zh.wikisource.org/wiki/漢書/卷054'},
+  {year:-72,who:['jieyou','changhui','zhaochongguo'],kind:'使节与征调',title:'从乌孙请援到长安调兵',
+    body:'解忧与昆弥托常惠传达求援之意。汉廷征调人马，赵充国受命为蒲类将军。次年正月五将军出兵。',
+    en:'Jieyou and the ruler sent an appeal through Chang Hui. Zhao was appointed during mobilisation, before the armies departed the following year.',
+    url:'https://zh.wikisource.org/wiki/漢書/卷070'},
+  {year:-71,who:['changhui','zhaochongguo'],kind:'联合行动',title:'长安发兵，乌孙出骑',
+    body:'赵充国是从长安出发的五将军之一。常惠持节护乌孙兵，昆弥亲自领兵，两人的任务各有分工。',
+    en:'Zhao served in one of the five Han commands. Chang coordinated with the force led by the Wusun ruler.',
+    url:'https://zh.wikisource.org/zh-hant/漢書/卷008'},
+  {year:48,who:['mayuan','liuxiu'],kind:'请战',title:'马援据鞍请行',
+    body:'刘秀顾虑马援年高，马援上马回顾，示意仍能领军。次年才有壶头受阻之事。',
+    en:'Ma Yuan mounted a horse to demonstrate his fitness to Liu Xiu. His expedition stalled the following year.',
+    url:'https://zh.wikisource.org/wiki/後漢書/卷24'}
+);

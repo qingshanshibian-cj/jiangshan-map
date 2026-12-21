@@ -59,8 +59,8 @@
     portraits.set(key,{i:0,crop,src:'assets/rulers/'+file,
       credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
   }
-  for(const [key,{file,source,crop,sheet,asset}] of Object.entries(window.ATLAS_QUNYING.portraits)){
-    const filename=asset||(sheet?'qunying'+(sheet===true?'':sheet)+'.png':key+'.jpg');
+  for(const [key,{file,source,crop,sheet,asset,ext='jpg'}] of Object.entries(window.ATLAS_QUNYING.portraits)){
+    const filename=asset||(sheet?'qunying'+(sheet===true?'':sheet)+'.png':key+'.'+ext);
     const src=file?'assets/rulers/'+file:'assets/people/'+filename;
     const credit=sheet?null:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source||window.ATLAS_RULERS.portraits[file]);
     portraits.set(key,{i:0,src,crop,credit,sheet});
@@ -164,7 +164,7 @@
     {id:'ming',number:'06',title:'大明风云人物志',en:'Lives of the Ming',erasList:['ming'],...window.ATLAS_MING},
     {id:'qing',number:'07',title:'晚清变局与近代中国',en:'China in the Late Qing',erasList:['qing'],...window.ATLAS_QING},
     {id:'women',number:'08',title:'千古才女与她们的山河',en:'Women of Letters and Their Landscapes',erasList:[],...window.ATLAS_WOMEN},
-    {id:'qunying',number:'09',title:'百代群英 · 魏晋南北朝',en:'Lives across the divided realm',erasList:['xijin','dongjin','nanbei'],...window.ATLAS_QUNYING}
+    {id:'qunying',number:'09',title:'百代群英',en:'Lives across the ages',erasList:['xijin','dongjin','nanbei'],...window.ATLAS_QUNYING}
   ];
   const paths=new Map(),owner=new Map();
   for(const v of volumes){
@@ -344,6 +344,8 @@
     const panel=el('section','cj-itinerary');
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
+    const grove=el('details','cj-poem cj-grove');
+    const hanGroup=el('details','cj-poem cj-grove');
     if(v.parts) {
       v.parts.forEach(({route,portrait},n)=>{
         const count=(v.parts[n+1]?.portrait??v.bios.length)-portrait;
@@ -356,7 +358,9 @@
       if(v.parts){
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
-        partTitle.textContent=start.title?tr(...start.title):'';
+        partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
+        grove.hidden=!!start.han;
+        hanGroup.hidden=!start.han;
         [...parts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
         [...cast.children].forEach((b,j)=>b.hidden=j<start.portrait||j>=(end?.portrait??Infinity));
         [...tabs.children].forEach((b,j)=>b.hidden=j<start.route||j>=(end?.route??Infinity));
@@ -397,21 +401,25 @@
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
     if(v.parts){
       cast.before(parts,partTitle);
-      const grove=el('details','cj-poem cj-grove');
-      grove.append(el('summary','',tr('竹林七贤 · 合读七人小传','Seven sages · all biographies')));
-      const group=el('div','cj-cast');
-      for(const key of ['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']){
-        const p=byKey.get(key);
-        const b=button('','cj-portrait',()=>biography(a,p));
-        b.append(face(a,p),el('strong','',name(a,p)));
-        group.append(b);
+      for(const [box,label,keys] of [
+        [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [hanGroup,tr('两汉合读 · 从张骞到班勇','Han biographies · Zhang Qian to Ban Yong'),['zhangqian','suwu','changhui','zhengji','bangu','banzhao','banchao','banyong']]
+      ]){
+        box.append(el('summary','',label));
+        const group=el('div','cj-cast');
+        for(const key of keys){
+          const p=byKey.get(key);
+          const b=button('','cj-portrait',()=>biography(a,p));
+          b.append(face(a,p),el('strong','',name(a,p)));
+          group.append(b);
+        }
+        box.append(group);
+        tabs.before(box);
       }
-      grove.append(group);
-      tabs.before(grove);
     }
     if(v.id==='qunying')page.append(el('small','cj-volume-note',tr(
-      '27 幅图像取自历史绘像、摹本或砖画拓本，其余 15 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
-      '27 historical depictions and 15 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
+      '32 幅图像取自历史绘像、摹本或砖画拓本，其余 22 幅为 AI 示意插画，无可靠容貌依据。各篇小传标明图源或插画性质。地图可标事件地，约年见各篇说明。',
+      '32 historical depictions and 22 AI illustrations without verified likenesses. See individual biographies for credits. Map pins may denote events.')));
     if(v.id==='women'||v.id==='qunying'){
       const index=el('details','cj-poem');
       const titles=new Set(v.paths.flatMap(path=>path.keys.flatMap(k=>forReading(chapters.get(k)))));
@@ -546,7 +554,7 @@
             book.close();showVolume(a,path);
           }));
         }
-      } else if(entry.extraUrl)intro.append(cite(a,entry.extraUrl));
+      } else if(entry.extraUrl&&entry.extraUrl!==entry.url)intro.append(cite(a,entry.extraUrl));
       page.append(intro);
     }
     if(items.length) {
@@ -628,7 +636,7 @@
         el('p','',tr('3.1415926 < π < 3.1415927。用周长 C = πD 试一试，直径扩大十倍，两个界值之差怎样变化？','3.1415926 < π < 3.1415927. Vary diameter D and compare the bounds on C = πD.')),range,out);
       article.append(lab);
     }
-    if(r.extraUrl && !comparison(r))article.append(cite(a,r.extraUrl,r.extraLabel));
+    if(r.extraUrl && r.extraUrl!==r.url && !comparison(r))article.append(cite(a,r.extraUrl,r.extraLabel));
   }
   function parseYear(q){
     const m=q.match(/^(前|公元前|-)?([1-9]\d{0,3})(年|bce|ce)?$/i);
@@ -1451,6 +1459,11 @@
         const routeIdx=(vol.id==='han'&&d.key==='donghan')?3:0;
         const vb=button(t(a,'专题卷 '+vol.number+' · '+vol.title+' ›','Vol. '+vol.number+' · '+vol.en+' ›'),'cj-feature cj-era-vol',()=>showVolume(a,vol.paths[routeIdx]||vol.paths[0]));
         panel.replaceChildren(h,row,vb,when);
+        if(vol.id==='han'){
+          const heroes=volumes.find(book=>book.id==='qunying');
+          const han=heroes.parts.find(part=>part.han);
+          panel.insertBefore(button(t(a,...han.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[han.route])),when);
+        }
       } else {
         panel.replaceChildren(h,row,when);
       }

@@ -584,11 +584,11 @@ body,#scrubber-dock {background:#f7fafc}
  .cj-cast-qunying .cj-portrait {padding:0;gap:3px}
  #people .cj-status .cj-open-qunying {grid-column:1/-1}
 }
-.cj-parts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#eaf3f4;border-radius:10px;margin-top:10px}
+.cj-parts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#eaf3f4;border-radius:10px;margin-top:10px}
 .cj-parts .cj-link {padding:9px 3px;color:#175b60}
 .cj-parts [aria-pressed=true] {background:#176364;color:white}
 .cj-cast-qunying [hidden],.cj-routes [hidden] {display:none}
 .cj-cast-qunying~.cj-routes .cj-link {white-space:normal}
 .cj-part-title:not(:empty) {display:block;margin:16px 0 0;text-align:center;color:#176364;letter-spacing:.12em;font:600 18px var(--calligraphy-stack)}
 .cj-grove .cj-cast {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
-@media(max-width:460px){.cj-parts .cj-link{font-size:12px;padding-inline:0;white-space:normal}}
+@media(max-width:460px){.cj-parts{grid-template-columns:1fr 1fr}.cj-parts .cj-link{font-size:12px;padding-inline:0;white-space:normal}}
