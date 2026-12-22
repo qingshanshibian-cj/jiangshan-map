@@ -824,3 +824,28 @@ window.ATLAS_CONNECTIONS.push(
     body:'文天祥记中秋汪水云来弹《胡笳十八拍》，十月再来，两人商量用杜甫诗句集成的作品。汪水云即汪元量。',
     en:'Wen recorded Wang’s Mid-Autumn performance and a return visit to discuss verse drawn from Du Fu.',url:'https://www.shidianguji.com/book/SK2656/chapter/1lygdvr0ztx5y'}
 );
+
+// The Mongol period and the Yuan. Connections distinguish commands from meetings.
+window.ATLAS_CONNECTIONS.push(
+  {year:1235,who:['ogedei','batu','mongke'],kind:'诏命',title:'和林筑城，诸王西征',
+    body:'太宗本纪在同一年记下筑和林城、作万安宫，又记窝阔台派拔都、贵由、蒙哥等西征。此处串联诏命与受命者，会面地点未定。',
+    en:'The annals record construction at Karakorum and orders sending Batu, Güyük and Möngke west.',url:'https://zh.wikisource.org/wiki/元史/卷002'},
+  {year:1259,who:['mongke','wangjianhezhou'],kind:'交战',title:'合州城下的招降',
+    body:'蒙哥遣晋国宝往合州招降，王坚拒绝。两个人由使者联系起来，未见直接会面的记载。',
+    en:'An envoy carried the summons to Wang Jian, who refused.',url:'https://zh.wikisource.org/wiki/元史/卷003'},
+  {year:1271,who:['kublaikhan','liubingzhong'],kind:'议政',title:'从奏议到建国号诏',
+    body:'刘秉忠传记其奏建国号，世祖本纪收录忽必烈颁下的诏书。大元国号由此确立。',
+    en:'Liu proposed the dynastic name. Khubilai issued the proclamation.',url:'https://zh.wikisource.org/wiki/元史/卷007'},
+  {year:1275,who:['bayanbaarin','jiasidao'],kind:'交战',title:'两军相遇丁家洲',
+    body:'伯颜、阿术统兵沿江东下，与贾似道所率宋军在丁家洲一带交战。宋军溃退，长江下游防线告急。',
+    en:'Bayan and Aju defeated the Song army under Jia Sidao at Dingjiazhou.',url:'https://zh.wikisource.org/wiki/元史/卷127'},
+  {year:1280,who:['xuheng','guoshoujing'],kind:'修历',title:'一部新历的合作者',
+    body:'许衡、王恂、郭守敬等参与改历。至元十七年，新历奏上，忽必烈赐名授时历。',
+    en:'Xu Heng, Wang Xun and Guo Shoujing helped prepare the new Shoushi calendar.',url:'https://zh.wikisource.org/wiki/元史/卷158'},
+  {year:1282,who:['bayanbaarin','zhuqing'],kind:'海运',title:'运图籍的经验用来运粮',
+    body:'伯颜提出试行海运，罗璧、朱清、张瑄等受命造船运粮。此处记录建议与承办的关系。',
+    en:'Bayan proposed maritime grain transport. Zhu Qing was among the organisers.',url:'https://zh.wikisource.org/wiki/元史/卷093'},
+  {year:1293,who:['kublaikhan','guoshoujing'],kind:'水利',title:'积水潭上的船',
+    body:'郭守敬倡议引白浮泉水入城。忽必烈从上都回京，经过积水潭看见船只云集，赐名通惠河。',
+    en:'Khubilai named the canal after seeing ships on Jishuitan following Guo’s waterworks.',url:'https://zh.wikisource.org/wiki/元史/卷164'}
+);

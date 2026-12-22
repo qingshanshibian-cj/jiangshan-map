@@ -29,8 +29,11 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan),
-      siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
+    const worldSites=key==='batu'||key==='yiheimishi';
+    const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads),
+      worldSites,
+      siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
     addChapter(key,chapter);
@@ -1672,6 +1675,163 @@
      [1279,'崖山','负帝入海','The last crossing','水寨被攻破，陆秀夫登上幼帝所在的船，负帝赴海。','Lu carried the emperor into the sea.']],
     [1278,'史','海上还有一堂课','A lesson at sea','祥兴元年 · 海上行朝','The court afloat, 1278','在崖山，安排军需、调派工役、起草文书，都落在陆秀夫肩上。《宋史》却在这一串职务之后留下一个小动作，他每天抄写《大学章句》，给幼帝讲读。史书没有留下哪天讲了哪一章，却留下了一个老师仍在备课的身影。','Between logistics and correspondence, Lu copied lessons for the child. The biography preserves a teacher’s routine, not a transcript of his classes.',null,'崖山']);
   addChapter('luxiufu',[1279,'史','一部不知下落的书','The lost account','崖山之后 · 史料去向','After Yashan','陆秀夫生前把二王的事写成一书，托付给邓光荐。崖山战后，邓光荐带着它回到庐陵。传记追到这里，又记下邓死后不知书在何处。读完最后一战，再回头看这条小注，才知道今天还能讲述这段历史，曾经取决于谁把纸页带上了岸。','Deng carried Lu’s account back to Luling. After Deng died the trail went cold. The biography records both the rescue of a book and the limits of our knowledge.']);
+
+
+  // XIII. Dates before 1271 belong to the Mongol empire.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,yuanRoads:true,
+    title:['大元天下·草原帝国与四海交通','The Yuan · steppe empires and maritime routes']});
+  const yuanArt=(x,y)=>({sheet:13,crop:[418*x,418*y,418,1254,1254]});
+  Object.assign(places,{
+    云中大同:['Datong',113.3,40.09],太原:['Taiyuan',112.55,37.87],闻喜:['Wenxi',111.22,35.36],
+    六盘山:['Liupan Mountains',106.22,35.64],宝鸡:['Baoji',107.15,34.36],皋亭山:['Gaoting Hills',120.23,30.37],
+    怯绿连河:['Kherlen valley',109.2,47.1],和林:['Karakorum',102.84,47.2],基辅:['Kyiv',30.52,50.45],穆希:['Muhi',20.93,47.98],伏尔加河下游:['Lower Volga',46.7,47.3],
+    占城沿海:['Champa coast',109.2,13.9],马八儿海岸:['Maabar coast',79.85,10.7],爪哇东部:['East Java',112.5,-7.45],
+    邢州:['Xingzhou',114.5,37.07],燕京:['Yanjing',116.37,39.9],怀州:['Huaizhou',112.94,35.09],白浮泉:['Baifu springs',116.26,40.19],积水潭:['Jishuitan',116.37,39.95],
+    崇明州:['Chongming',121.65,31.58],上海浦:['Shanghai',121.49,31.23],直沽:['Zhigu',117.21,39.14],刘家港:['Liujiagang',121.26,31.6],
+    旌德:['Jingde',118.54,30.29],吉州永丰:['Yongfeng',115.44,27.32],济南:['Jinan',117.02,36.66],真定:['Zhending',114.57,38.14]
+  });
+  path('三次南下 · 从河东到临安','Three campaigns south','沿太行山、四川山城和长江水道读三场战争。木华黎对阵金朝，蒙哥和伯颜面对南宋。','Follow the wars against Jin and Song through Shanxi, Sichuan and the Yangtze.');
+  person('muqali','木华黎','Muqali','yuan',[1170,1223],'札剌儿部 · 国王','Jalayir commander',['木合黎'],yuanShi(119),'《元史》卷一一九·木华黎传',yuanShi('001'),
+    '木华黎出自札剌儿部，随铁木真征战，蒙古建国后统领左翼。成吉思汗准备向西用兵，把对金战事托付给他，授太师、国王。他往来太行两侧，收编地方武装，任用降将。病逝闻喜时，金朝仍据有河南。','A Jalayir commander, Muqali led the left wing and took charge of the Jin front. He died before the fall of Jin.',
+    '国王在这里指什么？','这是成吉思汗授予的封号。木华黎得以代表大汗发令，所领军队中也有契丹、女真和汉地兵马。','A title granted by Chinggis Khan, carrying delegated command over diverse troops.',yuanArt(0,0),
+    [[1212,'云中大同','攻云中','Datong','本传壬申年记攻云中、九原。','The biography dates the attack to 1212.'],
+     [1218,'太原','由西京入河东','Into Hedong','从金西京大同南下，太原在这一年进攻的州郡之列。','Taiyuan was among the targets south of Datong.'],
+     [1223,'闻喜','渡河还军','Return crossing','渡黄河东还，在闻喜病重去世。','He died at Wenxi after recrossing the Yellow River.']],
+    [1218,'史','太行山两侧的军令','Command across the Taihang','河东 · 戊寅年','Hedong, 1218','前一年受封时，木华黎领到一方金印。如今他从大同南下，一个难题也跟着南移。骑兵可以越岭，攻下的州县由谁长久驻守？本传把攻城和任命当地将领写在一起。顺着那些人的名字往下读，能看见一支远征军怎样逐渐把守城的责任留在当地。','The golden seal delegated authority. Appointments after each advance show how local garrisons sustained a mobile army.'],['约1170—1223','c. 1170–1223']);
+  person('mongke','蒙哥','Möngke','yuan',[1209,1259],'蒙古大汗 · 元宪宗','Great Khan',['元宪宗','蒙哥汗'],yuanShi('003'),'《元史》卷三·宪宗本纪',songShi(45),
+    '蒙哥是拖雷长子，曾随拔都西征，1251年即大汗位。命弟忽必烈进军大理，又派旭烈兀西行。晚年亲率一路军队入蜀，沿途招降、攻取山城，在合州钓鱼山一带去世。诸弟各掌重兵，汗位之争随之而来。','Tolui’s eldest son became khan in 1251. His brothers led campaigns west and south. His death in Sichuan opened a succession dispute.',
+    '能断定蒙哥死于炮石吗？','《元史》本纪记去世时间和地点，未说明死因。不同记载有伤病之别，这里只标围城期间去世。','The annals give time and place but do not settle the cause of death.',court('138.jpg',59,16,130,250,333),
+    [[1258,'六盘山','驻跸山中','Liupan camp','四月在六盘山接见地方官。','He received local officials in the fourth lunar month.'],
+     [1258,'宝鸡','留辎重而南','Leaving baggage behind','七月留辎重于六盘山，由宝鸡进兵。','The army advanced through Baoji.'],
+     [1259,'钓鱼城','合州围城','Siege of Hezhou','王坚守城，蒙哥于围城期间去世。','Wang Jian held the fortress. Möngke died during the siege.']],
+    [1259,'史','山城下的大汗','A khan beneath the fortress','合州 · 钓鱼山','Hezhou, 1259','本纪写到合州，先有遣人招降，再有攻城。把视线移到山下，嘉陵江绕山而过，城内守军可以据高临水。围攻延续到夏秋之交，蒙哥去世。若把这一天直接接到忽必烈登基，中间便漏掉了阿里不哥也被拥立的另一场大会。','A failed summons preceded the siege. After the khan died, separate assemblies acclaimed Khubilai and Ariq Böke.']);
+  person('bayanbaarin','伯颜','Bayan of the Baarin','yuan',[1236,1295],'八邻部 · 统军南征','Baarin commander',['巴颜','巴邻部伯颜'],yuanShi(127),'《元史》卷一二七·伯颜传',songShi(47),
+    '伯颜出身蒙古八邻部，早年在西域，奉旭烈兀之命入朝，留在忽必烈身边。受命伐宋后，他在襄阳会师，渡长江取鄂州，击败贾似道所部，进至临安城外。后来又北上领军，在元成宗即位时主持宿卫。','Sent east by Hülegü, Bayan stayed with Khubilai. He led the advance on Lin’an and later served on the northern frontier.',
+    '哪一位伯颜？','此人是忽必烈时统军伐宋的八邻部伯颜。元顺帝初年掌权的蔑儿乞部伯颜生活在后来。','The conqueror of Lin’an predates the Merkit minister of the late Yuan.',yuanArt(1,0),
+    [[1274,'襄阳','汉水会师','Assembly','分三路南进，伯颜与阿术居中。','Bayan and Aju led the centre.'],
+     [1274,'鄂州','渡江取鄂','Crossing','军队渡江，鄂州降。','Ezhou surrendered.'],
+     [1275,'丁家洲','击败宋军','River battle','与贾似道统率的宋军交战。','Bayan defeated Jia Sidao’s forces.'],
+     [1276,'皋亭山','临安城外受降','Outside Lin’an','宋使携降表及国玺至军前。','Song envoys brought the surrender and seal.']],
+    [1275,'史','江面上谁先退了','Retreat on the river','丁家洲 · 两军对读','Dingjiazhou, 1275','《元史》把镜头放在岸边的骑兵和江上的大船之间，沿岸夹进，船队随之压上。《宋史》贾似道传则把溃败拆成几个动作，前军先退，鸣金之后，后面的船也掉头了。把两边的叙述放回同一段江道，才能看清一道命令能传多远。','Yuan accounts follow horsemen and ships. The Song account follows orders and retreat through a crowded fleet.']);
+  addChapter('bayanbaarin',[1276,'史','国玺到了皋亭山','The seal at Gaoting','临安城北 · 德祐二年','North of Lin’an','在临安城内，商量的是谁出城递交降表。到了城外，伯颜还要安排谁入城接收府库、图籍。后来江南藏书与档案走上海路，这批船留下的经验，又被用来筹划北运粮食。','Receiving the seal led to taking custody of archives. Their transport by sea later informed plans to ship grain.',yuanShi('093')]);
+
+
+  path('和林以远 · 草原与季风','Beyond Karakorum','沿诸王西征走到伏尔加河，再随一位畏吾儿使臣望向印度洋。两路相隔半个世纪。','Compare a western campaign with voyages half a century later.');
+  person('ogedei','窝阔台','Ögedei','yuan',[1186,1241],'蒙古大汗 · 元太宗','Great Khan',['元太宗','窝阔台汗'],yuanShi('002'),'《元史》卷二·太宗本纪',yuanShi(101),
+    '成吉思汗第三子窝阔台在怯绿连河流域即位。任内蒙古与南宋合兵灭金，随后诸王大举西征。草原上开始营建和林城和宫室，沿途设置驿站，牧户要供给往来使臣所需的马匹、食物和车辆。','Chinggis Khan’s third son presided over the fall of Jin, western campaigns, the building of Karakorum and a relay network.',
+    '这里为何称元太宗？','窝阔台去世三十年后才有大元国号。元太宗是后世追称，在位时他是蒙古大汗。','The dynastic title is retrospective. The name Great Yuan dates from 1271.',court('136.jpg',57,63,150,250,318),
+    [[1229,'怯绿连河','诸王大会','Assembly','据本纪标克鲁伦河流域，具体会址从略。','Regional marker for the Kherlen assembly.'],
+     [1234,'蔡州','金亡','Fall of Jin','蒙古和宋军合围蔡州。标战场，大汗未亲临。','Battle site of the joint siege, not a personal visit.',true],
+     [1235,'和林','筑城与远征','City and campaign','本纪同年记筑和林城、建万安宫和派诸王西征。','The annals pair construction with orders for a western expedition.',true]],
+    [1235,'政','和林城外的下一匹马','The next horse','和林 · 驿传','Karakorum and the relays','宫殿可以标出权力的中心，消息怎样从这里走到远方？《元史·兵志》把驿传叫作站赤，分水陆，列出各站要备的牲畜与舟车。换一匹马就能继续赶路的使臣，身后是沿线许多户人家常年的饲养与供给。','Relay stations made fresh mounts available. Their speed depended on the households feeding animals and supplying transport.',yuanShi(101)]);
+  const batuRef='https://szzy.7lue.cn/read/1a0ee984fa9c5a8c237bd9367a608356/66ed18f30e424272cc91f1e74284f304.md';
+  person('batu','拔都','Batu','yuan',[1205,1256],'术赤之子 · 西征统帅','Son of Jochi',['拔都汗'],batuRef,'《中国大百科全书·中国历史》拔都条',yuanShi('002'),
+    '拔都是成吉思汗长子术赤之子。窝阔台命诸王西征，拔都居统帅地位。大军攻入罗斯诸地，继而进至匈牙利。回师后，他以伏尔加河下游为统治重心，支持蒙哥即位。此后术赤家族的汗国与元廷各有政治中心。','Jochi’s son led a coalition into Rus and Hungary. Based on the lower Volga, he supported Möngke’s accession.',
+    '图上的点都能落实到拔都本人吗？','基辅、穆希标军队作战区域，伏尔加河标驻地范围。西征分兵多路，无法把全军行程拼成一人的逐日路线。','Pins locate armies and a regional base. Separate columns followed different routes.',print('Batu_Khan_on_the_Throne_by_Rashid_al-Din_(cropped).jpg',164,0,325,585,811),
+    [[1235,'和林','西征之命','Orders','与和林筑城同年。标蒙古政权中心，会址不确指。','Political centre, not an exact assembly site.',true],
+     [1240,'基辅','攻陷基辅','Kyiv captured','蒙古军攻陷第聂伯河畔的基辅，城遭破坏。','The city on the Dnieper suffered devastation.',true],
+     [1241,'穆希','赛约河畔','At the Sajó','拔都、速不台所部击败匈牙利军队。','Forces under Batu and Subutai defeated the Hungarian army.',true],
+     [1243,'伏尔加河下游','回到也的里河','Volga base','回师至伏尔加河流域。点位不指萨莱城遗址。','Regional base, not the ruins of Sarai.',true]],
+    [1241,'史','同一张图上的两支军队','Two armies','匈牙利 · 穆希','Muhi, Hungary','在穆希交战的同一个月，另一路蒙古军在今天波兰的莱格尼察附近作战。地图只标拔都这一路。再往东看，传记里的也的里河就是伏尔加河。回军之后，这条河成为术赤后裔经营草原与沿河城镇的重要轴线。','A separate column fought at Legnica that month. The Volga became central to Jochid power.'],['生卒年有异说，卒于1255或1256年','Dates disputed, died 1255 or 1256']);
+  person('yiheimishi','亦黑迷失','Yighmish','yuan',[1265,1300],'畏吾儿人 · 海外使臣','Uyghur envoy',['亦黑迷实'],yuanShi(131),'《元史》卷一三一·亦黑迷失传',yuanShi(210),
+    '亦黑迷失以宿卫出身，奉忽必烈之命多次渡海。他携带诏命，也带回药物与医者。至元二十九年，朝廷决定出兵爪哇，史弼掌军事，亦黑迷失掌海道。返航后因放走当地首领获罪，后来又获发还被没收的财物。','A palace guard turned envoy, Yighmish sought medicines overseas and oversaw maritime affairs during the Java campaign.',
+    '传中四次渡海是终身总数吗？','这是一次君臣问答中的自述，写在征爪哇之前。古国疆域多有变化，地图取沿海区域，未定具体登陆港。','His answer to the khan preceded the Java expedition. Coastal markers do not identify ports.',yuanArt(1,1),
+    [[1281,'占城沿海','招谕占城','Mission to Champa','标奉命招谕的地区，约在今越南中南部。','Destination region in present-day Vietnam.',true],
+     [1287,'马八儿海岸','奉使马八儿','Mission to Maabar','印度东南岸。此年系受命，传记称途中阻风，行一年才到。','Year of commission. Adverse winds delayed arrival in southeast India.',true],
+     [1292,'泉州','受命掌海道','Maritime command','至元二十九年十一月会师泉州，十二月从后渚启航。此处按元代纪年标示。','Assembly port of the Java expedition.',true],
+     [1293,'爪哇东部','战后撤军','Retreat','元军卷入当地政权之争，最终撤回。','The Yuan force withdrew after intervening in local conflicts.',true]],
+    [1287,'史','等风的一年','Waiting for wind','马八儿 · 奉命之年','Maabar mission','从中国海岸画一条线到印度很容易。亦黑迷失的传记却在去程写下因风受阻、历时一年。奉命寻访的是佛教圣物，回程记下的还有医生、药物和紫檀木。同行的医者让我们知道，海上流动的还有一门治病的手艺。','A voyage in search of Buddhist relics took a year. The doctors who returned carried medical skills across the sea.'],['生卒未详，1265年入宿卫','Dates unknown, recorded from 1265']);
+  addChapter('yiheimishi',[1293,'史','爪哇岛上的撤军之议','A divided command','爪哇 · 至元三十年','Java, 1293','出航前忽必烈嘱咐诸将，到了爪哇先遣使来报。战局逆转，诸将议归，掌海道的亦黑迷失提出依原令先奏，史弼和高兴没有听从。传记留下这场争论，也留下一个难题，海上的军队能否等到远方的回音？','When the generals debated withdrawal, Yighmish urged sending a report first. The commanders sailed without waiting.']);
+
+
+  path('建都、兴学与授时','City, school and calendar','两座都城怎样营建，国子学教些什么，冬至又怎样测定？从一座城走到一根表。','Explore the capital, a classroom and the gnomon that measured the solstice.');
+  person('liubingzhong','刘秉忠','Liu Bingzhong','yuan',[1216,1274],'字仲晦 · 参预建都','Court adviser',['子聪','刘子聪'],yuanShi(157),'《元史》卷一五七·刘秉忠传',yuanShi('007'),
+    '刘秉忠家居邢州，早年出家，法名子聪，入忽必烈幕府后多次上书论政。他建议选派地方官招集流民，又受命在滦水北岸相地筑城，后来参与营建燕京新城。大元国号、朝仪和官制的议定都有他的参与。','Formerly a monk named Zicong, Liu advised Khubilai on resettlement, two capitals, court ritual and the dynastic name.',
+    '中都和大都相隔多远？','本传所说至元四年营建的中都新城，后来改名大都。图上两名同指今北京城区，与更早的金中都城址有别。','The new Zhongdu became Dadu. Its site differs from the older Jin capital.',print('劉秉忠_三才圖會.jpg',93,183,320,491,736),
+    [[1245,'邢州','故乡的户口','A depleted hometown','上书陈述战后人户凋零，建议择官招复。','He urged resettlement in his home region.',['入幕后 · 年未详','Undated proposal']],
+     [1256,'元上都','滦水北岸建开平','Kaiping','忽必烈命其择地，开平后来升为上都。','He selected the site of the future Shangdu.'],
+     [1267,'燕京','筑中都新城','A new capital','受命营建中都，兴建宗庙宫室。','Work began on palaces and ancestral temples.'],
+     [1271,'元大都','奏建国号','Dynastic name','奏建国号大元。地图沿用后来的都名。','He proposed Great Yuan. The map uses the later city name.',true]],
+    [1267,'政','一座新城从哪里算起','Where a city begins','中都 · 至元四年','Zhongdu, 1267','先在滦水北岸选址，再到燕京经营新城。刘秉忠传写两次建城，一处落笔在山水方位，一处特意提到宗庙。对穿行草原与农耕地带的朝廷而言，两座城后来都要接待皇帝和随行官员，驿路把两地连成一年往返的路程。','One account describes terrain, the other ancestral temples. Seasonal travel connected the two seats of government.']);
+  addChapter('liubingzhong',[1271,'政','定国号与改都名','Naming the dynasty','至元八年 · 建国号诏','Dynastic proclamation','这一年忽必烈颁诏，取意于《周易》乾卦，定国号为大元。刘秉忠传把建国号和改都名紧接着写，容易读成同年。对照世祖本纪，中都改称大都还要等到至元九年，也就是1272年。','The proclamation drew on the Book of Changes. The capital received the name Dadu the following year.',yuanShi('007')]);
+  person('xuheng','许衡','Xu Heng','yuan',[1209,1281],'字仲平 · 号鲁斋','Teacher and scholar',['许鲁斋'],yuanShi(158),'《元史》卷一五八·许衡传',yuanShi(164),
+    '许衡字仲平，金末辗转求学。忽必烈治理关中时，召他主持京兆教育。入朝后任国子祭酒，挑选年长学生陪伴幼童读书，把日常礼节也编进课程。晚年与王恂、郭守敬等议定新历，主张从实际观测冬至入手。','Xu taught in Shaanxi, directed the imperial school and worked on calendar reform with Wang Xun and Guo Shoujing.',
+    '伴读是给老师打下手吗？','许衡请来的伴读分住各斋，担任斋长。学生从起居到问答都有年长同学可学。','Senior students lived in the school and led its residential groups.',print('至聖先賢半身像_冊-120-許衡.jpg',633,1040,1220,2415,3320),
+    [[1254,'长安','京兆兴学','Teaching in Jingzhao','主持京兆学事，传记记载家长送子来学。','Families brought children to study.',['忽必烈治关中时','During the Shaanxi administration']],
+     [1271,'燕京','教蒙古子弟','Imperial students','任集贤大学士兼国子祭酒。','Xu took charge of young Mongol pupils.'],
+     [1276,'元大都','应召议历','Reforming the calendar','与王恂等讨论测定节气。','He advised on solar observations.'],
+     [1280,'元大都','新历奏上','Presentation','新历获名授时历。标奏进地。','The court named the new calendar Shoushi.',true]],
+    [1271,'政','十二位伴读','Twelve senior students','国子学 · 至元八年','Imperial school','孩子们年纪小，许衡先请来十二名伴读，分别住进各斋，担任斋长。日常进退应对，由年长者带着学。遇到疑问，身边就有人可以商量。这份名单比一张书目更能让人想象当时学舍里的声音。','Twelve older companions modelled conduct and answered questions. The list of people brings the school to life.']);
+  person('guoshoujing','郭守敬','Guo Shoujing','yuan',[1231,1316],'字若思 · 天文水利','Astronomer and engineer',['郭若思'],yuanShi(164),'《元史》卷一六四·郭守敬传',yuanShi(158),
+    '郭守敬是邢州邢台人，熟习天文、水利与仪器制作。张文谦举荐他面陈水利六事。改历时他与王恂等分工，创制简仪、高表，组织多地观测。后来又踏勘大都附近水源，提出引白浮泉水入城，使漕船能够抵达积水潭。','Guo designed astronomical instruments, organised observations and proposed a water supply for the canal into Dadu.',
+    '授时历是谁的作品？','许衡、王恂、郭守敬等共同参与。测验、推算、审定各有分工，传记与历志合读才能见到这个团队。','Observation, calculation and review were shared by a team.',yuanArt(2,0),
+    [[1276,'元大都','受命修历','Reform begins','与王恂等汇集南北历家。','Specialists assembled from north and south.'],
+     [1280,'元大都','授时历告成','Shoushi calendar','至元十七年冬颁新历，次年施用。','Promulgated in winter for use the following year.'],
+     [1291,'白浮泉','建议引泉','A new intake','踏勘后进水利建议，图示引水源头。','Source named in his proposal.',true],
+     [1293,'积水潭','通惠河得名','Tonghui Canal','忽必烈见积水潭舟船云集，为河赐名。','Khubilai named the canal after seeing the boats.',true]],
+    [1280,'史','怎样从影子里找冬至','Finding the solstice','大都 · 授时历','The Shoushi calendar','正午量一根直表的影子，冬至前后影子最长，相邻几天却差得极少。郭守敬把表做高，影长的细小差别随之放大。影子边缘变模糊怎么办？景符上的小孔让太阳成像，观测者便能更清楚地辨认读数的位置。','A tall gnomon amplified small changes in shadow length. A pinhole device helped observers locate the solar image.']);
+  addChapter('guoshoujing',[1293,'政','船怎样进得了积水潭','Boats in the capital','通惠河 · 至元三十年','Tonghui Canal','白浮泉在城北，水先向西绕行，再经瓮山泊入城。看似舍近求远，沿着地势走，才能把水留在足够的高度。船从通州方向来，一道道闸门分段蓄泄。忽必烈在积水潭看见船只密集，眼前正是引水与节水两件事合在一起的结果。','A long contour route preserved elevation. Locks managed the descent towards Tongzhou, allowing boats into the capital.']);
+
+
+  const baotu='https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=323';
+  const nongshu='https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254053.shtml';
+  path('米船、诗卷与木活字','Grain, brush and type','从长江口起航，去济南看一卷书法，再到皖南看县志怎样印出来。','From the Yangtze estuary to a Jinan scroll and an Anhui printing workshop.');
+  person('zhuqing','朱清','Zhu Qing','yuan',[1276,1303],'字澄叔 · 海运','Maritime transport',['朱澄叔'],yuanShi('093'),'《元史》卷九十三·食货志海运条','新元史/卷182',
+    '崇明人朱清与张瑄熟悉长江口水道。元军接收南宋图籍后，两人参与由海路北运。后来朝廷试运江南粮食，他们又和罗璧等承办。运粮规模扩大，朱清参与整合海运机构，也参与另选航线。大德年间朱、张两家获罪。','Zhu Qing and Zhang Xuan helped move Song archives and later grain by sea. Zhu advised on new routes and helped oversee the transport service.',
+    '船上的粮食全送到了吗？','《食货志》有些年份分列起运数与到达数，中间有损失。数量单位保留原书的石，不直接换算成今天的吨。','The fiscal record separates quantities loaded and received. Its grain measures are retained.',yuanArt(2,1),
+    [[1276,'崇明州','图籍出海','Archives by sea','接收宋廷图籍后由崇明州海运，古沙洲位置随水道变迁。','The estuary islands have shifted.',['平宋之际','During the conquest']],
+     [1282,'上海浦','造船试运','Trial shipment','以上海标示罗璧等承办区域，文献未详首航码头。','Administrative area, exact pier unknown.',true],
+     [1283,'直沽','次年方到','Arrival','首批海运粮船次年抵直沽。点位指船队。','The fleet arrived the following year.',true],
+     [1292,'刘家港','另开海道','A new course','朱清等提出旧道险恶，志书记新道从刘家港出洋。','Departure point of the revised route.',true]],
+    [1282,'政','六十条船的试航','Sixty ships','江南 · 至元十九年','Jiangnan, 1282','伯颜想起运送宋朝图籍的旧事，建议试走海路运粮。罗璧、朱清、张瑄等奉命造平底海船六十艘，运粮四万六千余石。船队沿山寻泊，又误了风期，次年才到直沽。把起运和到达分成两站，就能看见第一次试航付出的时间。','Sixty flat-bottomed ships carried over 46,000 shi. Searching for shelter and missing favourable winds delayed arrival until the next year.'],['生年未详—1303','Birth unknown–1303']);
+  addChapter('zhuqing',[1292,'史','从刘家港开洋','Off Liujiagang','长江口 · 改道','Estuary routes','《食货志》写新旧航路，最密集的是沙嘴、岛屿和转向。靠岸航行容易辨认山形，也容易碰上浅滩。把船开到离岸更远的水域，水手又得学会在看不见岸的地方认方向。图上的港口是读这份航路记录的起点。','The list of shoals and turns captures a trade-off between visible landmarks and deeper offshore water.']);
+  person('wangzhennong','王祯','Wang Zhen','yuan',[1295,1313],'字伯善 · 农学家','Agronomist',['王伯善','王祯农书'],nongshu,'中国国家博物馆藏《农书》说明','https://zh.wikisource.org/zh-hans/王禎農書/卷二十二',
+    '王祯先后任旌德、永丰县令，两地分属今安徽、江西。在地方任上，他把各地耕作经验编入《农书》，用图和文字说明农具的构造与用法。他还试验木活字排印，曾以县志试印。今天在农具图谱之后，仍能读到他留下的排字方法。','A magistrate in Jingde and Yongfeng, Wang compiled an illustrated agricultural manual and tested wooden movable type on a local gazetteer.',
+    '《农书》也是木活字印的吗？','国博藏品说明将木活字试印的《旌德县志》与1313年雕版刊印的《农书》分列。两本书用了不同的工艺。','The gazetteer used movable type. The 1313 agricultural manual used woodblocks.',yuanArt(0,1),
+    [[1295,'旌德','出任县令','Magistrate','在旌德开始编撰农书。','He began compiling the manual.'],
+     [1298,'旌德','木活字试印','Trial printing','在任期间试印《旌德县志》百部。','A hundred copies of the gazetteer were printed.',['旌德任内','Jingde tenure']],
+     [1300,'吉州永丰','调任永丰','Transfer','调任今江西永丰，继续编书。','He continued compiling in Jiangxi.'],
+     [1302,'吉州永丰','初稿完成','First draft','据国博藏品说明，调任两年后完成初稿。','The museum dates the draft two years after transfer.']],
+    [1298,'科','怎样从几万个字里找一个字','Finding one character','旌德 · 造活字印书法','Jingde, movable type','刻好一批木字，排书时最费事的可能是找字。王祯把字依韵分类，放到可以转动的字盘上。一个人念字，另一个人转盘拣字。书印完了，版要拆开，字还得放回原来的位置。这个顺序也决定下一本书能印得多快。','Rotating cases organised type by rhyme. One worker called out characters, another selected them and later returned them to their places.'],['生卒未详，元代中期任官','Dates unknown, active in the middle Yuan']);
+  addChapter('wangzhennong',[1302,'史','把一架农具画给异乡人','Drawing a farm tool','永丰 · 《农书》初稿','Yongfeng, first draft','两地的农人可能用不同的名字称呼同一件工具。翻到《农器图谱》，先看图上人站在哪里，手握哪根木杆，再看文字怎样说部件和用法。图能跨过方言的阻隔，文字则补出一幅静止的图没法演示的动作。','A drawing shows where to stand and what to hold. Words supply the movement a still image cannot convey.']);
+  person('zhaomengfu','赵孟頫','Zhao Mengfu','yuan',[1254,1322],'字子昂 · 号松雪道人','Calligrapher and painter',['赵子昂','赵松雪','赵孟俯'],yuanShi(172),'《元史》卷一七二·赵孟頫传',baotu,
+    '赵孟頫是宋宗室后裔，家在湖州。宋亡后居乡读书，经程钜夫访求人才而入元廷。出任济南路同知时，他参与地方政务，也把泉水、湖山写入诗卷。晚年官至翰林学士承旨。诗、书、画在他留下的卷轴上常可相互参看。','A descendant of Song royalty, Zhao entered Yuan service and administered Jinan. His poems and calligraphy preserve views of its springs.',
+    '卷上所有诗都是赵孟頫写的吗？','故宫著录把本幅与后人题跋分开。《趵突泉》从本幅抄录，只收本题八句。卷后其他人的和诗另有作者。','The transcript distinguishes Zhao’s work from later colophons. Only his eight lines belong to this poem.',historical('Copy_of_a_Portrait_of_Zhao_Mengfu.png',108,82,395,630,630),
+    [[1254,'湖州','湖州赵氏','Family home','标家族居地。','Home of his family.',true],
+     [1286,'元大都','受荐入朝','At court','程钜夫访求江南人才，赵孟頫获荐入见。','Cheng Jufu recommended him.'],
+     [1292,'济南','出任济南路同知','Serving in Jinan','总管缺任，赵孟頫独署府事。','He handled affairs while the senior post was vacant.']],
+    [1292,'诗','趵突泉','Baotu Spring','济南 · 诗与手卷','Jinan and the scroll','开头把泉眼缩成一只玉壶。再读到山名和湖名，雾气已经蒸到华不注山，水声一直震到大明湖。一眼泉铺开成一座城。最后诗人俯身洗去尘土，那片山水又收进一个人的怀抱。','The spring expands from a jade vessel to mountain and lake, then returns to the poet washing off dust.',baotu,null,['济南任职始于1292年 · 诗作年未详','Jinan posting from 1292, poem undated']]);
+
+
+  const quDate=['元代 · 作年未详','Yuan · undated'];
+  const drama='宋元戲曲史/附錄';
+  const artist=name=>'https://www.guwendao.net/authorv.aspx?name='+name;
+  Object.assign(places,{杭州西湖:['West Lake',120.14,30.24],咸阳故城:['Qin Xianyang',108.84,34.4]});
+  path('曲中山河 · 一城与四季','Cities and seasons in song','杭州在关汉卿笔下铺开。马致远用小令和套曲写两种秋思，白朴让同一支曲牌唱过四季。','Explore Hangzhou, two songs of autumn, and four seasons in one tune.');
+  person('guanhanqing','关汉卿','Guan Hanqing','yuan',[1220,1310],'号已斋叟 · 杂剧与散曲','Playwright',['已斋叟','己斋叟','窦娥冤'],drama,'王国维《宋元戏曲史》附录所辑曲家资料',artist('关汉卿'),
+    '关汉卿活跃于元代前期，传世杂剧有《窦娥冤》《救风尘》《单刀会》等。他善于让身处困境的人开口说话，几句对白就能听出身份与处境。读他的散曲，也能听见独守南窗的人和穿行杭州街巷的人各自的语气。','Guan wrote plays including The Injustice to Dou E. His songs move between intimate monologue and the voice of a bustling city.',
+    '杭州是他的确切行踪吗？','《录鬼簿》有大都人之说，籍贯尚有异议。《杭州景》确实写到杭州和西湖，未据此给他排定某年南游的行程。','Sources differ on his origins. The song describes Hangzhou but cannot date a visit.',yuanArt(0,2),
+    [[1280,'元大都','曲家著录','Biographical tradition','以大都作为曲家资料的阅读起点。四季小令写作地不详。','Biographical association only. The songs are undated.',quDate],
+     [1281,'杭州','城中街衢','City streets','套曲写街市、楼阁和江边亭榭。标作品地点。','Cityscape in the suite.',quDate],
+     [1282,'杭州西湖','尾曲远望','Closing view','尾曲转向西湖暮山。此处是曲中远景。','The closing view turns to West Lake.',quDate]],
+    [1280,'诗','双调·大德歌·春夏秋冬','Four seasons of longing','四首小令 · 作地未详','Four short songs','春天在等一封信，到了夏天，镜子前少了画眉的人。秋天的声音最多，虫声退了还有雨声。冬天忽然把门掩上，读到末尾才看见人仍在栏边。四支小令各自收束，连起来读，等候有了一整年的长度。','Letters, a mirror, insects and a closed door carry the waiting voice through four separate songs.','大德歌'],['生卒年未详 · 元代前期','Dates unknown, early Yuan']);
+  addChapter('guanhanqing',[1281,'诗','南吕·一枝花·杭州景','Scenes of Hangzhou','杭州 · 三支联套','Hangzhou in three sections','开篇一口气说出新旧两朝，紧接着就挤进人群。中段像在街口不断转身，盐场是白的，吴山是绿的，钱塘江有玻璃的光。等到了西湖，方才说得那么快的那个人，竟嫌画笔落不下去。','After naming two dynasties the singer plunges into the crowd. The final view defeats the painter’s brush.','一枝花·杭州景']);
+  person('mazhiyuan','马致远','Ma Zhiyuan','yuan',[1250,1324],'号东篱 · 散曲家','Poet and dramatist',['马东篱','汉宫秋'],drama,'王国维《宋元戏曲史》附录所辑曲家资料',artist('马致远'),
+    '马致远号东篱，元代曲家。曲家资料记他曾任江浙行省务官，任期不详。杂剧《汉宫秋》写王昭君出塞。他还把同一个秋思题目写成两种篇幅，一支小令收在黄昏的古道，一套散曲却让人从帝王宫阙一直走到篱边酒席。','Ma wrote Autumn in the Han Palace and served in the Jiangzhe administration. His two autumn songs differ greatly in scale.',
+    '小桥流水能定位到哪一座桥？','曲里没有地名。地图用大都提示籍贯一说，用杭州提示江浙行省治所，均不作为小令写作地。','The bridge is unnamed. Neither the traditional place of origin nor the provincial seat locates the poem.',yuanArt(1,2),
+    [[1280,'元大都','籍贯一说','Reported origin','大都人一说有异议。小令中的古道没有确切地名。','Traditional origin only. The road is unnamed.',quDate],
+     [1281,'杭州','江浙行省','Provincial seat','仅标行省治所，具体任职地点和任年未详。','Seat of the province, exact posting unknown.',['任期未详','Posting undated']],
+     [1282,'咸阳故城','套曲怀古','Remembered palaces','取秦都示意套曲所咏秦宫。未据此推定西行。','Literary reference to Qin palaces, not a visit.',quDate]],
+    [1280,'诗','越调·天净沙·秋思','Autumn thoughts · Tianjingsha','小令 · 五句','A short song','前三句一共摆出九样东西。桥边有住处，路上却只有一匹疲惫的马。再往下读，太阳落了，直到最后一句，人才在画面里有了名字。回看桥边的人家，便懂得行路的人为何偏偏注意到它。','Nine images precede the sunset. Only the ending reveals the traveller who sees a home beside the bridge.','天淨沙·秋思'],['约1250—1321至1324年间，生卒有异说','c. 1250–1321/24, disputed']);
+  addChapter('mazhiyuan',[1282,'诗','双调·夜行船·秋思','Autumn thoughts · Yexingchuan','套数 · 七支联套','Suite in seven sections','开头把百年光阴压成一场梦，中间让秦汉宫阙、魏晋兴亡轮番过去。到了第五支，低头一看，床前一双鞋就能说尽无常。最后一支忽然忙起来，蚂蚁、蜜蜂、苍蝇各有各的争夺，唱曲的人却转身煮酒去了。','The suite moves from vanished dynasties to shoes by a bed. The final rush of insects gives way to wine.','https://www.guwendao.net/shiwenv_37c49c241c71.aspx']);
+  person('baipu','白朴','Bai Pu','yuan',[1226,1306],'字仁甫 · 号兰谷','Playwright and lyricist',['白仁甫','白兰谷','梧桐雨'],artist('白朴'),'白朴小传与《天籁集》相关资料',drama,
+    '白朴幼年经历金末汴京战乱，承元好问照料，后来居真定，晚年寓居金陵。他写下《梧桐雨》《墙头马上》等杂剧，又有词集《天籁集》传世。长篇戏曲能写几代人的悲欢，到了四季小令里，他只用几笔颜色便让人知道时令。','After the siege of Kaifeng, Bai was cared for by Yuan Haowen. He lived in Zhending and later Jinling and wrote plays and lyrics.',
+    '四季写的是金陵吗？','四首都没有写明地点。金陵是白朴晚年寓居地，借此合读全组，四幅景物不逐一落到实地。','Jinling is a later residence. None of the four songs identifies the landscape.',yuanArt(2,2),
+    [[1233,'开封','汴京离乱','Flight from Kaifeng','金末汴京陷落，年幼的白朴由元好问照料。','Yuan Haowen cared for the child.'],
+     [1250,'真定','寓居河北','Zhending','曾居今河北正定。','He lived in present-day Zhengding.',['寓居时期','Residence undated']],
+     [1290,'金陵','晚居江南','Later life','晚年寓居今南京。四季曲作年未详。','A later residence. The songs are undated.',['晚年 · 曲作年未详','Later life, songs undated']]],
+    [1290,'诗','越调·天净沙·春夏秋冬','Four seasons · Tianjingsha','同调四首 · 随晚居地合读','Four songs in one tune','春天从楼阁望到院里的秋千，夏天连瓜的甜味都能尝到。秋天开头的残霞和寒鸦压低了颜色，一只飞鸿掠过，下面忽然铺满青、绿、白、红、黄。冬天先让人听见号角，末了只剩淡烟里的村落。','The songs move from a spring courtyard to summer sweetness, a sudden spread of autumn colours and a distant winter village.','天淨沙_(白樸)'],['1226—1306年后，卒年未详','1226–c. 1306 or later']);
+
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){

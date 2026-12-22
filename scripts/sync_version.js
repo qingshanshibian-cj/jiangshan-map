@@ -42,6 +42,7 @@ const STATIC_TAG_ASSETS = [
   'js/power.js',
   'js/rulers.js',
   'js/same_time.js',
+  'js/coast.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',

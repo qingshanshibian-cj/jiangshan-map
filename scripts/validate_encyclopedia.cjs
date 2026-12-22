@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,50);
-assert.equal(nine.bios.length,150);
+assert.equal(nine.paths.length,55);
+assert.equal(nine.bios.length,165);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,53);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,62);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -517,7 +517,7 @@ assert.equal(jingkangReadings.find(r=>r.title==='州桥').siteHint,'开封');
 
 const yashanPart=nine.parts.find(p=>p.yashan);
 assert.deepEqual([yashanPart.route,yashanPart.portrait],[46,138]);
-const yashanLives=nine.bios.slice(yashanPart.portrait).map(b=>b.person);
+const yashanLives=nine.bios.slice(yashanPart.portrait,nine.parts[12].portrait).map(b=>b.person);
 assert.equal(yashanLives.length,12);
 const seaReadings=nine.readings.filter(r=>yashanLives.includes(r.person));
 assert.equal(seaReadings.length,21);
@@ -541,3 +541,40 @@ assert.equal(people.get('songduanzong').stops.at(-1).ancientZh,'硇洲');
 assert.equal(people.get('songmodi').stops.at(-1).ancientZh,'崖山');
 assert(stopAt('menggong',1239).eventOnly);
 assert(people.get('wangyuanliang').stops.find(s=>s.year===1277).period);
+
+// XIII. Literary map dates must remain outside the same-year index.
+const yuanPart=nine.parts.find(p=>p.yuanRoads);
+assert.deepEqual([yuanPart.route,yuanPart.portrait],[50,150]);
+const yuanLives=nine.bios.slice(yuanPart.portrait,nine.parts[13]?.portrait).map(b=>b.person);
+assert.equal(yuanLives.length,15);
+const yuanChapters=nine.readings.filter(r=>yuanLives.includes(r.person));
+assert.equal(yuanChapters.length,23);
+assert.equal(yuanChapters.filter(r=>r.kind==='诗').length,6);
+for(const [title,count,sections,last] of [
+  ['趵突泉',56,1,'冰雪满怀清兴孤。'],
+  ['双调·大德歌·春夏秋冬',163,4,'凭阑人！'],
+  ['南吕·一枝花·杭州景',203,3,'下不得笔。'],
+  ['越调·天净沙·秋思',28,1,'断肠人在天涯。'],
+  ['双调·夜行船·秋思',288,7,'道东篱醉了也。'],
+  ['越调·天净沙·春夏秋冬',112,4,'淡烟衰草孤村。']
+]){
+  const r=yuanChapters.find(r=>r.title===title);
+  assert(r.period&&r.kind==='诗',title);
+  const work=works[title],full=work.lines.join('');
+  assert.equal(work.author,people.get(r.person).zh);
+  assert.equal(full.replace(/〖.*?〗/g,'').match(/\p{Script=Han}/gu).length,count,title);
+  assert.equal(1+(work.breaks?.length||0),sections,title);
+  assert(full.endsWith(last),title);
+}
+assert.deepEqual(works['双调·夜行船·秋思'].lines.join('').match(/〖.*?〗/g),
+  ['〖夜行船〗','〖乔木查〗','〖庆宣和〗','〖落梅风〗','〖风入松〗','〖拨不断〗','〖离亭宴煞〗']);
+for(const key of ['guanhanqing','mazhiyuan']){
+  assert(people.get(key).siteMap&&people.get(key).stops.every(s=>s.period&&s.eventOnly));
+}
+require('../js/coast.js');
+assert(window.ATLAS_COAST.length>0);
+for(const key of ['yiheimishi','batu']){
+  const profile=people.get(key);
+  assert(profile.worldSites&&profile.siteMap);
+}
+assert.equal(stopAt('zhuqing',1283).ancientZh,'直沽');
