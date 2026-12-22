@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -1411,6 +1411,132 @@
      [1105,'宜州','卒于贬所','Death in exile','崇宁四年卒于宜州。','Huang died in Yizhou.']],
     [1082,'诗','登快阁','At Kuai Pavilion','元丰五年 · 太和','Taihe, 1082','开头的县令刚从案牍里抽身，登楼后连句子的空间都变了。落叶让远山显出来，月光把江水照成一道。到结尾，眼前的江面已经容得下一艘想象中的归船，人在阁上，笛声却像从很远的地方传来。','As the leaves fall, the view expands. The river becomes a route for an imagined voyage home.','登快閣']);
   addChapter('huangtingjian',[1085,'诗','寄黄几复','To Huang Jifu','元丰八年 · 德平镇','Deping, 1085','把第二联上下两行并排读。上句只有一次相聚，下句一下铺开十年。两行都省去动作，只让花、风、酒和雨夜的灯相对。结尾再越过千里，替远方的朋友添上白发和隔溪传来的猿声。','One meeting is set against ten years of separation. Images do the work of verbs until imagination reaches the distant reader.','寄黃幾復']);
+
+
+  // XI. Regnal years follow the Chinese annals. Literary settings and military reports may be event-only.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,jingkang:true,
+    title:['靖康之变·山河破碎与南宋风骨','The Jingkang crisis · lives across a divided realm']});
+  const southArt=(x,y)=>({sheet:11,crop:[627*x,627*y,627,1254,1254]});
+  Object.assign(places,{
+    平江府:['Pingjiang',120.62,31.31],五国城:['Wuguocheng',129.56,46.32],青城金营:['Jin camp at Qingcheng',114.33,34.74],
+    磁州:['Cizhou',114.37,36.36],临安府:['Lin’an (Hangzhou)',120.17,30.24],潭州:['Tanzhou',112.97,28.19],
+    岳阳楼:['Yueyang Tower',113.09,29.38],涟水军:['Lianshui',119.26,33.78],宿州:['Suzhou (Anhui)',116.98,33.64],
+    静江府:['Jingjiang',110.29,25.28],洞庭湖:['Dongting Lake',112.87,29.25],金中都:['Jin Zhongdu',116.34,39.87],
+    零陵:['Lingling',111.62,26.23],奉新:['Fengxin',115.4,28.69],洪泽渡口一带:['Hongze reach of the Huai',118.73,33.28]
+  });
+  path('两次围城，谁守汴京','Two sieges of Kaifeng','沿城墙读一次守住的汴京，再到城南读第二次围城之后的朝廷。父子两位皇帝后来一同被押往北方。','Read the first defence on the walls, the second surrender outside the city and the emperors’ exile.');
+  person('songhuizong','宋徽宗','Emperor Huizong','beisong',[1082,1135],'赵佶 · 北宋第八帝','Zhao Ji',['赵佶'],songShi(22),'《宋史·徽宗本纪》',songShi(28),
+    '端王赵佶在哲宗死后即位。宫廷画院与书画收藏在他手中蔚为大观。宣和年间，朝廷与金相约攻辽，想取回燕地。等到金军转向南下，徽宗传位太子。宣和与靖康之交，他从一国之君变成太上皇，随后又成为俘虏。','An imperial patron of painting, Huizong allied with Jin against Liao. He abdicated as Jin advanced and later died in captivity.',
+    '为什么北迁的线只画几站？','《高宗本纪》记建炎四年二帝从韩州迁到五国城，绍兴五年徽宗死在那里。五国城取今黑龙江依兰一带的通说，点位不指囚所遗址。','The annals record relocation in 1130 and death in 1135. The pin near Yilan is approximate.',court('28.jpg',28,17,53,120,206),
+    [[1100,'开封','端王即位','Accession','元符三年，哲宗去世，端王即位。','The prince of Duan succeeded Zhezong.'],
+     [1126,'开封','传位太子','Abdication','宣和七年十二月，已入公历1126年初，太子赵桓受禅。','The last lunar month of Xuanhe 7 extended into early 1126.'],
+     [1127,'开封','被押北行','Captivity','靖康二年，徽宗被金军押离京城。','Jin forces took the former emperor north.'],
+     [1130,'五国城','由韩州北迁','Further exile','金人迁二帝至五国城。','Both captives were moved from Hanzhou.'],
+     [1135,'五国城','卒于北地','Death in exile','绍兴五年，徽宗死于五国城。','He died in captivity.']],
+    [1126,'史','传位诏书上的两个年份','Two dates for one succession','宣和七年十二月','Last lunar month of Xuanhe 7','翻开《宋史》，传位记在宣和七年。按年号对照表查，这一年通常对应1125年。可当年的十二月一直延伸到次年年初。地图把受禅放在1126年，读者点进下一张卡，就能接上钦宗面对的第一次围城。','A lunar year crossed the January boundary. The handover leads straight into the first siege of 1126.',songShi(23)]);
+  person('songqinzong','宋钦宗','Emperor Qinzong','beisong',[1100,1156],'赵桓 · 北宋末帝','Zhao Huan',['赵桓'],songShi(23),'《宋史·钦宗本纪》','金史/卷5',
+    '赵桓接过皇位时，金军已向黄河逼近。第一次围城，朝中有人主张出走，李纲坚持守城。金军撤去后，割地交涉与太原战事仍在继续。第二次围城，汴京失陷，钦宗出城赴金营，终于被扣，和父亲一同北迁。','Qinzong faced two sieges. After the second he was detained outside Kaifeng and taken north with his father.',
+    '钦宗卒年为何取1156年？','《金史·海陵纪》在正隆元年六月记天水郡公赵桓去世。《宋史》卷三十二则记绍兴三十一年（1161）宋廷收到讣告。本卡以金方纪年为据。','The Jin annals date Zhao Huan’s death to 1156. The Southern Song court received the news later.',court('29.jpg',89,76,119,330,562),
+    [[1126,'开封','第一次围城','First siege','靖康元年初，起用李纲守城，金军一度退去。','Li Gang organised the defence.'],
+     [1127,'青城金营','出城被留','Detained','靖康二年正月，钦宗再赴金营被扣。图示汴京南郊。','He was detained at the camp south of the capital.'],
+     [1130,'五国城','与父同迁','Exile with his father','《宋史》卷二十六记二帝同迁。','Both captives were relocated.']],
+    [1127,'史','城门到营门','From palace to camp','靖康二年正月','First lunar month of Jingkang 2','外城被攻破之后，宫廷还在运转，朝臣仍在筹措金银。钦宗第一次赴青城后得以回宫，再次出城却被留下。把破城、扣留、废帝和北迁分开，才看得清北宋最后几个月里命令从哪里发出。','After the outer defences fell, court business continued. Qinzong returned from one visit to the camp but was detained on the next.']);
+  person('ligang','李纲','Li Gang','beisong',[1083,1140],'字伯纪 · 守城大臣','Minister of defence',['李伯纪','梁溪先生'],songShi(358),'《宋史·李纲传》',songShi(359),
+    '李纲曾因京城水灾上疏议政。金兵逼近汴京，他劝钦宗留下，接手城防。一次夜袭失败使他去职，太学生和军民又把他推回守城的位置。高宗即位，李纲赶到应天府入相，议论如何收拾北方，数月间便被罢免。','Li defended Kaifeng during the first siege. Recalled after public protests, he briefly served Gaozong in 1127.',
+    '是哪一次围城？','陈东等伏阙请用李纲，发生在第一次围城。第二次城破时李纲已经离开中枢，不能将两场守城合写成他的亲历。','The student petition belongs to the first siege. Li was out of office when the city fell.',print('Li_Kang.jpg',233,0,397,881,1516),
+    [[1126,'开封','复掌城防','Reinstatement','陈东等为李纲申辩，朝廷复用。','Petitions secured his reinstatement.'],
+     [1127,'应天府','入相议政','Chancellor','建炎元年六月，入见高宗，提出十议。北宋南京在今商丘。','Li presented ten proposals at present-day Shangqiu.'],
+     [1132,'潭州','湖广宣抚','Regional command','绍兴二年，以湖广宣抚使兼知潭州。','Li took a regional command at Tanzhou.']],
+    [1126,'政','城上缺了一个人','A missing commander','靖康元年 · 城防','Defence of the capital','姚平仲夜袭金营失利，李纲被罢。太学生陈东等到宫门前上书，军民也聚集起来。朝廷再召李纲时，城外的军队还在。守城需要弓弩与粮秣，也需要城里的人相信明天仍有人领他们守墙。','A failed raid cost Li his post. Students and townspeople pressed for his return while the enemy was still outside.']);
+  addChapter('ligang',[1127,'政','新朝廷把手伸向哪里','How far could the new court reach?','建炎元年 · 十议','Ten proposals, 1127','李纲入见时把国是和皇帝驻在哪里放在十议前列。要让河北、河东仍在抵抗的军民听到朝廷号令，就得有人留在北边接应。他推荐宗泽去开封，给这座刚遭劫掠的旧都找一位能做主的人。','Li linked the court’s location to its ability to support northern resistance. He recommended Zong Ze for Kaifeng.',songShi(24)]);
+
+  path('南渡的三条路','Three roads south','宗泽回到旧都，高宗辗转江南，陈与义一路避兵到了洞庭。沿着三个人的足迹，看同一场变故怎样改变方向。','Zong returned to the old capital, Gaozong travelled south and Chen fled towards Dongting.');
+  person('zongze','宗泽','Zong Ze','nansong',[1060,1128],'字汝霖 · 东京留守','Defender of Kaifeng',['宗汝霖','宗忠简'],songShi(360),'《宋史·宗泽传》',songShi(24),
+    '宗泽任磁州知州时，金兵已逼近州城。他劝康王赵构不要再往金营去，又参加救援汴京的军事行动。高宗即位后，宗泽回到残破的开封，修整城防，招纳各地武装，屡次上书请皇帝回到旧都。','Zong persuaded the future Gaozong to turn back at Cizhou. He later rebuilt the defences of Kaifeng and urged the court to return.',
+    '东京留守留在哪座城？','宋人笔下的东京是开封。皇帝在南京应天府即位后又去了扬州，宗泽则把招集军民的中心设在旧京。','Dongjing meant Kaifeng. Zong remained there while the court moved to Yangzhou.',print('宗澤.jpg',651,1080,765,2045,3123),
+    [[1126,'磁州','劝康王折返','A prince turns back','宗泽劝赵构不要再往金营，康王回到相州。','Zong advised Zhao Gou to return to Xiangzhou.'],
+     [1127,'开封','收拾旧京','Rebuilding the capital','经李纲推荐，宗泽知开封府，后兼东京留守。','Li Gang recommended Zong to govern Kaifeng.'],
+     [1128,'开封','病中仍请还京','A final petition','建炎二年病逝，遗表仍劝高宗还京。','His final memorial urged a return.']],
+    [1127,'政','城外的人怎样成为守军','Who could defend the city?','建炎元年 · 开封','Kaifeng, 1127','城楼可以重修，散在城外的武装却各有首领。宗泽让前来归附的人带回号令，利用原来的组织联络各路义兵，又在城内积粮备战。把开封看成许多条道路的交点，就知道他为什么反复请皇帝回来。','Zong worked through local leaders to organise resistance. Food stores and a network of roads made Kaifeng a potential base.']);
+  person('songgaozong','宋高宗','Emperor Gaozong','nansong',[1107,1187],'赵构 · 南宋开国皇帝','Zhao Gou',['赵构','康王'],songShi(24),'《宋史·高宗本纪》',songShi(29),
+    '康王赵构在河北军中躲过了汴京的陷落。建炎元年，他在应天府即位，随后移驻扬州。金兵再度南下，他渡江入浙，甚至一度乘船避兵海上。绍兴年间朝廷在建康、临安之间往返，最后长期驻在临安。','Crowned at Yingtian, Gaozong moved through Yangzhou and Zhejiang and briefly escaped by sea. His court eventually settled at Lin’an.',
+    '地图上怎么有两个南京？','建炎元年的南京应天府在今河南商丘。后来驻跸的建康才是今天江苏南京。两处相隔数百公里，先看府名，再看今名。','The Song southern capital was Shangqiu in Henan. Jiankang corresponds to today’s Nanjing in Jiangsu.',court('30.png',32,21,50,120,209),
+    [[1126,'磁州','奉使折返','Mission cut short','听取宗泽等人劝告，折返相州。','The prince turned back.'],
+     [1127,'应天府','南京即位','Accession','建炎元年五月，赵构在南京应天府即位。','The new court began in Shangqiu.'],
+     [1127,'扬州','南驻扬州','South to Yangzhou','同年秋，朝廷移至扬州。','The court moved south that autumn.'],
+     [1129,'杭州','渡江入浙','Flight into Zhejiang','建炎三年，离开扬州，渡江后辗转抵杭州。','Gaozong crossed the Yangtze and reached Hangzhou.'],
+     [1137,'建康','移驻江防前沿','A court by the river','绍兴七年，车驾至建康。','The court moved to Jiankang.'],
+     [1138,'临安府','自建康还临安','Back to Lin’an','绍兴八年，朝廷回到临安，此后长期驻跸。','Lin’an became the enduring seat of the court.'],
+     [1162,'临安府','传位孝宗','Abdication','绍兴三十二年，传位赵昚，退居德寿宫。','He retired to Deshou Palace.']],
+    [1127,'史','即位那天还没有过长江','Still north of the Yangtze','建炎元年五月','Fifth lunar month, 1127','宗泽建议在南京即位，理由之一是这里与宋太祖的发迹有关。应天府原是宋州，开国的记忆给新朝廷提供了立足的理由。把地图移到商丘，再往南找到扬州，能看出南宋的开端仍在黄淮之间。','Zong recommended Yingtian for its association with the founder. The new reign began far north of the Yangtze.',null,'应天府']);
+  addChapter('songgaozong',[1138,'政','一座长期驻留的行在','When a travelling court settles','绍兴八年','1138','建康临江，便于接近江淮诸军。临安在浙西腹地，后方水路通向富庶的太湖平原。绍兴八年本纪先写从建康出发，再写抵临安。此后官署、宫廷和供给网络在这里扎根，文书里却仍常用皇帝所在之地的称呼“行在”。','Jiankang faced the military frontier. Lin’an offered access to the Taihu supply network and remained the seat of government.',songShi(29)]);
+  person('chenyuyi','陈与义','Chen Yuyi','nansong',[1090,1138],'字去非 · 诗人、参知政事','Poet and councillor',['陈去非','简斋'],songShi(445),'《宋史·陈与义传》',songShi(28),
+    '洛阳人陈与义曾任符宝郎，后谪监陈留酒税。金兵入汴，他避乱襄汉，再转湖湘，越过南岭。途中登岳阳楼，湖上夕照、远帆和回望北方的动作都写进了诗里。绍兴初到达行在，后来任参知政事。','From Luoyang, Chen fled by way of the Han valley and Hunan. He wrote at Yueyang and later joined Gaozong’s government.',
+    '两首登楼诗为何放在一起？','同题二首，一首从地势起笔，一首从天光起笔。第二首才把回头的方向点明。另收《临江仙》追忆洛阳，借平江仕履合读，作年、作地未定。','One poem begins with geography, the other with light. The second names the direction of the backward glance.',print('Song_dynasty_poet_Chen_Yuyi.jpg',120,248,85,314,468),
+    [[1090,'洛阳','故乡','Home','本传记陈氏自曾祖起居洛阳。此处标故乡。','Ancestral home since his great-grandfather.',true],
+     [1128,'岳阳楼','避兵湖湘','Flight into Hunan','建炎二年秋登楼，系年从通行编年。','Conventionally dated to autumn 1128.'],
+     [1136,'平江府','翰林学士','Hanlin academician','绍兴六年高宗至平江，十一月陈与义拜翰林学士。此处标朝廷所在。','Seat of the travelling court at the time of the appointment.',true],
+     [1137,'建康','任参知政事期间','At court','绍兴七年正月拜参知政事。图标其后朝廷移驻地。','The pin marks the court’s subsequent move that year.',true]],
+    [1128,'诗','登岳阳楼二首','Two poems at Yueyang Tower','建炎二年秋 · 二首合读','Autumn 1128 · Both poems','第一首里，楼上的人迟迟没有下楼。身后是几年的离乱，眼前是比人老得多的树。换到第二首，帆和雁都浮在亮处，视线也轻起来。直到他向北回头，才知道方才看的万里湖山里，少了一条回家的路。','The first poem lingers among old trees. The second lifts the eye to sails and geese before a northward glance turns light into homesickness.','https://www.gushiwen.cn/shiwenv_f56ddf3640ad.aspx']);
+
+  addChapter('chenyuyi',[1136,'诗','临江仙·夜登小阁忆洛中旧游','Remembering Luoyang','南渡后 · 借平江仕履回望洛阳','Memories after the southern flight','上片把一个夜晚写到天亮，桥上有朋友，杏花丛里有笛声。下片转过二十多年，小阁上只剩下一个听者。两段都用声音收尾，当年吹笛的人还在记忆中，今夜传来的却是陌生人的渔歌。','Flutes among friends last until dawn. Decades later a solitary listener hears fishing songs at night.','宋詞三百首',null,['南渡后 · 作年、作地未定','After the flight south · undated']]);
+
+  path('一纸和约，一江战船','Treaties and warships','从临安的宰相府到采石矶的渡口，再到宿州城外。二十年间，和议、守江和北伐先后成为朝廷的选择。','From the peace talks at Lin’an to the river crossing at Caishi and a northern campaign at Suzhou.');
+  person('qinhui','秦桧','Qin Hui','nansong',[1090,1155],'字会之 · 宰相','Chancellor',['秦会之'],songShi(473),'《宋史·秦桧传》',songShi(365),
+    '秦桧在靖康末年反对另立异姓，被金人带往北方。建炎四年，他携家人经涟水军水寨航海南归。第二次任相后，他长期主持对金和议，排斥异议者，推动对岳飞的追诉。绍兴二十五年，秦桧死于相位。','Taken north after the fall of Kaifeng, Qin returned by sea. As chancellor he pursued peace, suppressed dissent and pressed the case against Yue Fei.',
+    '南归经历哪些部分有争议？','《宋史》既记录秦桧自述的脱身经过，也记下时人对他的质疑。地图只标史书所记归途，不把关于秘密使命的推断写成行程。','The history preserves both his account and contemporary suspicions. Only the reported route is mapped.',print('秦檜.jpg',265,83,409,1000,1638),
+    [[1127,'开封','从京师北迁','Taken north','金军逼立异姓，秦桧主张保留赵氏，随后被押北行。','Qin supported the Zhao house and was taken north.'],
+     [1130,'涟水军','从水寨入海','Return by sea','据本传，秦桧与家人从涟水军水寨出海。标州军辖境。','The pin indicates the district of departure.'],
+     [1138,'临安府','再度入相','Second chancellorship','绍兴八年再相，力主对金议和。','Qin returned to power advocating negotiation.'],
+     [1141,'临安府','议和与收兵权','Peace and command','绍兴十一年，朝廷改授大将枢密职务，收拢军权。','The court transferred field commanders to central posts.'],
+     [1155,'临安府','卒于相位','Death in office','绍兴二十五年卒。','Qin died in office.']],
+    [1141,'政','枢密院里多了三位将领','Three generals at the council','绍兴十一年','Shaoxing 11','韩世忠、张俊任枢密使，岳飞任枢密副使，原宣抚司的军队改隶枢密院。官位升高，直接指挥旧部的权力却被收回。同年宋金议和，岳飞下狱。史书记他死于这一年十二月，折合公历已是1142年初。','Central appointments removed three generals from field command. Yue’s execution in the last lunar month fell in early 1142.']);
+  person('yuyunwen','虞允文','Yu Yunwen','nansong',[1110,1174],'字彬甫 · 文臣、宰相','Civil official and chancellor',['虞彬甫'],songShi(383),'《宋史·虞允文传》',songShi(32),
+    '四川仁寿人虞允文以进士入仕。金主完颜亮大举南下，他奉命去采石犒军，正遇宋军更换主帅。面对散坐江边的士兵，他召集诸将，布置水陆应战。采石守住以后，他又沿江东下，参与京口防务，晚年回蜀任宣抚使。','Sent to reward the troops at Caishi, Yu found a gap in command. He organised resistance and then reinforced Jingkou.',
+    '金军在采石失败后就撤走了吗？','完颜亮转向瓜洲，仍谋求渡江。采石和京口相隔一段长江水路，分开读才看得出第一次阻击之后的危险。','The Jin ruler turned towards Guazhou. A second crossing still threatened Jingkou.',southArt(0,0),
+    [[1161,'采石矶','犒军遇敌','A crossing contested','绍兴三十一年十一月，虞允文在采石组织迎战。','Yu organised the defence of Caishi.'],
+     [1161,'建康','回报江防','A warning','还建康，报告金军可能转向瓜洲。','He warned of a move towards Guazhou.'],
+     [1161,'京口','转防下游','Downstream defences','到京口，会合守江诸军。京口即今镇江。','Yu joined forces at present-day Zhenjiang.'],
+     [1172,'临安府','出镇四川','A western command','乾道八年再任四川宣抚使，图标朝廷任命地。','Site of appointment to the Sichuan command.',true]],
+    [1161,'史','接任的人还没来','Between commanders','绍兴三十一年十一月','Eleventh lunar month, 1161','王权已经离开，接替他的李显忠尚未到任。虞允文的差事原是犒军。他先问将领谁愿意出战，再把步兵、骑兵和战船分开部署。读传记时不妨顺江再走一站，采石过后，京口的船够不够用成了新的问题。','Between two commanders, Yu organised land forces and ships. After Caishi the next question was how many vessels could defend Jingkou.',null,'采石矶']);
+  person('songxiaozong','宋孝宗','Emperor Xiaozong','nansong',[1127,1194],'赵昚 · 南宋第二帝','Zhao Shen',['赵昚','赵伯琮','赵玮'],songShi(33),'《宋史·孝宗本纪》',songShi(35),
+    '赵昚是宋太祖后裔，幼年被选入宫，后来由高宗立为太子。受禅后不久，他追复岳飞原官，起用张浚经营江淮。隆兴北伐先胜后败，朝廷重新与金谈判。乾道年间派范成大北上，争取改变两国往来时的受书礼。','A descendant of Taizu, Xiaozong restored Yue Fei’s rank, backed a failed northern campaign and later sent Fan Chengda to Jin.',
+    '张俊与张浚是一个人吗？','绍兴十一年与韩世忠同任枢密使的是武将张俊。孝宗初年主持江淮军务、谋划北伐的是文臣张浚。读相邻几篇时尤其容易混淆。','The general appointed in 1141 and the civil minister directing the 1163 campaign were namesakes in romanisation.',court('31.jpg',89,37,131,330,583),
+    [[1162,'临安府','受禅与复官','Accession','即位后下诏追复岳飞原官，以礼改葬。','Xiaozong restored Yue Fei’s rank posthumously.'],
+     [1163,'宿州','隆兴北伐','Northern campaign','李显忠、邵宏渊所部先取宿州，随后败退。标战场，孝宗未亲征。','Battle site only. The emperor did not lead the army.',true],
+     [1170,'临安府','遣范成大使金','An envoy to Jin','乾道六年，范成大奉命出使。','Fan Chengda was sent north.'],
+     [1189,'临安府','传位光宗','Abdication','淳熙十六年内禅，退居重华宫。','He retired to Chonghua Palace.']],
+    [1162,'政','迟到二十年的改葬','Reburial after two decades','绍兴三十二年','1162','高宗传位后，新皇帝沿用绍兴年号直到年底。因此在本纪里，追复岳飞原官的诏令落在绍兴三十二年，发布者已经是孝宗。恢复官职、以礼改葬、后来赐谥和追封，是先后发生的几件事。','Xiaozong retained his predecessor’s era name that year. Restoration and reburial preceded later honours.']);
+  addChapter('songxiaozong',[1163,'史','宿州城里的胜报有多短','How long did victory last?','隆兴元年','1163','按日读《孝宗本纪》，先看到宋军收复宿州，紧接着又看到金军增援、李显忠交战、邵宏渊不援和军队夜溃。地图上的一个点，几天之间就能从推进的前锋变成撤退的起点。','The annals move rapidly from capture to counterattack. A city that marked the advance became the starting point of retreat.']);
+
+  path('隔水望中原','Looking north across the water','建康城中的词、洞庭湖上的月、汴京桥头的问话、淮河上空的飞鸟。沿四处水岸读南宋人的远与近。','Read the Huai frontier, moonlit Dongting, a question in Kaifeng and birds crossing the border.');
+  person('zhangxiaoxiang','张孝祥','Zhang Xiaoxiang','nansong',[1132,1170],'字安国 · 词人、地方官','Lyricist and governor',['张安国','于湖居士','于湖词'],songShi(389),'《宋史·张孝祥传》','于湖詞_(四庫全書本)/卷1',
+    '张孝祥在绍兴二十四年廷试第一，曾参与江淮军务，兼领建康留守。离开静江府北归时，他经过洞庭湖。词中能容下边塞一川的火光，也写得出夜航时衣袖上的凉意。后来治理荆南，修筑堤防，筹备仓储。','First in the palace examination, Zhang served at Jiankang and Jingjiang. His lyrics range from frontier fires to the chill of a lake crossing.',
+    '能在建康看到词里的全部景物吗？','《六州歌头》从长淮写到洙泗，又遥想中原父老。它跨越了一个人站在城头所能望见的距离。地图借建康任职合读，具体作年作地从慎。','The lyric ranges beyond a single viewpoint. Jiankang is a posting, not a verified place of composition.',southArt(1,0),
+    [[1154,'临安府','廷试第一','First in the examinations','绍兴二十四年，高宗擢张孝祥第一。','Gaozong awarded Zhang first place.'],
+     [1164,'建康','兼领留守','Government at Jiankang','参赞都督府军事，兼领建康留守。','Zhang helped administer the river defences.',['隆兴年间','Longxing era']],
+     [1165,'静江府','出守桂林','In Guilin','任静江知府兼广南西路经略安抚使。','Zhang governed Jingjiang, modern Guilin.'],
+     [1166,'洞庭湖','自桂林北归','North from Guilin','乾道二年经过洞庭。标湖区，不定舟行位置。','The lake is marked approximately.']],
+    [1164,'诗','六州歌头·长淮望断','Looking down the Huai','建康留守经历合读','Paired with his service at Jiankang','上片像在屏息听。风越紧，边地越静，直到对岸骑火照亮河川，笳鼓声突然传过水来。下片把视线收回腰间和匣中，箭和剑都闲着。结尾又换了一双眼睛，让中原父老向南看，正与开篇向北望的人遥遥相对。','Silence gives way to drums across the water. The speaker looks down at unused arms, then imagines people on the other side looking south.','六州歌頭_(張孝祥)',null,['隆兴年间合读 · 作年未定','Paired with Longxing · date uncertain']]);
+  addChapter('zhangxiaoxiang',[1166,'诗','念奴娇·过洞庭','Crossing Dongting','乾道二年 · 自桂林北归','Northbound, 1166','同在洞庭，陈与义登楼，张孝祥坐船。天上的银河与水里的倒影连在一起，船越小，天地越显得空明。下片忽然感到衣袖发冷，把人从月色里拉回来。到最后，他索性把北斗举作酒器，请眼前万物入席。','Unlike Chen on the tower, Zhang sits in a tiny boat. Cold sleeves restore his sense of a body before the stars become his drinking vessels.','念奴嬌_(張孝祥)']);
+  person('fanchengda','范成大','Fan Chengda','nansong',[1126,1193],'字致能 · 诗人、使臣','Poet and envoy',['范至能','石湖居士','石湖诗集'],songShi(386),'《宋史·范成大传》','攬轡錄',
+    '吴郡人范成大曾在处州整顿差役，后来奉使北行。使团经过北宋故都，他把州桥边父老的问话写进绝句。到达金中都，他又将事先草拟的奏章带进朝堂，提出改变受书礼。南归后出守静江府，又赴四川任职。','An envoy from Wu, Fan wrote about the old capital before presenting a request on diplomatic protocol at the Jin court. He later governed in the south and west.',
+    '州桥是宋金边界吗？','桥在汴京城内，横跨汴河。使团抵达这里时已经过了淮河。诗把故都的街道与今日的使臣放在同一幅画面里。','The bridge was inside Kaifeng. The embassy had already crossed the Huai frontier.',southArt(0,1),
+    [[1154,'临安府','登进士第','A graduate','绍兴二十四年登进士第，与张孝祥同年。','Fan passed in the same year as Zhang.'],
+     [1170,'开封','过州桥','At Zhou Bridge','乾道六年北使途中经过汴京。图标旧都。','Fan passed through the former Song capital.'],
+     [1170,'金中都','面陈受书礼','An audience at Zhongdu','至燕山，另进奏章，争取改变接受国书的礼仪。','Fan raised diplomatic protocol at the Jin capital.'],
+     [1173,'静江府','知静江府','Governing Jingjiang','到任桂林，关注广西盐政与民生。','Fan dealt with salt administration in Guangxi.']],
+    [1170,'诗','州桥','Zhou Bridge','乾道六年 · 奉使北行','Northern mission, 1170','诗人没有先写自己看见了什么。他让读者认出旧日的御街，再看路旁站着的人。第三句才露出使者的身份，第四句把回答的责任推到他面前。全诗收在问号上，使者的沉默也留在了桥头。','First the imperial road, then the waiting people. Only at the end do we recognise the traveller as the envoy who must face their question.','https://www.gushiwen.cn/gushiwen_00bf590fe7.aspx','开封']);
+  addChapter('fanchengda',[1173,'政','一斤盐的价钱由谁承担','Who pays for salt?','静江府任内 · 盐政','Salt in Guangxi','广西地方财政倚重盐利。转运机构取走收入，属县还得维持开支，便产生加价、强派的弊病。范成大奏请朝廷限制转运机构向州县索取的数额，给地方留下足够的钱，再禁止强派。孝宗采纳了他的建议。','The transport office drew off salt revenue, leaving counties to raise prices or impose purchases. Fan successfully petitioned to limit the amount taken.',null,null,['知静江府时','During his Jingjiang posting']]);
+  person('yangwanli','杨万里','Yang Wanli','nansong',[1127,1206],'字廷秀 · 诗人、谏臣','Poet and official',['杨廷秀','诚斋先生','诚斋集'],songShi(433),'《宋史·杨万里传》','初入淮河四絕句',
+    '吉水人杨万里任零陵县丞时向张浚求教。后来治理奉新，设法减少催税吏下乡的骚扰。他在奏议里反复谈守淮与守江的关系。奉命迎接金使，船从洪泽驶入淮河，他把两岸船只与飞鸟的不同去向写进四首绝句。','Yang sought out Zhang Jun in Lingling and governed Fengxin. A defender of the Huai frontier, he wrote four quatrains while travelling to greet Jin envoys.',
+    '为什么把四首都放在一个点？','题目记初入淮河，首篇写从洪泽岸边离开。下三首有追忆、有眼前景，也有设想。图中只示古洪泽一带的河段，不给每一首另造停泊地点。','The group identifies one stretch of river. Its changes of viewpoint do not establish four separate moorings.',southArt(1,1),
+    [[1154,'临安府','登进士第','A graduate','绍兴二十四年登进士第。','Yang passed the examinations.'],
+     [1159,'零陵','求见张浚','Meeting Zhang Jun','任零陵县丞，屡次求见谪居永州的张浚。','Yang sought an audience with the exiled minister.',['任零陵丞时','While in Lingling']],
+     [1169,'奉新','县令如何催税','Tax collection','任奉新知县，约束催税吏。','Yang restricted visits by tax collectors.',['知奉新县时','While in Fengxin']],
+     [1189,'洪泽渡口一带','迎金使入淮','Entering the Huai','淳熙十六年冬，迎接金使途中作诗。图示约略河段。','Written en route to greet Jin envoys. Approximate river reach.']],
+    [1169,'政','把欠税名单贴在哪里','A list in the market','知奉新县时','Fengxin','《宋史》记杨万里不许催税吏随意进村，把欠税人的名字公布在市上。对县令而言，少派人下乡也能收足税。对被写上榜的人而言，熟人街坊的目光也会带来压力。传记写下前一种效果，后一种感受留给读者体会。','The biography praises posting arrears in the market instead of sending collectors into villages. How might a named taxpayer have felt?']);
+  addChapter('yangwanli',[1189,'诗','初入淮河四绝句','Entering the Huai · four quatrains','淳熙十六年冬 · 迎金使','Winter of Chunxi 16','第一首拿遥远的桑干河来量脚下的淮河。第二首念起开国将相。第三首把目光降到水面，两岸的船各走各的，连波纹都像受了约束。第四首再看归雁，鸟能飞过边界，却没法把父老的苦楚说给人听。','The border draws nearer with each poem. Boats keep apart, birds fly freely, and the returning geese cannot speak for those left behind.','https://www.gushiwen.cn/shiwenv_a34515584d95.aspx']);
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){

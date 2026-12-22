@@ -597,6 +597,9 @@ body,#scrubber-dock {background:#f7fafc}
 @media(max-width:410px){.cj-parts:has(> :nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.cj-parts:has(> :nth-child(8):last-child) .cj-link{padding-block:6px}}
 .cj-parts:has(> :nth-child(8):last-child) button{grid-column:auto}
 .cj-parts button:last-child:nth-child(3n+1){grid-column:1/-1}
+.cj-parts:has(> :nth-child(11):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.cj-parts:has(> :nth-child(11):last-child) button{grid-column:span 2}
+.cj-parts:has(> :nth-child(11):last-child) button:nth-last-child(-n+2){grid-column:span 3}
 .cj-parts [aria-pressed=true] {background:#176364;color:white}
 .cj-cast-qunying [hidden],.cj-routes [hidden] {display:none}
 .cj-cast-qunying~.cj-routes .cj-link {white-space:normal}

@@ -12133,7 +12133,7 @@
             (iq ? iq.keywordsFold : fold(item.keywords)).includes(qFold))
         ) {
           if (
-            (hasEraMatch && (item.kind === 'city' || item.kind === 'event')) ||
+            (hasEraMatch && (item.kind === 'city' || item.kind === 'event' || item.kind === 'person')) ||
             (q.length === 1 && item.kind !== 'person')
           ) {
             score = 0;

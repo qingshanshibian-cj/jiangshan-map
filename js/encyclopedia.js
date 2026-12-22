@@ -770,3 +770,30 @@ window.ATLAS_CONNECTIONS.push(
     body:'韩琦指出常平仓买粮的钱与放贷的钱可能相互挤占。神宗将奏疏出示宰臣，王安石等就青苗法的施行继续答辩。',
     en:'Han worried about granary funds. Shenzong showed the memorial to his ministers.',url:'https://zh.wikisource.org/wiki/宋史/卷176'}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:1126,who:['songhuizong','songqinzong','ligang'],kind:'守城',title:'传位之后的汴京',
+    body:'徽宗退居太上皇，钦宗面对金兵围城。李纲劝新君留在京师，受命整顿守备。这是靖康元年初的第一次围城。',
+    en:'After Huizong abdicated, Li urged Qinzong to stay and defend the city during the first siege.',url:'https://zh.wikisource.org/wiki/宋史/卷358'},
+  {year:1126,who:['zongze','songgaozong'],kind:'劝阻',title:'康王在磁州折返',
+    body:'赵构奉命出使，抵磁州时宗泽劝他不要再往金营。康王折返相州，后来在河北开大元帅府。',
+    en:'At Cizhou, Zong persuaded Prince Kang to turn back from the Jin camp.',url:'https://zh.wikisource.org/wiki/宋史/卷024'},
+  {year:1127,who:['songgaozong','ligang','zongze'],kind:'举荐',title:'应天府任相，开封府留守',
+    body:'高宗在应天府即位，李纲入相，举荐宗泽治理开封。新朝廷和旧京的官署由这次举荐联系起来。',
+    en:'Li became chancellor at Yingtian and recommended Zong to govern Kaifeng.',url:'https://zh.wikisource.org/wiki/宋史/卷360'},
+  {year:1130,who:['songhuizong','songqinzong','qinhui'],kind:'离合',title:'同年，一路向北，一路向南',
+    body:'金人将徽、钦二帝从韩州迁到五国城。秦桧则在这一年经涟水军水寨南归。两条路线并读，三人当时并未同行。',
+    en:'The two emperors went farther north while Qin returned south by sea. These were separate journeys.',url:'https://zh.wikisource.org/wiki/宋史/卷026'},
+  {year:1141,who:['songgaozong','qinhui','hanshizhong','yuefei'],kind:'军政',title:'将领入枢密院',
+    body:'高宗朝收拢兵权，韩世忠、张俊、岳飞相继离开一线指挥岗位。秦桧主持议和，岳飞同年下狱。',
+    en:'The generals lost field commands as Qin pursued negotiations at Gaozong’s court.',url:'https://zh.wikisource.org/wiki/宋史/卷473'},
+  {year:1154,who:['zhangxiaoxiang','fanchengda','yangwanli'],kind:'同榜',title:'绍兴二十四年的三位诗人',
+    body:'张孝祥廷试第一，范成大、杨万里同年登第。后来三人各自写下长淮、州桥与淮河。这里记录同年登第，不据此推定交游。',
+    en:'All three passed in 1154. The common year does not establish a meeting.',url:'https://zh.wikisource.org/wiki/宋史/卷389'},
+  {year:1162,who:['songgaozong','songxiaozong'],kind:'传位',title:'同一个年号，两位皇帝',
+    body:'绍兴三十二年，高宗退居德寿宫，孝宗即位。追复岳飞原官的诏令出自孝宗，次年才改元隆兴。',
+    en:'Xiaozong succeeded Gaozong and restored Yue Fei’s rank before the era name changed.',url:'https://zh.wikisource.org/wiki/宋史/卷033'},
+  {year:1170,who:['songxiaozong','fanchengda'],kind:'出使',title:'从临安到金中都',
+    body:'孝宗派范成大出使金朝。范成大过汴京写《州桥》，抵燕山后又向金廷提出受书礼问题。御街与朝堂，各有一问。',
+    en:'Fan passed through Kaifeng on his way to raise a question of protocol at the Jin court.',url:'https://zh.wikisource.org/wiki/宋史/卷386'}
+);
