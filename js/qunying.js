@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -996,6 +996,146 @@
      [756,'洛阳','被押至洛阳','Taken to Luoyang','被部下劫持，送交安禄山。','His men handed him over to An Lushan.']],
     [750,'诗','哥舒歌','Song of Geshu','西鄙人 · 河陇边事合读','Anonymous frontier voice','北斗在上，佩刀的人在下。短短十个字把整片夜空和一个守边人的身影放到了一起。后两句换到对面去看，用牧马者不敢越过的一条界线，写出边地百姓想象中的平安。歌里没有交战的过程，也没有为某一次战役纪年。','Stars above, a watchman below. In the second couplet the gaze crosses the frontier. The imagined limit of the horsemen’s advance measures security without naming a battle.',trad('全唐詩/卷784')],['生年未详—757','?–757']);
   addChapter('geshuhan',[756,'史','出潼关后，黄河在哪一边','Which side was the river on?','天宝十五载六月 · 灵宝','Tianbao 15, month 6','从潼关向东走，黄河在左，险峻的山地在右。前面传来的消息说敌人没有防备，哥舒翰却怀疑这是诱兵。朝廷接连催促，他终于出关。到灵宝西原，唐军被压在山河之间，前队遇伏，后队难以展开。回望潼关，才明白他为什么一再请求等待。','Marching east meant the river on the left and steep slopes on the right. Geshu suspected a trap but was ordered forward. The terrain left little room to recover when the attack came.',null,'灵宝西原']);
+
+
+
+  // VIII. Period stops give a reading context, never a conjectural composition date.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,lateTang:true,
+    title:['中晚唐风云与千年诗心','The later Tang · rebellion and remembrance']});
+  const lateArt=(x,y)=>({sheet:8,crop:[512*x,512*y,512,1536,1024]});
+  const newTang=n=>wiki('新唐書/卷'+n);
+  Object.assign(places,{
+    彭原郡:['Pengyuan',107.63,35.73],衡山:['Mount Heng',112.72,27.25],卢氏:['Lushi',111.05,34.05],
+    真源:['Zhenyuan',115.48,33.86],雍丘:['Yongqiu',114.78,34.55],宁陵:['Ningling',115.31,34.45],
+    睢阳:['Suiyang',115.61,34.38],高要:['Gaoyao',112.47,23.05],偃师:['Yanshi',112.78,34.73],
+    奉天:['Fengtian',108.24,34.53],梁州:['Liangzhou (Hanzhong)',107.03,33.07],忠州:['Zhongzhou',108.04,30.3],
+    蒲津:['Pujin',110.33,34.84],东渭桥:['East Wei Bridge',109.05,34.43],滁州:['Chuzhou',118.31,32.3],
+    江州:['Jiangzhou',116,29.71],苏州:['Suzhou',120.62,31.31],郾城:['Yancheng',114,33.58],
+    蔡州:['Caizhou',114.26,33],吴房:['Wufang',114.01,33.14],徐州:['Xuzhou',117.19,34.26],
+    通州:['Tongzhou (Dazhou)',107.5,31.21],峡口:['Gorge mouth',111.28,30.73],鄂州:['Ezhou (Wuchang)',114.31,30.55],
+    扬州:['Yangzhou',119.42,32.39],秦淮:['Qinhuai',118.79,32.02],湖州:['Huzhou',120.1,30.87],
+    梓州:['Zizhou',105.09,31.09],金陵:['Jinling',118.8,32.06],成都:['Chengdu',104.07,30.66]
+  });
+  path('孤城与行在','A court on the move','肃宗在西北听取李泌的谋划，河南的守军却在一天天减少口粮。沿汴水看雍丘、宁陵与睢阳，读同一场战争中截然不同的两种时间。','As Suzong planned in the northwest, the defenders along the Bian measured their remaining time in rations.');
+  person('limitang','李泌','Li Mi','tang',[722,789],'字长源 · 邺县侯','Changyuan, adviser to Suzong',['李长源','李邺侯'],oldTang(130),'《旧唐书·李泌传》',oldTang(10),
+    '李泌少年以才学知名。安史之乱中，他从嵩山、颍水一带赶到肃宗行在，以山人身份参与谋议。此后归隐衡山，又数度出山。德宗时任陕虢观察使，继而入相，他的经历把战时的临时朝廷与战后的地方治理连在了一起。',
+    'Li joined Suzong as an adviser without regular rank. He retired to Mount Heng, returned to provincial office and ultimately served as chief minister under Dezong.',
+    '肃宗即位和李泌谒见在同一地吗？','肃宗在灵武即位。《旧唐书》本传把这次谒见写在彭原，地图依该传标在今甘肃庆阳一带。','Suzong took the throne at Lingwu. This meeting follows the biography’s location at Pengyuan.',print('Li_Bi,_WuShuangPu_(1694,_1996).jpg',168,230,320,960,1280),
+    [[756,'彭原郡','谒见肃宗','Meeting Suzong','依本传定位，标彭原郡治一带。','Following the account in his biography.'],
+     [758,'衡山','辞归衡岳','Retreat','请游衡山，得到准许。','Granted leave for Mount Heng.',['两京收复后','After the recovery']],
+     [785,'陕州','治理陕虢','Regional office','任陕州长史，兼领陕虢防御观察。','He administered Shan and Guo.'],
+     [786,'卢氏','请禁采宝石','Mining proposal','标奏议所指矿区所在县。','County affected by the proposal.',true]],
+    [756,'史','山人怎样参与军机','A reluctant counsellor','至德元载 · 行在','Suzong’s travelling court','皇帝离开京城，驻跸处就成了行在。李泌赶到彭原，谈历代成败，肃宗把他请进卧内，遇事就问。李泌却坚持自称山人，起初推辞官秩，后来获授银青光禄大夫，掌管机要。要看见这个临时朝廷怎样运转，除了翻官员名册，还得看谁能够随时见到皇帝。','At the travelling court Li initially declined rank but later accepted office. A roster alone would miss his influence.']);
+  addChapter('limitang',[786,'政','卢氏山里的宝石归谁','Who could mine the stones?','贞元二年 · 奏请与批复','Proposal and decision','虢州卢氏的矿山出了被称为瑟瑟的宝石。李泌上奏，请留作贡品，禁止百姓开采。德宗的答复恰好相反，他让百姓自行采求。若只读奏章便把禁采写进年表，就会把朝廷最后的决定整个颠倒过来。','Li asked to reserve the gems for tribute. Dezong allowed people to collect them. A proposal and the ruling it prompted point in opposite directions.']);
+  person('zhangxun','张巡','Zhang Xun','tang',[709,757],'真源令 · 睢阳守将','Magistrate and commander',['张中丞'],newTang(192),'《新唐书·忠义中》',oldTang(10),
+    '张巡在真源任县令时遇上安禄山起兵。他拒绝替降将迎接叛军，辗转守雍丘，后退保宁陵，与睢阳太守许远会合。睢阳被围后，张巡主持军事，多次设法突围求援。至德二载城破，他与南霁云等遇害。',
+    'Zhang resisted orders to receive the rebels and defended Yongqiu. He withdrew to Ningling and joined Xu Yuan at Suiyang, where he directed the defence until the city fell.',
+    '守城的代价能否用一个数字说明？','《新唐书》记围城断粮后发生食人惨剧，妇女、老人和弱者受害。传中数字难以独立复核，故不作为确切统计。','The biography records cannibalism and the deaths of vulnerable civilians. Its toll cannot be independently verified.',print('張巡_三才圖會.jpg',104,174,306,500,753),
+    [[755,'真源','拒迎叛军','Refusing orders','任真源令，拒绝奉命迎敌军入境。','He refused to welcome rebel forces.',['安史之乱初','Early rebellion']],
+     [756,'雍丘','据城抗敌','Defending Yongqiu','与贾贲合兵，后独当守城之任。','He joined Jia Ben and took command after Jia died.'],
+     [756,'宁陵','移兵宁陵','Withdrawal','粮道受威胁，移兵东守。','Threats to supply forced a move east.'],
+     [757,'睢阳','孤城陷落','Fall of Suiyang','与许远合守，城破遇害。','He died after the city fell.']],
+    [757,'史','沿汴水退守的三座城','Three cities along the Bian','至德二载 · 睢阳','Suiyang under siege','从雍丘向东，经宁陵到睢阳，地图上的每一次移动都牵涉粮路。等到睢阳粮尽，守军只能等待外援。史书在记述张巡死守之后，也留下当时人的质问，为什么不早些带人突围？把这场争论和城中平民的遭遇一起读，才看得到守城的全部代价。','Each move east depended on supplies. The history preserves both the defence and a difficult question raised afterwards. Could an earlier evacuation have saved civilians?']);
+  person('xuyuan','许远','Xu Yuan','tang',[709,757],'睢阳太守','Governor of Suiyang',['许太守'],newTang(192),'《新唐书·忠义中》',oldTang(10),
+    '许远早年客居河西，后入剑南幕府，曾被贬为高要尉。安史之乱中出任睢阳太守。张巡率部来会，许远主动把军事指挥交给张巡，自己专管军粮与装备。城破后许远被俘押走，关于他的最后一程，史书留下了不同详略的记载。',
+    'Xu served in Jiannan and was demoted to Gaoyao. At Suiyang he yielded military command to Zhang Xun and managed rations and equipment. He was captured at the fall.',
+    '为何还标出偃师？','《旧唐书·肃宗纪》把许远列在睢阳陷落条下。《新唐书》详写他被押往洛阳，行至偃师遇害，此处从后者。','The annals group the deaths under the fall. The detailed account places Xu’s death en route at Yanshi.',print('NAJDA-290-0047_古聖賢像伝略7_(許遠).jpg',468,815,517,1575,2186),
+    [[750,'高要','贬为县尉','County officer','在剑南任职后被贬。','Demoted after service in Jiannan.',['早年','Early career']],
+     [757,'睢阳','掌军粮战具','Managing supplies','与张巡分工守城。','He managed stores and equipment.'],
+     [757,'偃师','被押西行','Taken west','依《新唐书》所记遇害地。','Death site in the New Tang History.']],
+    [757,'史','谁动用了睢阳的存粮','The missing grain','至德二载 · 围城粮账','Stores under siege','许远曾在睢阳积粮。河南节度使嗣虢王李巨下令调出一部分接济濮阳、济阴，许远力争，没能阻止。后来济阴得粮而叛。把这笔调拨补回守城经过，便会发现，太守担着供粮的责任，却没有独自决定粮食去向的权力。','Xu objected when higher authorities ordered grain transferred to Puyang and Jiyin. Responsibility for feeding the city did not give him control of all its stores.',null,'睢阳']);
+
+
+  path('长安再陷与江南一舟','Another fall of Chang’an','泾原兵变后，陆贽在奉天起草诏令，李晟从渭水北岸谋划反攻。在江淮一带，韦应物笔下的滁州只有一座空渡口。','Read the edicts from Fengtian and the return to Chang’an alongside a quiet ferry in Chuzhou.');
+  person('luzhitang','陆贽','Lu Zhi','tang',[754,805],'字敬舆 · 苏州嘉兴人','Jingyu of Jiaxing',['陆宣公','陆敬舆'],oldTang(139),'《旧唐书·陆贽传》',oldTang(13),
+    '陆贽出身进士，德宗召为翰林学士。泾原兵变时随驾去奉天，起草诏书，劝皇帝向天下承认过失。后来又随驾到梁州。回朝后官至宰相，因与裴延龄争论财计失去信任，贬忠州别驾，晚年在当地搜集医方。',
+    'Lu drafted edicts during the flight to Fengtian. Later a chancellor, he lost favour in disputes over finance and collected medical prescriptions in exile.',
+    '奉天是哪座城？','这里是唐代京畿的奉天县，在今陕西乾县一带。顺着德宗出长安、再往梁州的方向看，两处行在都在关中及其以南。','Fengtian was in present-day Qian County, Shaanxi. Liangzhou here means Hanzhong.',print('陆宣公贽.jpg',60,114,303,400,580),
+    [[783,'奉天','随驾草诏','Drafting edicts','泾原兵变，德宗出奔。','The emperor fled a mutiny.'],
+     [784,'梁州','再随驾南行','Southward','随德宗到汉中，任谏议大夫。','He followed Dezong to Hanzhong.'],
+     [795,'忠州','贬任别驾','Demotion','晚年居忠州，搜集方书。','He collected remedies in exile.']],
+    [783,'政','逃难的朝廷怎样写诏书','How to write from exile','建中四年 · 奉天','Jianzhong 4','陆贽给德宗提了一个很具体的请求，准许起草诏书的人直说皇帝的过失。若每写一句都得避讳，前线拿到手的就只剩征兵和征粮的命令。德宗接受了劝告。本传称士卒读诏流泪，这是传记对诏书效果的描述，不能据此断定各军都已归心。','Lu asked for freedom to acknowledge imperial failings. His biography describes soldiers moved to tears, testimony to the intended force of the edicts rather than a count of supporters.']);
+  person('lisheng','李晟','Li Sheng','tang',[727,793],'字良器 · 西平郡王','Liangqi, Prince of Xiping',['李良器'],oldTang(133),'《旧唐书·李晟传》',oldTang(139),
+    '李晟早年从军西北，后来领神策军赴河北作战。泾原兵变消息传来，他率部西返，驻军东渭桥。德宗避往梁州后，李晟在关中联络诸军，击败朱泚，收复长安。其子李愬后来参加平定淮西的战争。',
+    'Li marched back from the northeast and established a base near the Wei. He coordinated the recovery of Chang’an from Zhu Ci. His son Li Su later fought in Huaixi.',
+    '为何标出东渭桥？','本传记军队在这里立营、调粮又出发。图上标渭河沿岸的大致范围，不能凭桥名复原每一次渡河的路线。','The pin marks the general staging area on the Wei, not an excavated crossing.',lateArt(0,0),
+    [[783,'蒲津','由河中西返','Returning west','经蒲津向关中进军。','The army moved west via Pujin.'],
+     [784,'东渭桥','移军渭桥','Concentrating forces','以渭桥为反攻据点。','A base for the counterattack.'],
+     [784,'长安','收复京城','Retaking the capital','从城东北进攻，朱泚出逃。','Zhu Ci fled as Li advanced.']],
+    [784,'史','先打宫城，还是先进坊市','Which part of the city first?','兴元元年 · 收复长安','Recovery of the capital','部将建议先控制外城，再向北清理宫阙。李晟担心坊市里巷狭窄，一旦打成巷战，居民与军队就会混在一起。他主张从东北方向逼近宫苑，迫使朱泚离开。胜负之外，进城后如何约束士卒、让店铺照常营业，也是他事先计算的事。','Li feared fighting through narrow residential lanes. An approach from the northeast aimed to drive Zhu Ci out while preserving markets and homes.',null,'长安']);
+  const weiStudy='https://www.chinawriter.com.cn/n1/2017/0913/c404064-29533021.html';
+  person('weiyingwu','韦应物','Wei Yingwu','tang',[737,792],'京兆人 · 世称韦苏州','Poet and prefect',['韦苏州','韦江州'],weiStudy,'《韦应物：盛唐的余音》',trad('全唐詩/卷193'),
+    '韦应物少年时曾为玄宗侍卫，安史之乱改变了他的生活。后来读书入仕，做过地方官，先后任滁州、江州、苏州刺史。后人常以最后一处任所称他韦苏州。翻开他的诗集，渡口、郡斋和送朋友离开的水路都在其中。',
+    'A former palace attendant, Wei became a provincial official after the rebellion. His three prefectures and the waterways connecting them recur in his verse.',
+    '韦苏州写的西涧在苏州吗？','题目直接点出滁州。西涧篇的具体写作年月不据官职倒推，地图只定位到滁州一带。','The title names Chuzhou. His later nickname points to a different posting.',lateArt(1,0),
+    [[783,'滁州','出守滁州','Chuzhou posting','西涧诗的地名背景。','Setting named by the poem.',['滁州任居期间','Chuzhou years']],
+     [785,'江州','转任江州','To Jiangzhou','转任今江西九江一带。','He moved to modern Jiujiang.'],
+     [788,'苏州','吴中为政','In Suzhou','后人因任所称他韦苏州。','The last posting gave him his familiar name.',['贞元年间','Zhenyuan era']]],
+    [783,'诗','滁州西涧','West Stream at Chuzhou','春日野渡 · 作年未定','A spring ferry','视线先贴着岸边的草，黄鹂一叫，读者才抬头望向深树。后两句突然加快，春潮、暮雨一齐赶来。最妙的是船，水急而船横，无人执桨，反倒让人看清水流的力道。诗里没有写出兵乱，读者也不必替那只船指定一个政治寓意。','The ear lifts the eye from grass to branches. With evening rain the current quickens, made visible by a boat lying across it without an oarsman.',wiki('滁州西澗')],['约737—约792','c. 737–792']);
+
+  path('元和的两封信','News across the empire','一边是通州病榻上传来的诗，一边是送到裴度军中的出兵日期。读过诗友的消息，再沿淮西战线入蔡州，看战后第一批撤掉的禁令。','A poem connects two exiles. A military message sets the date for a surprise attack. Follow both to see what changed under Xianzong.');
+  person('yuanzhen','元稹','Yuan Zhen','tang',[779,831],'字微之 · 河南人','Weizhi of Henan',['元微之'],oldTang(166),'《旧唐书·元稹传》',trad('聞樂天授江州司馬'),
+    '元稹与白居易同登书判拔萃科，交往终生。任监察御史时敢于弹劾，后贬江陵，又任通州司马。两人相隔千里，靠书信与诗篇互通消息。长庆年间元稹短暂入相，晚年任武昌军节度使，卒于任所。',
+    'Yuan met Bai Juyi through the examinations. Demotions took him to Jiangling and Tongzhou. The friends exchanged letters and verse. He briefly became chancellor and died at his Wuchang command.',
+    '诗中的九江是谁的去处？','元稹在通州，今四川达州。白居易被贬江州，治所在今江西九江。标题里的乐天是白居易的字。','Yuan was at Dazhou in Sichuan. Letian was Bai Juyi, demoted to Jiangzhou near modern Jiujiang.',lateArt(0,1),
+    [[810,'江陵','贬为士曹参军','Demotion','离京赴江陵府。','He went to Jiangling.'],
+     [815,'通州','得知好友被贬','News of Bai','白居易被贬江州，元稹作诗。','News of Bai’s demotion prompted the poem.'],
+     [819,'峡口','峡口相会','Meeting again','白居易赴忠州途中，两人重逢。','Bai was travelling to Zhongzhou.'],
+     [831,'鄂州','卒于武昌军任上','Last command','治所在今武汉武昌一带。','The seat was in present-day Wuchang.']],
+    [815,'诗','闻乐天授江州司马','On Hearing of Bai’s Demotion','元和十年 · 通州','Tongzhou','灯快熄了，墙上的影子仍在晃。前两句从灯影写到消息，第三句才让人看见接信人的身体。病得难以起身的人突然坐起，下一刻，笔又落回窗外的风雨。全诗没有一句劝慰，朋友的遭际已经在这一个动作里有了分量。','A flickering shadow frames the news. The sick man suddenly sits up. Wind and rain take over before he can say anything to his distant friend.',trad('聞樂天授江州司馬')]);
+  person('lisu','李愬','Li Su','tang',[773,821],'李晟之子 · 凉国公','Son of Li Sheng',['李元直'],oldTang(133),'《旧唐书·李晟传附李愬》',oldTang(170),
+    '李愬是李晟之子，接手唐邓一线兵马时，前任接连失利。他收用降将，向熟悉道路与守备的人打听虚实，又设法保全遭到猜疑的李祐。元和十二年乘雪夜突入蔡州，生擒吴元济。其后移镇徐州，参与讨伐淄青。',
+    'Li rebuilt an army after defeats and protected the surrendered officer Li You. His night assault captured Wu Yuanji at Caizhou. He later commanded at Xuzhou.',
+    '为什么不沿地图逐里画夜袭路线？','传中记有张柴砦和行军里数，古路、渡口与今日道路并不重合。这里选吴房和蔡州对读，吴房是此前战场。','Wufang was an earlier battlefield. The pins do not reconstruct the night march along modern roads.',lateArt(2,0),
+    [[817,'吴房','攻取外城','Outer walls','攻下外城后撤兵，分散对方兵力。','He withdrew to keep enemy forces divided.'],
+     [817,'蔡州','雪夜入城','Night assault','降将李祐等率先登城。','Li You was among the first up the wall.'],
+     [818,'徐州','移镇武宁','Wuning command','转向淄青战场。','He took command against Ziqing.']],
+    [817,'史','雪夜之前，李愬先保住了谁','Before the snow fell','元和十二年十月 · 蔡州','Yuanhe 12','降将李祐熟悉对方军情，营中却有人怀疑他。李愬一面把他送往京师，一面密奏，请朝廷保全他的性命。李祐获释归队，夜袭时成了先登城墙的人。雪能掩藏一支队伍，却不能告诉它该从哪里进去。', 'Li sent the suspected defector to court while secretly pleading for his life. Released, Li You helped lead the assault. Snow concealed the column, but local knowledge guided it.',null,'蔡州']);
+  person('peidu','裴度','Pei Du','tang',[765,839],'字中立 · 晋国公','Zhongli, Duke of Jin',['裴中立','裴晋公'],oldTang(170),'《旧唐书·裴度传》',oldTang(133),
+    '裴度奉命赴淮西前线宣慰，返京后在武元衡遇刺当天也遭袭受伤。入相后他主张继续讨伐吴元济，亲赴郾城主持军务。李愬攻下蔡州，裴度随后入城，撤去多项约束居民日常生活的禁令。晚年居洛阳。',
+    'Pei survived an assassination attempt, became chancellor and directed the campaign from Yancheng. Entering Caizhou after Li Su, he lifted restrictions on civilian life.',
+    '谁先入蔡州？','李愬率兵先入，裴度随后抵达。本传写李愬在路旁以军礼迎接，不能把两人的抵达合成同一场夜袭。','Li Su arrived first and later greeted Pei with military honours.',print('唐裴晋国文忠公度.jpg',72,298,683,820,1170),
+    [[815,'长安','遇刺受伤','Ambush','武元衡遇刺当日，裴度亦遭袭。','Pei survived a coordinated attack.'],
+     [817,'郾城','临军督战','Field command','以郾城为治所，协调诸军。','He directed operations from Yancheng.'],
+     [817,'蔡州','入城约法','Changing the rules','解除夜间点灯、往来等禁令。','Residents could light lamps and visit again.']],
+    [817,'政','蔡州人又能在夜里点灯了','Lights return to Caizhou','元和十二年 · 战后治理','After the siege','过去，居民在路上交谈、夜间点灯、带着酒食串门，都可能触犯军令。裴度入城后，保留惩治盗窃与斗杀等条款，撤去其余苛禁。把这几条规矩一一倒过来想，就能看见一户蔡州人家的夜晚怎样变了。','Street conversation, lamps at night and visits with food had carried military penalties. Pei kept prohibitions on theft and violence while lifting these everyday restrictions.',null,'蔡州']);
+
+
+  path('秦淮夜色到唐朝落幕','From Qinhuai to the end of Tang','杜牧听见隔江的歌，李商隐在雨夜想象重逢，韦庄经历长安战乱，又在成都见到新朝建立。沿着三人的诗与行迹，走到唐朝落幕的那一年。','Follow three poets from the river at Nanjing through the unrest at Chang’an to a new court in Chengdu.');
+  person('dumu','杜牧','Du Mu','tang',[803,852],'字牧之 · 京兆人','Muzhi of Jingzhao',['杜牧之','杜樊川'],newTang(166),'《新唐书·杜佑传附杜牧》',trad('泊秦淮'),
+    '杜牧是宰相杜佑的孙子，进士及第后又应制举。他在沈传师、牛僧孺幕府任职，往来江南、淮南，后来出任黄州、池州等地刺史，又自请到湖州。诗文之外，他还研读兵法，曾为《孙子》作注。',
+    'Du served in regional administrations south of the Yangtze and in Huainan. Later a prefect in several cities, he also wrote a commentary on Sunzi.',
+    '听到的歌可以证明作诗年份吗？','诗题和诗句可定位秦淮水边，不能精确到哪家酒楼或哪一年。其他任职地按传记另列。','The title identifies the river but neither a particular inn nor a year.',print('Du_Mu.jpg',255,32,376,796,1457),
+    [[828,'长安','进士及第','Examination success','大和二年登第。','He passed the examination.'],
+     [833,'扬州','入淮南幕府','Huainan staff','在牛僧孺幕下掌书记。','He served Niu Sengru.',['淮南幕府时期','Huainan years']],
+     [840,'秦淮','夜泊听歌','A night mooring','诗中场景，非确切泊船处。','The poetic setting, not a precise mooring.',['作年未详','Undated poem']],
+     [850,'湖州','自请出守','A requested posting','出任湖州刺史。','He became prefect.']],
+    [840,'诗','泊秦淮','Mooring on the Qinhuai','金陵怀古','Remembering Jinling','开篇两次写笼，烟、水、月、沙交织，岸和水的界线已经模糊。后两句却把声音送得很清楚。陈后主时代的曲子还在唱，点曲的人却隐在酒家里。诗面上说的是歌女，读者不妨想想，隔江是谁在听，又是谁愿意听。','Moonlight and mist blur the shoreline, but the song carries clearly. The singer is visible in the verse while those who request the old court melody remain out of sight.',trad('泊秦淮')]);
+  const liStudy='https://www.chinawriter.com.cn/n1/2021/0408/c403994-32073221.html';
+  person('lishangyin','李商隐','Li Shangyin','tang',[813,858],'字义山 · 号玉谿生','Yishan, also called Yuxisheng',['李义山','玉谿生'],newTang(203),'《新唐书·文艺下》',liStudy,
+    '李商隐早年受令狐楚赏识，学习章奏，进士及第后入王茂元幕府，并娶其女。仕途中多次辗转外地，曾随郑亚赴桂管，又入柳仲郢东川幕府。书信、夜雨与回忆在诗里反复出现，诗中收信人的身份却未必能从传记里找到。',
+    'Li learned official prose under Linghu Chu, married Wang Maoyuan’s daughter and later worked in Guilin and eastern Sichuan. His poems often leave their addressees unnamed.',
+    '《夜雨寄北》寄给谁？','传本还有《夜雨寄内》的题名，寄妻、寄友两说并存。巴山是诗中地名，梓州是幕府所在，两者不可直接等同。','Variant titles have prompted readings addressed to a wife or a friend. Zizhou is a posting, not a proven site of composition.',lateArt(1,1),
+    [[837,'长安','登进士第','Degree','开成二年进士及第。','He passed in Kaicheng 2.'],
+     [847,'桂州','入桂管幕府','In Guilin','任郑亚幕府判官。','He served under Zheng Ya.',['桂管任内','Guilin posting']],
+     [851,'梓州','入东川幕府','Eastern Sichuan','应柳仲郢之聘入蜀。','He joined Liu Zhongying’s staff.'],
+     [857,'长安','回读锦瑟','Reading Jinse','借早年登第地回读，不标写作地点。','Paired with his examination city.',['作年作地未详','Date and site unknown']]],
+    [851,'诗','夜雨寄北','Rain at Night · Sent North','借入蜀经历合读','A Sichuan pairing','对方问什么时候回来，诗人答不上来。接下来的两句却跨过了整段分离，他设想两人已经坐在同一扇窗前，再回头讲今晚的雨。第一次听见雨时还独自一人，第二次说起它时，想象中已有了听众。','An unanswered question about returning opens into a future conversation. The same rain is first heard alone and then imagined as a shared memory.',wiki('夜雨寄北'),null,['作年未定','Poem undated']],['约813—858','c. 813–858']);
+  addChapter('lishangyin',[857,'诗','锦瑟','The Inlaid Zither','身世与追忆 · 作意有异说','Many readings','一根弦牵出一个年头，接下来却没有按年讲往事。蝴蝶、杜鹃、珠泪、玉烟依次浮现，梦和醒、远和近都难分清。结尾又把时间折回来，原来当年身在其中也已经惘然。悼亡、自伤身世等读法，都要面对最后这个转折。','The strings suggest years, yet images replace chronology. The ending turns back on itself. Even at the time, experience was already elusive.',wiki('錦瑟')]);
+  const zhuangStudy='https://www.cssn.cn/skgz/bwyc/202311/t20231106_5694934.shtml';
+  person('weizhuang','韦庄','Wei Zhuang','tang',[836,910],'字端己 · 京兆杜陵人','Duanji of Duling',['韦端己','韦浣花'],zhuangStudy,'《韦庄流寓西蜀的晚达与矛盾心态》','https://www.sou-yun.cn/PoemBookNav.aspx?b=&d=23',
+    '韦庄在长安应举时遭逢黄巢军入城，离开后辗转至洛阳，写成长篇叙事诗《秦妇吟》。多年后才登进士第。奉使入蜀使他结识王建，后来在成都为王建掌书记。唐亡后他参与前蜀建国，晚年官至宰相，诗集以浣花为名。',
+    'Wei experienced the fall of Chang’an and wrote a long narrative poem in Luoyang. He passed the examinations late in life, served Wang Jian and became a minister in Former Shu.',
+    '《台城》为何又见于《金陵图》？','《才调集》题作《台城》，另有选本把它与另一首同列《金陵图》。这里依《台城》单篇录足四句，金陵点只标诗中景物。','One anthology gives Taicheng as an independent title. Others pair it with another poem under Jinling Pictures. We follow the single-poem title.',lateArt(2,1),
+    [[880,'长安','应举遇乱','War during the examinations','黄巢军入长安，韦庄身历战乱。','Wei was caught in the fighting.',['广明元年冬','Winter of Guangming 1']],
+     [881,'长安','困居长安','Stranded in Chang’an','战乱中与家人失散。','Separated from family during the fighting.'],
+     [883,'洛阳','写秦妇吟','A narrative poem','借一位女子的讲述回望长安战乱。','A woman’s account frames the war.'],
+     [888,'金陵','台城怀古','Ruins of Taicheng','六朝故都入诗，非确考城墙位置。','A poetic setting in the old capital.',['作年未详','Poem undated']],
+     [894,'长安','进士及第','Degree','乾宁元年登第。','He passed in Qianning 1.'],
+     [907,'成都','唐亡与前蜀建立','The founding of Former Shu','王建在成都称帝，韦庄参与建国。','Wei helped Wang Jian establish Former Shu.']],
+    [888,'诗','台城','Taicheng','金陵 · 六朝旧事','The Six Dynasties','江雨落下来，草长得整齐，鸟声却像落在空处。后两句忽然把责任推给柳树，怪它不懂兴亡。偏偏是年年都绿的柳树，才把时间的两种走法照得分明。春天可以重来，六朝已经回不去了。','Rain, grass and birds mark a returning season. The willows are blamed for indifference because spring can return while the vanished courts cannot.',trad('金陵圖')],['生年有异说—910','Birth disputed–910']);
+  addChapter('weizhuang',[881,'史','长安城里的应试者','An examination candidate in wartime','广明末至中和初 · 长安','Chang’an in the uprising','韦庄进长安，本为应试。黄巢军入城，僖宗出奔，韦庄却因病滞留，又和弟妹失散。几年后他在洛阳写《秦妇吟》，把一座都城的遭遇写成途中相逢、一人听另一人讲述的故事。诗中女子的讲述有文学构思，不能逐句当成韦庄自己的日记。','Wei came for the examinations and was stranded by illness and war. His later narrative gives a woman the speaking voice. Her account cannot be read as his personal diary.','https://chinese.nccu.edu.tw/upload/35/doc/14939/2016%E9%81%93%E5%8D%97%E8%AB%96%E8%A1%A1--%E6%94%BF%E5%A4%A7%E4%B8%AD%E6%96%87%E7%A0%94%E7%A9%B6%E7%94%9F%E6%BC%A2%E5%AD%B8%E5%AD%B8%E8%A1%93%E6%9C%9F%E5%88%8A%28%E7%AC%AC%E4%BA%8C%E6%9C%9F%29.pdf#page=171']);
+  addChapter('weizhuang',[907,'史','唐朝结束，韦庄的仕途还在继续','After the Tang','天祐四年 · 成都','Chengdu in 907','把地图从长安移到成都。韦庄以唐朝进士的身份走上仕途，又曾带着朝廷的使命入蜀，后来成为王建的幕僚。907年朱温代唐，王建也在成都称帝，建立前蜀。对读者来说，年表在这里换了朝代。对韦庄来说，熟悉文书、礼制和朝廷运作的本领，又要用来筹建另一座朝廷。','A Tang graduate and former envoy helped organize a new court in Chengdu when Wang Jian proclaimed himself emperor. His career crossed a boundary that dynastic tables draw sharply.']);
 
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));

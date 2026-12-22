@@ -1,5 +1,17 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '滁州西涧':{author:'韦应物',source:'https://zh.wikisource.org/zh/滁州西澗',
+    lines:['独怜幽草涧边生，上有黄鹂深树鸣。','春潮带雨晚来急，野渡无人舟自横。']},
+  '闻乐天授江州司马':{author:'元稹',source:'https://zh.wikisource.org/zh-hans/聞樂天授江州司馬',
+    lines:['残灯无焰影幢幢，此夕闻君谪九江。','垂死病中惊坐起，暗风吹雨入寒窗。']},
+  '泊秦淮':{author:'杜牧',source:'https://zh.wikisource.org/zh-hant/泊秦淮',
+    lines:['烟笼寒水月笼沙，夜泊秦淮近酒家。','商女不知亡国恨，隔江犹唱后庭花。']},
+  '夜雨寄北':{author:'李商隐',source:'https://zh.wikisource.org/wiki/夜雨寄北',
+    lines:['君问归期未有期，巴山夜雨涨秋池。','何当共剪西窗烛，却话巴山夜雨时。']},
+  '锦瑟':{author:'李商隐',source:'https://zh.wikisource.org/wiki/錦瑟',
+    lines:['锦瑟无端五十弦，一弦一柱思华年。','庄生晓梦迷蝴蝶，望帝春心托杜鹃。','沧海月明珠有泪，蓝田日暖玉生烟。','此情可待成追忆，只是当时已惘然。']},
+  '台城':{author:'韦庄',source:'https://zh.wikisource.org/zh-hant/金陵圖',
+    lines:['江雨霏霏江草齐，六朝如梦鸟空啼。','无情最是台城柳，依旧烟笼十里堤。']},
   '望月怀远':{
     author:'张九龄',source:'https://zh.wikisource.org/zh-hant/望月懷遠',
     lines:['海上生明月，天涯共此时。','情人怨遥夜，竟夕起相思。','灭烛怜光满，披衣觉露滋。','不堪盈手赠，还寝梦佳期。']
