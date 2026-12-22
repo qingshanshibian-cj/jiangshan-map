@@ -797,3 +797,30 @@ window.ATLAS_CONNECTIONS.push(
     body:'孝宗派范成大出使金朝。范成大过汴京写《州桥》，抵燕山后又向金廷提出受书礼问题。御街与朝堂，各有一问。',
     en:'Fan passed through Kaifeng on his way to raise a question of protocol at the Jin court.',url:'https://zh.wikisource.org/wiki/宋史/卷386'}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:1242,who:['menggong','yujie'],kind:'援蜀',title:'屯田米向西去',
+    body:'余玠赴蜀经过孟珙处。孟珙得知重庆存粮不足，拨屯田米十万石，又派兵增援。两地的防线靠粮运连在一起。',
+    en:'Meng sent grain and troops to help Yu supply Chongqing.',url:'https://zh.wikisource.org/wiki/宋史/卷412'},
+  {year:1250,who:['yujie','wangjianhezhou'],kind:'出兵',title:'从重庆向北到兴元',
+    body:'《宋史》记余玠冬季带兵直抵兴元，重庆地方志资料又记王坚参与这次川北战事。数年后，王坚接掌合州防务。',
+    en:'Yu campaigned at Xingyuan. Regional history also places Wang in the northern campaign.',url:'https://dfz.cq.gov.cn/zqlswh/rwby_417819/202311/t20231102_12510430.html'},
+  {year:1259,who:['wangjianhezhou','jiasidao','kublaikhan'],kind:'战线',title:'钓鱼城与鄂州',
+    body:'蒙哥攻合州，王坚守钓鱼城。忽必烈进兵鄂州，贾似道奉命援鄂。两线战事前后相接，三人并未在同一城下交锋。',
+    en:'Wang defended Hezhou. Farther east, Jia faced Kublai’s advance at Ezhou.',url:'https://zh.wikisource.org/wiki/宋史/卷474'},
+  {year:1275,who:['jiasidao','zhangshijie'],kind:'江防',title:'丁家洲之后还有焦山',
+    body:'二月，贾似道所督宋军败于丁家洲。数月后，张世杰等在镇江焦山再战。沿长江由西向东读，两场战役各有指挥者。',
+    en:'Dingjiazhou and Jiaoshan were separate defeats, months apart along the Yangtze.',url:'https://zh.wikisource.org/wiki/宋史/卷047'},
+  {year:1276,who:['songgongdi','songduanzong','songmodi'],kind:'兄弟',title:'五月，上都与福州',
+    body:'赵㬎在元上都受封瀛国公。同月，赵昰在福州即位，弟弟赵昺进封卫王。三兄弟分处南北，这是宋廷分流后的两个场景。',
+    en:'One brother became a duke at Shangdu, another took the throne in Fuzhou and the youngest became Prince of Wei.',url:'https://zh.wikisource.org/wiki/宋史/卷047'},
+  {year:1278,who:['songduanzong','songmodi','luxiufu','zhangshijie'],kind:'拥立',title:'硇洲岛上的继位',
+    body:'四月赵昰病逝，陆秀夫等拥立赵昺。五月改元祥兴，六月行朝移至崖山。读年谱时要把继位地和最后一战的地点分开。',
+    en:'The succession on Naozhou preceded the move to Yashan by two lunar months.',url:'https://zh.wikisource.org/wiki/宋史/卷047'},
+  {year:1279,who:['songmodi','luxiufu','zhangshijie','wentianxiang'],kind:'海战',title:'崖山，战船的两边',
+    body:'陆秀夫负赵昺入海，张世杰率船突围。文天祥此时已被俘，随元军船队。四人的处境不同，不能把文天祥画成宋军阵中的指挥者。',
+    en:'Lu and the child emperor died, Zhang broke out and Wen witnessed the campaign as a captive.',url:'https://zh.wikisource.org/wiki/宋史/卷418'},
+  {year:1280,who:['wangyuanliang','wentianxiang'],kind:'来访',title:'大都狱中的琴声',
+    body:'文天祥记中秋汪水云来弹《胡笳十八拍》，十月再来，两人商量用杜甫诗句集成的作品。汪水云即汪元量。',
+    en:'Wen recorded Wang’s Mid-Autumn performance and a return visit to discuss verse drawn from Du Fu.',url:'https://www.shidianguji.com/book/SK2656/chapter/1lygdvr0ztx5y'}
+);

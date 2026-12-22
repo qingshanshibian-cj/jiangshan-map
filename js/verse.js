@@ -1,5 +1,17 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '湖州歌九十八首·其六':{author:'汪元量',source:'https://www.arteducation.com.tw/shiwenv_daafa8fe1f8f.html',
+    lines:['北望燕云不尽头，大江东去水悠悠。','夕阳一片寒鸦外，目断东南四百州。'],
+    note:'录组诗第六首全文。临安为北行出发地，诗中的江岸不作精确定位。'},
+  '望江南·幽州九日':{author:'汪元量',source:'https://www.guwendao.net/shiwenv_e125d934daaf.aspx',breaks:[3],
+    lines:['官舍悄，坐到月西斜。','永夜角声悲自语，客心愁破正思家。','南北各天涯。','肠断裂，搔首一长嗟。','绮席象床寒玉枕，美人何处醉黄花。','和泪捻琵琶。']},
+  '传言玉女·钱塘元夕':{author:'汪元量',source:'https://www.guwendao.net/shiwenv_168a4fd6c1dd.aspx',breaks:[4],
+    lines:['一片风流，今夕与谁同乐。','月台花馆，慨尘埃漠漠。','豪华荡尽，只有青山如洛。','钱塘依旧，潮生潮落。',
+      '万点灯光，羞照舞钿歌箔。','玉梅消瘦，恨东皇命薄。','昭君泪流，手捻琵琶弦索。','离愁聊寄，画楼哀角。']},
+  '庆全庵桃花':{author:'谢枋得',source:'https://zh.wikisource.org/wiki/慶全庵桃花',
+    lines:['寻得桃源好避秦，桃红又是一年春。','花飞莫遣随流水，怕有渔郎来问津。']},
+  '武夷山中':{author:'谢枋得',source:'https://www.guwendao.net/shiwenv_cf40b2692a2f.aspx',
+    lines:['十年无梦得还家，独立青峰野水涯。','天地寂寥山雨歇，几生修得到梅花？']},
   '登岳阳楼二首':{author:'陈与义',source:'https://www.gushiwen.cn/shiwenv_f56ddf3640ad.aspx',breaks:[4],
     lines:['洞庭之东江水西，帘旌不动夕阳迟。','登临吴蜀横分地，徙倚湖山欲暮时。','万里来游还望远，三年多难更凭危。','白头吊古风霜里，老木沧波无限悲。',
       '天入平湖晴不风，夕帆和雁正浮空。','楼头客子杪秋后，日落君山元气中。','北望可堪回白首，南游聊得看丹枫。','翰林物色分留少，诗到巴陵还未工。']},

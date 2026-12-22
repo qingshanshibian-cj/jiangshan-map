@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -1537,6 +1537,141 @@
      [1189,'洪泽渡口一带','迎金使入淮','Entering the Huai','淳熙十六年冬，迎接金使途中作诗。图示约略河段。','Written en route to greet Jin envoys. Approximate river reach.']],
     [1169,'政','把欠税名单贴在哪里','A list in the market','知奉新县时','Fengxin','《宋史》记杨万里不许催税吏随意进村，把欠税人的名字公布在市上。对县令而言，少派人下乡也能收足税。对被写上榜的人而言，熟人街坊的目光也会带来压力。传记写下前一种效果，后一种感受留给读者体会。','The biography praises posting arrears in the market instead of sending collectors into villages. How might a named taxpayer have felt?']);
   addChapter('yangwanli',[1189,'诗','初入淮河四绝句','Entering the Huai · four quatrains','淳熙十六年冬 · 迎金使','Winter of Chunxi 16','第一首拿遥远的桑干河来量脚下的淮河。第二首念起开国将相。第三首把目光降到水面，两岸的船各走各的，连波纹都像受了约束。第四首再看归雁，鸟能飞过边界，却没法把父老的苦楚说给人听。','The border draws nearer with each poem. Boats keep apart, birds fly freely, and the returning geese cannot speak for those left behind.','https://www.gushiwen.cn/shiwenv_a34515584d95.aspx']);
+
+
+  // XII. The last decades of Song. Mark the location of an order separately from its battlefield.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,yashan:true,
+    title:['崖山落日·大宋最后的山河','Sunset at Yashan · the last years of Song']});
+  const seaArt=(x,y)=>({sheet:12,crop:[627*x,627*y,627,1254,1254]});
+  const lastSong=songShi(47),loyalists=songShi(451),yuanShi=n=>wiki('元史/卷'+n);
+  const diaoyu='https://dfz.cq.gov.cn/zqlswh/rwby_417819/202311/t20231102_12510430.html';
+  const prisonVisit='https://www.shidianguji.com/book/SK2656/chapter/1lygdvr0ztx5y';
+  Object.assign(places,{
+    枣阳:['Zaoyang',112.77,32.13],重庆府:['Chongqing',106.58,29.56],钓鱼城:['Diaoyu Fortress',106.29,30],
+    兴元府:['Xingyuan (Hanzhong)',107.03,33.07],嘉定府:['Jiading (Leshan)',103.77,29.56],樊城:['Fancheng',112.14,32.05],
+    丁家洲:['Dingjiazhou',117.8,30.96],焦山:['Jiaoshan',119.48,32.23],元上都:['Shangdu',116.18,42.36],
+    元大都:['Dadu',116.39,39.93],信州:['Xinzhou (Shangrao)',117.97,28.45],建阳:['Jianyang',118.12,27.33],
+    武夷山:['Wuyi Mountains',117.96,27.65],温州:['Wenzhou',120.66,28.01],福州:['Fuzhou',119.3,26.08],
+    泉州:['Quanzhou',118.59,24.91],硇洲:['Naozhou Island',110.59,20.89],崖山:['Yashan',113.08,22.28],
+    沙洋:['Shayang',112.59,30.71],婺州:['Wuzhou (Jinhua)',119.65,29.09]
+  });
+  path('一座山城的粮道','Feeding a mountain fortress','从枣阳的一道堰，到重庆的屯田米，再到钓鱼山上的城。守城的人怎样把水、粮和援兵送到最需要的地方？','Follow irrigation, grain and reinforcements from the Han valley to the mountains above Chongqing.');
+  person('menggong','孟珙','Meng Gong','nansong',[1195,1246],'字璞玉 · 京湖制置使','Jinghu commander',['孟璞玉','孟忠襄'],songShi(412),'《宋史·孟珙传》',songShi(416),
+    '孟珙随父孟宗政守枣阳，既上城作战，也为城外农田谋水源。他领宋军与蒙古军合攻蔡州，金亡后又在荆襄抵御蒙古军。驻守江陵时，他既调兵收复襄樊，也把荆湖屯田积下的粮食送往四川。','Meng combined irrigation and defence at Zaoyang. After the joint siege of Caizhou, he resisted Mongol advances and supplied Sichuan.',
+    '收复襄阳，谁先到城下？','本传写孟珙部署诸军，又点出刘全收复樊城、进而恢复襄阳。地图将襄阳标为部将作战地。','Liu Quan led the advance on Fancheng. The battlefield pin records the operation under Meng’s command.',print('孟珙.jpg',200,162,287,576,661),
+    [[1228,'枣阳','请筑平堰','Irrigation','绍定元年，孟珙向制置司建议在枣阳筑平堰。','Meng proposed an irrigation weir.'],
+     [1234,'蔡州','合兵攻金','The fall of Jin','端平元年正月，宋蒙联军攻破蔡州，金亡。','The allies took Caizhou, ending Jin rule.'],
+     [1237,'江陵','知江陵府','Command at Jiangling','嘉熙元年，兼知江陵府，参与京湖防务。','Meng assumed responsibility at Jiangling.'],
+     [1239,'襄阳','刘全复襄樊','Recovery of Xiangyang','嘉熙三年，刘全率部收复樊城，继复襄阳。','Liu Quan’s army recovered both cities.',true],
+     [1242,'重庆府','援蜀的米粮','Provisions for Sichuan','余玠赴蜀，孟珙以屯田米相助。重庆标受援地。','Chongqing marks the destination of relief.',true]],
+    [1228,'政','把水引到城墙之外','Beyond the walls','绍定元年','1228','守军可以把粮食锁进仓里，却无法把下一季的收成也搬进去。孟珙提出从八叠河引水，经营枣阳城外的田。本传还写到引水须跨过九处高地，建起长长的水槽。水要先越过高地，粮草才有着落。','The weir drew water from the Badie River. A garrison needed the next harvest as much as grain already in storage.']);
+  addChapter('menggong',[1242,'史','十万石米从哪里来','Grain from military farms','淳祐二年 · 余玠入蜀','Yu’s Sichuan appointment, 1242','余玠赴蜀途中经过孟珙处。孟珙知道重庆存粮不多，据本传，拨给屯田米十万石，又派晋德领兵支援。把这笔账和枣阳的水利合读，能看到屯田积粮怎样让一地有余力救另一地。','Meng’s biography records a transfer of grain and troops to Yu. The figure is a report of provisions allocated, not a delivery receipt.']);
+  person('yujie','余玠','Yu Jie','nansong',[1242,1253],'字义夫 · 四川制置使','Sichuan commander',['余义夫'],songShi(416),'《宋史·余玠传》',songShi(412),
+    '蕲州人余玠早年投赵葵幕府，转战淮东。调往四川后，他在重庆延揽熟悉山川的人，采纳冉氏兄弟迁合州治所到钓鱼山的建议。城墙、粮仓、州县官署随之上山。此后他仍领兵出击，曾北上兴元。','Yu recruited local advisers in Chongqing and moved administrative centres to fortified heights. He also led a northern expedition.',
+    '为什么连州治也要搬？','冉琎、冉璞提出择险积粮。官署一同迁入，战时城内才有人管粮、征调和安顿居民。宋史本传从这次献策写到十余座山城。','Moving the prefectural administration gave the fortress the means to organise provisions and shelter.',seaArt(0,0),
+    [[1242,'重庆府','受命治蜀','A new command','淳祐二年，任四川安抚制置使兼知重庆府。图标任所。','Seat of the Sichuan command.',true],
+     [1243,'钓鱼城','迁治筑城','A prefecture on a hill','淳祐三年起经营钓鱼山。图标营建地。','Construction site above Hezhou.',true],
+     [1250,'兴元府','巡边至兴元','North to Xingyuan','淳祐十年冬，余玠率军至今陕西汉中一带。','Yu led an expedition towards Hanzhong.'],
+     [1252,'嘉定府','嘉定交兵','Fighting at Jiading','淳祐十二年，战于嘉定，今四川乐山。','Yu fought near modern Leshan.']],
+    [1243,'政','两个人在地上画的地图','Two advisers draw a map','合州迁治','Moving Hezhou','《宋史》写冉氏兄弟住进馆舍后，用白土在地上画山川和城池，画完便抹去。等到向余玠陈说，他们把山势、积粮和守将放在一起考虑。再把地图缩小，钓鱼城也只是四川多座山城中的一座。','The Ran brothers drew and erased maps on the ground. Their advice joined terrain, supplies and leadership in a wider network.'],['生年待考—1253','Birth uncertain–1253']);
+  person('wangjianhezhou','王坚','Wang Jian of Hezhou','nansong',[1250,1264],'合州守将 · 钓鱼城','Defender of Hezhou',['合州王坚'],songShi(451),'《宋史·张珏传》',diaoyu,
+    '王坚早年在孟珙麾下作战，后来转战四川。出任合州知州后，他整修钓鱼城，组织军民储水备粮。开庆元年，蒙古大汗蒙哥率军攻城，王坚与张珏协力守御。蒙军撤围之后，王坚被召入朝，张珏接着守这座城。','Wang served under Meng Gong and later strengthened Diaoyu. With Zhang Jue he defended it during Möngke’s campaign.',
+    '蒙哥究竟怎么死的？','蒙哥在此次攻蜀期间去世，关于伤病和具体死因，文献与后世叙述有出入。此处只记战役与去世的先后，不把某一发炮石认作定论。','Möngke died during the campaign. Accounts of the cause differ.',seaArt(1,0),
+    [[1250,'兴元府','参与川北战事','Northern campaign','据重庆地方志资料，参与兴元等地战事。','Regional history records his participation.',true],
+     [1254,'钓鱼城','知合州','Command at Hezhou','宝祐二年，王坚出任合州知州，主持城防。','Wang took charge at Hezhou.'],
+     [1259,'钓鱼城','与张珏守城','Defence with Zhang Jue','开庆元年，蒙古军围攻，城未陷。','The fortress held through the siege.'],
+     [1260,'临安府','奉召入朝','Recalled','《张珏传》记景定初王坚被召，图标朝廷所在。','The court issued a recall.',['景定初','Early Jingding']]],
+    [1259,'史','雨水流走以前','Before the water drains away','开庆元年','1259','城墙越高，从江边运水进城就越费力。王坚主持修城时在城内蓄水，平时组织耕作，战时用储备支撑守军。顺着山坡往下看，江水近在眼前，一旦山路被截，城里的水塘才是军民能够取用的水源。','The river lay below the defenders. Storage on the heights mattered once attackers blocked the paths.',diaoyu],['生年待考—1264（卒年一说1263）','Birth uncertain–1264 or 1263']);
+
+  path('汉水断桥，长江失守','The bridge between two cities','樊城与襄阳隔汉水相望，浮桥断后，两座城怎样先后失守？再沿江东下，看丁家洲和焦山两场水战。','Cross the Han between Fancheng and Xiangyang, then follow the Yangtze to two naval defeats.');
+  person('lvwenhuan','吕文焕','Lü Wenhuan','nansong',[1269,1286],'襄阳守将 · 后仕元','Defender of Xiangyang, later a Yuan officer',[],yuanShi(128),'《元史·阿里海牙传》','新元史/卷177',
+    '吕文焕在襄阳守城多年，隔江的樊城与他互为支援。元军先破樊城，再把攻具移向襄阳。吕文焕与阿里海牙交涉后出降，转入元军。沿着汉水向南，沙洋和临安两站，留下了他改换身份之后的行动。','Lü defended Xiangyang until the fall of Fancheng. After surrendering he served Yuan on the advance towards Lin’an.',
+    '出降以后去了哪里？','《元史》详记城下谈判。较晚成书的《新元史》卷一七七还记吕文焕率兵攻沙洋、入临安查视城防。年谱止于所选事件，生卒年未定。','The Yuan history records the negotiation. The later New Yuan History adds operations at Shayang and Lin’an.',seaArt(0,1),
+    [[1269,'襄阳','城外筑围','Blockade','至元六年，围攻仍在继续。此为守城期间的一年。','The siege was already underway.'],
+     [1273,'樊城','浮桥被焚','Bridge destroyed','宋军以浮桥沟通两城。元军焚桥，樊城失援。标对岸战场。','Battle site across the river, not a visit.',true],
+     [1273,'襄阳','城下议降','Surrender','樊城陷落后，吕文焕以襄阳降元。','Lü surrendered after Fancheng fell.'],
+     [1274,'沙洋','转为攻方','A change of sides','《新元史》记至元十一年十月，吕文焕引兵攻破沙洋。','Lü led Yuan troops against Shayang.'],
+     [1276,'临安府','受命入城','Inside the capital','伯颜遣吕文焕入城查视城防、宣示文告。','Bayan sent Lü to inspect the capital.']],
+    [1273,'史','汉水上连接两城的浮桥','The floating bridge','咸淳九年','1273','先点北岸的樊城，再看南岸的襄阳。桥还在时，两城守军能彼此应援。阿里海牙调水军焚桥，隔开两城，破樊城后再将攻具移向襄阳。吕文焕面对的局面已经改变，连对岸原来的友城也成了进攻的出发地。','The defenders could reinforce each other until the bridge burned. Once Fancheng fell, siege equipment moved against Xiangyang.',null,'襄阳'],['生卒年待考','Dates uncertain']);
+  person('jiasidao','贾似道','Jia Sidao','nansong',[1213,1275],'字师宪 · 宰相','Chancellor',['贾师宪'],songShi(474),'《宋史·贾似道传》',songShi(173),
+    '贾似道历任沿江、京湖重职，鄂州受围时督军增援。入相后，他试图用江南公田的租米供应军粮。襄樊失守，元军沿江东进，他亲自督师，在丁家洲一带大败。失势后被贬，押送途中遇杀。','Jia rose during the Ezhou campaign. He sought grain through public fields and lost power after the defeat at Dingjiazhou.',
+    '史书对他的评价能代替账目吗？','本传收入《奸臣传》。看公田法时，再对照《食货志》记录的购田、付价和收租办法，才能追问制度的成本落在谁身上。','The biography is in a moral category. The fiscal treatise supplies mechanisms against which to test its judgement.',print('Jia_Sidao.1.jpg',69,114,95,233,256),
+    [[1259,'鄂州','督军援鄂','Relief of Ezhou','贾似道奉命援鄂，忽必烈军围城。点位标战区。','Site of the siege and relief effort.',true],
+     [1263,'临安府','推行公田法','Public fields','景定四年，朝廷推行买田收租、筹措军食的办法。','Land rents were to support the army.'],
+     [1275,'丁家洲','督师败退','Defeat on the Yangtze','德祐元年，孙虎臣前军败，贾似道退走。图示池州下游战区。','Approximate battle area below Chizhou.',true]],
+    [1263,'政','谁来付军粮的钱','Who pays for army grain?','景定四年 · 公田法','Public fields, 1263','过去官府要从民间买粮。公田法打算先买一部分田，再把租米直接交给军队。官府盼望省下每年的籴粮钱，田主拿到的价款却有一部分是纸币和其他凭券。算国库节省多少之前，还得问卖田人能兑现多少。','Rent in grain could replace annual state purchases. The value of the paper and certificates received by sellers was another matter.',songShi(173)]);
+  addChapter('jiasidao',[1275,'史','江上的号令','Signals on the river','德祐元年二月','Second lunar month, 1275','前军在丁家洲接战，后面有贾似道所领舟师，另一支由夏贵统领。本纪写孙虎臣败走，又记夏贵没有接战便撤离。顺着江流分开看这几支兵，才知道纸面上合在一起的水陆大军，临战时怎样一段一段散开。','The annals distinguish the rout of Sun Huchen’s vanguard from Xia Gui’s withdrawal. Separate commands did not fight as one.',lastSong]);
+  person('zhangshijie','张世杰','Zhang Shijie','nansong',[1275,1279],'宋末水军将领','Fleet commander',['张越国公'],loyalists,'《宋史·张世杰传》',yuanShi(156),
+    '范阳人张世杰早年南奔入宋军。德祐元年，他在焦山组织舟师作战，兵败后仍收集部众。临安失守前后，他转向沿海，参与拥立益王，后率军围泉州。到崖山，他把巨舰相连布成水寨，战败后率船突围。','Zhang fought at Jiaoshan, supported the displaced court, besieged Quanzhou and commanded the fleet at Yashan.',
+    '张世杰与陆秀夫同日死在崖山吗？','《宋史》本纪记张世杰后来投水，本传记突围后遇飓风覆舟。《元史·张弘范传》也记风坏舟。三处都把他离开战场写在身亡之前，末站只标突围处。','The annals and biographies differ about his death but agree that he escaped the battle first.',print('張世傑-吳郡名賢圖傳贊.jpg',78,107,75,227,300),
+    [[1275,'焦山','舟师列阵','Fleet at Jiaoshan','德祐元年，宋军在镇江焦山一带江面迎战。','The fleet fought off Jiaoshan near Zhenjiang.'],
+     [1276,'福州','奉益王','A new court','与陈宜中、陆秀夫等奉益王赵昰即位。','Zhang supported Zhao Shi’s accession.'],
+     [1277,'泉州','围泉州','Siege of Quanzhou','景炎二年，围泉州，元军来援，未能取城。','The siege failed after reinforcements came.'],
+     [1278,'崖山','移驻新会','Move to Xinhui','将海上行朝移到新会崖山。','The fleet moved to Yashan.'],
+     [1279,'崖山','断缆突围','Breaking out','战败，张世杰率十余舟突围。此处为突围地点。','Zhang cut free with a small group of ships.']],
+    [1275,'史','十艘船怎样听一声令','Ten ships at a time','德祐元年 · 焦山','Jiaoshan, 1275','张世杰在焦山把十艘船编成一组，下碇江中，规定没有命令不得起碇。这样能约束部伍，也让临阵转向更难。四年后在崖山，他再一次面对相似的选择，究竟该把船当作城墙，还是留出一条能走的水路？','At Jiaoshan groups of ten ships anchored under strict orders. At Yashan the tension between cohesion and mobility returned.'],['生年不详—1279','Birth unknown–1279']);
+  addChapter('zhangshijie',[1279,'史','海水之间，淡水从哪里来','Fresh water at sea','祥兴二年二月','Second lunar month, 1279','元军从陆上切断汲水的道路，海面上的船再多，也无法把咸水当作饮水。把《张弘范传》记的封锁，与《张世杰传》里的联舟防守摆在一起，能看清围城的办法怎样被搬到了海上。','The Yuan account describes cutting access to water on land. A fleet tied into a fortress could be besieged like one.',yuanShi(156)]);
+
+  path('临安城外，两条去路','Two roads out of Lin’an','北去的车船带走幼帝和琴师。江西战败的谢枋得却隐入闽北。跟着诗和琴声，看他们怎样度过改朝换代后的岁月。','Follow the captive court north and a fugitive into Fujian. Read what remained in music, letters and verse.');
+  person('songgongdi','宋恭帝','Emperor Gong','nansong',[1271,1323],'赵㬎 · 降封瀛国公','Zhao Xian',['赵㬎','赵显','瀛国公'],lastSong,'《宋史·瀛国公本纪》','元史/卷15',
+    '度宗去世后，幼年的赵㬎在临安即位，谢太皇太后临朝。德祐二年，元军逼近临安，朝廷奉表请降。赵㬎北上，到元上都朝见忽必烈，降封瀛国公。此时他的两位兄弟已离开临安，另一个宋廷正在东南沿海形成。','A child emperor under a regency, Zhao Xian surrendered at Lin’an and was given a ducal title at Shangdu. His brothers remained in the south.',
+    '为什么有两个宋亡的年份？','1276年临安朝廷投降。福州另立赵昰，后来又立赵昺。这一支朝廷延续到1279年崖山战败。两年分别对应两处政权中心的终结。','Lin’an fell in 1276. The court continued under two brothers until 1279.',court('36.jpg',12,37,80,120,155),
+    [[1271,'临安府','生于宫中','Birth','咸淳七年九月，生于临安宫中。','Zhao Xian was born in the palace.'],
+     [1274,'临安府','幼帝即位','Accession','度宗去世，谢太皇太后临朝称诏。','Empress Dowager Xie presided over the court.'],
+     [1276,'临安府','交出府库与符印','Surrender','元使入城，封府库，收取图书与印信。','Yuan officials sealed the treasuries.'],
+     [1276,'元上都','降封瀛国公','A ducal title','德祐二年五月，朝见于上都。上都在今内蒙古正蓝旗一带。','Shangdu was in what is now Inner Mongolia.']],
+    [1276,'史','一座都城怎样交接','Handing over a capital','德祐二年 · 临安','Lin’an, 1276','本纪把交接写成一张清单。元使封存府库，收走史馆、礼寺的图书和各衙门的印信、任命文书。试想一个州县明日收到两道命令，凭什么分辨真伪？那些体积并不大的印章，决定了谁还能以朝廷的名义发话。','Archives, seals and certificates changed hands. A small seal could determine which order a distant county would recognise.',null,'临安府'],['1271—约1323（卒年有异说）','1271–c. 1323 (disputed)']);
+  person('wangyuanliang','汪元量','Wang Yuanliang','nansong',[1241,1317],'字大有 · 琴师、诗人','Court musician and poet',['汪水云','水云子','湖山类稿'],'https://www.gushiwen.cn/authorv.aspx?name=汪元量','《湖山类稿》作者小传及《文山集》',prisonVisit,
+    '钱塘人汪元量以琴艺供奉宫廷。临安失守后，他随三宫北行，把一路的见闻写成《湖州歌》。留居北方期间，他到狱中为文天祥弹琴，两人还商量过如何用杜甫的诗句写琴曲。后来他获准南归，回到钱塘。','A court musician from Qiantang, Wang travelled north with the captive court, played for Wen Tianxiang in prison and eventually returned south.',
+    '谁记下了那次演奏？','《文山集》记庚辰中秋汪水云来访，弹《胡笳十八拍》。十月再来，两人讨论集杜句之作。这段相会有听琴人自己的记述。','Wen recorded the Mid-Autumn performance and a second visit in the tenth lunar month.',seaArt(1,1),
+    [[1276,'临安府','随三宫北行','Departure','德祐二年，随宫眷离开临安。','Wang left with the palace entourage.'],
+     [1277,'元大都','留居北方','In the north','词题中的幽州指今北京一带。此为北居时期合读。','Youzhou denotes the Beijing region.',['北居期间','During his northern stay']],
+     [1280,'元大都','中秋访文天祥','A prison visit','文天祥记汪水云中秋来访，十月再来。','Wen recorded two visits that year.'],
+     [1289,'杭州','南归钱塘','Homecoming','至元二十五年获准南归，次年抵钱塘。','Permission came in 1288. Wang arrived the following year.']],
+    [1276,'诗','湖州歌九十八首·其六','Songs of Huzhou · No. 6','德祐二年 · 北行途中','Journey north, 1276','第一眼往北，燕云远得看不见尽头。第二眼落在横过眼前的大江，江水向东。最后视线越过暮色里的鸦群，回到东南。短短四句转了三次方向。地图取离开临安这一站，渡江眺望处不强定。','The gaze moves north, east with the current and finally back southeast. The departure point does not fix the river crossing.','https://www.arteducation.com.tw/shiwenv_daafa8fe1f8f.html'],['约1241—1317年后','c. 1241–after 1317']);
+  addChapter('wangyuanliang',[1277,'诗','望江南·幽州九日','Double Ninth in Youzhou','北居期间 · 重阳','Double Ninth in the north','重阳原是登高望远的日子，开头的人却一直坐着，直到月亮偏西。上片能听到城中的角声，下片隔着遥远的南北，想象一个人怎样面对菊花。结尾握在手上的琵琶，给这场无从回答的问话找到了声音。','A seated traveller hears a horn. An unanswered question about a distant companion gives way to the sound of a lute.','https://www.guwendao.net/shiwenv_e125d934daaf.aspx']);
+  addChapter('wangyuanliang',[1280,'史','狱中两次来访','Two visits to prison','庚辰年中秋与十月','Mid-Autumn and the tenth month, 1280','文天祥先听汪元量弹完一曲。琴师请他作诗，他一时没有写成。十月琴师再来，文天祥已从杜甫诗中选取句子，依着琴曲的分拍重新组合。一个在牢中，一个从门外进来，两人竟还能坐下来商量诗句。','Wang asked for a poem. By the second visit Wen had assembled lines by Du Fu to match the musical sections.',prisonVisit]);
+  addChapter('wangyuanliang',[1289,'诗','传言玉女·钱塘元夕','Lantern Festival in Qiantang','南归行迹合读 · 作年未定','Paired with the homecoming','词人先写潮水，它还和过去一样往复。换到下片，灯光竟然有了羞意，仿佛不忍把眼前的人照得太亮。等到结尾，热闹的灯市已经远去，读者听见的是从画楼上传出的角声。','The tide follows its old rhythm. Lights seem reluctant to illuminate the present, and the festival ends with a horn.','https://www.guwendao.net/shiwenv_168a4fd6c1dd.aspx',null,['作年未详','Undated']]);
+  person('xiefangde','谢枋得','Xie Fangde','nansong',[1226,1289],'字君直 · 诗人、遗民','Poet and loyalist',['谢叠山','叠山先生'],songShi(425),'《宋史·谢枋得传》','https://www.hugbear.net/hugbear/viewinfobook723.html',
+    '信州弋阳人谢枋得在江西领兵抗元，信州失守后改名入闽，在建阳卖卜、讲学。朝代更替，征召他出仕的书信接连到来，他一再拒绝。后来被强送北上，抵达大都，在悯忠寺绝食而死。','After losing Xinzhou, Xie hid in Fujian and taught in Jianyang. He refused calls to serve Yuan and died after being escorted north.',
+    '诗中的十年能给作品定年吗？','诗里的时间也可以表示久别。此处将《武夷山中》与他的闽北生活合读，保留山名，不拿诗中数字倒推某一日的登山行程。','A duration in a poem need not be a precise date. The mountain is a literary setting.',print('謝枋得_三才圖會.jpg',48,100,105,194,300),
+    [[1275,'信州','领兵守土','A regional command','德祐元年，任江西招谕使、知信州。','Xie took command in Xinzhou.'],
+     [1276,'信州','兵败入闽','Flight to Fujian','信州失守，改名避入建宁府境内。','After the city fell he fled to Fujian.'],
+     [1278,'建阳','市中卖卜','Life in Jianyang','本传记在市中卖卜，又与当地士子论学。','He told fortunes and taught.',['避居闽北时','In northern Fujian']],
+     [1285,'武夷山','诗中山水','A poetic setting','以诗题标示山域，不定位到具体山峰。','The title identifies the mountains, not a summit.',['避居闽北时','In northern Fujian']],
+     [1289,'元大都','绝食于悯忠寺','Death in Dadu','至元二十六年四月至京，后移悯忠寺，不食而卒。','Xie died at Minzhong Temple.']],
+    [1278,'诗','庆全庵桃花','Peach blossoms at Qingquan Hermitage','建阳隐居经历合读','Paired with Jianyang','陶渊明笔下，渔人沿溪进入桃源。这次换成住在里面的人朝外看。每一片落花都有可能顺着溪水泄露来路。春天越美，越怕外面有人循着花瓣找来。诗到最后，惜花变成了忧惧。','The poem looks out from inside the hidden valley. Each petal floating downstream risks giving away the path.','慶全庵桃花',null,['作年、作地未定','Date and place uncertain']]);
+  addChapter('xiefangde',[1285,'诗','武夷山中','In the Wuyi Mountains','闽北山中 · 作年未定','Northern Fujian · undated','开篇连梦里回乡的机会都没有。第二句独自面对青山野水，第三句连雨声也停了。天地这样安静，最后出现的梅花却带来一个极难回答的问题，人要修行多少世，才能活成它的模样？','Even a dream cannot carry him home. In the silence after rain, a plum blossom becomes a measure of the life he hopes to lead.','https://www.guwendao.net/shiwenv_cf40b2692a2f.aspx',null,['作年未定','Undated']]);
+
+  path('从福州到崖山','From Fuzhou to Yashan','沿婺州、温州、福州一路入海，分清两位幼帝的行程。到崖山时，再读一位丞相在船上教的功课。','Trace the two young rulers by land and sea, then read about a minister’s lessons aboard ship.');
+  person('songduanzong','宋端宗','Emperor Duanzong','nansong',[1269,1278],'赵昰 · 景炎帝','Zhao Shi',['赵昰','益王'],lastSong,'《宋史·二王本纪》',loyalists,
+    '赵昰是度宗之子。临安告急，他和弟弟赵昺离开京城，辗转抵达福州。陈宜中、张世杰、陆秀夫等在那里奉他即位，杨太后听政。福州难守，行朝转入海上。赵昰在井澳遭遇风灾，后来病逝于硇洲。','Zhao Shi left Lin’an with his brother. Crowned at Fuzhou, he fled by sea and died on Naozhou after falling ill.',
+    '端宗有没有到过崖山参加决战？','端宗在硇洲去世，赵昺继位后行朝才迁到新会崖山。两位孩子同行过很长一段路，最后一站不同。','Duanzong died on Naozhou before the surviving court moved to Yashan.',court('37.png',17,31,86,120,156),
+    [[1276,'婺州','离开临安','Leaving Lin’an','元军抵皋亭山，扈从护送二王奔婺州，今浙江金华。','The princes fled towards modern Jinhua.'],
+     [1276,'温州','群臣来会','Rejoining the princes','辗转到温州一带，陆秀夫等赶来追随。','Lu Xiufu and others followed the princes.'],
+     [1276,'福州','益王即位','Accession','五月奉立益王，改元景炎，升福州为福安府。','The court adopted the era name Jingyan.'],
+     [1278,'硇洲','风灾之后','After the storm','井澳遇风后病重，景炎三年四月卒于今广东湛江硇洲岛。','He died on Naozhou Island off Zhanjiang.']],
+    [1276,'政','同一个五月，两座朝廷','One month, two courts','景炎元年五月','Fifth lunar month, 1276','《宋史》把两件相隔数千里的事紧挨着写。赵㬎在上都朝见元帝，受封瀛国公。同月，赵昰在福州即位，改元景炎。把地图从上都移到福州，可以看到一次皇位更替如何从同一座宫殿里的仪式变成南北两个消息。','While one brother received a title from the Yuan emperor at Shangdu, another began a new reign in Fuzhou.',null,'福州']);
+  person('songmodi','宋少帝','Zhao Bing','nansong',[1272,1279],'赵昺 · 南宋末帝','Last Song emperor',['赵昺','宋帝昺','宋末帝'],lastSong,'《宋史·二王本纪》',yuanShi(156),
+    '赵昺随兄长赵昰离开临安，在福州受封卫王。兄长去世后，大臣在硇洲拥立他，改元祥兴。张世杰统领船队，陆秀夫处理朝政，幼帝在船上读书。祥兴二年二月，元军攻破崖山水寨，陆秀夫背着他投海。','Zhao Bing succeeded his brother on Naozhou. The court moved aboard a fleet and ended when Yuan forces broke its defences at Yashan.',
+    '硇洲和崖山相隔多远？','硇洲在雷州半岛以东，崖山在珠江口以西的新会。船队从粤西向东移驻。两点之间只表示先后，不据直线推定航道。','Naozhou lies off the Leizhou Peninsula, far west of Yashan. The pins show sequence, not a sailing chart.',court('38.jpg',51,125,224,330,439),
+    [[1276,'福州','封卫王','Prince of Wei','赵昰即位，弟弟赵昺进封卫王。','The younger brother became Prince of Wei.'],
+     [1278,'硇洲','继位','Accession','四月即位，五月改元祥兴。','Accession preceded the era change by one lunar month.'],
+     [1278,'崖山','移驻崖山','East to Yashan','六月移驻新会崖山，行朝依靠舟师驻守。','The court moved to the fleet at Yashan.'],
+     [1279,'崖山','祥兴二年二月','The final battle','崖山战败，赵昺与陆秀夫死于海中。','Zhao Bing and Lu Xiufu died in the battle.']],
+    [1278,'史','船队为什么向东走','A fleet turns east','祥兴元年六月','Sixth lunar month, 1278','张世杰曾遣兵攻打雷州，几次交战都未能立足。本纪接着记载，船队已经转向新会。读图时先找到硇洲对面的雷州半岛，再沿海岸向东去崖山，能看见这个朝廷一直在海上寻找可以依托的陆地。','Attempts to take Leizhou failed. The move east reveals the court’s continuing need for a foothold on land.',null,'崖山']);
+  addChapter('songmodi',[1279,'史','一座水寨的最后一天','Last day of a floating fort','祥兴二年二月','Second lunar month, 1279','从外面看，元军先断汲水，再从几面迫近。从里面看，船与船用大索相连，幼帝所在的大船很难独自驶离。把元将张弘范的传记和宋廷的本纪对读，一方写怎样攻入，另一方写为什么无法脱身。','Yuan accounts explain the attack. The Song annals show how the connected ships trapped the young ruler. Read the two views together.',yuanShi(156)]);
+  person('luxiufu','陆秀夫','Lu Xiufu','nansong',[1236,1279],'字君实 · 左丞相','Chancellor',['陆君实','陆忠烈'],loyalists,'《宋史·陆秀夫传》',lastSong,
+    '陆秀夫出身楚州盐城，幼时随家迁镇江，后在李庭芝幕府任职。临安危急，他追随二王南下，与陈宜中等拥立赵昰。端宗死后众人一度想散，陆秀夫主张再立卫王。行朝驻崖山时，他兼理军需、工役与幼帝的课业。','Raised in Zhenjiang, Lu served Li Tingzhi, followed the princes south and organised work and teaching aboard the fleet.',
+    '船上写下的记录后来怎样了？','本传记陆秀夫曾把二王经历写成一书，托给邓光荐。史家还交代书的下落后来无从查考。这里采用本传所记，不能把今存的完整故事都当作他的亲笔。','Lu entrusted an account of the princes to Deng Guangjian. Its later fate is unknown.',print('陸秀夫.jpg',68,109,77,199,300),
+    [[1238,'京口','随家迁镇江','Childhood in Zhenjiang','本传记三岁随父迁居镇江。','The biography records a childhood move.',['幼年','Childhood']],
+     [1276,'温州','追随二王','Following the princes','陆秀夫与苏刘义等追随二王南下。','Lu followed the two princes south.'],
+     [1276,'福州','参与拥立','A court reassembled','参与奉立赵昰，任签书枢密院事。','He joined the new court at Fuzhou.'],
+     [1278,'硇洲','再立卫王','A second succession','端宗死后，陆秀夫等拥立赵昺。','Lu supported the surviving brother.'],
+     [1278,'崖山','海上授书','Lessons afloat','据本传，陆秀夫在军务之间仍抄写《大学章句》。','Lu copied the Great Learning for his pupil.'],
+     [1279,'崖山','负帝入海','The last crossing','水寨被攻破，陆秀夫登上幼帝所在的船，负帝赴海。','Lu carried the emperor into the sea.']],
+    [1278,'史','海上还有一堂课','A lesson at sea','祥兴元年 · 海上行朝','The court afloat, 1278','在崖山，安排军需、调派工役、起草文书，都落在陆秀夫肩上。《宋史》却在这一串职务之后留下一个小动作，他每天抄写《大学章句》，给幼帝讲读。史书没有留下哪天讲了哪一章，却留下了一个老师仍在备课的身影。','Between logistics and correspondence, Lu copied lessons for the child. The biography preserves a teacher’s routine, not a transcript of his classes.',null,'崖山']);
+  addChapter('luxiufu',[1279,'史','一部不知下落的书','The lost account','崖山之后 · 史料去向','After Yashan','陆秀夫生前把二王的事写成一书，托付给邓光荐。崖山战后，邓光荐带着它回到庐陵。传记追到这里，又记下邓死后不知书在何处。读完最后一战，再回头看这条小注，才知道今天还能讲述这段历史，曾经取决于谁把纸页带上了岸。','Deng carried Lu’s account back to Luling. After Deng died the trail went cold. The biography records both the rescue of a book and the limits of our knowledge.']);
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
