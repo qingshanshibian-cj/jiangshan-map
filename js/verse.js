@@ -1,5 +1,17 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '菩萨蛮·人人尽说江南好':{author:'韦庄',source:'https://zh.wikisource.org/zh-hant/花間集',breaks:[2],
+    lines:['人人尽说江南好，游人只合江南老。','春水碧于天，画船听雨眠。','垆边人似月，皓腕凝霜雪。','未老莫还乡，还乡须断肠。'],
+    note:'《花间集》韦庄《菩萨蛮》组词其二，录此阕全文。940年为欧阳炯作序之年。'},
+  '摊破浣溪沙·手卷真珠上玉钩':{author:'李璟',source:'https://zh.wikisource.org/wiki/全唐詩/卷889',breaks:[2],
+    lines:['手卷真珠上玉钩，依前春恨锁重楼。','风里落花谁是主，思悠悠。','青鸟不传云外信，丁香空结雨中愁。','回首渌波三峡暮，接天流。'],
+    note:'依《全唐诗》卷八八九，末句前作“渌波三峡暮”。另有“绿波三楚暮”等异文。'},
+  '摊破浣溪沙·菡萏香销翠叶残':{author:'李璟',source:'https://zh.wikisource.org/wiki/全唐詩/卷889',breaks:[2],
+    lines:['菡萏香销翠叶残，西风愁起绿波间。','还与韶光共憔悴，不堪看。','细雨梦回鸡塞远，小楼吹彻玉笙寒。','多少泪珠何限恨，倚阑干。']},
+  '谒金门·风乍起':{author:'冯延巳',source:'https://zh.wikisource.org/zh-hant/謁金門_(馮延巳)',breaks:[2],
+    lines:['风乍起，吹皱一池春水。','闲引鸳鸯芳径里，手挼红杏蕊。','斗鸭栏干独倚，碧玉搔头斜坠。','终日望君君不至，举头闻鹊喜。']},
+  '鹊踏枝·谁道闲情抛弃久':{author:'冯延巳',source:'https://zh.wikisource.org/zh-hant/鵲踏枝_(馮延巳)',breaks:[2],
+    lines:['谁道闲情抛弃久？每到春来，惆怅还依旧。','日日花前常病酒，不辞镜里朱颜瘦。','河畔青芜堤上柳。为问新愁，何事年年有？','独立小桥风满袖，平林新月人归后。']},
   '滁州西涧':{author:'韦应物',source:'https://zh.wikisource.org/zh/滁州西澗',
     lines:['独怜幽草涧边生，上有黄鹂深树鸣。','春潮带雨晚来急，野渡无人舟自横。']},
   '闻乐天授江州司马':{author:'元稹',source:'https://zh.wikisource.org/zh-hans/聞樂天授江州司馬',

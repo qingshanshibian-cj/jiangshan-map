@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,34);
-assert.equal(nine.bios.length,102);
+assert.equal(nine.paths.length,38);
+assert.equal(nine.bios.length,114);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,14 +362,14 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,41);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,44);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
 for(const p of laterBatches){
   for(const e of p.stops){
     if(e.period)assert(e.eventOnly&&e.period.length===2&&e.period.every(Boolean),p.key);
-    assert.equal(!!datedIndex.get(e.year)?.has(p.key),!e.period,p.key+' '+e.year);
+    assert.equal(!!datedIndex.get(e.year)?.has(p.key),p.stops.some(s=>s.year===e.year&&!s.period),p.key+' '+e.year);
   }
 }
 assert.equal(works['思旧赋'].lines.length,12);
@@ -440,7 +440,7 @@ for(const year of [749,754]){
 
 const laterTang=nine.parts.find(p=>p.lateTang);
 assert.deepEqual([laterTang.route,laterTang.portrait],[30,90]);
-const laterKeys=nine.bios.slice(laterTang.portrait).map(b=>b.person);
+const laterKeys=nine.bios.slice(laterTang.portrait,nine.parts[8].portrait).map(b=>b.person);
 assert.equal(laterKeys.length,12);
 const lateReadings=nine.readings.filter(r=>laterKeys.includes(r.person));
 assert.equal(lateReadings.length,16);
@@ -451,3 +451,20 @@ for(const title of ['滁州西涧','闻乐天授江州司马','泊秦淮','夜�
   assert.equal(!!poem.period,title!=='闻乐天授江州司马');
 }
 assert.equal(nine.paths[33].keys.at(-1),'weizhuang-907');
+
+const fivePart=nine.parts.find(p=>p.five);
+assert.deepEqual([fivePart.route,fivePart.portrait],[34,102]);
+const fiveLives=nine.bios.slice(fivePart.portrait).map(b=>b.person);
+assert.equal(fiveLives.length,12);
+const fiveChapters=nine.readings.filter(r=>fiveLives.includes(r.person));
+assert.equal(fiveChapters.length,18);
+for(const [title,count,author] of [
+  ['菩萨蛮·人人尽说江南好',44,'韦庄'],['摊破浣溪沙·手卷真珠上玉钩',48,'李璟'],
+  ['摊破浣溪沙·菡萏香销翠叶残',48,'李璟'],['谒金门·风乍起',45,'冯延巳'],['鹊踏枝·谁道闲情抛弃久',60,'冯延巳']
+]){
+  const r=fiveChapters.find(r=>r.title===title);
+  assert(r.period&&r.kind==='诗',title);
+  assert.deepEqual(works[title].breaks,[2]);
+  assert.equal(works[title].author,author);
+  assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,count,title);
+}

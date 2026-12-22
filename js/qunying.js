@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -1136,6 +1136,158 @@
     [888,'诗','台城','Taicheng','金陵 · 六朝旧事','The Six Dynasties','江雨落下来，草长得整齐，鸟声却像落在空处。后两句忽然把责任推给柳树，怪它不懂兴亡。偏偏是年年都绿的柳树，才把时间的两种走法照得分明。春天可以重来，六朝已经回不去了。','Rain, grass and birds mark a returning season. The willows are blamed for indifference because spring can return while the vanished courts cannot.',trad('金陵圖')],['生年有异说—910','Birth disputed–910']);
   addChapter('weizhuang',[881,'史','长安城里的应试者','An examination candidate in wartime','广明末至中和初 · 长安','Chang’an in the uprising','韦庄进长安，本为应试。黄巢军入城，僖宗出奔，韦庄却因病滞留，又和弟妹失散。几年后他在洛阳写《秦妇吟》，把一座都城的遭遇写成途中相逢、一人听另一人讲述的故事。诗中女子的讲述有文学构思，不能逐句当成韦庄自己的日记。','Wei came for the examinations and was stranded by illness and war. His later narrative gives a woman the speaking voice. Her account cannot be read as his personal diary.','https://chinese.nccu.edu.tw/upload/35/doc/14939/2016%E9%81%93%E5%8D%97%E8%AB%96%E8%A1%A1--%E6%94%BF%E5%A4%A7%E4%B8%AD%E6%96%87%E7%A0%94%E7%A9%B6%E7%94%9F%E6%BC%A2%E5%AD%B8%E5%AD%B8%E8%A1%93%E6%9C%9F%E5%88%8A%28%E7%AC%AC%E4%BA%8C%E6%9C%9F%29.pdf#page=171']);
   addChapter('weizhuang',[907,'史','唐朝结束，韦庄的仕途还在继续','After the Tang','天祐四年 · 成都','Chengdu in 907','把地图从长安移到成都。韦庄以唐朝进士的身份走上仕途，又曾带着朝廷的使命入蜀，后来成为王建的幕僚。907年朱温代唐，王建也在成都称帝，建立前蜀。对读者来说，年表在这里换了朝代。对韦庄来说，熟悉文书、礼制和朝廷运作的本领，又要用来筹建另一座朝廷。','A Tang graduate and former envoy helped organize a new court in Chengdu when Wang Jian proclaimed himself emperor. His career crossed a boundary that dynastic tables draw sharply.']);
+
+
+
+  // IX. The northern succession and the southern courts overlap in time.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,five:true,
+    title:['五代十国·破碎山河与人间词话','Five Dynasties · divided lands and lyric voices']});
+  const fiveArt=x=>({sheet:9,crop:[724*x,0,724,2172,724]});
+  const newFive=n=>wiki('新五代史/卷'+String(n).padStart(2,'0'));
+  const chronicle=n=>wiki('資治通鑑/卷'+n);
+  Object.assign(places,{
+    河中府:['Hezhong',110.34,34.84],开封:['Kaifeng',114.35,34.8],
+    郓州:['Yunzhou',116.3,35.94],晋阳:['Jinyang',112.46,37.71],潞州:['Luzhou',113.11,36.19],
+    绛州:['Jiangzhou (Xinjiang County)',111.22,35.62],河阳:['Heyang',112.78,34.9],
+    魏州邺都:['Yedu in Weizhou',115.17,36.31],澶州:['Chanzhou',115.03,35.71],淮河沿岸:['Huai frontier',117.38,32.94],
+    宋州:['Songzhou',115.61,34.38],临安县:['Lin’an County',119.72,30.23],越州:['Yuezhou',120.58,30],
+    杭州:['Hangzhou',120.17,30.25],阆州:['Langzhou',105.97,31.58],剑门:['Jianmen Pass',105.57,32.21],
+    润州:['Runzhou',119.45,32.2],洪州南都:['Southern capital (Nanchang)',115.89,28.68],抚州:['Fuzhou (Jiangxi)',116.36,27.95]
+  });
+
+  path('汴洛之间的三次易主','Three changes of power','同一座汴州，朱温把它升为东都，李嗣源从封丘门攻入，石敬瑭又把它定为东京。先认清这座城，再看黄河两岸的政权更替。','Follow the city of Bian through three regimes. Its gates stay in place while its political rank changes.');
+  person('zhuwen','朱温','Zhu Wen','wudai',[852,912],'后梁太祖 · 曾名朱全忠','Founder of Later Liang',['朱全忠','朱晃','梁太祖'],newFive(1),'《新五代史·梁本纪》',newFive(2),
+    '朱温起初随黄巢军作战，在同州转而归唐，获赐名全忠。他凭宣武军节度使的职位经营汴州，控制唐廷后逼昭宗东迁，又迫使哀帝让位。称帝前改名晃，建国号梁。晚年军中失利，死于儿子朱友珪发动的宫变。',
+    'Zhu left Huang Chao for the Tang and built a base at Bian. He forced the court east and founded Later Liang. His son Zhu Yougui killed him in a palace coup.',
+    '朱温、全忠、晃是三个人吗？','《梁本纪》用名随经历而变。全忠是归唐所赐，晃是登基前改的名字。三名共用一份年谱。','The annals change names with his status. Quanzhong was bestowed by Tang and Huang adopted before accession.',court('140.jpg',59,35,244,330,369),
+    [[882,'河中府','转而归唐','Changing allegiance','经王重荣归唐，获赐名全忠。','He submitted through Wang Chongrong.'],
+     [883,'汴州','入镇宣武','Xuanwu command','出任宣武军节度使。','He took up the Xuanwu command.'],
+     [904,'洛阳','迫迁唐都','Forced transfer','标迁都目的地，长安居民亦受牵连。','Destination of the coerced transfer.',true],
+     [907,'开封','建梁定东都','Founding Liang','升汴州为开封府，建为东都。','Bian was raised to Kaifeng prefecture.'],
+     [912,'洛阳','宫变遇害','Palace coup','在西都遇害。','Killed in the western capital.']],
+    [907,'政','唐朝的东都为何成了西都','When east became west','开平元年 · 两京','The two capitals','从长安望去，洛阳在东，唐人称它东都。朱温经营多年的汴州还在洛阳以东。建梁后，他把汴州升为开封府，称东都，洛阳随之成为西都。读到史书里的东都二字，先看年号，才能决定手指应当落在地图上的哪一边。','Luoyang lay east of Chang’an but west of Bian. When Zhu raised Bian to eastern capital, the old eastern capital became western. The date determines what the name means.',newFive(2)]);
+  person('lisiyuan','李嗣源','Li Siyuan','wudai',[867,933],'后唐明宗 · 李克用养子','Mingzong of Later Tang',['李亶','唐明宗'],newFive(6),'《新五代史·唐明宗本纪》',chronicle(275),
+    '李嗣源在李克用军中成长。李存勖与梁军对峙时，他袭取郓州，又率骑兵先入汴州。数年后奉命平定魏州兵变，自己的部队也发生变乱。庄宗死后，他在洛阳即位，裁减宫中人员，调整内库和地方进奉的归属。',
+    'Raised in Li Keyong’s army, Li seized Yun and entered Bian ahead of Zhuangzong. A mutiny later brought him to power. He curtailed palace staffing and redirected provincial offerings.',
+    '为什么两次进入汴州？','923年为庄宗攻梁，926年则是后唐内部的皇位危机。相同的城门，面对的对手已经变了。','The first entry helped destroy Liang. The second came in a Later Tang succession crisis.',court('143.jpg',90,77,163,330,476),
+    [[923,'郓州','渡水袭郓','Taking Yun','袭破郓州，取得梁军侧后的据点。','A surprise assault gained a foothold.'],
+     [923,'汴州','先入梁都','Entering Bian','率骑兵至封丘门，王瓒开门。','Wang Zan opened the Fengqiu Gate.'],
+     [926,'汴州','抢先进汴','Race for Bian','先于庄宗控制汴州。','He secured Bian ahead of Zhuangzong.'],
+     [926,'洛阳','即帝位','Accession','庄宗死后监国，随后即位。','He took power after Zhuangzong died.'],
+     [931,'洛阳','除铁禁','Iron controls lifted','同条又记开始征收农具钱。','An implement levy appears in the same entry.',true]],
+    [931,'政','铁禁解了，农具钱又来了','Iron and farm tools','长兴二年十二月 · 诏令','Changxing 2','《明宗本纪》把解除铁禁和始征农具钱写在同一天。农家可以怎样取得铁器，官府又从哪里收钱，这是两个问题。若只把前半句抄进政绩表，就会漏掉后半句的负担。至于每户实际多付还是少付，本纪这一条还算不出来。','The annals pair removal of iron controls with a new charge on farm implements. Access and taxation changed together. The entry alone cannot tell us the net cost per household.']);
+  person('shijingtang','石敬瑭','Shi Jingtang','wudai',[892,942],'后晋高祖 · 河东节度使','Founder of Later Jin',['晋高祖'],newFive(8),'《新五代史·晋高祖本纪》',chronicle(280),
+    '石敬瑭曾是李嗣源麾下将领，又是他的女婿。镇守河东时，后唐末帝下令调镇，他据太原起兵，向契丹求援。耶律德光率军南下，石敬瑭建立后晋，以幽、云等十六州为代价。后来又把汴州升为东京。',
+    'Shi resisted transfer from Hedong and sought Khitan intervention. With Yelü Deguang’s support he founded Later Jin, ceding sixteen prefectures. He later raised Bian to eastern capital.',
+    '十六州是一座关口吗？','本纪逐州列名，东有幽州，西有云州，横跨今京津冀及山西北部。晋阳点标建国与议约背景，不能代表割地范围。','The prefectures stretched from You to Yun. Jinyang marks the political setting, not the territory ceded.',court('144.jpg',45,38,262,330,367),
+    [[936,'晋阳','请援与建晋','Alliance and accession','以太原为据点，受契丹支持称帝。','He founded Jin with Khitan support.'],
+     [936,'潞州','南下上党','South to Shangdang','与契丹主南下，至潞州。','He reached Lu with Yelü Deguang.'],
+     [936,'洛阳','入洛','Entering Luoyang','后唐末帝死，石敬瑭入城。','He entered after the last Tang ruler died.'],
+     [938,'开封','升汴州为东京','Eastern capital','汴州为东京，洛阳为西京。','Bian and Luoyang became eastern and western capitals.',true]],
+    [936,'史','从晋阳向北看十六州','Looking north from Jinyang','天福元年 · 河东','Tianfu 1','后唐围攻太原时，契丹援军从雁门一线南下。再把目光转向本纪列出的州名，幽州在今北京一带，云州在今大同一带。一次围城之急，牵动了东西相隔数百里的边地。这里按史书把割地之约系于建晋之年，各州交接不合并为同一天。','Relief came south through Yanmen. The agreement extended far beyond the siege, from modern Beijing to Datong. Its date need not be the transfer date of every prefecture.',chronicle(280),'晋阳']);
+
+  path('谁能走过边界','Who could cross?','从太原南下的是一支军队，被截在宋州的是一位候选皇帝，过淮买粮的却是平民。跟着三种行程读后汉与后周的交替。','An army marches south, a successor is stopped at Songzhou and hungry families cross the Huai. Three journeys reveal the transition from Han to Zhou.');
+  person('liuzhiyuan','刘知远','Liu Zhiyuan','wudai',[895,948],'后汉高祖 · 后更名暠','Founder of Later Han',['刘暠','汉高祖刘知远'],newFive(10),'《新五代史·汉本纪》',chronicle(286),
+    '刘知远长期在河东军中任职，曾辅佐石敬瑭建晋。契丹军进入开封，后晋灭亡，他在太原即位，暂用晋高祖的天福年号。契丹主北返后，刘知远率军南下，经绛州、河阳进入开封，定国号汉。次年病逝。',
+    'Liu helped Shi found Jin, then assumed power at Taiyuan after Jin fell. He retained the Tianfu era name, moved south through Jiangzhou and Heyang, and named his state Han at Kaifeng.',
+    '即位时就以汉为国号吗？','《汉本纪》把太原即位与到京后改国号分列两处。地图保留这个先后次序。','The annals distinguish his accession in Taiyuan from the naming of Han after arrival in the capital.',court('145.jpg',33,22,197,250,289),
+    [[947,'晋阳','在太原即位','Accession','仍用天福年号。','He retained the Tianfu era name.'],
+     [947,'绛州','进抵绛州','At Jiangzhou','行军至今山西新绛一带。','Near present-day Xinjiang County in Shanxi.'],
+     [947,'河阳','次河阳','At Heyang','军至黄河沿岸。','The army reached the Yellow River.'],
+     [947,'开封','定国号汉','Naming Han','到京后改国号为汉。','The new state was named Han here.']],
+    [947,'史','皇帝先即位，国号后落定','A throne before a name','天福十二年 · 入汴','Tianfu 12','在太原即位时，刘知远沿用石敬瑭的天福年号，越过后晋出帝的开运，续称天福十二年。到六月入京，史书才写改国号汉。今天说后汉，是为了和别的汉朝区别。对当时收到公文的人，最先读到的年号却仍属于旧朝。','Liu counted forward from Shi’s Tianfu era, bypassing the intervening Kaiyun years. Only after his arrival in the capital did the annals record Han as the state name.',null,'开封']);
+  person('fengdao','冯道','Feng Dao','wudai',[882,954],'字可道 · 自号长乐老','Kedao of Jingcheng',['长乐老'],wiki('舊五代史/卷126'),'《旧五代史·冯道传》',newFive(54),
+    '冯道早年为刘守光属官，后投河东，在晋王幕中掌文书。后唐以来屡居相位，政权更迭时多次留任。后汉隐帝死后，他奉命去徐州迎刘赟。到后周世宗即位，他又因反对皇帝亲征北汉，与柴荣当面争论。',
+    'Feng drafted documents for the prince of Jin and served successive courts. Sent to escort a Han successor, he later argued against the Zhou emperor’s personal command in battle.',
+    '去过高平战场吗？','《新五代史》说世宗不让他随军，改派他办理太祖葬事。地图标朝议地点，不画一条他随军北上的线。','The emperor left Feng behind to supervise funeral arrangements. The map records the debate, not a march to Gaoping.',print('Feng_Dao,_WuShuangPu_(1694,_1996).jpg',302,316,221,960,1280),
+    [[923,'魏州邺都','入翰林','At the Hanlin Academy','庄宗即位于邺，冯道任翰林学士。','He received an academy appointment.'],
+     [950,'徐州','奉命迎刘赟','Fetching Liu Yun','奉命迎立后汉宗室刘赟。','He went to escort the proposed heir.',['后汉乾祐三年末','End of Qianyou 3']],
+     [950,'宋州','迎立中断','A halted journey','抵宋州，形势因澶州兵变逆转。','News of the mutiny changed the succession.',['后汉乾祐三年末','End of Qianyou 3']],
+     [954,'开封','谏阻亲征','Against a royal campaign','劝柴荣不要亲自北上。','He opposed Chai Rong leading the army.']],
+    [950,'史','一支没能抵京的迎驾队伍','An escort that never arrived','徐州至宋州 · 岁末','At the turn of the year','冯道从徐州迎刘赟去开封，到了宋州，等来的却是郭崇带来的军队。回头看地图，宋州在开封以东，郭威被拥立的澶州在开封东北。消息在两条路之间先走了一步，原来要进京继位的人就此失去了皇位。','The escort from Xu reached Songzhou east of the capital. News from Chanzhou to the northeast overtook it. The intended heir would never take the throne.',null,'宋州']);
+  addChapter('fengdao',[954,'史','柴荣要亲征，冯道为何摇头','Should the ruler lead?','显德元年 · 高平战前','Before Gaoping','柴荣刚继位，北汉军已经南下。他相信可以凭兵力优势迅速取胜。冯道追问的却是一个前提，陛下真有把握自己就是占绝对优势的一方吗？后来周军在高平获胜。先把结局遮住，再来读这场争论，就能理解一位老臣担心的风险。','Chai Rong expected an easy victory. Feng questioned the assumption of overwhelming strength. Reading the exchange before learning the outcome restores the uncertainty of the decision.',newFive(54)]);
+  person('guowei','郭威','Guo Wei','wudai',[904,954],'后周太祖 · 邢州尧山人','Founder of Later Zhou',['周太祖'],newFive(11),'《新五代史·周太祖本纪》',chronicle(290),
+    '郭威在后汉掌枢密，出镇邺都后与隐帝朝廷决裂，率兵南下进入开封。随后借北征之机行至澶州，被军队拥立，返回京城建立后周。在位时一面防御北汉，一面处理淮河沿岸周、唐两境百姓通商买粮的问题。',
+    'Guo marched from Yedu against the Han court and was acclaimed at Chanzhou. As founder of Zhou he faced Northern Han and managed trade with Southern Tang across the Huai.',
+    '淮河上的标记是郭威到访地吗？','《资治通鉴》记沿淮州镇请示，朝廷答复。地图只示意政策涉及的河段，未指定某一座渡口。','The pin marks an affected stretch of river, not a visit or an identified ferry.',court('146.jpg',48,31,244,330,370),
+    [[950,'魏州邺都','起兵南下','March from Yedu','闻后汉朝廷将加害，自魏起兵。','Guo rebelled when threatened by the court.'],
+     [950,'澶州','军中拥立','Acclamation','北行途中发生兵变。','The army turned back here.',['后汉乾祐三年末','End of Qianyou 3']],
+     [951,'开封','建立后周','Founding Zhou','正月即位，改元广顺。','He proclaimed the Guangshun era.'],
+     [951,'淮河沿岸','许饥民过淮买粮','Buying grain','沿淮州县与渡口奉命放行。','The court ordered passage for grain buyers.',true]],
+    [951,'政','南唐百姓能过淮买粮吗','Could hungry families cross?','广顺元年四月 · 淮河','Guangshun 1','淮河南岸属于南唐。那年四月，后周沿淮州镇上报，南岸饥民过河来买粮，地方官还没有拦阻。郭威下诏，沿途州县和渡口不得禁止。读到这里要分清，朝廷准许的是饥民过河买粮，不能由此推出两国间的粮食贸易从此全无限制。','Zhou officials reported hungry people crossing from Southern Tang. Guo ordered local offices and ferries to let them buy grain. The ruling addressed these buyers, not all future trade.',chronicle(290),'淮河沿岸']);
+
+
+  path('钱塘潮与成都城','Tides and capitals','地方政权怎样经营山河？看钱塘江边的木桩、成都平原上的军镇，再听一首在后蜀编入词集的前蜀词人作品。','Set the sea wall of Hangzhou beside the struggle for Chengdu. A lyric anthology links two successive kingdoms in Sichuan.');
+  person('qianliu','钱镠','Qian Liu','wudai',[852,932],'吴越武肃王 · 杭州临安人','Founder of Wuyue',['钱武肃王','钱鏐'],newFive(67),'《新五代史·吴越世家》',trad('十國春秋/卷078'),
+    '钱镠从临安乡兵中起家，随董昌作战，后来讨平董昌，兼领镇海、镇东两军，治所在杭州。唐亡后接受后梁册封，成为吴越王。在钱塘江潮威胁城郭的地方，吴越修建海塘，城外的水势也成了政权必须面对的难题。',
+    'Qian rose through local forces and took control of both Zhenhai and Zhendong. Recognized by Liang as king of Wuyue, he faced the tides threatening Hangzhou.',
+    '射潮和筑塘怎么分开读？','《十国春秋》正文记筑塘和植柱，注文又引射潮故事。这里用工程记载解释防潮，射潮作为传说看待。','The chronicle describes the structure. Its annotation preserves a separate legend about shooting the tide.',print('錢鏐_無雙譜.jpg',103,104,223,500,752),
+    [[875,'临安县','乡兵起家','Local militia','指杭州临安县，非南宋都城之名。','The county, not the later name of the Song capital.',['唐末早年','Early career']],
+     [896,'越州','平董昌后受命','After Dong Chang','兼领两镇，越州称东府。','Yue became the eastern headquarters.',['平董昌后','After Dong Chang']],
+     [907,'杭州','受封吴越王','King of Wuyue','后梁封钱镠为吴越王，标统治中心。','Seat of his government.',true],
+     [910,'杭州','始筑捍海塘','Building a sea wall','钱塘江岸工程，未定位单根桩柱。','Approximate stretch of the Qiantang bank.',true],
+     [932,'杭州','吴越传位','Succession','钱镠卒，钱元瓘继位。','His son succeeded him.']],
+    [910,'政','潮水先遇到什么','What met the tide first?','开平四年八月 · 杭州','Kaiping 4','《十国春秋》在记石塘之后，特意补记塘外还有十多行木柱，用来减缓水势。若从水面朝岸上看，先迎潮的是一排排柱子，后面才是塘身。后世的射潮故事容易记住，木柱的位置却更能说明筑塘者如何对付江潮。','Beyond the stone wall stood more than ten rows of piles to break the force of the water. Seen from the river, the defences began well before the wall.',trad('十國春秋/卷078')]);
+  const yongling='永陵王建像_2024-05-25_01.jpg';
+  person('wangjianshu','王建','Wang Jian of Shu','wudai',[847,918],'前蜀高祖 · 字光图','Founder of Former Shu',['前蜀高祖','王光图'],newFive(63),'《新五代史·前蜀世家》',chronicle(266),
+    '王建早年从军，曾随唐僖宗奔走。进入四川后，他先在阆州一带扩充兵力，继而夺取成都、兼并东川。唐亡后在成都称帝，国号蜀，史称前蜀。他任用韦庄等文士，成都成为唐末士人流寓与出仕的重要去处。',
+    'A former imperial escort, Wang secured Chengdu and extended his power east. He founded Former Shu in 907 and employed scholars including Wei Zhuang.',
+    '两位王建如何区分？','本条是葬在成都永陵的前蜀皇帝。唐代诗人王建另有其人。头像取自永陵石像照片，不能据此认定其真实容貌。','This is the ruler buried at Yongling, not the Tang poet. The portrait is a detail of a funerary sculpture.',
+    {...print(yongling,253,48,278,809,1078),attribution:'Kcx36 · CC BY-SA 4.0'},
+    [[887,'阆州','扩充军力','Building a force','攻取阆州，进逼利州。','Wang took Langzhou before pressing north.',['入蜀初期','Early campaigns']],
+     [891,'成都','据成都','Taking Chengdu','取得西川，受唐廷任命。','He took Chengdu and received Tang office.'],
+     [897,'梓州','兼并东川','Taking Dongchuan','唐廷派李洵、韦庄宣谕，未能止战。','Envoys including Wei Zhuang failed to halt the war.',true],
+     [907,'成都','建立前蜀','Founding Former Shu','在成都称帝，次年改元武成。','He took the throne and changed era the next year.']],
+    [897,'史','来劝停战的韦庄，后来为何留在蜀中','The envoy who returned','乾宁四年 · 两川之争','Qianning 4','在韦庄成为王建幕僚之前，他先以唐廷使者的身份出现。朝廷要王建停止进攻东川，王建拒不奉诏，梓州最终失守。十年后王建称帝，韦庄已在他身边。把两人的履历对在一起，能看出文士所服务的朝廷怎样从长安转到了成都。','Wei first appeared as an envoy charged with stopping Wang. Ten years later he served the new court. Their careers trace the movement of official talent from Chang’an to Chengdu.']);
+  person('mengchang','孟昶','Meng Chang','wudai',[919,965],'后蜀后主 · 孟知祥之子','Last ruler of Later Shu',['后蜀后主'],newFive(64),'《新五代史·后蜀世家》',trad('花間集'),
+    '孟昶在父亲孟知祥去世后继承蜀地，沿用明德年号，后来改元广政。后蜀长期据有成都，赵崇祚所编《花间集》在这一时期问世。宋军分路入蜀，剑门和夔州方向接连失利，孟昶在成都请降，被送往开封，不久去世。',
+    'Meng succeeded his father in Chengdu. The anthology Among the Flowers appeared in his reign. Defeats on two fronts led to his surrender and removal to Kaifeng.',
+    '为什么在孟昶卡片里读韦庄？','《花间集》收录前代词人。欧阳炯的序署后蜀广政三年，韦庄那时早已去世。本篇按编选史定位，作者仍是韦庄。','Ouyang Jiong dated his preface to 940, long after Wei died. The date belongs to the anthology, not the lyric.',fiveArt(0),
+    [[934,'成都','继承后蜀','Succession','孟知祥卒，孟昶继位。','He succeeded Meng Zhixiang.'],
+     [940,'成都','花间集作序','Anthology preface','标后蜀文化中心，非韦庄填词地。','Cultural centre, not a composition site.',true],
+     [965,'剑门','剑门防线','Jianmen front','孟昶派太子出守，标战场方向。','The crown prince was sent here.',true],
+     [965,'成都','奉表请降','Surrender','李昊草降表，后蜀亡。','Li Hao drafted the submission.'],
+     [965,'开封','入宋','At the Song court','入宋后封秦国公，不久去世。','He died soon after arrival.']],
+    [940,'诗','菩萨蛮·人人尽说江南好','Pusaman · Everyone Praises Jiangnan','韦庄 · 《花间集》序年','Wei Zhuang · anthology date','先听旁人说江南好，接着是船上听雨的人自己看见的春水和酒家。直到结尾，劝人留下的理由才变成一件难以说出的心事。若故乡已经回不得，眼前越是美好，回乡二字便越让人难受。此词收入《花间集》韦庄名下。','Praise of Jiangnan gives way to rain heard from a boat. Only at the end does staying sound like a defence against the pain of going home. The anthology names Wei Zhuang.',trad('花間集'),null,['广政三年作序','Preface of 940']]);
+  addChapter('mengchang',[965,'史','两次亡国，同一位执笔人','Two surrenders, one writer','乾德三年 · 成都','Chengdu in 965','宋军沿两条路线入蜀，剑门一线失守，长江上游的夔州也守不住了。孟昶命李昊起草降表。《新五代史》特意回溯四十年前，前蜀王衍降后唐时，执笔的也是李昊。都城仍在成都，草拟文书的人还在，落款的皇帝却换了一家。','Li Hao drafted the submission to Song in 965. He had done the same for Wang Yan in 925. The two courts shared a capital and, in defeat, a writer.',null,'成都']);
+
+  path('金陵城里读南唐','Reading Southern Tang','从徐知诰改姓建国，读到李璟迁往南都。其间穿插君臣各两首词。史书记下他们如何谈词，词里的小楼、池塘却未必能在宫城中指认。','Read four lyrics alongside the rise of Southern Tang and its move to Nanchang. Court anecdotes cannot locate the gardens in the poems.');
+  const luTang=n=>wiki('陸氏南唐書/卷'+n);
+  const lyrics889=wiki('全唐詩/卷889');
+  person('libian','李昪','Li Bian','wudai',[889,943],'南唐烈祖 · 曾名徐知诰','Founder of Southern Tang',['徐知诰','徐诰','南唐烈祖'],luTang('01'),'陆游《南唐书·烈祖本纪》',newFive(62),
+    '李昪幼年流离，成为徐温养子，名徐知诰。他在升州、润州任职，广陵发生变乱时迅速渡江掌握吴国政务。后来出镇金陵，受吴帝禅让，建国号齐，继而恢复李姓，改国号唐。史家为区别于此前的唐朝，称之为南唐。',
+    'Adopted by Xu Wen, Xu Zhigao took control in Guangling. He accepted the Wu throne at Jinling, named the state Qi, then restored his Li surname and called the state Tang.',
+    '937年国号就叫唐吗？','两部史书都记有先齐后唐的过程。这里用南唐作为检索名称，在年谱里保留称齐、复姓的先后。','Southern Tang is a retrospective label. The chronology preserves the earlier name Qi.',fiveArt(1),
+    [[917,'润州','镇守江南','At Runzhou','徐温移治后，徐知诰任润州团练使。','He took office across the river from Guangling.'],
+     [918,'广陵','渡江定乱','Crossing the river','徐知训被杀，徐知诰入广陵。','He entered after Xu Zhixun was killed.'],
+     [937,'金陵','受禅建齐','Founding Qi','受吴禅，国号齐。','He succeeded Wu and named his state Qi.'],
+     [939,'金陵','恢复李姓','Restoring the Li surname','恢复李姓，改国号唐。','His state became Tang.'],
+     [940,'金陵','农时停役','Pausing construction','诏罢营造力役，避免妨碍农时。','An order suspended construction labour.',true]],
+    [939,'史','徐知诰怎样变成李昪','From Xu Zhigao to Li Bian','昇元三年 · 姓氏与国号','Shengyuan 3','徐温的养子靠徐氏的权力进入吴国中枢，取代吴国时却先用了齐这个国号。后来徐家诸子上表请求他恢复李姓，朝廷又讨论祖先应当怎样祭祀。史书还写他自认出自唐室。族谱上的主张与可以核实的改姓、改号，需要分开看。','A change of surname required negotiations about ancestral rites. The court’s claim of descent from Tang royalty is distinct from the documented change of name.']);
+  addChapter('libian',[940,'政','春天到了，先把工役停下','A pause for planting','昇元四年二月 · 力役','Spring labour','陆游在这一年二月记下一道很短的诏令，暂停营造征发的劳役，以免耽误农时。宫室和城墙的工地要人，春耕也要人，两处要的可能就是同一双手。这条记载说明停役的缘由，至于执行到哪些县、停了多少天，不能从原文中读出。','The order paused construction labour so that it would not interfere with farming. It gives a reason but no county list or duration.']);
+  person('lijingnt','李璟','Li Jing of Southern Tang','wudai',[916,961],'南唐中主 · 字伯玉','Second ruler of Southern Tang',['李景通','李景','南唐元宗','南唐中主'],newFive(62),'《新五代史·南唐世家》',wiki('十國春秋/卷016'),
+    '李璟继承父亲李昪的政权。南唐一度向闽、楚扩张，却没能长期控制新取之地。后周世宗南征，李璟献出江北余地，去帝号称国主。晚年迁往南都，留下太子李从嘉在金陵监国。父子二人的词后来合编为《南唐二主词》。',
+    'Li expanded into Min and Chu but lost the lands north of the Yangtze to Zhou. He moved to Nanchang, leaving his son in Jinling. Their lyrics circulated together.',
+    '李璟去世时多大？','《新五代史·南唐世家》正文作六十四岁，《十国春秋·元宗本纪》作四十六岁。这里按后者推算生年，标作约916年。','One text gives 64, another 46. The approximate birth year follows the latter traditional age.',court('160.jpg',42,37,257,330,440),
+    [[943,'金陵','继位','Accession','李昪去世，李璟继位。','He succeeded his father.'],
+     [945,'金陵','春恨词合读','A lyric of spring','借南唐都城读词，作地未详。','An editorial pairing with the capital.',['作年未详','Undated lyric']],
+     [955,'金陵','秋荷词合读','A lyric of autumn','鸡塞是词中意象，未据此绘制北行路线。','The frontier in the lyric is not a recorded journey.',['作年未详','Undated lyric']],
+     [958,'金陵','去帝号称国主','Change of title','奉后周正朔，双方以长江为界。','He adopted the Zhou calendar.'],
+     [961,'洪州南都','迁都南昌','Moving to Nanchang','太子留守金陵，李璟在南都去世。','His heir stayed in Jinling.']],
+    [958,'政','江北失守后，公文怎样纪年','Whose calendar?','后周显德五年 · 江淮','Xiande 5','从后周军围寿州，到南唐交出江北余地，双方反复遣使。议和之后，李璟去帝号，改称国主，又奉后周正朔。假如把当时的公文摊在地图上，疆界的变化能从州名中读到，两个朝廷地位的变化则写进了日期。','Zhou gained territory and Li relinquished the imperial title. Official dates now followed Zhou, registering the political settlement in a second way.'],['约916—961，生年有异说','c. 916–961, disputed']);
+  addChapter('lijingnt',[945,'诗','摊破浣溪沙·手卷真珠上玉钩','Drawing up the pearl curtain','《全唐诗》卷八八九 · 署李璟','Ascribed to Li Jing','手把珠帘卷上去，视线本可以伸向远处，春恨却还锁在楼中。花落无人作主，青鸟也没送来消息。到了结尾，读者终于越过重楼看见江水，所等的人仍未出现。这里依《全唐诗》所署，另有归于李煜的说法。','Raising the curtain opens the view without releasing the sorrow. The scene finally reaches the river, but the awaited person never appears. Attribution follows the anthology.',lyrics889]);
+  addChapter('lijingnt',[955,'诗','摊破浣溪沙·菡萏香销翠叶残','When the lotus scent fades','残荷与远梦 · 作年未详','An undated autumn lyric','上片写荷花，香先散了，叶也残了，最后才落到看花的人。下片把很远的边塞和眼前的小楼放在相邻两句里。梦醒只要一瞬，笙声却吹了许久。一个远字，一个寒字，分别写出了距离和时间。','A fading lotus gives way to its observer. A distant frontier and a small tower occupy adjacent lines. Waking takes an instant while the music lingers.',lyrics889]);
+  person('fengyansi','冯延巳','Feng Yansi','wudai',[903,960],'字正中 · 一名延嗣','Zhengzhong of Guangling',['冯正中','冯延嗣'],luTang(11),'陆游《南唐书·冯延巳传》',newFive(62),
+    '冯延巳是广陵人，在李璟尚未即位时就任掌书记。李璟继位后，他屡次入相，又曾出任抚州节度使。南唐在湖南用兵受挫、江北失地，他的政见受到批评。词作传有《阳春集》，善写春日里反复袭来的惆怅。',
+    'Feng served Li Jing before his accession and later held high office. His advocacy of military ventures drew criticism. His lyrics dwell on the persistence of feeling.',
+    '一池春水能在宫里找到吗？','陆游记李璟在宴中拿词句打趣，冯延巳以李璟词作回应。这则记载能帮助合读两首词，不能给池塘定位或给作品定年。','Lu You recounts an exchange about the two lyrics. It dates neither composition nor the pool.',fiveArt(2),
+    [[946,'金陵','入相','Becoming chancellor','保大四年同平章事。','He entered the chancellery.'],
+     [947,'抚州','出镇抚州','Provincial command','本传记拜抚州节度使，后因母丧去镇。','He left office on his mother’s death.',['首次罢相后','After his first dismissal']],
+     [948,'金陵','春水词合读','The spring pool','借君臣谈词故事合读。','Linked by a court anecdote.',['作年未详','Undated lyric']],
+     [953,'金陵','闲情词合读','Recurring sorrow','以仕宦地为阅读背景，桥址不详。','The bridge cannot be identified.',['作年未详','Undated lyric']],
+     [958,'金陵','江北失地后罢相','Dismissal','本传把罢相与周军南下相连。','The biography links dismissal to the loss of Jiangbei.']],
+    [948,'诗','谒金门·风乍起','A sudden breeze','与李璟秋荷词合读','Read with Li Jing','风吹出涟漪，人却装作闲散，逗鸳鸯、揉花蕊、靠栏杆。等到发钗斜坠，才知道她站了多久。结尾听见的是喜鹊，抬头的一刻，词便停住。人来没来，读者跟她一样还不知道。','Ripples give way to small gestures. A slipping hairpin measures the wait. A magpie sounds, she looks up, and the lyric ends before an arrival can be confirmed.',trad('謁金門_(馮延巳)')]);
+  addChapter('fengyansi',[953,'诗','鹊踏枝·谁道闲情抛弃久','Who said the sorrow was gone?','小桥新月 · 作年未详','An undated lyric','开头以为旧情已经放下，春天一到又回到原处。下片偏要把它叫作新愁，紧接着却问，既是新的，怎么年年都有？问到这里，词人不再回答。人群散去，风灌满衣袖，一弯新月刚从平林上露出来。','An old feeling returns each spring. Why call it new when it comes every year? A solitary figure on a bridge, wind in the sleeves and a new moon take the place of an answer.',trad('鵲踏枝_(馮延巳)')]);
 
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));

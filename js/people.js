@@ -59,11 +59,11 @@
     portraits.set(key,{i:0,crop,src:'assets/rulers/'+file,
       credit:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source)});
   }
-  for(const [key,{file,source,crop,sheet,asset,ext='jpg'}] of Object.entries(window.ATLAS_QUNYING.portraits)){
+  for(const [key,{file,source,crop,sheet,asset,attribution,ext='jpg'}] of Object.entries(window.ATLAS_QUNYING.portraits)){
     const filename=asset||(sheet?'qunying'+(sheet===true?'':sheet)+'.png':key+'.'+ext);
     const src=file?'assets/rulers/'+file:'assets/people/'+filename;
     const credit=sheet?null:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source||window.ATLAS_RULERS.portraits[file]);
-    portraits.set(key,{i:0,src,crop,credit,sheet});
+    portraits.set(key,{i:0,src,crop,credit,sheet,attribution});
   }
   const people = window.ATLAS_LORE_DATA.PERSON_PROFILES.filter(p => !p.isRelic);
   const featured = art.map(key => people.find(p => p.key === key));
@@ -99,7 +99,8 @@
         if(p.key==='shantao'||p.key==='ruanji'||p.key==='xiangxiu'||p.key==='liuling')n.style.filter='contrast(1.35) brightness(.93)';
         if(p.key==='shangguanwaner')n.style.filter='contrast(2.3) brightness(.73)';
         n.style.backgroundSize=iw/w*100+'% auto';
-        n.style.backgroundPosition=x/(iw-w)*100+'% '+y/(ih-w)*100+'%';
+        // A single-row sheet has no vertical travel.
+        n.style.backgroundPosition=(iw===w?0:x/(iw-w)*100)+'% '+(ih===w?0:y/(ih-w)*100)+'%';
         return n;
       }
       n.style.backgroundPosition = (i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%';
@@ -345,6 +346,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const fiveGroup=el('details','cj-poem cj-grove');
     const lateTangGroup=el('details','cj-poem cj-grove');
     const tangGroup=el('details','cj-poem cj-grove');
     const qinGroup=el('details','cj-poem cj-grove');
@@ -363,7 +365,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five);
+        fiveGroup.hidden=!start.five;
         lateTangGroup.hidden=!start.lateTang;
         tangGroup.hidden=!start.tang;
         qinGroup.hidden=!start.qinHan;
@@ -388,6 +391,9 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      if(v.parts?.findLast(part=>part.route<=i)?.five){
+        panel.append(el('small','cj-volume-note',tr('五代与十国多有并存。词作按相关人物或编选背景合读，未定年的作品不据底图年份断代。','The courts overlapped. Undated lyrics are paired with a court or anthology, not dated by the map.')));
       }
       if(v.parts?.findLast(part=>part.route<=i)?.lateTang){
         panel.append(el('small','cj-volume-note',tr('未定年的诗篇随任职经历或诗中地点合读，底图年份仅供定位。','Undated poems are paired with postings or settings. Map years are guides only.')));
@@ -420,6 +426,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [fiveGroup,tr('跨朝合读 · 从唐末到宋初','Further lives · Tang to Song'),['huangchao','weizhuang','licunxu','chairong','liyu_nt','zhaokuangyin']],
         [lateTangGroup,tr('唐人合读 · 从安史之乱到唐末','Further lives · rebellion to the fall of Tang'),['tangxuanzong','anlushan','geshuhan','guoziyi','yanzhenqing','dufu','hanyu','liuzongyuan','liuyuxi','baijuyi','xuetao','huangchao']],
         [tangGroup,tr('唐人合读 · 从贞观到天宝','Related lives · the Tang court and beyond'),['lishimin','weizheng','wuzetian','direnjie','tangxuanzong','wangwei','libai','dufu','gaoshi','guoziyi','yanzhenqing','anlushan']],
         [qinGroup,tr('秦楚汉合读 · 从咸阳宫到未央宫','From Xianyang to Weiyang Palace'),['qinshihuang','lisi','mengtian','chensheng','xiangyu','liubang','zhangliang','hanxin','xiaohe','chenping','zhoubo','hanwendi']],
@@ -442,7 +449,7 @@
       const artCount=Object.values(v.portraits).filter(p=>p.sheet).length;
       const historicalCount=v.bios.length-artCount;
       page.append(el('small','cj-volume-note',tr(
-      '全卷 '+historicalCount+' 幅历史绘像、摹本或拓本，另有 '+artCount+' 幅 AI 示意插画，无可靠容貌依据。各篇小传标明图源。地图可标事件地，约年见各篇说明。',
+      '全卷 '+historicalCount+' 幅历史绘像、石像、摹本或拓本，另有 '+artCount+' 幅 AI 示意插画，无可靠容貌依据。各篇小传标明图源。地图可标事件地，约年见各篇说明。',
       historicalCount+' historical depictions and '+artCount+' AI illustrations without verified likenesses. See biographies for credits. Map pins may denote events.')));
     }
     if(v.id==='women'||v.id==='qunying'){
@@ -558,7 +565,11 @@
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
     const credit=portraits.get(p.key)?.credit;
-    if(credit)page.append(cite(a,credit,window.ATLAS_QUNYING.portraits[p.key]?(window.ATLAS_QUNYING.portraits[p.key].asset?'砖画拓本 · 图像出处':'后世绘像 · 图像出处'):'图像出处 · 维基共享资源'));
+    const attribution=portraits.get(p.key)?.attribution;
+    if(attribution){
+      page.append(cite(a,credit,'成都永陵石像 · 照片来源'),el('small','cj-disclaimer',attribution+tr(' · 局部裁切',' · detail')),
+        cite(a,'https://creativecommons.org/licenses/by-sa/4.0/','署名-相同方式共享 4.0'));
+    }else if(credit)page.append(cite(a,credit,window.ATLAS_QUNYING.portraits[p.key]?(window.ATLAS_QUNYING.portraits[p.key].asset?'砖画拓本 · 图像出处':'后世绘像 · 图像出处'):'图像出处 · 维基共享资源'));
     else if(portraits.get(p.key)?.sheet)page.append(el('small','cj-disclaimer',tr('AI 示意插画 · 无可核实的肖像依据','AI illustration · no verified likeness')));
     else page.append(el('small','cj-disclaimer',tr('示意插画 · 无可核实的肖像依据','Illustration · no verified likeness')));
     const entry=bios.get(p.key);
@@ -1468,7 +1479,8 @@
     } else text(stops.join('  ·  '),60,918,32);
     const credit=portraits.get(p.key)?.credit;
     text(t(a,'史事地点示意 · 现代省界仅供定位','Event sketch · Modern boundaries for orientation'),60,958,23,'#496581');
-    text(credit?'Wikimedia Commons · '+decodeURIComponent(credit.split('File:')[1]):
+    const attribution=portraits.get(p.key)?.attribution;
+    text(credit?(attribution?attribution+' · crop · ':'Wikimedia Commons · ')+decodeURIComponent(credit.split('File:')[1]):
       (portraits.get(p.key)?.sheet?'AI ':'')+t(a,'示意插画 · 无可核实的肖像依据','Illustration · no verified likeness'),60,991,21,'#496581',780);
     const path=reading?'reading='+p.key+'-'+reading.year:'person='+p.key;
     if(reading) {
@@ -1581,9 +1593,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan','tang'].includes(d.key)){
+      if(['zhanguo','qin','xihan','tang','wudai'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');
@@ -1638,7 +1650,11 @@
       bar.append(button(t(a,'百科','Profile'),'cj-link',()=>biography(a,p)));
       lore.prepend(bar);
       const credit=portraits.get(p.key)?.credit;
-      if(credit)bar.append(cite(a,credit,'图像出处'));
+      if(credit){
+        const sourceLink=cite(a,credit,'图像出处');
+        if(portraits.get(p.key).attribution)sourceLink.textContent=portraits.get(p.key).attribution+' ↗';
+        bar.append(sourceLink);
+      }
       else if(portraits.get(p.key)?.sheet)bar.append(el('small','',t(a,'AI 示意 · 无肖像依据','AI illustration')));
       if(p.stops?.some(e=>e.period))lore.append(el('small','cj-disclaimer',t(a,
         '标为时期或籍贯的节点没有确年，地图年份仅用于选取底图。','Period and origin pins use a map year only to choose the background.')));
