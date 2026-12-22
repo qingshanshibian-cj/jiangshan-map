@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,55);
-assert.equal(nine.bios.length,165);
+assert.equal(nine.paths.length,60);
+assert.equal(nine.bios.length,179);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,62);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,71);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -578,3 +578,36 @@ for(const key of ['yiheimishi','batu']){
   assert(profile.worldSites&&profile.siteMap);
 }
 assert.equal(stopAt('zhuqing',1283).ancientZh,'直沽');
+
+// XIV. Yingtian in Ming times is Nanjing, not the Song southern capital.
+const rise=nine.parts.find(p=>p.mingRise);
+assert.deepEqual([rise.route,rise.portrait],[55,165]);
+const riseLives=nine.bios.slice(rise.portrait,nine.parts[14]?.portrait).map(b=>b.person);
+assert.equal(riseLives.length,14);
+const riseChapters=nine.readings.filter(r=>riseLives.includes(r.person));
+assert.equal(riseChapters.length,25);
+for(const key of riseLives){
+  for(const s of people.get(key).stops.filter(s=>s.ancientZh.includes('应天府'))){
+    assert(Math.abs(s.coord[0]-118.79)<0.1&&Math.abs(s.coord[1]-32.04)<0.1);
+  }
+}
+assert(stopAt('hanliner',1366).eventOnly);
+assert(people.get('hanshantong').stops.every(s=>s.eventOnly));
+for(const [title,n,end] of [
+  ['五月十九日大雨',28,'一池草色万蛙鸣。'],['古戍',40,'时见两三花。'],
+  ['西湖竹枝歌',252,'臂上守宫无日销。'],['寻胡隐君',20,'不觉到君家。'],
+  ['登金陵雨花台望大江',171,'不用长江限南北。'],['送东阳马生序',587,'岂知予者哉！']
+]){
+  const r=riseChapters.find(r=>r.title===title);
+  assert(r && forReading(r).includes(title),title);
+  if(r.kind==='诗')assert(r.period,title);
+  const work=works[title],text=work.lines.join('');
+  assert.equal(work.author,people.get(r.person).zh);
+  assert.equal(text.match(/\p{Script=Han}/gu).length,n,title);
+  assert(text.endsWith(end),title);
+}
+assert.equal(works['西湖竹枝歌'].breaks.length,8);
+const folkSong=works['醉太平·堂堂大元'];
+assert.deepEqual(forReading(riseChapters.find(r=>r.person==='liufutong'&&r.year===1351)),['醉太平·堂堂大元']);
+assert.equal(folkSong.author,'元代无名氏');
+assert.equal(folkSong.lines.join(''),'堂堂大元，奸佞专权，开河变钞祸根源。惹红巾万千。官法滥，刑法重，黎民发怨。人吃人，钞买钞，何曾见？贼做官，官做贼，混愚贤。哀哉可怜。');

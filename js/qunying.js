@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -1831,6 +1831,173 @@
      [1250,'真定','寓居河北','Zhending','曾居今河北正定。','He lived in present-day Zhengding.',['寓居时期','Residence undated']],
      [1290,'金陵','晚居江南','Later life','晚年寓居今南京。四季曲作年未详。','A later residence. The songs are undated.',['晚年 · 曲作年未详','Later life, songs undated']]],
     [1290,'诗','越调·天净沙·春夏秋冬','Four seasons · Tianjingsha','同调四首 · 随晚居地合读','Four songs in one tune','春天从楼阁望到院里的秋千，夏天连瓜的甜味都能尝到。秋天开头的残霞和寒鸦压低了颜色，一只飞鸿掠过，下面忽然铺满青、绿、白、红、黄。冬天先让人听见号角，末了只剩淡烟里的村落。','The songs move from a spring courtyard to summer sweetness, a sudden spread of autumn colours and a distant winter village.','天淨沙_(白樸)'],['1226—1306年后，卒年未详','1226–c. 1306 or later']);
+
+
+
+  // XIV. Keep associations distinct from journeys and later charges distinct from verdicts.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,mingRise:true,
+    title:['元末烽烟·群雄逐鹿与大明开国','The fall of Yuan and the founding of Ming']});
+  const mingArt=(x,y)=>({sheet:14,crop:[418*x,418*y,418,1254,1254]});
+  const ms=n=>wiki('明史/卷'+String(n).padStart(3,'0'));
+  const rebels=ms(122),rivals=ms(123),scholars=ms(128),writers=ms(285);
+  Object.assign(places,{
+    '应天府（金陵）':['Yingtian (Nanjing)',118.79,32.04],栾城:['Luancheng',114.65,37.88],永年:['Yongnian',114.72,36.7],颍州:['Yingzhou',115.82,32.89],
+    武安:['Wuan',114.2,36.7],亳州:['Bozhou',115.78,33.87],安丰:['Anfeng (Shouxian)',116.78,32.58],
+    汴梁:['Bianliang',114.35,34.8],瓜步:['Guabu',118.98,32.26],白驹场:['Baiju saltworks',120.37,33.05],
+    高邮:['Gaoyou',119.44,32.79],平江路:['Pingjiang',120.62,31.31],采石矶:['Caishi',118.46,31.67],
+    洪都:['Hongdu',115.89,28.68],鄱阳湖:['Lake Poyang',116.24,29.28],巢湖:['Lake Chao',117.56,31.57],
+    瞿塘关:['Qutang Gorge',109.58,31.04],曲靖:['Qujing',103.8,25.49],捕鱼儿海:['Lake Buir',117.72,47.8],
+    建昌:['Jianchang',102.27,27.89],和州:['Hezhou (Hexian)',118.35,31.72],
+    宁国县:['Ningguo',118.98,30.63],青田:['Qingtian',120.29,28.14],婺州:['Wuzhou (Jinhua)',119.65,29.1],
+    夔州:['Kuizhou',109.46,31.02],松江府:['Songjiang',121.23,31.01],吴淞江畔:['Wusong River',120.94,31.29],
+    雨花台:['Yuhuatai',118.78,32.0],富春山:['Fuchun hills',119.7,29.77],处州:['Chuzhou (Lishui)',119.92,28.45]
+  });
+  path('红巾初起 · 从颍州到汴梁','The Red Turbans','祖籍、举兵地、都城和避难地分开看。沿三个人的命运读懂龙凤纪年。','Separate family origins from battle sites and follow the court of the Longfeng era.');
+  person('hanshantong','韩山童','Han Shantong','yuan',[1300,1351],'红巾起事倡议者','Religious organiser',['韩山童起事'],yuanShi('042'),'《元史》卷四十二·顺帝纪',rebels,
+    '韩山童家族原籍栾城，先人因白莲会事迁往永年。元末，他借弥勒下生之说吸引信众。刘福通等人又称他是宋徽宗后人，约定以红巾为号。起事计划泄露，韩山童被捕遇害，妻子杨氏带着儿子韩林儿逃往武安。','Han spread a millenarian message. His arrest separated his fate from that of the uprising and the son who survived him.',
+    '宋室后裔的说法可靠吗？','《元史》把这一说法记在刘福通等人名下。它能说明起事者如何号召人众，不能据此补出一份宋室家谱。','The claim is attributed to organisers. It does not establish imperial descent.',mingArt(0,0),
+    [[1330,'栾城','祖籍','Family origins','史书追溯家世的起点，不据此认定出生地。','Family origin only.',['先世','Ancestry']],
+     [1340,'永年','先人迁居','Family migration','以广平府永年县旧治一带标家族迁居地。','The old county seat marks a family association.',['先世迁居','Family association']],
+     [1351,'颍州','事泄被捕','Arrest','标刘福通起兵区域。史传未详韩山童被捕的具体地点。','Uprising area, not a documented arrest site.',true]],
+    [1351,'史','一条红巾，两种号召','Two appeals','至正十一年 · 颍州','Yingzhou, 1351','把两部史书放在一起读，先出现的是弥勒下生的预言，随后才是恢复宋室的说法。前者许诺将有新世，后者借一个旧王朝聚集人心。韩山童在起事之初就死了。四年后，众人拥立的是当年逃走的孩子。','Prophecy promised a new world. An appeal to Song descent invoked the past. Four years later the surviving son was enthroned.'],['生年未详—1351','Birth unknown–1351']);
+  person('liufutong','刘福通','Liu Futong','yuan',[1351,1363],'颍州人 · 龙凤政权丞相','Red Turban leader',['颍州刘福通'],rebels,'《明史》卷一二二·韩林儿传',yuanShi('045'),
+    '刘福通起兵颍州，拥立韩林儿，建立以宋为国号、以龙凤纪年的政权。他派遣多支军队向北进兵，自己攻下汴梁，迎韩林儿迁都。元军围城后，他退回安丰。张士诚部将吕珍来攻，安丰失守，刘福通的结局在史料中留下分歧。','Liu took Bianliang and brought Han Liner there. After the Yuan counterattack he withdrew to Anfeng. Accounts of his end vary.',
+    '为什么只把行踪写到安丰？','本篇依《明史·韩林儿传》记至1363年吕珍破安丰。有关刘福通是否死于此战，后世有异说，故不延画赴瓜步的路线。','The account here follows the Ming history to the fall of Anfeng, without projecting a later journey.',mingArt(1,0),
+    [[1351,'颍州','红巾起兵','Uprising','事泄后率众攻入颍州。','He seized Yingzhou.'],
+     [1355,'亳州','迎立韩林儿','Enthronement','刘福通等拥立韩林儿，建元龙凤。','The Longfeng era began.'],
+     [1358,'汴梁','攻入旧都','Taking Bianliang','元将竹贞弃城，刘福通迎韩林儿迁入。','The Yuan commander withdrew.'],
+     [1359,'安丰','汴梁失守','Withdrawal','元军破城，刘福通奉韩林儿退守安丰。','The court withdrew to Anfeng.'],
+     [1363,'安丰','吕珍攻城','Anfeng falls','据《明史》韩林儿传，刘福通在城破时遇害。','The Ming history places his death here.']],
+    [1358,'史','为什么要迎小明王进汴梁','Why Bianliang?','龙凤四年 · 北宋故都','The old Song capital','军队攻进汴梁后，刘福通又做了一件事，派人从安丰迎来韩林儿。一支以恢复宋室号召天下的队伍，如今可以在北宋旧都发号施令。下一年，围城的元军在城外连营，城内粮食日少，这份地利很快变成了困局。','Moving the court to the old Song capital gave the restoration claim a visible seat. Siege and dwindling supplies soon reversed that advantage.',yuanShi('045')],['生年未详，卒年有争议','Dates disputed']);
+  addChapter('liufutong',[1351,'史','颍州起事与无名氏的《醉太平》','The uprising and an anonymous song','颍州 · 起事之年，非曲作年','Yingzhou uprising, not a composition date','陶宗仪把一支街巷传唱的小令记进《辍耕录》。开河是治河工程，变钞是纸币制度的变动，唱曲的人却把两项政令和眼前的日子串成了一口气。到末尾，官与贼在相同的几个字里换了位置。读完再看史书上的颍州起兵，就多听见了一种声音。','Tao Zongyi recorded an anonymous song. Its reversals of officials and thieves turn grievances about river works and currency into a popular judgement.','輟耕錄/卷23']);
+  addChapter('liufutong',[1359,'史','撤回淮南的朝廷','Retreat south','安丰 · 今安徽寿县一带','Anfeng, 1359','从汴梁回到安丰，韩林儿失去了最能象征宋朝的都城，却还有一座靠近淮河的据点。再看江南，朱元璋的军中仍用龙凤纪年。城池能在一日之间易手，文书上沿用的年号却又延续了几年。','Bianliang fell, but Zhu Yuanzhang’s forces continued to use the Longfeng era name for years.']);
+  person('hanliner','韩林儿','Han Liner','yuan',[1351,1366],'小明王 · 龙凤政权','Ruler of the Longfeng era',['小明王','韓林兒'],rebels,'《明史》卷一二二·韩林儿传',ms(129),
+    '韩林儿是韩山童之子。父亲被捕后，他随母逃难，几年后被刘福通等迎立于亳州，世称小明王。他随军在安丰和汴梁之间迁移。安丰再度陷落后，朱元璋将他安置在滁州。韩林儿死后，朱元璋的政权才改用吴元年。','After escaping with his mother, Han became ruler at Bozhou. His court moved between Anfeng and Bianliang before he was taken to Chuzhou.',
+    '瓜步覆舟能说明谁下令吗？','《韩林儿传》以“或曰”引入覆舟说，《廖永忠传》又记朱元璋为此责备廖永忠。两传不足以坐实幕后指使。','The biographies frame the capsizing differently. They do not establish a secret order.',mingArt(2,0),
+    [[1351,'武安','随母避难','Refuge','与母亲杨氏逃至武安山中。','He fled with his mother.'],
+     [1355,'亳州','龙凤元年','Longfeng begins','即位，国号宋。','He was enthroned as ruler of Song.'],
+     [1358,'汴梁','移都','New seat','从安丰迎至汴梁。','The court moved from Anfeng.'],
+     [1359,'安丰','南撤','Withdrawal','随刘福通退离汴梁。','He withdrew with Liu.'],
+     [1363,'滁州','安丰解围之后','A new residence','朱元璋击退吕珍，将韩林儿安置滁州。','Zhu settled him at Chuzhou.'],
+     [1366,'瓜步','迎归途中','Final voyage','据史传所记覆舟说，标瓜步附近江段。','Approximate location in the capsizing account.',true]],
+    [1366,'史','最后一页龙凤年历','The last Longfeng year','瓜步 · 两传对读','Guabu, 1366','瓜步在长江北岸，离应天已不算远。船上的事有不同叙述，年号的变化却可以接着追下去。朱元璋早已受称吴王，军中文书仍用龙凤。韩林儿死后，接下来的一年称吴元年，再下一年才是洪武元年。','The voyage is disputed. The dating sequence is clearer. Longfeng was followed by the Wu year of 1367 and Hongwu in 1368.'],['生年未详—1366','Birth unknown–1366']);
+
+
+  path('两面临江 · 汉与吴','Han and Wu','以应天为中点，逆流向西是陈友谅，顺江转入太湖一带是张士诚。','Look west from Yingtian towards Han, then east to Wu.');
+  person('chenyouliang','陈友谅','Chen Youliang','yuan',[1320,1363],'大汉政权建立者','Ruler of Han',['汉王陈友谅'],rivals,'《明史》卷一二三·陈友谅传',ms(125),
+    '陈友谅出身沔阳渔家，参加徐寿辉部，掌握长江中游兵权。他在采石杀徐寿辉，建立汉政权，向东进攻朱元璋。失去江州后退据武昌，后来率大军围洪都。朱元璋回援，双方在鄱阳湖交战，陈友谅突围时中箭身亡。','Chen rose in Xu Shouhui’s army and founded Han at Caishi. The siege of Hongdu drew him into the fatal battle on Lake Poyang.',
+    '巨舰是不是处处占优？','本传先写陈军借船尾登上太平城墙，后写鄱阳湖连舟作战。两段记述放在一起，船的高度和转向的难易各有用处。','Height helped at a wall. Turning and separating mattered on a lake.',mingArt(0,1),
+    [[1360,'采石矶','建国号汉','Founding Han','徐寿辉被杀，陈友谅以五通庙为行殿即位。','Chen assumed the throne after Xu’s killing.'],
+     [1361,'武昌','退出江州','Retreat','江州失守，退往武昌。','He withdrew to Wuchang.'],
+     [1363,'洪都','围城','Siege','围攻今南昌，朱文正等守城。','Zhu Wenzheng helped defend present-day Nanchang.'],
+     [1363,'鄱阳湖','湖上决战','Lake battle','陈友谅在突围中中箭身亡，标战区。','He died during the breakout. The pin marks the battle area.']],
+    [1360,'史','战船靠上城墙','Ships against the wall','太平至采石 · 至正二十年','Taiping to Caishi','太平城久攻不下，陈友谅让巨舟贴近西南城墙，士卒从船尾攀上城堞。再往前便是采石矶。他在这里除掉名义上的君主徐寿辉。沿这段江面走短短一程，船队已经换了国号。','A high stern helped soldiers scale the wall. Further on at Caishi, Chen killed Xu and declared a new dynasty.'],['生年有异说—1363','Birth disputed–1363']);
+  addChapter('chenyouliang',[1363,'史','从围城到突围','From siege to breakout','鄱阳湖 · 至正二十三年','Lake Poyang, 1363','围洪都时，陈友谅要切断守军与外界的联系。朱元璋回援，陈军撤围出战，局势渐渐倒转。读战事末段，目光要从湖心移向通长江的出口。陈军粮食渐少，原本围城的人如今要为自己找一条出路。','The besiegers of Hongdu now needed a passage out of the lake as their own stores dwindled.',null,'鄱阳湖']);
+  person('zhangshicheng','张士诚','Zhang Shicheng','yuan',[1321,1367],'白驹场盐民 · 吴王','Salt worker and ruler of Wu',['张九四','东吴张士诚'],rivals,'《明史》卷一二三·张士诚传',ms(125),
+    '张士诚早年在两淮盐场以运盐为业，与兄弟起兵，据高邮。脱脱被撤职后，元军解体，张氏势力渡江进入平江。他曾接受元廷官职，向北运粮，后来又自称吴王。徐达、常遇春围攻平江，城破后张士诚被俘，死于应天。','A salt boatman, Zhang survived a siege at Gaoyou, moved to Pingjiang and ruled Wu until his capture in 1367.',
+    '两位吴王如何区分？','张士诚的中心在平江，朱元璋的中心在应天。史书和地图有时用东吴、西吴区别这两支势力。','Zhang held Pingjiang in the east. Zhu ruled from Yingtian to the west.',print('ZhangShicheng.jpg',39,40,176,254,352),
+    [[1353,'白驹场','盐场起兵','Saltworks uprising','与兄弟及同伴起事。','Zhang rose with his brothers.'],
+     [1354,'高邮','元军围城','Siege','脱脱被撤，围城形势逆转。','The dismissal of Toghto changed the siege.'],
+     [1356,'平江路','移驻平江','Move to Pingjiang','从高邮渡江，以今苏州为中心。','He moved to present-day Suzhou.'],
+     [1367,'平江路','长围之后','Fall of the city','徐达、常遇春所部攻入平江。','The besiegers entered Pingjiang.'],
+     [1367,'应天府（金陵）','被俘东吴王','Captive ruler','被押至应天，死于当地。','He died in captivity.']],
+    [1354,'史','城外换将的那一天','A change of command','高邮 · 元军撤帅','Gaoyou, 1354','张士诚接连战败，高邮外城也被攻破。这时从远方来的一道命令撤去元军主帅脱脱。参与围城的各支军队失去统一指挥，给了张士诚反击的机会。两年后，他把自己的政治中心从运河边移到了太湖东岸。','The outer defences had fallen when Toghto lost command. The disarray gave Zhang a chance to recover.']);
+  addChapter('zhangshicheng',[1367,'史','最后的平江','The last days of Pingjiang','苏州 · 吴元年','Suzhou, 1367','先看湖州，再看平江。徐达等先取外围城镇，等到兵临城下，又筑长围，把水乡的出入通道一条条截断。城破之后，张士诚被送往应天。沿江对峙的两位吴王，只剩下一位。','The loss of Huzhou preceded the long encirclement. Zhang was taken to the rival court at Yingtian.',null,'平江路']);
+
+  path('渡江与北伐 · 从采石到塞外','Crossings and campaigns','先跟着常遇春登岸，再换到廖永忠的船上，最后随蓝玉走向草原。','Follow a landing, a river assault and a march into the steppe.');
+  person('changyuchun','常遇春','Chang Yuchun','ming',[1330,1369],'字伯仁 · 追封开平王','General of the northern expedition',['常伯仁','常十万'],ms(125),'《明史》卷一二五·常遇春传',ms(129),
+    '常遇春是怀远人，在朱元璋准备渡江时来投。采石之战率先登岸，后来参加鄱阳湖大战、围攻平江，任副将军随徐达北伐。明军进入大都后，他又领兵北出，攻取元上都开平，回师途中在柳河川病逝。','Chang led a landing at Caishi and later served as Xu Da’s deputy. He died on the return from taking the Yuan upper capital.',
+    '开平王是在开平称王吗？','开平是常遇春最后一役攻下的城。他在回师途中去世，开平王是朝廷追封的爵位。','Kaiping was the city he captured. The princely title came after his death.',print('開平王常遇春坐像.jpg',183,0,452,924,1527),
+    [[1355,'采石矶','争上江岸','Landing','渡江部队受阻，常遇春先登。','Chang climbed the bank under attack.'],
+     [1363,'鄱阳湖','射退张定边','Defending the flagship','据廖永忠传，张定边逼近朱元璋座船，常遇春以箭相救。','Chang drove back an attack on Zhu’s vessel.'],
+     [1367,'平江路','与徐达攻吴','Siege of Wu','攻下张士诚据守的平江。','Pingjiang fell.'],
+     [1368,'元大都','北伐入城','Entering Dadu','以副将军随徐达进入大都。','Chang entered Dadu with Xu.'],
+     [1369,'元上都','攻下开平','Taking Kaiping','攻取元上都，班师途中病逝柳河川。','He died on the return march.']],
+    [1355,'史','船头到岸上的几步','From bow to bank','采石矶 · 渡江','Caishi, 1355','船到岸边，士兵仍低于岸上的守军。《明史》写常遇春乘小舟上前，借长兵器腾身登岸，众军才跟着上去。把战场缩到船沿与崖岸之间，便容易明白为什么传记把一次渡江的转折写在一个人的动作上。','The biography focuses on the gap between boat and bank. Chang’s landing gave the troops behind him a foothold.']);
+  addChapter('changyuchun',[1368,'史','大都城里的军令','Orders in Dadu','洪武元年 · 北伐','Dadu, 1368','元顺帝已北走。徐达、常遇春进入大都，攻城之后的紧要事是约束军队，封存府库，保护城中居民。下一年常遇春还要重新出发，向北去往另一座元朝都城开平。','The commanders had to secure stores and restrain troops. Another campaign would take Chang to the upper capital.']);
+  person('liaoyongzhong','廖永忠','Liao Yongzhong','ming',[1323,1375],'巢湖水军 · 德庆侯','Naval commander',['德庆侯'],ms(129),'《明史》卷一二九·廖永忠传',rebels,
+    '廖永忠是巢湖水军将领，随兄廖永安归附朱元璋。鄱阳湖大战中，他乘快船追击张定边，后来率舟师南下广东，又溯江攻蜀。瓜步覆舟的记载使他与韩林儿的死联系在一起。洪武八年，朝廷以僭用龙凤等罪名赐死。','Liao served in the Chao Lake fleet and campaigned in Guangdong and Sichuan. He was ordered to die in 1375.',
+    '为何把瓜步标为事件地？','史传记他奉命迎韩林儿，未留下可以复原的行船日志。标出瓜步只为对读两传。','Guabu marks the event described in the biographies. No navigational log survives here.',mingArt(1,1),
+    [[1355,'巢湖','水师归附','Fleet joins Zhu','与兄长等率水军归附。','He joined with his brother.'],
+     [1363,'鄱阳湖','快船追击','Pursuit','常遇春射退张定边后，廖永忠乘飞舸追击。','Liao pursued Zhang Dingbian.'],
+     [1366,'瓜步','奉命迎韩林儿','Receiving Han','两传所涉覆舟地点。','Location in two accounts.',true],
+     [1368,'广州','舟师入粤','Guangdong','从海道入广东，抵广州。','The fleet reached Guangzhou.'],
+     [1371,'瞿塘关','入蜀破关','Gateway to Sichuan','与汤和分进，突破瞿塘关。','The fleet passed Qutang.']],
+    [1371,'史','峡江上的铁索','Chains across the gorge','瞿塘关 · 洪武四年','Qutang, 1371','守军在江上设铁索，水急，船又难以展开。廖永忠分兵走山路，把小船也带过险处，再从上游放下。江面上看似只有一道关口，把视线移到两岸山径，进攻的方向便多出来一个。','Troops carried small craft along mountain paths to launch them upstream of the river barrier.']);
+  person('lanyu','蓝玉','Lan Yu','ming',[1371,1393],'定远人 · 凉国公','Ming general',['凉国公'],ms(132),'《明史》卷一三二·蓝玉传',ms(3),
+    '蓝玉是常遇春的妻弟，早年在常遇春帐下从军。他随傅友德等征云南，后来独当一面，率军深入草原，在捕鱼儿海突袭北元营地，进封凉国公。洪武二十六年，蓝玉被控谋反处死，案件牵连大批将领及家属。','Lan served under Chang Yuchun and Fu Youde. His victory at Lake Buir preceded his execution on treason charges.',
+    '捕鱼儿海是海吗？','这里指今天中蒙边界一带的贝尔湖。点位取湖面，只说明战区，不推定当年营帐所在的岸段。','The name refers to Lake Buir. The pin does not locate an encampment.',mingArt(2,1),
+    [[1381,'曲靖','征云南','Yunnan campaign','洪武十四年冬，明军在曲靖击败元军。依年号纪年。','The winter campaign is dated by the Ming calendar.'],
+     [1388,'捕鱼儿海','突袭北元营地','Lake Buir','蓝玉命王弼为前锋，北元君主脱古思帖木儿逃脱。','Wang Bi led the attack. The Yuan ruler escaped.'],
+     [1393,'应天府（金陵）','蓝玉案','Treason case','朝廷以谋反罪处死蓝玉。标朝廷所在地。','Seat of the court that condemned Lan.',true]],
+    [1388,'史','看不见营帐的时候','An unseen camp','捕鱼儿海 · 洪武二十一年','Lake Buir, 1388','明军走到百眼井时，侦察的人仍没有发现目标，蓝玉有意回师。王弼主张继续前进。传记特别写到军士掘穴做饭，以免炊烟暴露行踪。草原上的这场遭遇，先取决于谁能看见谁。','With no camp visible, Lan considered turning back. Wang Bi urged an advance. Cooking in pits concealed smoke.'],['生年未详—1393','Birth unknown–1393']);
+  addChapter('lanyu',[1393,'史','从战功簿到案卷','From honours to indictment','应天 · 洪武二十六年','Yingtian, 1393','《明史》先叙军功，再写告发、审讯和株连。读到同案者的姓名，要分清谁曾共同出征，谁被指参与谋反。前一件事可以用军令和战役核对，后一件事还须追问指控来自谁、形成于怎样的审讯。','Shared campaigns and charges in a criminal case are different kinds of evidence. The records of accusation require separate scrutiny.']);
+
+
+  path('相府与朝堂 · 洪武政局','The chancellery','从军粮到相权，再读洪武年间的大案。功臣受封、罢相与追案各有年次。','Read honours, administrative change and later prosecutions in chronological order.');
+  person('lishanchang','李善长','Li Shanchang','ming',[1314,1390],'字百室 · 韩国公','Founding chancellor',['韩国公李善长'],ms(127),'《明史》卷一二七·李善长传',ms(308),
+    '李善长是定远人，朱元璋在滁阳一带用兵时前往谒见。他长期主持后方事务，供应军粮、接纳降附，又参与开国礼制与律令的制定。洪武三年封韩国公。胡惟庸被诛十年后，李善长也因胡案牵连，与家人一同被处死。','Li managed provisions and administration and helped establish Ming institutions. He was executed ten years after Hu Weiyong.',
+    '他与胡惟庸是同一年获罪的吗？','胡惟庸在1380年被诛，李善长在1390年被追究。案情经过多年追查与追加，须分开看各次指控的时间。','The cases were ten years apart. Later accusations need to be dated separately.',print('李善长.jpg',126,164,186,500,728),
+    [[1354,'滁州','谒见朱元璋','Meeting Zhu','朱元璋略地滁阳时，李善长前往迎谒。','Li sought out Zhu near Chuzhou.',['滁阳用兵时','Chuzhou campaign']],
+     [1355,'和州','留守和阳','Garrison duty','朱元璋出兵，李善长设伏挫败来袭元军。','Li defended the base.',['驻和阳时','Hezhou campaign']],
+     [1370,'应天府（金陵）','封韩国公','Duke of Han','大封功臣，李善长位列公爵。','He received a dukedom.'],
+     [1390,'应天府（金陵）','追坐胡案','Later prosecution','李善长与家人遭诛。标朝廷所在地。','Seat of the court that prosecuted Li.',true]],
+    [1370,'政','没有冲锋的开国功臣','A different kind of service','洪武三年 · 大封功臣','Honours of 1370','论功时，朱元璋特意为李善长说到军食。把地图移回和州，渡江的军队走了，粮食还得跟着走，留下的营地也得有人守。后来李善长位居文臣之首，皇帝在封赏时仍记得这笔后方的账。','In explaining the dukedom, Zhu singled out provisions. Every advance depended on stores and secure bases behind it.']);
+  addChapter('lishanchang',[1390,'史','十年以后，案卷重开','Ten years later','洪武二十三年 · 胡案追究','Prosecution in 1390','胡惟庸死后，李善长还曾受命处理御史台事务。十年后，告发、旧日交往与亲属关系又被放在一起追究。《明史》在本传之后还录入替他申辩的意见。同一卷里，可以读到指控，也能读到对证据的质问。','Li continued in public service after Hu died. His biography also preserves arguments questioning the later charges.']);
+  person('huweiyong','胡惟庸','Hu Weiyong','ming',[1355,1380],'定远人 · 中书左丞相','Ming chancellor',['胡惟庸案'],ms(308),'《明史》卷三〇八·胡惟庸传',ms(72),
+    '胡惟庸在和州归附朱元璋，历任宁国主簿、知县等职，经李善长推荐进入朝廷。洪武六年拜右丞相，后迁左丞相。洪武十三年被诛，朝廷撤销中书省，废丞相。其后案件延伸多年，追究范围不断扩大。','Hu rose from county administration to the chancellery. His execution in 1380 accompanied the abolition of that office. Prosecutions continued.',
+    '怎么读《奸臣传》？','卷名已经表明修史者的评价。官职和制度可与职官志互证，传中有关密谋、私下言语的说法还要考察出处。','The heading expresses a judgement. Administrative changes and allegations require different checks.',mingArt(0,2),
+    [[1355,'和州','入元帅府','Joining Zhu','在和州归附，任元帅府奏差。','He joined Zhu’s staff.',['和州时期','Hezhou period']],
+     [1360,'宁国县','从主簿到知县','County service','任职先后见本传，未详具体年份。','The biography gives the sequence only.',['任年未详','Undated posting']],
+     [1373,'应天府（金陵）','拜右丞相','Right chancellor','洪武六年七月任右丞相。','Appointed in the seventh lunar month.'],
+     [1380,'应天府（金陵）','胡案与罢相','Abolition','胡惟庸被诛，中书省和丞相一并撤销。','The central secretariat and chancellery were abolished.']],
+    [1380,'政','一份奏报少经过哪一层','A shorter reporting chain','洪武十三年 · 中央官制','Central government, 1380','先把六部写在纸上，再在上面写中书省与丞相。洪武十三年撤去这一层，六部各自向皇帝负责。后来内阁逐渐承担拟议政务的工作，若把后来的内阁直接填回这张图，就会错过皇帝亲自总揽部务的变化。','The six ministries now reported to the emperor. The later Grand Secretariat grew in a different institutional setting.',ms(72)],['生年未详—1380','Birth unknown–1380']);
+  const rainSource='五月十九日大雨';
+  person('liujiqing','刘基','Liu Ji','ming',[1311,1375],'字伯温 · 诚意伯','Adviser and poet',['刘伯温','诚意伯'],scholars,'《明史》卷一二八·刘基传','劉基集/15卷',
+    '刘基是青田人，元进士，曾参与处州防务，后来应聘到应天辅佐朱元璋。他参与军政决策和开国制度的讨论，封诚意伯。传说中的刘伯温往往能预知未来，传记里的刘基却时常遇到自己的建议未被采纳的局面。另有《郁离子》等著作。','A Yuan graduate from Qingtian, Liu advised Zhu on war and institutions. He also wrote poems and political fables.',
+    '他反对出兵安丰，预见了什么？','本传记刘基担心汉、吴乘虚而入，朱元璋仍出兵。把陈友谅、张士诚两方的位置标在地图上，便能理解这种风险判断。','Liu worried about exposure to both Han and Wu. His advice drew on their positions.',print('Liu_Ji.jpg',240,44,388,817,1772),
+    [[1358,'处州','参与守城','Defending Chuzhou','元末与石抹宜孙守处州。','He helped defend present-day Lishui.',['元末 · 任年未详','Late Yuan']],
+     [1360,'应天府（金陵）','应聘而来','Joining Zhu','与宋濂等受聘。应天府名沿用至明初。','Liu and Song Lian entered Zhu’s service.'],
+     [1363,'鄱阳湖','随军参谋','Adviser afloat','随朱元璋出战，传记记其在座船上。','His biography places him on Zhu’s vessel.'],
+     [1371,'青田','归老还乡','Retirement','获准归乡。诗歌随归里经历合读。','He returned home.'],
+     [1375,'青田','病归','Final return','朝廷派人护送回乡，旋即病逝。','He died after returning home.']],
+    [1363,'史','先救安丰，还是先防陈汉','Which front first?','安丰与洪都 · 两线之间','Anfeng and Hongdu','安丰若失，张士诚便能把力量伸到淮河一带。朱元璋北援，陈友谅却顺势围住洪都。把刘基传与韩林儿传合起来看，劝阻者担心的是西面的空隙，决定出兵的人忧虑的是东面的对手。两边的危险后来都成了战事。','The adviser feared a western attack. Zhu feared the growing power of Wu in the east. The two biographies illuminate the competing risks.']);
+  addChapter('liujiqing',[1371,'诗','五月十九日大雨','Rain on the nineteenth day','题中有月日 · 年地未详','Day known, year and place unknown','一开始听见风和雷，抬头看，城墙几乎被云压住。雨停之后，诗人还在找那条兴云的龙，耳边却全是蛙声。短短四句，声音从天上落到池边。题里留下五月十九日，哪一年的哪一座城却不能靠这几个字确定。','Thunder gives way to frogs beside a pond. The title supplies a month and day, but no year or town.',rainSource,null,['作年与作地未详','Date and location unknown']]);
+  addChapter('liujiqing',[1375,'诗','古戍','Old garrison','随生平末站合读 · 诗中地点未定','A landscape of war','开头一联有火光，有号角。中间忽然把眼前的两座城放大到整个天下，连寻常的桑麻都成了难得的景象。最后视线落在几朵野梅上。火烧过的地方还有花，数量少得可以一朵一朵数出来。','Fire and horns yield to a few surviving plum blossoms. The shift from a whole country to a countable handful gives the ending its force.','古戍',null,['作年与作地未详','Date and location unknown']]);
+
+
+  const yuhua='https://www.guwendao.net/shiwenv_7e4a3ee32b4d.aspx';
+  const verseUnknown=['作年未详 · 随相关地点合读','Undated work, associated site'];
+  Object.assign(places,{浦江:['Pujiang',119.89,29.45]});
+  path('江南文脉 · 湖上歌与开国史','Songs and histories','先听西湖船歌，再登雨花台。两位修过《元史》的人，一个为江山作诗，一个写信般送别学生。','Read West Lake songs, a hilltop panorama and a farewell from a historian.');
+  person('yangweizhen','杨维桢','Yang Weizhen','yuan',[1296,1370],'字廉夫 · 号铁崖','Poet of the late Yuan',['杨铁崖','铁笛道人'],writers,'《明史》卷二八五·杨维桢传','西湖竹枝歌',
+    '杨维桢是山阴人，元泰定四年进士，曾任天台县尹等职。战乱中避居富春山，迁钱塘，后来居松江。张士诚几次招揽，他都没有就任。明初朝廷征召编纂礼乐书，他曾入京，事毕还乡。他的古乐府和竹枝歌各有声调。','After serving the Yuan, Yang moved through Fuchun and Hangzhou to Songjiang. He briefly assisted a Ming compilation before returning home.',
+    '竹枝歌等于元曲吗？','竹枝本有歌唱传统。这组作品依《列朝诗集》所录，九首各四句，按竹枝体诗阅读，不另立散曲曲牌。','This cycle of nine quatrains follows a song tradition. Its source presents it as poetry.',mingArt(2,2),
+    [[1355,'富春山','避乱山中','Refuge','兵乱中避居富春山，取山水区域。','Regional marker for his refuge.',['元末避乱','Late Yuan']],
+     [1356,'杭州','徙居钱塘','Qiantang','曾居钱塘，西湖竹枝歌随此站合读。','He lived in Qiantang.',['居钱塘时 · 诗作年未详','Qiantang residence, poems undated']],
+     [1360,'松江府','文人往来','Songjiang circle','迁居松江，东南文人相继来访。','Writers gathered at his home.',['元末','Late Yuan']],
+     [1370,'应天府（金陵）','奉召入京','A brief summons','洪武三年赴京参与礼乐书编纂，后归。','He assisted a court compilation.']],
+    [1356,'诗','西湖竹枝歌','Nine songs of West Lake','《列朝诗集》所录九首','Nine poems in the collected text','把九首里的地名一一找出来，苏堤、南北高峰、断桥、飞来峰次第出现。峰顶一边有云一边有雨，桥有立柱，船却无舵。湖上人借眼前看得见的东西，说出心里没把握的事。读完一首再读下一首，似乎又换了一条船。','Hills, rain, a boat without a rudder and a bridge with piers give shape to uncertainty. Each quatrain sounds like another passing boat.','西湖竹枝歌']);
+  person('gaoqi','高启','Gao Qi','ming',[1336,1374],'字季迪 · 号青丘子','Poet and historian',['高季迪','青丘子'],writers,'《明史》卷二八五·高启传',ms(140),
+    '高启是长洲人，张士诚据吴时住在吴淞江畔的青丘。明初应召参与修撰《元史》，曾教授诸王，辞去户部右侍郎的任命，回乡授徒。后来苏州知府魏观因改修府治获罪，高启为此所作的上梁文也受到追究，最终被杀。','Gao lived at Qingqiu, worked on the Yuan history and returned to teach. He was executed in connection with Wei Guan’s rebuilding of the prefectural offices.',
+    '雨花台上的视线朝哪里？','雨花台在南京城南。诗人登高写长江，又把钟山、石头城和六朝旧事放入一幅图中。诗中视野远过一处观景台。','The poem combines visible terrain with earlier dynasties. It is not a survey of a single line of sight.',mingArt(1,2),
+    [[1360,'吴淞江畔','青丘读书','Qingqiu','标青丘居地一带。《寻胡隐君》未明言访友地点。','The poem does not identify the friend’s home.',['张士诚据吴时 · 诗未系年','Under Zhang, poem undated']],
+     [1369,'应天府（金陵）','入局修史','Compiling history','参与修撰《元史》。','Gao joined the history project.'],
+     [1370,'雨花台','城南望江','Looking out','诗题所指地点。洪武三年辞官归乡，登台之年未详。','Site in the title. His departure is dated, the poem is not.',verseUnknown],
+     [1374,'苏州','魏观案','Wei Guan case','标改修府治所在地，不标为行刑地。','Site of the building project, not the execution.',true]],
+    [1360,'诗','寻胡隐君','Visiting a recluse','江上访友 · 作地未详','A riverside visit','一条水过去，前面还有水。花也是看过一处又一处。两个重复的动作把路拉得很长，结尾人却已经到了朋友家门口。旅程有多远，脚和心各自有一个答案。','Repeated crossings and pauses lengthen the path, yet the visitor arrives almost without noticing.','尋胡隱君']);
+  addChapter('gaoqi',[1370,'诗','登金陵雨花台望大江','The Yangtze from Yuhuatai','金陵 · 登临怀古','A view from Nanjing','开头江水与群山都向东，只有钟山迎着江流向西。到了石头城，诗人想起凭江而守却没能守住的六朝。最后长江还在，诗人希望它从此不再隔断南北。开篇两股相反的力量，到这里才有了着落。','The river runs east against a westward mountain. Memories of failed defences lead to a hope that the river will cease to divide north from south.',yuhua]);
+  person('songlian','宋濂','Song Lian','ming',[1310,1381],'字景濂 · 号潜溪','Historian and essayist',['宋景濂','宋潜溪'],scholars,'《明史》卷一二八·宋濂传','送東陽馬生序',
+    '宋濂家世出自金华潜溪，后来迁居浦江。朱元璋取婺州后，宋濂受聘讲学，又到应天教授太子。洪武初任《元史》总裁官，参与两次修史。告老后曾回京朝见，写下送给东阳马生的赠序。晚年受孙辈案件牵连，谪往茂州，途中病逝夔州。','Song taught the crown prince and directed work on the Yuan history. He died at Kuizhou on the road to exile.',
+    '赠序为何写了那么多自己的事？','马君则来拜访同乡前辈，即将回家探亲。宋濂把早年的求学经历当作临别礼物，写到末段才交代眼前的这位读者。','The student was leaving to visit his parents. The author’s memories became a parting gift.',print('Portrait_of_Song_Lian_by_Gu_Jianlong.jpg',87,155,525,717,840),
+    [[1359,'婺州','郡学讲经','Prefectural school','应召在新设郡学讲经。','He taught at the new school.',['取婺州后','After the conquest of Wuzhou']],
+     [1360,'应天府（金陵）','入应天','Entering Yingtian','与刘基等同受征聘。','He arrived with other scholars.'],
+     [1369,'应天府（金陵）','开局修史','Writing Yuan history','任总裁官，主持纂修。','He helped direct the compilation.'],
+     [1377,'浦江','致仕归乡','Retirement','告老后回乡。','Song retired.'],
+     [1378,'应天府（金陵）','马生来访','A student visits','致仕后入朝，遇东阳马君则。','Ma Junze came to see him.'],
+     [1381,'夔州','谪途中病逝','Death en route','未抵茂州，卒于夔州。','He never reached Maozhou.']],
+    [1369,'史','一部正史为什么修了两次','Why open the office twice?','洪武二年 · 纂修《元史》','The Yuan history, 1369','第一批史官手边有元朝历代实录，到了最后一朝，材料却不齐。朝廷派人访求元末史事，次年重新开局，续补顺帝一朝。今天翻到记载红巾起兵的那些卷，读到的正是新朝需要回头访求的一段往事。','The first compilation lacked material for the final reign. A second session followed the collection of further records.']);
+  addChapter('songlian',[1378,'文','送东阳马生序','Farewell to a student from Dongyang','洪武十一年 · 赠序全文','The full farewell essay','读到借书、抄书和雪天赶路，很容易以为这是一篇自传。到了第三段，宋濂把镜头移到太学，衣食、师友、藏书一一回应前文。末段才有马生亲自出场。若只读到求学之苦，便听不到老人最后解释自己为何要说这些话。','The academy answers each hardship of the early paragraphs. Only at the end does the student appear and the purpose of the gift become clear.','送東陽馬生序']);
 
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));

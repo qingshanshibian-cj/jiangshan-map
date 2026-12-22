@@ -1,5 +1,11 @@
 // anchor is the year of the map stop when different from the date of the text.
 window.ATLAS_READINGS = [
+  {person:'zhuyuanzhang',year:1352,siteHint:'濠州',kind:'史',title:'濠州城门前的选择',en:'At the gates of Haozhou',
+    lead:'《明史》卷一·太祖本纪',url:'https://zh.wikisource.org/wiki/明史/卷001',extraUrl:'https://zh.wikisource.org/wiki/明史/卷122',
+    body:'刘福通起兵颍州的次年，朱元璋到濠州投奔郭子兴。把两地分开看，红巾军各部各有首领。后来朱元璋使用韩林儿的龙凤年号，仍能自己调兵、筹粮、任用将领。读开国史，可以从这两座相隔不远的城开始。',bodyEn:'Zhu joined Guo Zixing at Haozhou a year after the rising in Yingzhou. A shared banner left room for separate commands.'},
+  {person:'xuda',year:1369,siteHint:'西安',kind:'史',title:'奉元城下，下一步往哪里走',en:'Beyond Fengyuan',
+    lead:'《明史》卷一二五·徐达传',url:'https://zh.wikisource.org/wiki/明史/卷125',
+    body:'徐达取奉元，常遇春下凤翔，李思齐退往临洮。诸将议论追击的方向，徐达主张先取临洮。那里既能征兵又能筹粮，若大军迫近，李思齐也可能不战而降。今天地图上写着西安，读到当年的军报，要先把奉元这个旧名认出来。',bodyEn:'Xu took Fengyuan as Chang advanced to Fengxiang. Their next decision depended on which retreating army might surrender.'},
   ...(window.ATLAS_QUNYING?.readings || []),
   {
     person:'xiangyu',year:-202,siteHint:'垓下',kind:'诗',title:'垓下歌',en:'Song at Gaixia',

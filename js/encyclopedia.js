@@ -849,3 +849,34 @@ window.ATLAS_CONNECTIONS.push(
     body:'郭守敬倡议引白浮泉水入城。忽必烈从上都回京，经过积水潭看见船只云集，赐名通惠河。',
     en:'Khubilai named the canal after seeing ships on Jishuitan following Guo’s waterworks.',url:'https://zh.wikisource.org/wiki/元史/卷164'}
 );
+
+// XIV. Shared events and decisions, including indirect links across fronts.
+window.ATLAS_CONNECTIONS.push(
+  {year:1351,who:['hanshantong','liufutong','hanliner'],kind:'起事',title:'颍州起兵，武安避难',
+    body:'韩山童被捕，刘福通攻入颍州。韩林儿随母亲逃去武安。父子的遭际和军队的进展发生在不同地点。',
+    en:'While Liu took Yingzhou, Han Liner fled with his mother after his father’s arrest.',url:'https://zh.wikisource.org/wiki/元史/卷042'},
+  {year:1355,who:['liufutong','hanliner'],kind:'拥立',title:'亳州改元龙凤',
+    body:'刘福通等迎立韩林儿，以宋为国号。元朝文书中的至正十五年，在这座朝廷是龙凤元年。',
+    en:'The court that Liu helped establish at Bozhou called the year Longfeng One.',url:'https://zh.wikisource.org/wiki/元史/卷044'},
+  {year:1360,who:['zhuyuanzhang','liujiqing','songlian'],kind:'征聘',title:'从浙东到应天',
+    body:'刘基、宋濂与章溢、叶琛等受征聘来到应天。一个参与军政谋议，一个讲授经书。',
+    en:'Zhu recruited Liu and Song from the southeast for counsel and teaching.',url:'https://zh.wikisource.org/wiki/明史/卷128'},
+  {year:1363,who:['zhuyuanzhang','hanliner','zhangshicheng','chenyouliang'],kind:'战局',title:'安丰告急，洪都被围',
+    body:'张士诚部将吕珍攻安丰，韩林儿求援。朱元璋北上，陈友谅趁机围洪都。两处战场牵动同一支援军。',
+    en:'The relief of Anfeng exposed Hongdu to Chen’s siege.',url:'https://zh.wikisource.org/wiki/明史/卷128'},
+  {year:1363,who:['zhuyuanzhang','changyuchun','liaoyongzhong'],kind:'水战',title:'一箭与一艘快船',
+    body:'张定边进逼朱元璋座船。常遇春射退来敌，廖永忠乘飞舸追击。两人的传记从不同船上写同一场险情。',
+    en:'Chang repelled an attack on Zhu’s vessel. Liao took up the pursuit.',url:'https://zh.wikisource.org/wiki/明史/卷129'},
+  {year:1367,who:['xuda','changyuchun','zhangshicheng'],kind:'围城',title:'平江长围的终点',
+    body:'徐达、常遇春围攻平江跨越两个年头。城破后，张士诚被送至应天。',
+    en:'The siege begun the previous year ended in Zhang’s capture.',url:'https://zh.wikisource.org/wiki/明史/卷123'},
+  {year:1368,who:['xuda','changyuchun'],kind:'北伐',title:'大都城中的正副将军',
+    body:'徐达任大将军，常遇春任副将军。元顺帝北走后，明军进入大都。',
+    en:'Xu and Chang entered Dadu after the Yuan emperor’s departure.',url:'https://zh.wikisource.org/wiki/明史/卷125'},
+  {year:1369,who:['songlian','gaoqi'],kind:'修史',title:'两位作者，同一座史局',
+    body:'宋濂任《元史》总裁官，高启参与纂修。这部明初修成的史书也记下了本卷开头的颍州起事。',
+    en:'Song directed the history project to which Gao contributed.',url:'https://zh.wikisource.org/wiki/明史/卷285'},
+  {year:1380,who:['zhuyuanzhang','huweiyong'],kind:'官制',title:'洪武十三年的罢相',
+    body:'胡惟庸被诛，朱元璋撤中书省、废丞相。其后另有一系列追案，不能全归在这一年。',
+    en:'Zhu abolished the chancellery after Hu’s execution. Later prosecutions unfolded over years.',url:'https://zh.wikisource.org/wiki/明史/卷072'}
+);

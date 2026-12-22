@@ -346,6 +346,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const riseGroup=el('details','cj-poem cj-grove');
     const yuanGroup=el('details','cj-poem cj-grove');
     const yashanGroup=el('details','cj-poem cj-grove');
     const jingkangGroup=el('details','cj-poem cj-grove');
@@ -369,7 +370,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise);
+        riseGroup.hidden=!start.mingRise;
         yuanGroup.hidden=!start.yuanRoads;
         yashanGroup.hidden=!start.yashan;
         jingkangGroup.hidden=!start.jingkang;
@@ -399,6 +401,13 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      if(v.parts?.findLast(part=>part.route<=i)?.mingRise){
+        panel.append(el('small','cj-volume-note',tr('应天府在今南京。旧历岁末有时已跨公历新年。祖籍、战区与诗文关联地单独说明，作年未详的作品不列入同年检索。','Yingtian here is Nanjing. Lunar and calendar years can overlap. Undated works are excluded from year searches.')));
+        for(const id of ['zhuyuanzhang-1352','xuda-1369']){
+          const entry=chapters.get(id),who=byKey.get(entry.person);
+          panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
       }
       if(v.parts?.findLast(part=>part.route<=i)?.yuanRoads){
         panel.append(el('small','cj-volume-note',tr('1271年定国号大元，此前追溯蒙古时期。战场和海岸标大致区域。曲中地点随文说明，作年未详的篇目不计入同年检索。','The Yuan name dates to 1271. Earlier entries cover Mongol history. Battlefields and coasts are approximate. Undated works are excluded from year searches.')));
@@ -451,6 +460,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [riseGroup,tr('元明合读 · 开国与余波','Further lives · Yuan and Ming'),['zhuyuanzhang','xuda','zhudi','zhenghe','yuqian','zhaomengfu']],
         [yuanGroup,tr('宋元合读 · 帝国与江海','Further lives · empire and sea'),['genghiskhan','kublaikhan','yeluchucai','marcopolo','wangjianhezhou','wentianxiang','luxiufu','zhangshijie','wangyuanliang','songgongdi','jiasidao','lvwenhuan']],
         [yashanGroup,tr('宋元合读 · 江防与行朝','Further lives · Song and Yuan'),['songgaozong','songxiaozong','yuefei','hanshizhong','yuyunwen','luyou','xinqiji','genghiskhan','kublaikhan','wentianxiang']],
         [jingkangGroup,tr('两宋合读 · 江山与故人','Further lives · the two Song courts'),['songshenzong','sushi','suzhe','huangtingjian','liqingzhao','yuefei','hanshizhong','luyou','xinqiji','zhushuzhen','wentianxiang']],
@@ -1637,9 +1647,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan'].includes(d.key)){
+      if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?item.mingRise:item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');
