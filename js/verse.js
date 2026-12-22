@@ -1,5 +1,19 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '浣溪沙·一曲新词酒一杯':{author:'晏殊',source:'https://zh.wikisource.org/wiki/浣溪沙_(晏殊)',breaks:[2],
+    lines:['一曲新词酒一杯，去年天气旧亭台。','夕阳西下几时回？','无可奈何花落去，似曾相识燕归来。','小园香径独徘徊。']},
+  '清平乐·红笺小字':{author:'晏殊',source:'https://zh.wikisource.org/wiki/清平樂_(晏殊)',breaks:[2],
+    lines:['红笺小字，说尽平生意。','鸿雁在云鱼在水，惆怅此情难寄。','斜阳独倚西楼，遥山恰对帘钩。','人面不知何处，绿波依旧东流。']},
+  '怀渑池寄子瞻兄':{author:'苏辙',source:'https://zh.wikisource.org/wiki/懷澠池寄子瞻兄',
+    lines:['相携话别郑原上，共道长途怕雪泥。','归骑还寻大梁陌，行人已度古崤西。','曾为县吏民知否？旧宿僧房壁共题。','遥想独游佳味少，无方骓马但鸣嘶。']},
+  '和子由渑池怀旧':{author:'苏轼',source:'https://zh.wikisource.org/wiki/和子由澠池懷舊',
+    lines:['人生到处知何似，应似飞鸿踏雪泥。','泥上偶然留指爪，鸿飞那复计东西。','老僧已死成新塔，坏壁无由见旧题。','往日崎岖还记否，路长人困蹇驴嘶。'],
+    note:'苏轼自注：往岁，马死于二陵，骑驴至渑池。'},
+  '登快阁':{author:'黄庭坚',source:'https://zh.wikisource.org/wiki/登快閣',
+    lines:['痴儿了却公家事，快阁东西倚晚晴。','落木千山天远大，澄江一道月分明。','朱弦已为佳人绝，青眼聊因美酒横。','万里归船弄长笛，此心吾与白鸥盟。']},
+  '寄黄几复':{author:'黄庭坚',source:'https://zh.wikisource.org/wiki/寄黃幾復',
+    lines:['我居北海君南海，寄雁传书谢不能。','桃李春风一杯酒，江湖夜雨十年灯。','持家但有四立壁，治病不蕲三折肱。','想得读书头已白，隔溪猿哭瘴烟藤。'],
+    note:'题下注：乙丑年德平镇作。'},
   '菩萨蛮·人人尽说江南好':{author:'韦庄',source:'https://zh.wikisource.org/zh-hant/花間集',breaks:[2],
     lines:['人人尽说江南好，游人只合江南老。','春水碧于天，画船听雨眠。','垆边人似月，皓腕凝霜雪。','未老莫还乡，还乡须断肠。'],
     note:'《花间集》韦庄《菩萨蛮》组词其二，录此阕全文。940年为欧阳炯作序之年。'},
@@ -1254,6 +1268,7 @@ window.ATLAS_VERSE = {
     if(annotated)works[r.title]={...annotated,author:annotated.author||people.get(r.person)};
   }
   const related={
+    'suzhe-1061':['怀渑池寄子瞻兄','和子由渑池怀旧'],
     'zhushuzhen-1182':['谒金门·春已半','减字木兰花·独行独坐'],
     'yuqian-1430':['入京'],
     'luyou-1155':['钗头凤·红酥手','沈园二首'],

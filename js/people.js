@@ -346,6 +346,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const songEraGroup=el('details','cj-poem cj-grove');
     const fiveGroup=el('details','cj-poem cj-grove');
     const lateTangGroup=el('details','cj-poem cj-grove');
     const tangGroup=el('details','cj-poem cj-grove');
@@ -365,7 +366,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra);
+        songEraGroup.hidden=!start.songEra;
         fiveGroup.hidden=!start.five;
         lateTangGroup.hidden=!start.lateTang;
         tangGroup.hidden=!start.tang;
@@ -391,6 +393,9 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      if(v.parts?.findLast(part=>part.route<=i)?.songEra){
+        panel.append(el('small','cj-volume-note',tr('地名随篇标注。诏令发出地、诗中旧游和人物足迹分开记述。晏殊两阕以仕履合读，作年、作地未详。','Decrees, remembered places and journeys are distinguished. Yan Shu’s lyrics are paired with his postings and remain undated.')));
       }
       if(v.parts?.findLast(part=>part.route<=i)?.five){
         panel.append(el('small','cj-volume-note',tr('五代与十国多有并存。词作按相关人物或编选背景合读，未定年的作品不据底图年份断代。','The courts overlapped. Undated lyrics are paired with a court or anthology, not dated by the map.')));
@@ -426,6 +431,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [songEraGroup,tr('君臣与师友 · 北宋合读','Further lives · Northern Song'),['chairong','zhaokuangyin','liyu_nt','kouzhun','fanzhongyan','ouyangxiu','baozheng','wanganshi','simaguang','sushi','shenkuo','liqingzhao']],
         [fiveGroup,tr('跨朝合读 · 从唐末到宋初','Further lives · Tang to Song'),['huangchao','weizhuang','licunxu','chairong','liyu_nt','zhaokuangyin']],
         [lateTangGroup,tr('唐人合读 · 从安史之乱到唐末','Further lives · rebellion to the fall of Tang'),['tangxuanzong','anlushan','geshuhan','guoziyi','yanzhenqing','dufu','hanyu','liuzongyuan','liuyuxi','baijuyi','xuetao','huangchao']],
         [tangGroup,tr('唐人合读 · 从贞观到天宝','Related lives · the Tang court and beyond'),['lishimin','weizheng','wuzetian','direnjie','tangxuanzong','wangwei','libai','dufu','gaoshi','guoziyi','yanzhenqing','anlushan']],
@@ -1593,9 +1599,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan','tang','wudai'].includes(d.key)){
+      if(['zhanguo','qin','xihan','tang','wudai','beisong'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?item.songEra:item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

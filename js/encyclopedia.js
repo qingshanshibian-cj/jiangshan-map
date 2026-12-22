@@ -746,3 +746,27 @@ window.ATLAS_CONNECTIONS.push(
     en:'Li Jing moved to Nanchang. The future Li Yu governed in Jinling and succeeded him.',
     url:'https://zh.wikisource.org/wiki/新五代史/卷62'}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:960,who:['zhaopu','zhaokuangyin','songtaizong'],kind:'拥立',title:'陈桥驿帐中',
+    body:'《宋史·赵普传》记军士推戴赵匡胤，赵普与后来的宋太宗入帐报告。卷末对二人是否预知其谋只作推测。',
+    en:'Zhao Pu and the future Taizong reported the acclamation. Prior knowledge is conjectural.',url:'https://zh.wikisource.org/wiki/宋史/卷256'},
+  {year:975,who:['caobin','liyu_nt'],kind:'受降',title:'金陵城门两侧',
+    body:'曹彬率军入金陵，李煜出降。曹彬传还写到李煜回宫整治行装，随后才离开故都。',
+    en:'Cao accepted Li Yu’s surrender and allowed him to prepare for departure.',url:'https://zh.wikisource.org/wiki/宋史/卷258'},
+  {year:1004,who:['songzhenzong','kouzhun','caoliyong'],kind:'议和',title:'澶州的三种职责',
+    body:'寇准主张亲征，真宗渡河到北城，曹利用出使议和。岁末交换誓书，已跨入公元1005年初。',
+    en:'Kou urged a personal campaign, Zhenzong crossed the river and Cao negotiated peace.',url:'https://zh.wikisource.org/wiki/宋史/卷007'},
+  {year:1043,who:['songrenzong','hanqi','fubi','fanzhongyan'],kind:'任命',title:'庆历三年的两次任命',
+    body:'仁宗先以韩琦、范仲淹为枢密副使。八月范仲淹改任参知政事，富弼任枢密副使。年内几次任命，才形成这次新政的人事格局。',
+    en:'Han and Fan joined the military council. Fan later entered civil government and Fu joined the council.',url:'https://zh.wikisource.org/wiki/宋史/卷011'},
+  {year:1061,who:['suzhe','sushi'],kind:'唱和',title:'郑州话别，渑池怀旧',
+    body:'苏辙折回汴京，苏轼西赴凤翔。两人以相同韵脚先后写诗，忆及早年同宿渑池的往事。',
+    en:'The brothers parted at Zhengzhou and recalled Mianchi in matching rhymes.',url:'https://zh.wikisource.org/wiki/懷澠池寄子瞻兄'},
+  {year:1069,who:['songshenzong','wanganshi','suzhe'],kind:'议法',title:'青苗钱发放之前',
+    body:'神宗朝设条例司。王安石请苏辙审读青苗方案，苏辙担心胥吏经手钱财和日后催收会损害借户。',
+    en:'Wang asked Su to review the proposal. Su questioned the role of clerks and debt collection.',url:'https://zh.wikisource.org/wiki/宋史/卷339'},
+  {year:1070,who:['hanqi','songshenzong','wanganshi'],kind:'奏议',title:'从大名府送来的奏疏',
+    body:'韩琦指出常平仓买粮的钱与放贷的钱可能相互挤占。神宗将奏疏出示宰臣，王安石等就青苗法的施行继续答辩。',
+    en:'Han worried about granary funds. Shenzong showed the memorial to his ministers.',url:'https://zh.wikisource.org/wiki/宋史/卷176'}
+);

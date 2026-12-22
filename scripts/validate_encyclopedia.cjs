@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,38);
-assert.equal(nine.bios.length,114);
+assert.equal(nine.paths.length,42);
+assert.equal(nine.bios.length,126);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,44);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,45);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -454,7 +454,7 @@ assert.equal(nine.paths[33].keys.at(-1),'weizhuang-907');
 
 const fivePart=nine.parts.find(p=>p.five);
 assert.deepEqual([fivePart.route,fivePart.portrait],[34,102]);
-const fiveLives=nine.bios.slice(fivePart.portrait).map(b=>b.person);
+const fiveLives=nine.bios.slice(fivePart.portrait,nine.parts[9].portrait).map(b=>b.person);
 assert.equal(fiveLives.length,12);
 const fiveChapters=nine.readings.filter(r=>fiveLives.includes(r.person));
 assert.equal(fiveChapters.length,18);
@@ -468,3 +468,22 @@ for(const [title,count,author] of [
   assert.equal(works[title].author,author);
   assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,count,title);
 }
+
+const songPart=nine.parts.find(p=>p.songEra);
+assert.deepEqual([songPart.route,songPart.portrait],[38,114]);
+const songLives=nine.bios.slice(songPart.portrait).map(b=>b.person);
+assert.equal(songLives.length,12);
+const songChapters=nine.readings.filter(r=>songLives.includes(r.person));
+assert.equal(songChapters.length,17);
+assert.deepEqual(songChapters.filter(r=>r.kind==='诗').flatMap(forReading),[
+  '浣溪沙·一曲新词酒一杯','清平乐·红笺小字','怀渑池寄子瞻兄','和子由渑池怀旧','登快阁','寄黄几复'
+]);
+for(const [title,count,author] of [
+  ['浣溪沙·一曲新词酒一杯',42,'晏殊'],['清平乐·红笺小字',46,'晏殊'],
+  ['怀渑池寄子瞻兄',56,'苏辙'],['和子由渑池怀旧',56,'苏轼'],['登快阁',56,'黄庭坚'],['寄黄几复',56,'黄庭坚']
+]){
+  assert.equal(works[title].author,author);
+  assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,count,title);
+  if(author==='晏殊')assert(songChapters.find(r=>r.title===title).period);
+}
+assert.equal(songChapters.find(r=>r.person==='suzhe'&&r.year===1061).siteHint,'郑州');

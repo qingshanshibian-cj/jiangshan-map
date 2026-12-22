@@ -29,7 +29,7 @@
       const skipInbound=key==='faxian'&&year===412;
       return {year,period,eventOnly,skipInbound,ancientZh:place,ancientEn,coord:[lon,lat],titleZh,titleEn,descZh,descEn};
     });
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra),
       siteMap:stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
     v.portraits[key]=portrait;
@@ -1289,6 +1289,128 @@
     [948,'诗','谒金门·风乍起','A sudden breeze','与李璟秋荷词合读','Read with Li Jing','风吹出涟漪，人却装作闲散，逗鸳鸯、揉花蕊、靠栏杆。等到发钗斜坠，才知道她站了多久。结尾听见的是喜鹊，抬头的一刻，词便停住。人来没来，读者跟她一样还不知道。','Ripples give way to small gestures. A slipping hairpin measures the wait. A magpie sounds, she looks up, and the lyric ends before an arrival can be confirmed.',trad('謁金門_(馮延巳)')]);
   addChapter('fengyansi',[953,'诗','鹊踏枝·谁道闲情抛弃久','Who said the sorrow was gone?','小桥新月 · 作年未详','An undated lyric','开头以为旧情已经放下，春天一到又回到原处。下片偏要把它叫作新愁，紧接着却问，既是新的，怎么年年都有？问到这里，词人不再回答。人群散去，风灌满衣袖，一弯新月刚从平林上露出来。','An old feeling returns each spring. Why call it new when it comes every year? A solitary figure on a bridge, wind in the sleeves and a new moon take the place of an answer.',trad('鵲踏枝_(馮延巳)')]);
 
+
+
+  // X. Northern Song. Distinguish journeys, policy sites and recalled places.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,songEra:true,
+    title:['大宋风华·文治天下与士大夫精神','Song China · civil government and scholar-officials']});
+  const songShi=n=>wiki('宋史/卷'+String(n).padStart(3,'0'));
+  Object.assign(places,{
+    陈桥驿:['Chenqiao',114.46,35.04],采石矶:['Caishi',118.46,31.66],涿州:['Zhuozhou',115.97,39.49],
+    幽州城西:['West of Youzhou',116.33,39.93],泰山:['Mount Tai',117.1,36.26],象州:['Xiangzhou, Guangxi',109.7,23.97],
+    应天府:['Yingtian (Shangqiu)',115.61,34.38],大名府:['Daming',115.21,36.32],相州:['Xiangzhou (Anyang)',114.35,36.1],
+    青州:['Qingzhou',118.48,36.68],郑州:['Zhengzhou',113.66,34.75],渑池:['Mianchi',111.76,34.77],
+    筠州:['Junzhou',115.38,28.42],太和县:['Taihe',114.89,26.79],德平镇:['Deping',116.88,37.52],
+    黔州:['Qianzhou',108.17,29.3],宜州:['Yizhou',108.65,24.49]
+  });
+  path('一座浮桥，两场北伐','A bridge and two northern campaigns','从陈桥驿到采石矶，再向北看晋阳和幽州。开国的谋臣、渡江的主帅与亲征的皇帝，各自能调动什么？','Follow a minister, a general and an emperor from Chenqiao to the Yangtze and the northern frontier.');
+  person('zhaopu','赵普','Zhao Pu','beisong',[922,992],'字则平 · 宰相','Chancellor',['则平','赵韩王'],songShi(256),'《宋史·赵普传》',songShi(1),
+    '后周攻下滁州，赵普以军事判官的身份进入赵匡胤的幕府。陈桥兵变后，他先在枢密院掌军政，继而入相。太祖问怎样结束五代以来的频繁易姓，他把问题引向州镇手中可以自行支配的钱粮和兵力。','A military clerk at Chuzhou, Zhao became a chief adviser on how to curb provincial military power.',
+    '谁事先知道兵变？','本传写赵普与后来的太宗入帐报信。卷末史论把二人预知其谋列作推测。把叙事与史家的判断分开，才看得出证据止于何处。','The biography records a report to the commander. The historian only conjectures prior knowledge.',print('宋丞相赵普.jpg',28,233,548,640,869),
+    [[956,'滁州','从军幕起步','An army post','后周攻滁州后，范质奏用赵普为军事判官。','Fan Zhi recommended Zhao for a military post.',['后周显德年间','Later Zhou']],
+     [960,'陈桥驿','入帐报信','News in camp','据本传，军众拥立赵匡胤，赵普等入告。','Zhao reported the acclamation.'],
+     [964,'开封','乾德二年拜相','Appointment','范质等三相同日罢，赵普入相。','Zhao succeeded three outgoing ministers.']],
+    [964,'政','节度使靠什么养兵','Who paid provincial armies?','乾德二年 · 由拜相回读建言','Reading back from 964','节度使在本镇收钱粮，再用这些钱粮养自己的兵，朝廷的一纸调令就未必管用。赵普向太祖建议把财赋和精兵逐步收归中央。拜相有确年，这场问答在本传中没有系日，措施也分多年施行。','Control of local revenues sustained regional armies. Zhao urged a gradual transfer of money and troops. The conversation is undated.']);
+  person('caobin','曹彬','Cao Bin','beisong',[931,999],'字国华 · 统帅','General',['曹国华'],songShi(258),'《宋史·曹彬传》',songShi(3),
+    '曹彬领兵攻南唐，先调战舰，再在采石矶架浮桥，水陆并进围困金陵。李煜出降之后，曹彬派人护送他回宫收拾行装。十一年后北伐，东路军攻入涿州，却在粮运和进退之间陷入困境。','Cao bridged the Yangtze and took Jinling. A later northern campaign foundered on logistics.',
+    '攻下涿州为何又退？','本传写军中粮尽，先退雄州取粮，继而再进。两次进军之间夹着一次南撤，单看攻占过哪些城池容易错过这一步。','The army withdrew to Xiongzhou for supplies before advancing again.',print('Cao_Bin_scth.jpg',64,145,280,356,581),
+    [[974,'采石矶','浮梁跨江','Pontoon bridge','开宝七年十一月，宋军架浮桥渡兵。','A floating bridge carried troops across.'],
+     [975,'金陵','李煜出降','Surrender','宋军入城，南唐后主出降。','Li Yu surrendered.'],
+     [986,'涿州','取城与退兵','Advance and retreat','雍熙北伐，曹彬所领东路军再进后败退。','The eastern army retreated in defeat.']],
+    [974,'史','把江面变成军路','A road across the river','开宝七年','974','先在地图上找到采石矶，再顺流看金陵。宋军选择在都城上游渡江，把两岸连成一条可以持续过兵的路。南唐派战船逆流来攻，目标正是这座浮桥。曹彬传记架桥，潘美传补上了守桥的一战。','Upstream of Jinling, the bridge kept troops moving. Pan Mei’s biography recounts its defence.']);
+  person('songtaizong','宋太宗','Emperor Taizong','beisong',[939,997],'赵炅 · 北宋第二帝','Zhao Jiong',['赵炅','赵光义','赵匡义'],songShi(4),'《宋史·太宗本纪》',songShi(5),
+    '赵炅即位后，吴越钱俶纳土，北汉刘继元也在晋阳投降。太宗随即移师幽州，企图一举取得燕地，却在高梁河败退。从汴京出发的同一场亲征，前半程结束了北汉，后半程留下宋辽长期对峙的边界问题。','After the submission of Wuyue, Taizong conquered Northern Han but failed to take Youzhou.',
+    '灭北汉就收回燕云了吗？','北汉的都城在今天太原附近。幽州在今天北京一带，当时由契丹控制。两地的对手与补给线路都不同。','Jinyang and Youzhou had different defenders and supply lines.',court('22.jpg',35,4,49,120,188),
+    [[976,'开封','继承帝位','Accession','太祖去世，晋王即位。','The prince of Jin succeeded Taizu.'],
+     [978,'开封','吴越纳土','Wuyue submits','钱俶献所辖州县。','Qian Chu surrendered his territory.'],
+     [979,'晋阳','北汉降宋','Northern Han submits','太平兴国四年，刘继元降。','Liu Jiyuan surrendered.'],
+     [979,'幽州城西','高梁河失利','Defeat at Gaoliang','围幽州未下，辽援军到来，宋军败还。图示战区。','Liao reinforcements broke the siege. Approximate area.']],
+    [979,'史','胜利之后还走多远','How far after victory?','太平兴国四年','979','五月北汉降，七月宋军在幽州城外败退。沿地图量一量两座城之间的距离，能看到士卒在攻城之后还要向东北转进。六年多以后，宋廷再度组织北伐，曹彬的东路军又遇到远距离运粮的难题。','In two lunar months the army moved from victory at Jinyang to defeat near Youzhou. Supply would matter again in 986.',null,'幽州城西']);
+
+  path('澶州河上，汴京席间','Across the river at Chanzhou','真宗过河，曹利用往返两军。沿着同一朝代的另一条路，读晏殊从殿试到执政的经历，再听两阕小令。','From negotiations on the Yellow River to the examination hall and two lyrics by Yan Shu.');
+  person('songzhenzong','宋真宗','Emperor Zhenzong','beisong',[968,1022],'赵恒 · 北宋第三帝','Zhao Heng',['赵恒','赵德昌'],songShi(7),'《宋史·真宗本纪》',songShi(6),
+    '赵恒即位后，宋辽在河北反复交兵。景德元年契丹军抵澶州，真宗亲临前线，渡黄河到北城。双方议定罢兵后，朝廷又把大批人力物力用于礼仪。大中祥符元年，他率百官东行，登泰山封禅。','Zhenzong crossed the Yellow River at Chanzhou. After peace with Liao he travelled east for the rites at Mount Tai.',
+    '盟约该标哪一年？','本纪按景德元年记亲征和议和，岁末十二月已经跨到公元1005年初。地图以亲征发端的1004年串起全过程。','The campaign began in 1004. The last lunar month extended into early 1005.',court('23.jpg',104,30,128,330,488),
+    [[997,'开封','太子即位','Accession','太宗去世，太子赵恒即位。','Zhao Heng succeeded Taizong.'],
+     [1004,'澶州','渡河至北城','Across the river','景德元年冬，真宗渡河，登北城门楼。','Zhenzong reached the northern defences.'],
+     [1008,'泰山','东行封禅','Imperial rites','大中祥符元年，真宗东封泰山。','The emperor performed the rites at Mount Tai.']],
+    [1004,'史','皇帝站在黄河哪一岸','On which bank?','景德元年冬','Winter campaign of 1004','澶州分南北两城。黄河既能阻挡来军，也把北城守军隔在河的另一边。本纪特意记下渡河和登楼两步。寇准所坚持的亲征，到这里成了城下士兵抬头就能看见的事情。','The river protected the south but isolated the northern garrison. Crossing made the emperor visible to the defenders.']);
+  person('caoliyong','曹利用','Cao Liyong','beisong',[1004,1029],'字用之 · 宋辽议和使臣','Envoy',['用之'],songShi(290),'《宋史·曹利用传》','https://www.guoxuedashi.com/renwu/13110r/',
+    '曹利用以武职在真宗行在奏事，恰逢朝廷选使，受命到契丹军中议和。他两度出使，坚持不交关南之地。后来奉命南下平定宜州兵变，入掌枢密院。晚年因侄儿曹汭案遭贬，押送途中死于襄阳驿。','An officer sent twice to negotiate with Liao, Cao later led the military council and died on the way to exile.',
+    '地图从哪一年开始？','《宋史》本传未载生年，另有生于971年一说，暂不据此推算年龄。第一站取本传明确记年的出使。末站取押送途中实际到达的襄阳，房州只是安置诏令指定的目的地。','The Song History gives no birth year. The proposed date 971 is uncertain. He died at Xiangyang.',{sheet:10,crop:[0,0,512,512,512]},
+    [[1004,'澶州','往返议和','Two missions','地图标示澶州战区，契丹营帐的位置未作精确定位。','The pin marks the front, not the exact camp.',true],
+     [1007,'象州','解象州之围','Relief of Xiangzhou','景德四年，曹利用等在象州击败兵变部众。','Cao helped defeat the mutineers.'],
+     [1014,'开封','入枢密院','Military council','大中祥符七年，拜枢密副使。','Cao became deputy military commissioner.'],
+     [1029,'襄阳','未抵房州','Short of Fangzhou','贬往房州，行至襄阳驿而死。','He died en route to exile.']],
+    [1004,'政','关南土地与雄州交割','Land or annual payments','景德元年十二月 · 议和','Final lunar month of Jingde 1','契丹方面提出关南土地的旧账。曹利用坚持不许割地，谈判转向岁给财物。誓书把数目与交割办法一并写下，每年绢二十万匹、银十万两，送到雄州交割。谈判在澶州前线，日后交割另有地点。','The agreement substituted annual deliveries at Xiongzhou for territorial concessions. The negotiations took place near Chanzhou.','https://www.shidianguji.com/mid-page/7623160344526438446'],['生年待考—1029','Birth uncertain–1029']);
+  const songUndated=['作年、作地未详','Date and place unknown'];
+  person('yanshu','晏殊','Yan Shu','beisong',[991,1055],'字同叔 · 宰相、词人','Chancellor and lyricist',['晏同叔','晏元献','珠玉词'],songShi(311),'《宋史·晏殊传》',songShi(11),
+    '临川人晏殊以神童获荐，复试时遇到练习过的赋题，主动请求换题。后来出知应天府，请范仲淹教授生徒。庆历年间入相，又参与边事和人事决策。他的《珠玉词》把一年中反复出现的景物，写成只属于某个人的一刻。','Yan asked for a new exam topic when he recognised the first. Later he recruited Fan Zhongyan to teach and became chancellor.',
+    '小园和西楼在哪里？','两首词都没有提供足以定位的地名。应天府与开封是晏殊任职的地方，借来安排阅读，无法据此认定作词地点。','These two postings are reading anchors. Neither lyric identifies its setting.',historical('Yan_Shu_portrait_with_inscription_(Ming_dynasty)(cropped).png',96,343,380,665,912),
+    [[1005,'开封','请换赋题','Another topic','景德二年，晏殊参加考试，赐同进士出身。','Yan received examination status.'],
+     [1027,'应天府','延范仲淹讲学','An invitation to teach','应天府在今河南商丘一带。晏殊请范仲淹任教。','Yan invited Fan to teach in present-day Shangqiu.',['天圣年间','Tiansheng era']],
+     [1042,'开封','加平章事','Higher office','庆历二年，晏殊加平章事，次年兼枢密使。','Yan gained the title of chief minister.']],
+    [1027,'诗','浣溪沙·一曲新词酒一杯','Wine and a new song','《珠玉词》 · 应天府任上合读','Paired with Yingtian','新词才唱起，听曲的人却想到了去年。上片问夕阳什么时候回来，下片让一只燕子试着回答。燕子回来了，偏偏又不能认准是不是去年那一只。结尾的人还在走，脚下却只有小园里那一段路。','The returning swallow almost answers the question about time. Recognition falters as the walker circles the garden.','浣溪沙_(晏殊)',null,songUndated]);
+  addChapter('yanshu',[1042,'诗','清平乐·红笺小字','A red letter','《珠玉词》 · 汴京仕履合读','Paired with Kaifeng','写信只用两句，余下六句都在写信送不出去。上片视线一上一下，雁在天，鱼在水。下片把远山拉到帘钩跟前，偏偏最想见的人仍然无处可寻。最后让水流出画面，楼上的人还停在原地。','The letter is ready, but its messengers are beyond reach. Water moves on while the writer remains.','清平樂_(晏殊)',null,songUndated]);
+
+  path('庆历年间，谁来做官','Who should govern?','从仁宗的兴学诏读到韩琦的地方奏疏、富弼的救灾办法。看朝廷如何选官，也看选出来的人怎样办事。','Schools, objections from the provinces and a plan for flood relief put public service to the test.');
+  person('songrenzong','宋仁宗','Emperor Renzong','beisong',[1010,1063],'赵祯 · 北宋第四帝','Zhao Zhen',['赵祯','赵受益'],songShi(11),'《宋史·仁宗本纪》',songShi(9),
+    '赵祯少年即位，刘太后临朝，太后去世后亲政。西北战事吃紧，朝廷既要筹措军费，又要寻找能任边事的官员。庆历三年，他起用韩琦、范仲淹、富弼等人。地方学校、科举和官员考核，接连进入朝议。','After a regency, Renzong faced frontier wars and brought officials with military and diplomatic experience into government.',
+    '同在开封，地图还能读什么？','沿年谱逐站读诏令。同一座都城，庆历三年调人入朝，四年诏令兴学，五年几位主持改革的大臣先后罢职。','Read successive changes in appointment, schooling and dismissal at one capital.',court('24.jpg',68,6,104,250,373),
+    [[1022,'开封','即位与听政','Regency','真宗去世，仁宗即位，刘太后临朝。','Empress Dowager Liu governed.'],
+     [1033,'开封','亲政','Personal rule','明道二年，刘太后去世，仁宗亲政。','The regency ended.'],
+     [1043,'开封','庆历用人','New appointments','范仲淹任参知政事，韩琦、富弼先后任枢密副使。','Fan, Han and Fu held high office.'],
+     [1044,'开封','诏州县立学','Local schools','庆历四年，诏令州县立学，更定科举法。','The court ordered schools and examination changes.'],
+     [1045,'开封','执政去留','Departures','范仲淹、富弼、杜衍、韩琦相继罢去朝职。','Several ministers left office.']],
+    [1044,'政','考场之前，先有学校','Before the examination','庆历四年三月','Third lunar month, 1044','一张试卷能选出善于作文的人，怎样看出他平时的学问和操行？庆历兴学把地方学校与应举资格联系起来，让考官有机会看到临场文章以外的记录。诏书从开封发出，各地筹师资、建学舍另有自己的进度。','Linking eligibility to study at local schools offered evidence beyond the examination paper. Schools took time to establish.',songShi(155)]);
+  places.秦州=['Qinzhou',105.72,34.58];
+  person('hanqi','韩琦','Han Qi','beisong',[1008,1075],'字稚圭 · 宰相','Chancellor',['韩魏公','韩稚圭'],songShi(312),'《宋史·韩琦传》',songShi(176),
+    '韩琦早年参与陕西军务，好水川兵败后上章自劾。庆历年间与范仲淹先后进入枢密院，后来历事仁宗、英宗、神宗三朝。离开中枢后，他在大名府看到青苗钱下到州县的情形，又把地方的异议写回朝廷。','Han accepted responsibility for a frontier defeat. Later, as a former chancellor governing Daming, he challenged the crop loans.',
+    '为何不把韩琦画在好水川？','领兵深入的是任福。韩琦向他发出军令，败后自劾，降官知秦州。地图标秦州任命，避免把发令者画进战阵。','Ren Fu led the troops in battle. Qinzhou marks Han’s subsequent appointment.',print('宋韩魏公琦.jpg',94,210,288,400,550),
+    [[1041,'秦州','败后自劾','After defeat','好水川兵败后，韩琦降官知秦州。','Han received a reduced rank and a new posting.',true],
+     [1043,'开封','枢密副使','Military council','庆历三年，韩琦与范仲淹同授枢密副使。','Han and Fan were appointed together.'],
+     [1070,'大名府','论青苗钱','A memorial on loans','这里是北宋的北京，今河北大名一带。','Daming was Song’s northern capital.'],
+     [1073,'相州','还判相州','Back in Xiangzhou','熙宁六年，回到家乡相州任职。','Han returned to his home prefecture.']],
+    [1070,'政','常平仓的钱还能买粮吗','What can the granary still buy?','熙宁三年 · 判大名府','Daming, 1070','韩琦追问一笔钱的两种用途。谷贱时常平仓要动用本钱买粮，等到谷贵再卖给百姓。若把现钱尽数贷出，到秋收时拿什么去买粮？把这篇奏疏与神宗朝推行青苗的初衷对读，就能听见地方官的账怎么算。','Money lent in spring could be unavailable for buying grain at harvest. Han asked how one reserve could serve both purposes.',songShi(176)]);
+  person('fubi','富弼','Fu Bi','beisong',[1004,1083],'字彦国 · 使臣、宰相','Envoy and chancellor',['富彦国','富郑公'],songShi(313),'《宋史·富弼传》',songShi(11),
+    '富弼在宋夏交兵之际两度出使契丹，力争不割关南土地。回朝后进入枢密院，与范仲淹等推行新政。离开朝廷，出知郓州，后移青州。河北水灾，大批流民向东求食，他调用公私房舍，把人分散安顿下来。','Fu negotiated with Liao and joined the military council. At Qingzhou he arranged shelter for displaced families.',
+    '出使途中在哪里见到辽主？','本传详记双方言辞，这里只标宋廷派遣使者的开封。没有把辽朝某一座都城直接当作谈判地点。','Kaifeng marks the dispatch of the mission. The exact meeting place is left open.',print('富彥國像.jpg',54,136,261,393,591),
+    [[1042,'开封','两使契丹','Two missions','庆历二年，宋廷两度遣富弼出使。','The court sent Fu twice.',true],
+     [1043,'开封','参与新政','Reform','庆历三年八月，授枢密副使。','Fu joined the military council.'],
+     [1045,'郓州','出守郓州','A provincial post','离开中枢，出知郓州。','Fu left central government.'],
+     [1048,'青州','分地安置灾民','Distributed relief','河北水灾，流民入境。青州为施政中心。','Qingzhou was the administrative centre for relief.',['知青州时','While governing Qingzhou']]],
+    [1042,'政','国书上的一个字','One word in a treaty','庆历二年','1042','辽方重新提出土地要求，宋廷愿意增加岁币。再度出使时，争论细到国书里该用哪个动词。富弼反对把给付写成下对上的进献。钱物的数目可以清点，这次用的字却可能成为日后交往的先例。','Fu contested verbs that implied tribute. Wording could set a diplomatic precedent long after the payments were agreed.']);
+  addChapter('fubi',[1048,'政','一处施粥，还是分散安置','Where would families get firewood?','知青州时','Qingzhou relief','把人都聚到一处，锅里有米，附近的柴和水却很快不够。富弼找来官舍和民房分头安置，让待缺官员就地管粮，又允许灾民取用山林池泽的物产。等到来年麦熟，再按回乡路程远近发给口粮。','Scattered housing shared access to water and fuel. When the wheat ripened, families received travel rations according to distance.']);
+
+  path('新法与旧游，士人的两封信','Loans, letters and memories','在开封读青苗之议，到郑州读苏氏兄弟的唱和，再到德平读黄庭坚寄给南方故人的诗。每一封信都有自己的距离。','Read debates in Kaifeng, an exchange between the Su brothers and a poem sent south from Deping.');
+  person('songshenzong','宋神宗','Emperor Shenzong','beisong',[1048,1085],'赵顼 · 北宋第六帝','Zhao Xu',['赵顼','赵仲针'],songShi(14),'《宋史·神宗本纪》',songShi(176),
+    '赵顼继承英宗的皇位，起用王安石，与陈升之等筹议新法。各地官仓积存的钱谷怎样使用，成为变法之初的一道难题。大名府的韩琦把异议写成奏疏，神宗又拿给宰臣看。沿着奏疏传递的方向，可以读到新法的来回讨论。','Shenzong backed Wang Anshi. Officials debated how to use granary reserves, and the emperor put Han Qi’s objections to his ministers.',
+    '两位政见不同的大臣能否同时读？','变法期间，司马光仍在编修《资治通鉴》。洛阳的书局和开封的朝廷处在同一个时代，图中洛阳仅指修书地。','Sima Guang continued to compile history at Luoyang. The emperor is not placed there.',court('26.jpg',75,20,102,250,378),
+    [[1067,'开封','英宗之后','Accession','治平四年，赵顼即位。','Zhao Xu succeeded Yingzong.'],
+     [1069,'开封','设置条例司','Reform office','陈升之、王安石主持制置三司条例司，议行新法。','Chen and Wang led the new commission.'],
+     [1070,'开封','出示韩琦奏疏','An objection reaches court','韩琦从大名府上疏，神宗出示宰臣。','Han’s objections reached the ministers.'],
+     [1084,'洛阳','《资治通鉴》书成','A history completed','元丰七年，司马光进呈全书。标修书地，非神宗行程。','Site of compilation, not an imperial visit.',true]],
+    [1069,'政','春天借钱，到哪一天还','A loan before harvest','熙宁二年 · 青苗法','Crop loans, 1069','旧粮快吃完，新谷还在田里，农家最容易被迫借高利贷。条例司提议动用常平、广惠仓钱谷，按农时借出，随夏秋税归还。本意是让农户有别的选择。若地方官要靠放贷数目显示政绩，借不借还能由农户自己决定吗？','Public credit repayable with seasonal taxes was intended to ease dependence on costly loans. Lending targets put voluntary participation at risk.',songShi(176)]);
+  addChapter('songshenzong',[1084,'史','递到御前的十九年','Nineteen years in the making','元丰七年十二月 · 以宋纪年','Last lunar month of Yuanfeng 7','司马光将分散在不同史书里的事重新排进同一条年月线。随正文送上的还有《目录》和《考异》，一部便于查找，一部说明史料冲突时如何取舍。读地图时也可以这样追问，同一年两个人的故事凭什么连在一起？','The chronicle came with an index and a record of disagreements between sources. Both help a reader reconstruct the compiler’s choices.','資治通鑑']);
+  person('suzhe','苏辙','Su Zhe','beisong',[1039,1112],'字子由 · 文学家、谏臣','Writer and official',['苏子由','颍滨遗老','栾城集'],songShi(339),'《宋史·苏辙传》',songShi(176),
+    '苏辙与兄长苏轼同年登进士第。兄长赴凤翔，他送到郑州，回程写诗忆及两人从前在渑池的题壁。熙宁初进入条例司，王安石请他细读青苗方案，他追问钱从官府到百姓手中会经过多少人。后来又受兄长诗案牵连，贬往筠州。','Su passed the examinations with his brother. A poet of parting, he also questioned how the new rural loans would be administered.',
+    '同一首诗为什么有两处地名？','郑州是这次分别的地方，渑池是兄弟曾经同宿题壁的地方。两诗在同一页依次列出，先读弟弟的设想，再看哥哥如何接过韵脚。','Zhengzhou is the parting. Mianchi is a shared memory. The younger brother’s poem comes first.',print('宋门下侍郎苏文定公辙.jpg',28,160,322,400,553),
+    [[1057,'开封','兄弟同榜','Two graduates','嘉祐二年，与苏轼同登进士第。','Both brothers passed.'],
+     [1061,'郑州','送兄西行','Parting','苏轼赴凤翔，苏辙从郑州折回京师。','Su Zhe turned back here.'],
+     [1061,'渑池','诗中旧游','A remembered stay','两诗追忆昔日僧房题壁。此点只标所忆之地。','Recalled in both poems, not a new visit.',true],
+     [1069,'开封','在条例司议青苗','Debating loans','任条例司检详文字，向王安石陈述疑虑。','Su raised objections with Wang.'],
+     [1079,'筠州','谪监盐酒税','A demotion','受苏轼诗案牵连，谪监筠州盐酒税。标贬命所指。','Destination of a demotion after his brother’s trial.',true]],
+    [1061,'诗','怀渑池寄子瞻兄','Remembering Mianchi','嘉祐六年 · 原唱与和诗','1061 · Poem and reply','弟弟把雪泥写成行路的难处，哥哥却从泥里看到了飞鸿留下的趾印。读到第三联，弟弟还在问旧题，哥哥已经告诉他墙坏了。两首诗依次押泥、西、题、嘶四个韵脚。末尾遥相呼应的是两声嘶鸣，一声来自诗中的骓马，一声来自哥哥记忆里的驴。','The same four rhyme words return. Mud becomes a trace of passage, the inscribed wall has crumbled, and an old donkey answers a horse in the first poem.','懷澠池寄子瞻兄','郑州']);
+  addChapter('suzhe',[1069,'政','从借钱到催钱','Who collects the debt?','熙宁二年 · 条例司','The commission, 1069','王安石把青苗方案交给苏辙，邀他直言。苏辙先看发钱的胥吏能否经得住诱惑，再看借钱的人到期还不上怎么办。若催收最终要靠鞭打，救急的好意便会在最后一步伤人。这是议法时的风险预判。','Su considered opportunities for clerks to abuse funds and the threat of violent collection. These were prospective risks.']);
+  person('huangtingjian','黄庭坚','Huang Tingjian','beisong',[1045,1105],'字鲁直 · 诗人、书法家','Poet and calligrapher',['黄鲁直','山谷道人','涪翁'],songShi(444),'《宋史·黄庭坚传》','寄黃幾復',
+    '黄庭坚在江西太和做县令，公务稍歇便登临快阁。后来身在山东德平，写诗遥寄岭南的黄几复。入朝参与修撰《神宗实录》，又因修史受到追问，贬往黔州。晚年再遭贬逐，在宜州去世。','A magistrate in Taihe and poet in Deping, Huang faced exile after an inquiry into the official record of Shenzong.',
+    '寄诗要标寄出地还是收信地？','《寄黄几复》题下注明乙丑年德平镇作。诗的最后一联是想象友人读书的样子，不能据此给黄庭坚添一段岭南行程。','The heading names Deping. The final scene of the friend reading in the south is imagined.',print('黄庭坚.jpg',5,266,665,734,1023),
+    [[1082,'太和县','登快阁','At Kuai Pavilion','太和即今江西泰和。此诗系年从通行编年。','Present-day Taihe, Jiangxi. Conventional dating.'],
+     [1085,'德平镇','寄诗岭南','A poem sent south','题下注乙丑年德平镇作，德平在今山东临邑一带。','The heading identifies Deping, Shandong.'],
+     [1095,'黔州','因修史遭贬','Exile','因《神宗实录》案，贬涪州别驾，黔州安置。','An inquiry into the Veritable Records led to exile.'],
+     [1105,'宜州','卒于贬所','Death in exile','崇宁四年卒于宜州。','Huang died in Yizhou.']],
+    [1082,'诗','登快阁','At Kuai Pavilion','元丰五年 · 太和','Taihe, 1082','开头的县令刚从案牍里抽身，登楼后连句子的空间都变了。落叶让远山显出来，月光把江水照成一道。到结尾，眼前的江面已经容得下一艘想象中的归船，人在阁上，笛声却像从很远的地方传来。','As the leaves fall, the view expands. The river becomes a route for an imagined voyage home.','登快閣']);
+  addChapter('huangtingjian',[1085,'诗','寄黄几复','To Huang Jifu','元丰八年 · 德平镇','Deping, 1085','把第二联上下两行并排读。上句只有一次相聚，下句一下铺开十年。两行都省去动作，只让花、风、酒和雨夜的灯相对。结尾再越过千里，替远方的朋友添上白发和隔溪传来的猿声。','One meeting is set against ten years of separation. Images do the work of verbs until imagination reaches the distant reader.','寄黃幾復']);
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
