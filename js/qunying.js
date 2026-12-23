@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -2173,6 +2173,182 @@
      [1457,'北京','夺门复位','Restoration','石亨、徐有贞等迎复，改元天顺。','Restored in the coup.']],
     [1449,'史','一天之隔，两种身份','From commander to captive','土木堡 · 正统十四年','Tumu, 1449','本纪把抵达土木、遭到包围和次日溃败分作两天。此前记皇帝从哪座关口出入，此后却要追着被俘的皇帝往哪里去。把视线移回北京，守城的人此时又得决定，面对敌方带来的皇帝，城门究竟开不开。','The annals change from an imperial itinerary to the movements of a captive. The capital now faced the danger of coercion. ',null,'土木堡']);
   addChapter('mingyingzong',[1457,'史','从南宫到奉天殿','From the Southern Palace','天顺元年 · 复位','Restoration, 1457','从土木被俘到获释回京，前后约一年。回到北京之后，从南宫到皇位却又隔了六年多。景泰帝病重时，石亨、徐有贞等迎他复位。次日朝臣面对的是一位见过的皇帝和刚刚改变的政局。于谦的命运也随之逆转。','The return from captivity came in 1450. More than six years in the Southern Palace followed before the coup that also sealed Yu Qian’s fate.',courtBook(12)]);
+
+
+
+  // XVI. Dates on undated readings are ordering anchors only.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,wanli:true,
+    title:['大明中兴·心学、海防与万历风云','Ming renewal · learning, coastal defence and Wanli']});
+  {
+    const art=(x,y)=>({sheet:16,crop:[512*x,512*y,512,1536,1024]});
+    const undated=['年代未详 · 地点关联','Associated place, date uncertain'];
+    const exam=['籍贯 · 非行程','Native place, no journey implied'];
+    const hall='https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3000/site/attach/0/ed0b0f21ad1940f6bac0d334eec923ea.pdf#page=24';
+    const book='https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml';
+    const coast='https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202401/t20240112_6378100.htm';
+    const history=n=>wiki('明史/卷'+n);
+    const source=x=>typeof x==='number'?history(x):x;
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,source(ref),site];
+      };
+      person(id,zh,en,'ming',[start,end],style,english,aliases,history(vol),'《明史》卷'+vol,source(extra),
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]));
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    Object.assign(places,{
+      安丰盐场:['Anfeng salt works',120.37,32.73],江西南昌:['Nanchang',115.89,28.68],余姚县:['Yuyao',121.15,30.04],
+      山阴县:['Shanyin',120.58,30],越中天泉桥:['Tianquan Bridge, Shaoxing',120.57,30.01],贵溪县:['Guixi',117.21,28.29],
+      安陆州:['Anlu, now Zhongxiang',112.59,31.17],北京宫城:['Imperial palace',116.397,39.917],松江华亭:['Huating',121.23,31.01],
+      分宜县:['Fenyi',114.68,27.79],琼山县:['Qiongshan',110.36,20],吴淞江:['Wusong River',121.16,31.26],
+      绩溪县:['Jixi',118.58,30.07],塘栖镇:['Tangqi',120.19,30.48],舟山岑港:['Cengang',121.98,30.06],
+      晋江县:['Jinjiang, Quanzhou',118.59,24.91],兴化平海卫:['Pinghai',119.21,25.2],宜黄县:['Yihuang',116.24,27.55],
+      蓟镇:['Ji command',117.4,40.05],新郑县:['Xinzheng',113.74,34.4],大同边镇:['Datong frontier',113.3,40.09],
+      宁夏镇:['Ningxia, Yinchuan',106.28,38.46],乌程县:['Wucheng',120.1,30.87],高家堰:['Gaojiayan',118.84,33.27],
+      清口河道:['Qingkou',119.01,33.6],蕲州城:['Qizhou',115.34,30.07],金陵书坊:['Nanjing book trade',118.79,32.02]
+    });
+
+    path('心学之路 · 从盐场到天泉桥','Learning beyond the academy','王阳明的学生中，有盐场子弟，也有会试中式却不肯马上廷试的读书人。循着三人的脚步，看一门学问怎样离开老师的书院。','Follow a salt worker and two examination candidates beyond Wang Yangming’s academy.');
+    life('wanggen','王艮','Wang Gen',1483,1541,'字汝止 · 号心斋','Master Xinzai',['王心斋','王银'],283,'https://szw.yancheng.gov.cn/art/2017/12/28/art_542_330060.html',art(0,0),
+      '王艮生于泰州安丰盐场，家贫，幼时未能读完乡塾。父亲在严寒中出役，他便想代父承担。成年后他带着书向来往的人求教，到江西与王守仁反复辩论，终于执弟子礼。后人把从他发端的一支学问称为泰州学派。','A salt worker’s son, Wang Gen studied with Wang Yangming and inspired the Taizhou school.',
+      '他为什么一度又坐回客座？','《明史》说他初拜师后次日反悔，改以宾客身份交谈，最后才心服。传记没有逐字记录这场辩论。','The biography describes a change of mind without a verbatim debate.',
+      [[1483,'安丰盐场','盐场之家','Salt community','今江苏东台安丰一带。','Anfeng in present Dongtai.'],
+       [1520,'江西南昌','赴江西问学','Learning in Jiangxi','地方志记虚岁三十八赴江西。以南昌标区域。','Nanchang represents Jiangxi.',true],
+       [1521,'北京','乘车讲学','Teaching journey','本传记车至京师，未记确年。','The account gives no exact year.',undated]],
+      [1520,'史','盐场子弟怎样拜师','Changing seats','读王艮拜师的故事，先看座位。坐在客座，双方可以平等辩论；行了弟子礼，身份便变了。王艮来回换了两次身份。他日后把穿衣吃饭、侍奉父母这样的事带入讲学，读者也能从他自己的生活里找到线索。','A seat marked the difference between a guest arguing as an equal and a student accepting a teacher.']);
+    life('qiandehong','钱德洪','Qian Dehong',1497,1574,'号绪山 · 以字行','Master Xushan',['钱宽','钱绪山'],283,hall,art(1,0),
+      '钱德洪是余姚人。王守仁回乡后，四方学子前来求学，常先由他和王畿讲解要旨。两人放下仕途，料理老师的丧事，后来又同登进士第。钱德洪曾任刑部郎中，也参与整理老师的言论和年谱。','Qian welcomed students, helped arrange his teacher’s funeral and preserved his teachings.',
+      '为何会试和进士相隔六年？','嘉靖五年他没有接着参加廷试。老师去世后又有奔丧、守丧之事，到嘉靖十一年才成进士。','He deferred the palace examination and later mourned his teacher.',
+      [[1497,'余姚县','余姚人','Native county','地图标县治。','County seat.',exam],
+       [1526,'北京','会试后归乡','Left after the examination','未接着参加廷试。','He deferred the palace examination.'],
+       [1527,'越中天泉桥','临行问学','Farewell discussion','后学记载的天泉论学。','Known from later accounts.'],
+       [1529,'贵溪县','迎丧','Mourning','嘉靖七年冬，公历已跨年，赴贵溪迎丧。','Winter of Jiajing 7, early 1529.'],
+       [1532,'北京','登进士第','Palace examination','与王畿同榜。','Graduated alongside Wang Ji.']],
+      [1527,'史','知道了善恶，下一步呢','Knowing and doing','王守仁将赴广西，门人追问心与行动的关系。钱德洪更关心初学者怎样改过。倘若在一件小事上已经知道该怎样做，能不能真的去做？后来的天泉故事把这层工夫放在了师生分别前。','Qian emphasised the learner’s practical work of correcting faults. The meeting was retold later.',hall],
+      [1532,'史','迟到六年的廷试','A delayed examination','把两次进京连在一起，容易漏掉途中那次转身。钱德洪与王畿听到老师的讣告，改往贵溪。两人讨论该穿怎样的丧服，连父母是否健在也影响了选择。学问在此变成一件衣服的分寸。','A change of destination and a debate over mourning clothes interrupted their route to office.']);
+    life('wangjilongxi','王畿','Wang Ji',1498,1583,'字汝中 · 号龙溪','Master Longxi',['王龙溪','王汝中'],283,hall,art(2,0),
+      '王畿是山阴人。王守仁出征思恩、田州时，让他和钱德洪主持书院。他后来在南京兵部任职，离开官场后长期在吴、楚、闽、越讲学。他常借禅宗语言阐发自己的理解，同门对他的说法也有异议。','Wang Ji taught widely after serving at the Nanjing Ministry of War.',
+      '天泉论学能当作现场笔录吗？','论学经过由门人追记和传述。地图标记绍兴的讲学传统，讨论内容采用概述。','This is a teaching tradition remembered by disciples.',
+      [[1498,'山阴县','山阴人','Native county','今绍兴一带。','Present Shaoxing.',exam],
+       [1527,'越中天泉桥','与钱德洪论学','Discussion with Qian','相传在老师出发前问学。','Traditional meeting site.'],
+       [1529,'贵溪县','同赴师丧','Mourning journey','参读钱德洪传。','Also recorded in Qian’s account.'],
+       [1532,'北京','廷试','Palace examination','与钱德洪同年。','Same cohort as Qian.']],
+      [1527,'史','同一座桥，两种问法','Two questions on one bridge','钱德洪从改过入手，王畿把问题往前推了一步。假如一个人先存着让别人看见自己行善的念头，他所做的好事该怎样理解？这是理解两人分歧的一个例子。王畿要人回看念头是怎样生起的。','Consider a good deed done for praise. This illustration brings out Wang’s concern with the origin of intention.',hall]);
+
+
+    path('嘉靖朝堂 · 一道奏疏的代价','Remonstrance at court','从安陆入京的大礼之争，经过严嵩与徐阶的交替，到海瑞上疏入狱。把写奏章的人和读奏章的人放在一起看。','Read the same court through the emperor, two secretaries and a remonstrating official.');
+    life('mingshizong','明世宗','Jiajing Emperor',1507,1567,'朱厚熜 · 嘉靖皇帝','Zhu Houcong',['朱厚熜','嘉靖帝'],17,18,court('60.jpg',92,82,66,250,337),
+      '武宗无子，兴献王之子朱厚熜从安陆入继大统。他坚持尊崇生父，与群臣发生大礼议之争。后来长期居处西苑，通过手诏和阁臣处理政务。北边的蒙古骑兵、东南沿海的倭患和宫廷营建同时向国库索取钱粮。','The succession dispute, northern raids and coastal fighting shaped Jiajing’s long reign.',
+      '安陆是今天的安陆市吗？','兴王府所在的安陆州后来升为承天府，治所在今湖北钟祥。','The princely seat was at present Zhongxiang.',
+      [[1521,'安陆州','离开兴王府','Leaving Anlu','奉迎使到后启程。','Summoned to the throne.'],
+       [1521,'北京','入继大统','Accession','入京前已对礼仪提出异议。','He questioned the rites before entry.'],
+       [1524,'北京宫城','大礼议','Rites dispute','廷臣伏阙争礼，朝廷下令廷杖。','Protesting officials were beaten.'],
+       [1566,'北京','海瑞上疏','Hai Rui’s memorial','下令将海瑞收监。','Hai was imprisoned.']],
+      [1524,'政','皇帝该叫谁父亲','Who counted as father','对朱厚熜来说，亲生父亲是兴献王。朝臣争论的却是，新皇帝在皇室谱系中应承继哪一房。一旦写入祭祀礼文，称谓便决定谁以什么身份进入国家祭典。嘉靖三年，殿门外的争论以逮捕和廷杖告终。','The choice of parent in ritual language determined dynastic succession. The dispute ended in arrests and beatings.']);
+    life('yansong','严嵩','Yan Song',1480,1567,'字惟中 · 号介溪','Grand secretary',['严介溪'],308,18,print('Yansong2.jpg',380,181,760,1500,1925),
+      '严嵩是分宜人，早年归乡读书，以诗文知名。入阁后长期在西苑值班，承接世宗交来的文字与政务。晚年其子严世蕃深度介入权力运作。御史邹应龙弹劾严氏父子后，严嵩罢职，严世蕃后来另案被杀。','Yan served the emperor in the Western Park. His son’s role in government became a focus of accusations.',
+      '罢相与严世蕃被杀在同一年吗？','严嵩在嘉靖四十一年退职，严世蕃在四十四年被处死。史书沿用相称，明代此时已经没有丞相官职。','The dismissal in 1562 preceded his son’s execution in 1565.',
+      [[1480,'分宜县','分宜人','Native county','江西分宜。','Jiangxi.',exam],
+       [1505,'北京','进士及第','Examination','弘治十八年中进士。','Entered the Hanlin career track.'],
+       [1542,'北京宫城','入直文渊阁','Entered the secretariat','仍掌礼部事。','Retained the rites portfolio.'],
+       [1562,'北京','奉命致仕','Dismissal','邹应龙弹劾后罢职。','Dismissed after impeachment.']],
+      [1562,'史','谁能先看到皇帝的手诏','Access to the emperor','在西苑值班，阁臣随时要接皇帝的手诏，迅速拟好答复。严嵩年老后，严世蕃常替父亲揣摩皇帝的意思。私人父子关系由此嵌进朝廷文书的传递。读《奸臣传》时，可以把这些具体记事和史官的褒贬分开看。','Yan’s son helped interpret imperial orders. The details of paperwork help readers assess a morally charged biography.']);
+    life('xujie','徐阶','Xu Jie',1503,1583,'字子升 · 号存斋','Grand secretary',['徐子升','徐存斋'],213,19,print('徐階.jpg',367,62,220,800,743),
+      '徐阶是松江华亭人。早年因谏改孔子祀典遭贬，后来进入内阁。严嵩退职后，他主持阁务。世宗去世，徐阶与张居正商议遗诏，纠正一批旧案。隆庆二年他退居乡里，家族田产又卷入地方争议。','Xu helped draft the late emperor’s testament and later faced disputes over family land.',
+      '遗诏里的话都是皇帝亲口说的吗？','《明史》记徐阶草拟，并与张居正商量。诏书以皇帝的名义发布，起草者也参与了政策选择。','Xu drafted the edict in consultation with Zhang Juzheng.',
+      [[1503,'松江华亭','华亭人','Native county','今上海松江。','Present Songjiang.',exam],
+       [1562,'北京','主持阁务','Senior secretary','严嵩罢职后居首。','Succeeded Yan.'],
+       [1567,'北京宫城','草拟遗诏','Imperial testament','嘉靖四十五年十二月，已入公历1567年。','The final lunar month fell in early 1567.'],
+       [1568,'松江华亭','退居故里','Retirement','地图标归里方向。','Retirement destination.',true]],
+      [1567,'政','以先帝的名义改变先帝的政策','Reversing policy by testament','在皇帝去世和新君亲政之间，遗诏给了内阁一个短暂的窗口。斋醮、营建、额外采买可以停下，因进谏获罪的人也能重新审查。把徐阶传与穆宗本纪对读，就能从起草桌一直读到赦令下达。','The testament allowed officials to halt purchases and reconsider punishments as a new reign began.']);
+    life('hairui','海瑞','Hai Rui',1514,1587,'字汝贤 · 号刚峰','Censor and governor',['海刚峰','海青天'],226,'治安疏',print('海瑞.jpg',204,184,201,603,1025),
+      '海瑞是琼山人，做过教谕、知县、户部主事。嘉靖末年因批评皇帝入狱，新君即位才获释。巡抚应天十府时，他提议疏浚河道，追究豪强侵占田产，也因执行过严受到批评。晚年任职南京。','Imprisoned for criticising Jiajing, Hai later tackled waterworks and land disputes in the lower Yangtze.',
+      '能把退田的每一案都当成冤案昭雪吗？','本传既记他抑制兼并，也记有人借机诬告。评价政策要分开看目标、证据和实际执行。','The biography records both abuses of landholding and false allegations.',
+      [[1514,'琼山县','琼山人','Native county','今海南海口。','Present Haikou.',exam],
+       [1566,'北京','上治安疏','Remonstrance','嘉靖四十五年二月上疏，后被收押。','Imprisoned for his memorial.'],
+       [1567,'北京宫城','新君颁赦','Release','标赦令颁布地。','Site of the order.',true],
+       [1569,'吴淞江','请浚河道','River proposal','图示江南工程区域。','Project area.',true]],
+      [1566,'政','为什么写给皇帝的奏疏要谈家计','From households to the throne','海瑞把君主的日常选择同百姓的日常开支并排写下。宫里多一次营建，地方就可能多一层征派。他还追问，大臣明知政令有失，为什么不肯直说？这一问把写奏疏的人自己也放进了责任之中。','Hai connected palace expenditure to local levies and held silent officials responsible too.','治安疏'],
+      [1569,'政','江南的水要往哪里去','An outlet to the sea','吴淞江和白茆河都承担着排水。上游的田即使修好圩岸，下游河道淤塞，积水依旧难退。海瑞任内提出疏浚，读地图时不妨从田地顺流看到出海口。','Hai proposed dredging the Wusong and Baimao waterways so water could drain to sea.']);
+
+
+    path('东南海防 · 从岑港到平海卫','From Cengang to Pinghai','从总督、巡抚和领兵将领三个位置读海防。打开海防图，逐年查看浙江、福建两地战场。','Read campaign decisions through three offices and a year-by-year coastal map.');
+    life('huzongxian','胡宗宪','Hu Zongxian',1512,1565,'字汝贞 · 号梅林','Supreme commander',['胡梅林'],205,18,print('胡宗憲.jpg',226,75,270,717,1314),
+      '胡宗宪是绩溪人，做过余姚知县，后来巡按浙江、总督东南军务。他在徐海、陈东等人之间运用招抚与离间，又派人往海外接触汪直。与赵文华、严氏父子的关系也给他带来政治风险，最终死于狱中。','Hu combined negotiations and military pressure. His links with the Yan family later put him at risk.',
+      '汪直到岑港时，胡宗宪也在那里吗？','《明史》记汪直的船到岑港。地图把这个港口标作招抚事件发生地，未据此安排胡宗宪登岛。','Cengang marks Wang Zhi’s anchorage, not a visit by Hu.',
+      [[1512,'绩溪县','绩溪人','Native county','今安徽绩溪。','Present Jixi.',exam],
+       [1556,'塘栖镇','驻营塘栖','Camp at Tangqi','徐海等进攻乍浦时驻此。','Camp during the Zhapu attacks.'],
+       [1557,'舟山岑港','汪直船至','Wang Zhi’s arrival','招抚交涉所涉港口。','Site of negotiations.',true],
+       [1565,'北京','再度下狱','Imprisonment','因严世蕃案受牵连，死于狱中。','He died in custody.']],
+      [1556,'史','一座围城外的几封信','Letters beyond a siege','桐乡受围时，胡宗宪遣人游说徐海，又让不同首领怀疑彼此已在暗中求降。徐海交还部分被掳者，撤离桐乡。后来官军又进攻其营。把这几步分开，才能理解招抚为何会在短时间里转为武力。','Negotiations fractured a coalition. The return of captives and withdrawal from Tongxiang preceded an attack on Xu Hai’s camp.']);
+    life('yudayou','俞大猷','Yu Dayou',1503,1579,'字志辅 · 号虚江','Coastal commander',['俞虚江'],212,222,art(2,1),
+      '晋江人俞大猷早年读《易》，也学习剑术与兵法。他的战场横跨浙、闽、粤沿海。围攻岑港久未奏效时，他一度受到追究。福建兴化失陷后，他主张等待援军会合，后来与刘显、戚继光同战平海。','Yu fought along three provinces and favoured concentrating forces before attacking at Pinghai.',
+      '为什么等援军也可能是将领的选择？','本传与戚继光传交代了兵力不足、敌方据险和浙兵尚未到齐的背景。守候与失机的界限在当时就有争论。','The commanders faced limited troops, strong positions and delayed reinforcements.',
+      [[1503,'晋江县','泉州晋江人','Native county','图取当时府县治附近。','County seat.',exam],
+       [1558,'舟山岑港','围攻岑港','Cengang siege','部分守军后来转移出海。','Some defenders escaped by sea.'],
+       [1563,'兴化平海卫','右军合击','Right wing','平海之战率右军。','Yu led the right wing.']],
+      [1558,'史','一座港口为什么久攻不下','A difficult anchorage','岑港的守军倚险，官军仰攻，先登的人伤亡很重。等对方移往别处造船，战场又由陆上转到海上。俞大猷等人截击时击沉一船，其余南下。攻入一处据点与阻止对手转移，是两件不同的事。','The defenders shifted to shipbuilding elsewhere. An interception sank one vessel while others sailed south.'],
+      [1563,'史','等到浙兵抵达','Waiting for reinforcements','兴化府城陷落后，刘显兵少，俞大猷也没有独自强攻。四月浙兵到达，刘显与俞大猷分列左右。把时间从城破推到会师，才看得见两翼为什么在这一刻能够同时出动。','Relief from Zhejiang made coordinated action by the two wings possible.']);
+    life('tanlun','谭纶','Tan Lun',1519,1577,'字子理 · 号二华','Governor and minister',['谭二华'],222,212,print('譚綸.jpg',194,363,188,521,852),
+      '谭纶是宜黄人，进士出身，在台州知府任上训练乡兵。巡抚福建时，他与戚继光、俞大猷、刘显协同作战。战后奏请减缓赋税，重建水寨。隆庆初年，他又奉命总督蓟、辽、保定军务。','A civil official, Tan organised local defence, coastal garrisons and later northern frontier training.',
+      '两篇列传写的中军为何不完全一样？','谭纶传先记谭纶自将中军，接着写他命戚继光率中军逼近敌垒。戚继光传着重写戚奉令进攻。可区分调度与临阵行动，难据此复原每一刻的指挥位置。','One biography describes Tan’s overall command, the other Qi’s advance. Exact positions remain uncertain.',
+      [[1519,'宜黄县','宜黄人','Native county','今江西宜黄。','Jiangxi.',exam],
+       [1544,'北京','登进士第','Examination','嘉靖二十三年。','Jiajing 23.'],
+       [1563,'兴化平海卫','福建巡抚督战','Provincial command','与俞、戚诸将合兵。','Coordinated the attack.'],
+       [1567,'蓟镇','转任北边','Northern assignment','以蓟镇示意辖境。','Command area.',true]],
+      [1563,'政','战报写完，沿海怎样恢复','After the dispatch','平海战后，谭纶把目光从眼前的海湾移到延平、建宁、汀州、邵武等地。他请求缓征、免赋，又查旧制建水寨。一件事关百姓能否恢复生计，一件事关下一次海警到来时有没有常备力量。','Tan sought tax relief in damaged prefectures and renewed coastal naval bases.'],
+      [1567,'政','从台州乡兵到北边练兵','A change of frontier','东南战事稍缓，朝廷征调谭纶北上。南方训练出来的将士，到了蓟镇要面对关口、长城和骑兵。传记中反复出现的难题，是将领能否长期负责同一批士兵的训练。','A new frontier raised questions of continuity in training and command.']);
+
+    path('隆庆到万历 · 谁在决定边事','Frontiers under Longqing and Wanli','俺答封贡时，高拱与张居正并肩。新君即位不久，高拱出局。二十年后，宁夏与朝鲜的军报几乎同时送到北京。','A frontier agreement, a succession and two overlapping crises.');
+    life('mingmuzong','明穆宗','Longqing Emperor',1537,1572,'朱载垕 · 隆庆皇帝','Zhu Zaihou',['朱载垕','朱载坖','隆庆帝'],19,327,court('61.jpg',127,92,77,330,440),
+      '朱载垕是世宗第三子，曾封裕王。即位后停罢斋醮等事，释放海瑞，起用一批旧臣。隆庆五年正式封俺答为顺义王。临终时，他召高拱、张居正、高仪接受顾命。','Longqing released political prisoners, recognised Altan Khan and named three advisers for his heir.',
+      '封贡后北边就没有战争了吗？','俺答所部与明廷关系改善，其他蒙古部众和边区形势仍有差别。一次协议不能代表整条边境。','The settlement did not bind every group along the frontier.',
+      [[1567,'北京宫城','即位颁赦','Accession','嘉靖四十五年十二月即位，次年改元。','The lunar year changed shortly after accession.'],
+       [1571,'大同边镇','俺答封贡','Frontier agreement','以大同示意边区，诏令出自北京。','Regional marker for an order issued in Beijing.',true],
+       [1572,'北京宫城','召辅臣受命','Regency arrangements','病重时召三位大学士。','Three senior advisers were summoned.']],
+      [1571,'政','一个封号怎样改变边境','A title on the frontier','封号先给双方往来确定名分，随后还有贡马、回赐和互市。对于边民，变化看得见摸得着，原来可能是警报传来的方向，如今也有成群的马和等候交易的人。协议的效果仍须分地区观察。','Tribute, gifts and trade gave practical force to the settlement, though its reach varied.']);
+    life('gaogong','高拱','Gao Gong',1513,1578,'字肃卿 · 号中玄','Grand secretary',['高肃卿'],213,19,print('高拱.jpg',202,0,318,712,1134),
+      '高拱是新郑人，曾为裕王讲读。隆庆年间一度离开内阁，复出后掌管吏部，支持王崇古处理俺答孙子把汉那吉来降之事。穆宗临终授予他辅政重任，神宗即位不久他便被罢免。','Gao taught the future emperor, backed frontier negotiations and lost office soon after the succession.',
+      '高拱和张居正始终是政敌吗？','两人在封贡问题上曾共同支持边臣。到新君即位时，他们在朝中的合作关系已经破裂。','They cooperated over frontier policy before their political break.',
+      [[1513,'新郑县','新郑人','Native county','今河南新郑。','Henan.',exam],
+       [1566,'北京宫城','入阁','Joined the secretariat','嘉靖四十五年。','Jiajing 45.'],
+       [1570,'北京','支持边臣','Backed negotiations','与张居正支持王崇古的处置。','Supported Wang Chonggu.'],
+       [1572,'北京宫城','受命与罢免','Loss of office','穆宗病危受命，神宗即位后罢。','Removed shortly after the succession.']],
+      [1570,'政','从一个来降者到一场谈判','The opening for talks','把汉那吉来到明朝边境，边臣王崇古先要决定是否接纳。请求送到北京，朝议反对者甚多。高拱和张居正共同支持授官，边臣才有余地继续谈判。下一年封贡的起点，藏在这份人事请示里。','Gao and Zhang supported granting a post to Altan’s grandson, opening space for negotiation.'],
+      [1572,'史','顾命为何没有保住首辅','A fragile mandate','穆宗临终召见三名辅臣，交代身后政事。此后的政局却由幼帝、两宫、内阁与司礼监之间的关系重新决定。高拱被罢，张居正居首，两位共同参与封贡的阁臣就此分道。','A mandate from the dying emperor did not settle relations among the new court’s competing centres of authority.',20]);
+    life('mingshenzong','明神宗','Wanli Emperor',1563,1620,'朱翊钧 · 万历皇帝','Zhu Yijun',['朱翊钧','万历帝'],20,21,court('62.jpg',123,88,94,330,476),
+      '朱翊钧年幼即位，初年由张居正主持阁务。张居正去世后，他逐渐清算旧辅臣。万历中后期，宁夏、朝鲜、播州接连用兵，朝廷又为立太子问题争执多年。晚年辽东局势急转直下。','The young emperor inherited a reforming court. Later campaigns and a long succession dispute strained the state.',
+      '地图上的宁夏代表皇帝亲征吗？','此点标军报所涉地区。神宗在京师任命将领、调遣兵力。','Ningxia marks a military crisis directed from Beijing.',
+      [[1572,'北京宫城','幼主即位','Accession','次年改元万历。','The Wanli era began the following year.'],
+       [1582,'北京','张居正去世','Death of Zhang','万历十年六月。','Sixth lunar month.'],
+       [1592,'宁夏镇','宁夏兵变','Ningxia rebellion','事件区域，今银川。','Event site at Yinchuan.',true],
+       [1592,'北京宫城','出兵援朝','Korean campaign','京师调兵，未标皇帝出征。','Orders issued from the capital.']],
+      [1582,'史','首辅去世以后','After Zhang’s death','首辅去世时，皇帝仍给他很高的身后礼遇。对张家财产和用权的追究却在后来展开。把万历十年与十二年分开读，才会发现身后荣誉并没有保障家属的命运。','Honours at Zhang’s death did not protect his family from later investigations.',213],
+      [1592,'史','两处战事交错的几个月','Two fronts in one year','三月宁夏兵变，五月朝鲜王都陷落，朝鲜国王遣使求援。七月明军初援平壤失利，宁夏的战事此时也未结束。后人把几场战争分列为万历三大征，翻开这一年的本纪，两场危机却是逐月交错的。','The Ningxia rebellion and the invasion of Korea overlapped, as the monthly entries reveal.']);
+
+
+    path('万历六年 · 河工与本草','Water and medicine in 1578','黄淮交汇处，潘季驯要把两股水引到一起。蕲州书案上，李时珍却要把混成一名的药物分开。','Compare the logic of river engineering with the classification of medicines.');
+    life('panjixun','潘季驯','Pan Jixun',1521,1595,'字时良 · 号印川','River commissioner',['潘印川'],223,20,art(0,1),
+      '潘季驯是乌程人，曾任九江推官，前后四次主持河务。万历初年黄河决口，淮水南徙，运河航道也受到威胁。他主张堵塞决口、修筑堤防，利用水流冲刷泥沙。张居正身后家属受难，他又出面请求宽免。','Pan directed river works four times and sought clemency for Zhang Juzheng’s family.',
+      '束水攻沙能一劳永逸吗？','河道会因洪水、泥沙和决口改变。传记后来仍记夏镇受灾与堵筑，工程效果须看具体河段和时段。','Later floods required further work. Results varied with time and location.',
+      [[1521,'乌程县','乌程人','Native county','今浙江湖州。','Huzhou.',exam],
+       [1565,'北京','初任总河','First appointment','标朝廷任命。','Appointing court.',true],
+       [1578,'高家堰','议筑高堰','Embankment plan','标洪泽湖东岸堤段。','Eastern shore of Lake Hongze.',true],
+       [1578,'清口河道','借淮刷黄','River junction','标历史汇流区，河道已有变迁。','Approximate historic junction.',true],
+       [1588,'北京','再任总河','Reappointed','万历十六年重设专官。','Appointing court.',true]],
+      [1578,'政','为什么把清水引向浑水','Why join two rivers','黄河含沙多，水流一缓，泥沙就容易落下来。潘季驯想用高家堰约束淮水，使它向清口集中，借较清的淮水合力冲刷下游。顺着地图再向上游看，堤内蓄水也改变了湖区居民所承受的风险。','The proposal concentrated Huai water at Qingkou to help carry Yellow River sediment downstream. Retention also affected the lake region.'],
+      [1588,'政','为什么又请他回来','A fourth commission','过去河务与漕务曾由一人统筹。万历十六年，朝廷又设专官负责河道。下一年洪水冲入夏镇，潘季驯重新堵筑。传记把一次任命和一次洪水排在一起，恰好能看出治河需要多长的时间。','A separate river office was restored. Flooding at Xiazhen the next year required renewed work.']);
+    life('lishizhen','李时珍','Li Shizhen',1518,1593,'字东璧 · 濒湖山人','Physician and naturalist',['李东璧','濒湖山人'],299,book,art(1,1),
+      '蕲州人李时珍出身医家。他发现旧本草中有同物异名、异物混称的问题，于是查阅旧书、比对实物，反复修订《本草纲目》。他生前经历了编写和付刻，金陵本刊行时已经去世。','Li compared names, texts and specimens. The Jinling edition appeared after his death.',
+      '为什么没有把1596年画成李时珍的南京一站？','金陵本刊行是书的经历。李时珍已于1593年去世，图中只标生前付刻所涉书坊区域。','The publication belongs to the book’s history. Li had already died.',
+      [[1518,'蕲州城','蕲州人','Native place','今湖北蕲春。','Present Qichun.',exam],
+       [1552,'蕲州城','着手编修','Compilation begins','采用湖北地方文博资料的编年，以蕲州关联。','Regional chronology.',true],
+       [1578,'蕲州城','书稿初成','First draft','故里作编书关联地。','Hometown association.',true],
+       [1590,'金陵书坊','金陵付刻','Printing project','标胡承龙刻书地，非到访记录。','Printing centre, not a personal visit.',true]],
+      [1578,'史','两个药名，究竟是几种东西','Counting names and things','把两本旧书摊开，如果同一样东西在两地有不同名字，照抄就会多出一条；如果两样东西碰巧同名，又会少掉一条。李时珍先要辨明每个名字究竟指什么，才能决定怎样编排条目。读这部书，可以先从辨名的方法入手。','Different names could duplicate a single item, while one name could hide two things. Identification preceded classification.'],
+      [1590,'史','一部书的三个年份','Three dates for one book','据湖北文旅部门介绍，1578年是书稿初成的节点，1590年胡承龙在金陵开始刻印，1596年金陵本问世。作者写完一部书，书坊还要备版、刊刻、校印。把三个年份分开，才看得清作者与刻书人的接力。','The Hubei account distinguishes the draft in 1578, work on the blocks in 1590 and publication in 1596.',book]);
+  }
 
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));

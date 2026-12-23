@@ -346,6 +346,7 @@
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const grove=el('details','cj-poem cj-grove');
+    const wanliGroup=el('details','cj-poem cj-grove');
     const oceanGroup=el('details','cj-poem cj-grove');
     const riseGroup=el('details','cj-poem cj-grove');
     const yuanGroup=el('details','cj-poem cj-grove');
@@ -371,7 +372,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli);
+        wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
         yuanGroup.hidden=!start.yuanRoads;
@@ -403,6 +405,15 @@
           if(entry)topics.append(button(tr(entry.title,entry.en),'cj-link',()=>read(a,byKey.get(r.person),r)));
         }
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
+      }
+      const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.wanli){
+        panel.append(defenceLink(a));
+        const related=[['wangyangming-1508','wangyangming-1519'],['zhangjuzheng-1573'],['qijiguang-1561','qijiguang-1562','qijiguang-1563'],['zhangjuzheng-1581','zhangjuzheng-1582'],['xuxiake-1613','xuxiake-1618']];
+        for(const id of related[i-currentBatch.route]){
+          const entry=chapters.get(id),who=byKey.get(entry.person);
+          panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
       }
       if(v.parts?.findLast(part=>part.route<=i)?.yongle){
         panel.append(voyageLink(a),el('small','cj-volume-note',tr('延伸阅读 · 北征、远航与守京','Read on · Northern expeditions, voyages and defence')));
@@ -469,6 +480,7 @@
       cast.before(parts,partTitle);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [wanliGroup,tr('同时代合读 · 心学、海疆与山河','Related lives · Ming'),['wangyangming','qijiguang','zhangjuzheng','xuxiake']],
         [oceanGroup,tr('明初合读 · 两京与江海','Further lives · Ming'),['zhudi','zhenghe','yuqian','zhuyuanzhang','xuda','songlian']],
         [riseGroup,tr('元明合读 · 开国与余波','Further lives · Yuan and Ming'),['zhuyuanzhang','xuda','zhudi','zhenghe','yuqian','zhaomengfu']],
         [yuanGroup,tr('宋元合读 · 帝国与江海','Further lives · empire and sea'),['genghiskhan','kublaikhan','yeluchucai','marcopolo','wangjianhezhou','wentianxiang','luxiufu','zhangshijie','wangyuanliang','songgongdi','jiasidao','lvwenhuan']],
@@ -613,6 +625,7 @@
       button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
       button(tr('同图对照','Compare'),'cj-link',()=>{dismiss();gallery(a,'',p)}));
     page.append(summary,action);
+    if(defenders.includes(p.key))page.append(defenceLink(a));
     if(fleetKeys.includes(p.key))page.append(voyageLink(a));
     const credit=portraits.get(p.key)?.credit;
     const attribution=portraits.get(p.key)?.attribution;
@@ -1152,6 +1165,7 @@
       }
       article.append(links);
     }
+    if(defenders.includes(p.key))article.append(defenceLink(a,r.year));
     if(fleetKeys.includes(p.key))article.append(voyageLink(a,r.year>=1430?7:r.year===1409?3:p.key==='mahuan'?4:1));
     if(comparison(r))article.append(evidence(a,comparison(r),v));
     extendArticle(a,r,article);
@@ -1358,49 +1372,69 @@
   }
 
   // Earlier or undated sites cannot reliably use a dated political snapshot.
+  const defenders=['qijiguang','huzongxian','yudayou','tanlun'];
+  const defenceYears=[1556,1561,1562,1563];
+  function defenceLink(a,year=1561){
+    const index=defenceYears.findLastIndex(y=>y<=year);
+    return button(t(a,'戚继光与东南海防 · 打开地图 ›','Qi Jiguang · coastal defence ›'),'cj-tour cj-sea-open',()=>voyageMap(a,Math.max(index,0)+1,true));
+  }
   const fleetKeys=['zhenghe','wangjinghong','mahuan','feixin'];
   function voyageLink(a,n=1){
     return button(t(a,'郑和七下西洋 · 打开航海图 ›','Zheng He · seven voyages ›'),'cj-tour cj-sea-open',()=>voyageMap(a,n));
   }
-  function voyageMap(a,number){
+  function voyageMap(a,number,defence=false){
     a.stopAutoplay();
     const tr=(zh,en)=>t(a,zh,en);
-    const {trips,sites,sources}=window.ATLAS_VOYAGES;
+    const {trips,sites,sources}=defence?window.ATLAS_COAST_DEFENCE:window.ATLAS_VOYAGES;
     const modal=el('dialog','cj-reader cj-book cj-sea');
     const head=el('div','cj-head'),page=el('div','cj-page');
     const close=button('×','cj-close',()=>modal.close());
     close.setAttribute('aria-label',tr('关闭','Close'));
-    const title=tr('郑和七下西洋','Seven voyages');
+    const title=defence?tr('戚继光与东南海防','Qi and coastal defence'):tr('郑和七下西洋','Seven voyages');
     modal.setAttribute('aria-label',title);
     modal.onkeydown=e=>e.stopPropagation();
-    head.append(face(a,byKey.get('zhenghe')),el('h2','',title),close);
+    head.append(face(a,byKey.get(defence?'qijiguang':'zhenghe')),el('h2','',title),close);
     const tabs=el('div','cj-sea-tabs'),caption=el('strong','cj-sea-title'),chart=el('div','cj-sea-chart');
     const canvas=el('canvas',''),detail=el('section','cj-sea-detail'),list=el('div','cj-early-list');
     detail.setAttribute('aria-live','polite');
+    if(defence)tabs.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
     canvas.width=960;canvas.height=520;
     const ctx=canvas.getContext('2d');
-    const xy=(x,y)=>[(x-31)*10,(39-y)*10];
-    ctx.fillStyle='#dfedf5';ctx.fillRect(0,0,960,520);
-    ctx.fillStyle='#fffaf0';ctx.strokeStyle='#87aaad';ctx.lineWidth=1.4;
-    for(const polygon of window.ATLAS_COAST){
-      ctx.beginPath();
-      for(const ring of polygon){
-        ring.forEach(([x,y],j)=>j?ctx.lineTo(...xy(x,y)):ctx.moveTo(...xy(x,y)));
-        ctx.closePath();
+    // Regional views keep the campaign sites readable on a phone.
+    const views=[[121.1,30.25,190],[121.35,28.84,260],[119.5,26.05,215],[119.22,25.32,410]];
+    const areaLabels=[
+      [[119.6,29.75,'浙江','Zhejiang'],[122.7,29.55,'东海','East China Sea']],
+      [[120.35,29.37,'浙江','Zhejiang'],[122.35,28.35,'东海','East China Sea']],
+      [[118.45,26.3,'福建','Fujian'],[120.72,25.75,'台湾海峡','Taiwan Strait']],
+      [[118.55,25.62,'福建','Fujian'],[119.81,25.02,'台湾海峡','Taiwan Strait']]
+    ];
+    function draw(n){
+      const [cx,cy,scale]=views[n-1]||[];
+      const xy=defence?(x,y)=>[480+(x-cx)*scale,260+(cy-y)*scale/Math.cos(cy*Math.PI/180)]:(x,y)=>[(x-31)*10,(39-y)*10];
+      ctx.fillStyle='#dfedf5';ctx.fillRect(0,0,960,canvas.height);
+      ctx.fillStyle='#fffaf0';ctx.strokeStyle='#87aaad';ctx.lineWidth=1.4;
+      for(const polygon of defence?window.PROVINCE_OUTLINES.flatMap(p=>p.rings):window.ATLAS_COAST){
+        ctx.beginPath();
+        for(const ring of polygon){
+          ring.forEach(([x,y],j)=>j?ctx.lineTo(...xy(x,y)):ctx.moveTo(...xy(x,y)));
+          ctx.closePath();
+        }
+        ctx.fill('evenodd');ctx.stroke();
       }
-      ctx.fill('evenodd');ctx.stroke();
+      ctx.textAlign='center';ctx.font=defence?'34px serif':'26px serif';ctx.fillStyle='#406884';
+      for(const [lon,lat,z,e] of defence?areaLabels[n-1]:[[81,-3,'印度洋','Indian Ocean'],[116,6,'南海','South China Sea'],[79,22,'印度','India'],[103,30,'中国','China'],[38,8,'东非','E. Africa']]){
+        ctx.fillText(tr(z,e),...xy(lon,lat));
+      }
+      return xy;
     }
-    ctx.textAlign='center';ctx.font='26px serif';ctx.fillStyle='#406884';
-    for(const [lon,lat,z,e] of [[81,-3,'印度洋','Indian Ocean'],[116,6,'南海','South China Sea'],[79,22,'印度','India'],[103,30,'中国','China'],[38,8,'东非','E. Africa']]){
-      ctx.fillText(tr(z,e),...xy(lon,lat));
-    }
-    const link=el('a','cj-cite',tr('本航链接 ↗','Link to voyage ↗'));
-    const labels=[tr('船队行程','Fleet'),tr('文献关联','Mention'),tr('分遣人员','Delegates')];
+    const link=el('a','cj-cite',defence?tr('本组链接 ↗','Share ↗'):tr('本航链接 ↗','Link to voyage ↗'));
+    const labels=defence?[tr('军务','Command'),tr('相关战事','Conflict'),tr('异传合读','Parallel account')]:[tr('船队行程','Fleet'),tr('文献关联','Mention'),tr('分遣人员','Delegates')];
     function select(n){
       const [years,zh,en,rows]=trips[n-1];
       caption.textContent=years+' · '+tr(zh,en);
-      link.href='?voyage='+n+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
+      link.href=(defence?'?defence='+defenceYears[n-1]:'?voyage='+n)+(a.locale==='en'||a.locale==='zh-tw'?'&lang='+a.locale:'');
       [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));
+      const xy=draw(n);
       chart.replaceChildren(canvas);
       list.replaceChildren();
       const pins=[];
@@ -1412,9 +1446,16 @@
         });
         const next=button(j+1===rows.length?tr('回到首处','First'):tr('下一处 ›','Next ›'),'cj-link',()=>choose((j+1)%rows.length));
         detail.replaceChildren(el('strong','',(j+1)+' · '+tr(...s)+'　'+labels[type]),el('p','',tr(z,e)),cite(a,source[2],tr(...source)),next);
+        if(defence){
+          const id=[key==='cen'?'yudayou-1558':'huzongxian-1556','qijiguang-1561','qijiguang-1562',type===2?'tanlun-1563':'qijiguang-1563'][n-1];
+          const entry=chapters.get(id),who=byKey.get(entry.person);
+          detail.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link cj-defence-read',()=>read(a,who,entry)));
+        }
       }
       rows.forEach(([key,type],j)=>{
-        const [z,e,x,y]=sites[key],label=(j+1)+' · '+tr(z,e);
+        const [z,e,x,y]=sites[key];
+        const variant=key==='ping'?(type===2?tr(' · 谭传',' · Tan'):tr(' · 戚传',' · Qi')):'';
+        const label=(j+1)+' · '+tr(z,e)+variant;
         const pin=button(String(j+1),'cj-sea-pin',()=>choose(j));
         pin.dataset.kind=type;
         pin.setAttribute('aria-label',label+' · '+labels[type]);
@@ -1422,9 +1463,10 @@
         // Leave the geographic anchor in place when nearby labels need separating.
         const offsets={nan:[-17,0],liu:[3,-9],min:[3,7],mog:[12,-5],bar:[-12,5],
           cal:[-11,-7],ko:[11,7],sri:[7,7],sum:[-14,-5],mel:[1,-11],old:[0,3],java:[8,1]};
-        const [dx,dy]=(n===7||['mog','bar','ko','cal','liu','min'].includes(key))&&offsets[key]||[0,0];
+        const local={tang:[-9,8],tong:[-2,-9],zha:[6,-7],niu:[10,0],ping:j===1?[16,-4]:[-9,14]};
+        const [dx,dy]=defence?(local[key]||[0,0]):(n===7||['mog','bar','ko','cal','liu','min'].includes(key))&&offsets[key]||[0,0];
         const anchor=el('span','cj-sea-anchor');
-        anchor.style.left=px/9.6+'%';anchor.style.top=py/5.2+'%';
+        anchor.style.left=px/9.6+'%';anchor.style.top=py/canvas.height*100+'%';
         anchor.style.setProperty('--distance',Math.hypot(dx,dy)+'px');
         anchor.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');
         chart.append(anchor);
@@ -1436,10 +1478,10 @@
       choose(0);
     }
     trips.forEach(([dates],i)=>{
-      const tab=button(tr('第'+(i+1)+'航','#'+(i+1)),'cj-link',()=>select(i+1));
+      const tab=button(defence?(i?dates:'1556–58'):tr('第'+(i+1)+'航','#'+(i+1)),'cj-link',()=>select(i+1));
       tab.title=dates;tabs.append(tab);
     });
-    page.append(tabs,caption,chart,detail,list,el('small','cj-volume-note',tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link);
+    page.append(tabs,caption,chart,detail,list,el('small','cj-volume-note',defence?tr('青色标军务，赭色标相关战事，紫色标同地另一篇列传。编号为阅读顺序。底图采用现代省界，古地名按所在区域概示。','Teal marks command, ochre related events, purple a parallel account. Numbers show reading order. Modern boundaries and approximate sites.'):tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link);
     select(number);
     modal.append(head,page);modal.onclose=()=>modal.remove();
     document.body.append(modal);modal.showModal();
@@ -1472,6 +1514,7 @@
     function choose(i){
       const {p,e}=entries[i];
       head.replaceChildren(face(a,p),el('h2','',name(a,p)+' · '+site(a,e)),exit);
+      const xy=draw(n);
       chart.replaceChildren(canvas);
       const points=drawSites(ctx,events,i,world,!(literary||world),tr);
       const ordered=points.map((_,j)=>j).filter(j=>j!==i).concat(i);
@@ -1749,7 +1792,7 @@
       }
       if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle):item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli):item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');
@@ -1825,7 +1868,9 @@
     const entry=byKey.get(params.get('bio'));
     const v=volumes.find(v=>v.id===params.get('volume'));
     const work=params.get('poem');
-    if(/^[1-7]$/.test(params.get('voyage')))voyageMap(a,Number(params.get('voyage')));
+    const defence=defenceYears.indexOf(Number(params.get('defence')));
+    if(defence>=0)voyageMap(a,defence+1,true);
+    else if(/^[1-7]$/.test(params.get('voyage')))voyageMap(a,Number(params.get('voyage')));
     else if(['1','coverage'].includes(params.get('moment')))moment(a,a.year,params.get('moment')==='coverage');
     else if(work&&Object.hasOwn(works,work))showText(a,work);
     else if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0],params.get('world'));

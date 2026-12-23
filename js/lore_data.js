@@ -6674,8 +6674,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "兴化府（今福建莆田）",
       "siteEn": "Xinghua Prefecture (Putian, Fujian)",
-      "zh": "戚继光率军疾驰入闽，连破横屿、林墩与平海卫倭巢收复莆田",
-      "en": "General Qi Jiguang leads his army into Fujian, routing Wokou pirates to recover Putian"
+      "zh": "戚继光破横屿、牛田后追至兴化，撤师后兴化府城又遭新一轮进攻",
+      "en": "Qi pursued raiders to Xinghua after Hengyu and Niutian. A new force attacked after his departure."
     },
     {
       "dynastyKey": "donghan",
@@ -9272,8 +9272,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "台州（临海）",
       "siteEn": "Taizhou (Zhejiang)",
-      "zh": "参将戚继光练义乌矿徒成“戚家军”创鸳鸯阵",
-      "en": "General Qi Jiguang trains Yiwu miners into his Mandarin-Duck Formation army, winning nine battles"
+      "zh": "戚继光率军转战台州一带，先后多次击退倭寇",
+      "en": "Qi Jiguang repels successive attacks around Taizhou"
     },
     {
       "dynastyKey": "ming",
@@ -9284,8 +9284,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "兴化平海卫（莆田）",
       "siteEn": "Pinghaiwei, Putian (Fujian)",
-      "zh": "戚继光与俞大猷会师福建攻克平海卫倭巢斩首二千余",
-      "en": "Qi Jiguang and Yu Dayou storm the pirate stronghold at Putian, restoring peace to Fujian coasts"
+      "zh": "谭纶督战，戚继光、刘显、俞大猷合攻平海卫",
+      "en": "Under Tan Lun, Qi Jiguang, Liu Xian and Yu Dayou attacked Pinghai together."
     },
     {
       "dynastyKey": "ming",
@@ -9294,10 +9294,10 @@ window.ATLAS_LORE_DATA = {
         117.41,
         40.04
       ],
-      "site": "蓟镇古北口",
+      "site": "蓟镇（蓟州一带）",
       "siteEn": "Jizhou Great Wall (Hebei / Beijing)",
-      "zh": "戚继光镇守蓟镇北方十六年，增筑空心敌台重修明长城",
-      "en": "Guarding the northern frontier sixteen years, Qi Jiguang builds hollow watchtowers along the Wall"
+      "zh": "戚继光在蓟镇整军，推动增筑空心敌台",
+      "en": "Qi reorganises troops and promotes hollow watchtowers along the Ji frontier"
     },
     {
       "dynastyKey": "ming",

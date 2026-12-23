@@ -643,3 +643,4 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-sea-anchor::before {width:4px;height:4px;left:-2px;top:-2px;border-radius:50%}
 .cj-sea-anchor::after {width:var(--distance);height:1px;transform-origin:left;transform:rotate(var(--angle))}
 .cj-sea-pin {z-index:1}
+.cj-sea-detail .cj-defence-read {display:block;margin:6px 0 0;text-align:left}

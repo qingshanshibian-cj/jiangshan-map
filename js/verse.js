@@ -1,5 +1,6 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '望阙台':{author:'戚继光',source:'https://www.guwendao.net/mingju/juv_05632adf6451.aspx',lines:['十年驱驰海色寒，孤臣于此望宸銮。','繁霜尽是心头血，洒向千峰秋叶丹。'],note:'随福建战事合读。1563年标平海卫之战，不据此推定作诗年月和地点。'},
   '发淮安':{author:'杨士奇',source:'https://www.guwendao.net/shiwenv_aacda5e3e84e.aspx',lines:['岸蓼疏红水荇青，茨菰花白小如萍。','双鬟短袖惭人见，背立船头自采菱。']},
   '赐夏原吉':{author:'明宣宗',source:'https://zh.wikisource.org/wiki/宣宗皇帝御製詩',lines:['天佑皇明启治平，年年南极耿元精。','笃生申甫扶鸿运，定看昌龄过广成。'],note:'据《宣宗皇帝御制诗》赐少保兼太子少傅、户部尚书夏元吉一首，题记宣德二年四月，日缺。'},
   '星槎胜览·占城国附诗':{author:'费信',source:'https://zh.wikisource.org/wiki/星槎勝覽/卷1',lines:['圣运承天统，雍熙亿万春。','元戎持使节，颁诏抚夷民。','莫谓江山异，同沾雨露新。','西连交趾塞，北接广南津。','酋长尤崇礼，闻风感圣人。','棋楠宜进贡，乌木伐为薪。','笔写羊皮纸，言谈鴂舌人。','角犀应自纵，牙象尚能驯。','蛆酒奇堪酌，尸蛮怪莫陈。','遥观光峤外，顿觉壮怀伸。','采摭裁诗句，摅诚献紫宸。'],note:'《星槎胜览》卷一占城国条原附诗全文，题目为编者所加。'},
@@ -1097,6 +1098,7 @@ window.ATLAS_VERSE = {
     ]
   },
   "泛海": {
+    "note": "随龙场贬谪经历合读。诗中海上景象不作龙场地貌，亦不据此系年。",
     "author": "王守仁",
     "source": "https://www.gushiwen.cn/mingju/juv_76fb9cfe2870.aspx",
     "lines": [
@@ -1337,6 +1339,8 @@ window.ATLAS_VERSE = {
     if(annotated)works[r.title]={...annotated,author:annotated.author||people.get(r.person)};
   }
   const related={
+    'wangyangming-1508':['泛海'],
+    'qijiguang-1563':['望阙台'],
     'mahuan-1431':['瀛涯胜览纪行诗'],
     'yuqian-1449':['咏石灰'],
     'liufutong-1351':['醉太平·堂堂大元'],

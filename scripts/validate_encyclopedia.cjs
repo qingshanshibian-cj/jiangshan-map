@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,65);
-assert.equal(nine.bios.length,195);
+assert.equal(nine.paths.length,70);
+assert.equal(nine.bios.length,210);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,77);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,83);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -628,4 +628,26 @@ assert.deepEqual(sea.trips[6][3].at(-1).slice(0,3),['mecca',2,5]);
 for(const [title,count] of Object.entries({'发淮安':2,'赐夏原吉':2,'星槎胜览·占城国附诗':11,'瀛涯胜览纪行诗':24,'咏石灰':2})){
   assert.equal(window.ATLAS_VERSE[title].lines.length,count);
 }
-assert.deepEqual(nine.paths.slice(-5).map(p=>p.keys.length),[4,6,6,5,3]);
+assert.deepEqual(nine.paths.slice(60,65).map(p=>p.keys.length),[4,6,6,5,3]);
+
+const defence=window.ATLAS_COAST_DEFENCE;
+assert.deepEqual(defence.trips.map(t=>t[3].length),[4,3,3,3]);
+for(const [,zh,en,rows] of defence.trips){
+  assert(zh&&en);
+  for(const [key,kind,ref,z,e] of rows){
+    const [label,labelEn,x,y]=defence.sites[key];
+    assert(label&&labelEn&&x>118&&x<123&&y>25&&y<31);
+    assert(z&&e&&[0,1,2].includes(kind));
+    link(defence.sources[ref][2]);
+  }
+}
+assert.deepEqual(defence.trips[2][3].map(r=>r[0]),['heng','niu','xing']);
+assert.deepEqual(defence.trips[3][3].slice(1).map(r=>r.slice(0,3)),[['ping',0,1],['ping',2,2]]);
+assert.deepEqual(nine.paths.slice(65,70).map(p=>p.keys.length),[4,5,5,5,4]);
+assert.equal(stopAt('mingshenzong',1592).eventOnly,true);
+assert.equal(stopAt('lishizhen',1590).eventOnly,true);
+for(const [id,title] of [['qijiguang-1563','望阙台'],['wangyangming-1508','泛海']]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(window.ATLAS_TEXTS.forReading(r).includes(title));
+  assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,28);
+}

@@ -5678,7 +5678,7 @@ window.EN_LOCALE = {
     "控扼赣浙闽交界门户": "Strategic prefecture guarding the tri-provincial junction of Jiangxi, Zhejiang, and Fujian",
     "汤显祖于临川玉茗堂著《牡丹亭》": "Where playwright Tang Xianzu composed The Peony Pavilion at Yuming Hall in Linchuan",
     "宋应星于袁州分宜教谕任上著《天工开物》": "Where Song Yingxing wrote the technological encyclopedia Tiangong Kaiwu while teaching in Fenyi",
-    "戚继光林墩、平海卫大破倭寇收复府城": "Where General Qi Jiguang crushed Wokou pirates at Lindun and Pinghai to recover the prefecture",
+    "兴化府城一度失陷，次年谭纶督戚继光、刘显、俞大猷等合击平海卫": "After Xinghua fell, Tan Lun coordinated Qi Jiguang, Liu Xian and Yu Dayou at Pinghai the next year",
     "永乐十年敕建武当山宫观群，尊为大岳太和山": "Gateway to Mount Wudang, where Emperor Yongle built the imperial Taoist temple complex in 1412 CE",
     "成化十二年置郧阳府及郧阳抚治，安辑荆襄流民": "Established in 1476 CE as Yunyang Prefecture and seat of the Grand Coordinator to settle frontier migrants",
     "两广总督常驻地，利玛窦入华首驻绘世界地图处": "Seat of the Viceroy of Liangguang where Matteo Ricci resided and drew the first Chinese world map",

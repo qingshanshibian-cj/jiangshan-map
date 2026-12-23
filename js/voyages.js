@@ -66,3 +66,33 @@ window.ATLAS_VOYAGES=(()=>{
   ];
   return {trips,sites,sources};
 })();
+
+// Year groups are reading sequences. No straight-line troop movements are inferred.
+window.ATLAS_COAST_DEFENCE={
+  sources:[205,212,222,18].map(n=>['《明史》卷'+n,'History of Ming, '+n,'https://zh.wikisource.org/wiki/明史/卷'+n]),
+  sites:{
+    tang:['塘栖','Tangqi',120.19,30.48],tong:['桐乡','Tongxiang',120.55,30.63],zha:['乍浦','Zhapu',121.08,30.6],
+    cen:['岑港','Cengang',121.98,30.06],tao:['桃渚','Taozhu',121.5,28.87],tai:['台州府城','Taizhou',121.12,28.85],
+    xian:['仙居','Xianju',120.73,28.85],heng:['横屿','Hengyu',119.62,26.68],niu:['牛田','Niutian',119.46,25.57],
+    xing:['兴化府城','Xinghua',119.01,25.43],ping:['平海卫','Pinghai',119.21,25.2]
+  },
+  trips:[
+    ['1556–1558','从交涉到围港','Negotiations and a siege',[
+      ['tang',0,0,'1556年徐海等进攻乍浦，胡宗宪驻塘栖，与巡抚阮鹗相互策应。','Hu Zongxian camped at Tangqi during the Zhapu attacks in 1556.'],
+      ['tong',1,0,'桐乡被围。胡宗宪遣人交涉，徐海交还部分被掳者后解围。','Envoys negotiated the return of captives and an end to the siege.'],
+      ['zha',1,0,'徐海、陈东等一度回到乍浦，后来分营。沿海武装各有首领，不能视为一支军队。','At Zhapu the coalition split into separate camps.'],
+      ['cen',0,1,'1558年俞大猷、戚继光等围攻岑港。守军转移造船，部分船只突围南下。','In 1558 some defenders escaped the siege by sea.']]],
+    ['1561','台州战场 · 临海与仙居','The Taizhou campaign',[
+      ['tao',1,1,'桃渚等地遇袭。传记里的九战，散在几个县境，图上选读三处。','The campaign covered several counties. Three places are selected here.'],
+      ['tai',0,1,'台州府治在临海，读到台州城时，要把视线移到今天的临海古城。','The prefectural seat was at present Linhai.'],
+      ['xian',0,1,'另一路自圻头趋向台州，戚继光在仙居一带截击。不能把三个点串成同一股来敌的路线。','Qi intercepted another force at Xianju. These points belong to distinct encounters.']]],
+    ['1562','驰援福建 · 先捷后陷','The Fujian expedition',[
+      ['heng',0,1,'横屿在宁德城外，四周有水。《戚继光传》记军士携草填壕而进。位置概示宁德沿海。','At Hengyu near Ningde the account describes troops carrying grass to fill ditches.'],
+      ['niu',0,1,'戚军乘胜南下福清，攻牛田。图示今福清龙田一带。','Qi continued south to Niutian in the Fuqing area.'],
+      ['xing',1,1,'戚军追至兴化，入城后撤师。后来新到的海上武装攻陷府城，下一年的平海之战由此展开。','After Qi withdrew, a new force took the city. The Pinghai campaign followed.']]],
+    ['1563','平海会师 · 两传互读','Pinghai in two biographies',[
+      ['xing',1,1,'兴化失守后，刘显兵力有限，俞大猷主张等各路会合。两地相距不远，战事却跨了年。','After Xinghua fell, Yu Dayou waited for reinforcements.'],
+      ['ping',0,1,'四月浙兵到。戚继光传写戚领中军、刘显居左、俞大猷居右。再读下一点，看看巡抚传记怎样写同一天。','Qi’s account places him in the centre, Liu Xian on the left and Yu Dayou on the right.'],
+      ['ping',2,2,'仍是平海卫。谭纶传先叙巡抚自将中军，再叙他命戚继光率中军进逼。两条材料关注的指挥层次不同。','Same site. Tan’s biography describes his overall command and Qi leading the central advance.']]]
+  ]
+};
