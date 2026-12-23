@@ -1,5 +1,6 @@
 // anchor is the year of the map stop when different from the date of the text.
 window.ATLAS_READINGS = [
+  {person:'zhudi',year:1424,siteHint:'榆木川',kind:'史',title:'北征归途与榆木川',en:'On the return from the north',lead:'《明史》卷七、卷一四八',url:'https://zh.wikisource.org/wiki/明史/卷7',extraUrl:'https://zh.wikisource.org/wiki/明史/卷148',body:'永乐二十二年七月，朱棣北征回师，病逝于榆木川。把本纪翻到杨荣传，能看见两种速度。大军还要护送梓宫南返，杨荣与海寿却先驰往京师报丧。太子朱高炽得讯，派皇太孙朱瞻基出迎。一支军队还在路上，三代人的权力交接已经开始。榆木川确址有争议，地图仅示意北征归途。',bodyEn:'Zhu Di died at Yumuchuan on his return in 1424. Yang Rong and Hai Shou hurried ahead to notify the heir, who sent his son to meet the returning procession. The site is approximate.'},
   {person:'zhuyuanzhang',year:1352,siteHint:'濠州',kind:'史',title:'濠州城门前的选择',en:'At the gates of Haozhou',
     lead:'《明史》卷一·太祖本纪',url:'https://zh.wikisource.org/wiki/明史/卷001',extraUrl:'https://zh.wikisource.org/wiki/明史/卷122',
     body:'刘福通起兵颍州的次年，朱元璋到濠州投奔郭子兴。把两地分开看，红巾军各部各有首领。后来朱元璋使用韩林儿的龙凤年号，仍能自己调兵、筹粮、任用将领。读开国史，可以从这两座相隔不远的城开始。',bodyEn:'Zhu joined Guo Zixing at Haozhou a year after the rising in Yingzhou. A shared banner left room for separate commands.'},

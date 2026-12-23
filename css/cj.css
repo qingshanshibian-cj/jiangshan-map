@@ -614,3 +614,32 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-early-detail p {margin:4px 0 8px}
 .cj-early-list {display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--line);padding-top:10px}
 .cj-early-list [aria-pressed=true] {background:#176364;color:white}
+
+/* Seven voyages, with the numbered list as an alternative to closely spaced ports. */
+.cj-reader.cj-sea {width:min(670px,96vw)}
+.cj-sea .cj-page {padding:14px 18px 24px}
+.cj-sea-tabs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cj-sea-tabs .cj-link {padding:8px 0;min-width:0;text-align:center;background:#e9f3f3;color:#165552;font-size:14px}
+.cj-sea-tabs [aria-pressed=true] {background:#165d60;color:white}
+.cj-sea-title {display:block;margin:10px 0;font:600 18px/1.4 "Noto Serif SC",serif;color:#164768}
+.cj-sea-chart {position:relative}
+.cj-sea-chart canvas {display:block;width:100%;border-radius:12px}
+.cj-sea-pin {position:absolute;transform:translate(-50%,-50%);width:23px;height:23px;border:1px solid white;background:#116568;border-radius:50%;padding:0;color:white;font:600 12px/1 sans-serif;box-shadow:0 1px 4px #14212f44;cursor:pointer}
+.cj-sea-pin[data-kind="1"] {background:#945023}
+.cj-sea-pin[data-kind="2"] {background:#684481}
+.cj-sea-pin[aria-pressed=true],.cj-sea-pin:focus-visible {outline:2px solid #b53718;outline-offset:1px;z-index:2}
+.cj-sea-detail {margin:12px 0;line-height:1.6;color:#153966}
+.cj-sea-detail p {margin:5px 0}
+.cj-sea-detail .cj-link {margin-left:8px}
+.cj-sea-open {margin-block:8px}
+@media(max-width:500px){
+  .cj-sea .cj-page {padding-inline:10px}
+  .cj-sea-tabs .cj-link {font-size:12px}
+  .cj-sea-pin {width:17px;height:17px;font-size:10px}
+  .cj-sea-title {font-size:15px}
+}
+.cj-sea-anchor {position:absolute;pointer-events:none;color:#203b48}
+.cj-sea-anchor::before,.cj-sea-anchor::after {content:"";position:absolute;background:currentColor}
+.cj-sea-anchor::before {width:4px;height:4px;left:-2px;top:-2px;border-radius:50%}
+.cj-sea-anchor::after {width:var(--distance);height:1px;transform-origin:left;transform:rotate(var(--angle))}
+.cj-sea-pin {z-index:1}

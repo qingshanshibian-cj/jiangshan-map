@@ -4,7 +4,7 @@
   const wiki=page=>'https://zh.wikisource.org/wiki/'+page;
   const history=n=>wiki('明史/卷'+n);
   const diary=page=>wiki('徐霞客遊記/'+page);
-  const stele=wiki('天妃之神靈應記');
+  const stele='https://data.fjdsfzw.org.cn/upload/Annals/2011/%E7%A6%8F%E5%B7%9E%E5%B8%82%E5%BF%97%28%E7%AC%AC8%E5%86%8C%29/epub/ops/657.htm';
   const annals=wiki('王文成公全書_(四部叢刊本)/卷第三十二');
   const port='https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202009/t20200910_3494490.htm';
   const voyage='https://www.cinnet.cn/zh-hans/node/119';

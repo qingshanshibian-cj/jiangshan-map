@@ -880,3 +880,33 @@ window.ATLAS_CONNECTIONS.push(
     body:'胡惟庸被诛，朱元璋撤中书省、废丞相。其后另有一系列追案，不能全归在这一年。',
     en:'Zhu abolished the chancellery after Hu’s execution. Later prosecutions unfolded over years.',url:'https://zh.wikisource.org/wiki/明史/卷072'}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:1398,who:['jianwendi','qitai','huangzicheng'],kind:'削藩',title:'先从哪一位藩王下手',
+    body:'齐泰主张先对付燕王，黄子澄建议先削有过失的诸王。建文帝采纳后一策，周王最先被废。',
+    en:'Qi urged action against Yan first. The court followed Huang and began with Zhou.',url:'https://zh.wikisource.org/wiki/明史/卷141'},
+  {year:1399,who:['mingrenzong','yaoguangxiao'],kind:'守城',title:'燕王出师后的北平',
+    body:'燕王出兵，世子朱高炽留守北平。李景隆围城时，僧人道衍也在守城者之中，他后来获赐名姚广孝。',
+    en:'While the prince campaigned, his heir held Beiping with the monk Daoyan.',url:'https://zh.wikisource.org/wiki/明史/卷145'},
+  {year:1402,who:['zhudi','xiejin','yangrong','yangshiqi'],kind:'辅政',title:'文渊阁里的新面孔',
+    body:'朱棣即位，解缙、黄淮先入直文渊阁，杨士奇、杨荣等随后加入。后来合称三杨的杨溥当时还未入阁。',
+    en:'Xie Jin and Huang Huai served first. Yang Shiqi and Yang Rong soon joined them.',url:'https://zh.wikisource.org/wiki/明史/卷147'},
+  {year:1409,who:['zhenghe','wangjinghong','feixin'],kind:'远航',title:'九月从刘家港开船',
+    body:'费信在占城国条下先记中国的港口。郑和、王景弘率船九月从刘家港开行，十月到长乐，十二月才出五虎门。',
+    en:'Fei Xin distinguishes departure from Liujiagang, the Changle stop and the passage offshore.',url:'https://zh.wikisource.org/wiki/星槎勝覽/卷1'},
+  {year:1424,who:['zhudi','yangrong','mingrenzong'],kind:'继位',title:'先于大军抵京的消息',
+    body:'朱棣在北征归途病逝。杨荣与海寿驰报太子朱高炽，皇太孙朱瞻基随后出迎梓宫。',
+    en:'Yang Rong and Hai Shou rode ahead to tell the heir of the emperor’s death.',url:'https://zh.wikisource.org/wiki/明史/卷148'},
+  {year:1426,who:['mingxuanzong','yangrong'],kind:'亲征',title:'乐安之役为何要快',
+    body:'汉王朱高煦起兵，杨荣力主宣宗亲征。明军抵达乐安，朱高煦出降。',
+    en:'Yang Rong urged a rapid imperial campaign. The prince surrendered at Lean.',url:'https://zh.wikisource.org/wiki/明史/卷148'},
+  {year:1431,who:['zhenghe','wangjinghong'],kind:'碑刻',title:'长乐碑上的两位正使',
+    body:'第七次远航出洋前，船队在长乐候风。碑尾把郑和与王景弘并列为正使。',
+    en:'The inscription names both men as principal envoys.',url:window.ATLAS_QUNYING.readings.find(r=>r.person==='wangjinghong'&&r.year===1431).url},
+  {year:1449,who:['mingyingzong','wangzhenming','yuqian'],kind:'守御',title:'土木败报传到北京',
+    body:'王振死于军中，英宗被俘。北京朝廷议论南迁，于谦力主留守，随后组织京城防御。',
+    en:'Wang died and Yingzong was captured. Yu Qian opposed moving south and organised the defence.',url:'https://zh.wikisource.org/wiki/明史/卷170'},
+  {year:1457,who:['mingyingzong','yuqian'],kind:'复位',title:'复位之后的于谦案',
+    body:'英宗复位，石亨等人指控于谦谋立外藩。于谦被杀，多年后才获平反。',
+    en:'After the restoration Yu Qian was accused and executed. His name was later cleared.',url:'https://zh.wikisource.org/wiki/明史/卷170'}
+);

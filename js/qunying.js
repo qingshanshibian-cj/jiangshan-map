@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -1998,6 +1998,181 @@
      [1381,'夔州','谪途中病逝','Death en route','未抵茂州，卒于夔州。','He never reached Maozhou.']],
     [1369,'史','一部正史为什么修了两次','Why open the office twice?','洪武二年 · 纂修《元史》','The Yuan history, 1369','第一批史官手边有元朝历代实录，到了最后一朝，材料却不齐。朝廷派人访求元末史事，次年重新开局，续补顺帝一朝。今天翻到记载红巾起兵的那些卷，读到的正是新朝需要回头访求的一段往事。','The first compilation lacked material for the final reign. A second session followed the collection of further records.']);
   addChapter('songlian',[1378,'文','送东阳马生序','Farewell to a student from Dongyang','洪武十一年 · 赠序全文','The full farewell essay','读到借书、抄书和雪天赶路，很容易以为这是一篇自传。到了第三段，宋濂把镜头移到太学，衣食、师友、藏书一一回应前文。末段才有马生亲自出场。若只读到求学之苦，便听不到老人最后解释自己为何要说这些话。','The academy answers each hardship of the early paragraphs. Only at the end does the student appear and the purpose of the gift become clear.','送東陽馬生序']);
+
+
+
+  // XV. Court records, sites associated with decisions and offshore evidence.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,yongle:true,
+    title:['永乐盛世·靖难风云与万里海疆','Yongle · succession and the seven voyages']});
+  const oceanArt=(x,y)=>({sheet:15,crop:[512*x,512*y,512,1536,1024]});
+  const courtBook=n=>wiki('明史/卷'+n);
+  const jianwenCourt=ms(141),threeYang=ms(148),mingEnvoys=ms(304),xingcha='星槎勝覽/卷1',yingya='瀛涯勝覽';
+  const yongleUndated=['作年未详 · 随地合读','Undated, associated site'];
+  Object.assign(places,{
+    大同:['Datong',113.30,40.09],北平府:['Beiping',116.39,39.93],北京:['Beijing',116.39,39.93],金川门:['Jinchuan Gate',118.76,32.09],
+    溧水:['Lishui (Jiangsu)',119.03,31.65],分宜:['Fenyi',114.68,27.78],嘉兴:['Jiaxing',120.75,30.75],
+    宁海:['Ninghai',121.43,29.29],南郑:['Hanzhong',107.03,33.07],庆寿寺:['Qingshou Temple',116.37,39.91],
+    文渊阁南京:['Wenyuan Hall, Nanjing',118.82,32.04],长洲县:['Changzhou (Suzhou)',120.62,31.31],
+    吉水:['Jishui',115.13,27.21],泰和:['Taihe',114.9,26.8],江夏县:['Jiangxia',114.3,30.55],淮安府:['Huaian',119.14,33.5],
+    榆木川:['Yumuchuan region',116.1,42.4],建安县:['Jianan',118.32,27.04],石首:['Shishou',112.41,29.72],
+    长乐太平港:['Taiping anchorage',119.54,25.97],长乐南山:['Nanshan, Changle',119.52,25.96],
+    绍兴府:['Shaoxing',120.58,30],昆山:['Kunshan',120.98,31.39],南京龙江:['Longjiang, Nanjing',118.74,32.09],
+    乐安州:['Lean (Huimin)',117.51,37.49],居庸关:['Juyong Pass',116.07,40.29],宣府镇:['Xuanfu',115.05,40.61],
+    土木堡:['Tumu',115.54,40.37],北京南宫:['Southern Palace',116.4,39.9],蔚州:['Yuzhou',114.57,39.84]
+  });
+  path('一座城门 · 建文朝的四年','Four years of Jianwen','京师的削藩议论、北平的兵变与金川门外的燕军，合读本纪和三位大臣的列传。','Read the annals and three ministers’ lives against the advance from Beiping.');
+  person('jianwendi','建文帝','Jianwen Emperor','ming',[1377,1402],'朱允炆 · 明惠帝','Zhu Yunwen',['朱允炆','明惠帝','明惠宗'],courtBook(4),'《明史》卷四·恭闵帝本纪',jianwenCourt,
+    '朱允炆是太子朱标之子。父亲去世后，他被立为皇太孙，后来继承祖父朱元璋的皇位。朝廷先后削夺多位藩王的爵位和兵权。燕王朱棣从北平举兵，三年后进入南京。宫中火起，建文帝此后的下落未有定论。','Zhu Biao’s son succeeded his grandfather. Measures against the princes led to civil war. His fate after the palace fire remains uncertain.',
+    '为什么没有画出逃亡路线？','本纪记下宫火、燕王派人寻尸和安葬的消息，也明确说皇帝下落不明。出家远遁等传闻不足以落实到行程。','The annals record a fire and burial but leave his fate open. Later escape stories supply no reliable itinerary.',court('96.jpg',87,158,163,330,453),
+    [[1392,'应天府（金陵）','立皇太孙','Heir apparent','朱标死后，朱允炆被立为皇太孙。','Designated after his father died.'],
+     [1398,'应天府（金陵）','即皇帝位','Accession','洪武三十一年即位，次年才改元建文。','The era name changed the next year.'],
+     [1399,'北平府','燕王举兵','Rebellion','标燕王起兵处，建文帝在南京。','Site of the revolt, not the emperor.',true],
+     [1402,'金川门','燕军入城','Fall of Nanjing','金川门被打开，宫中随后起火。此点标城门。','The gate opened before the palace fire.',true]],
+    [1402,'史','火起之后，史书停在哪里','Where the record ends','金川门 · 建文四年','Nanjing, 1402','本纪先写城门被打开，再写宫中失火。接下来有两条很难拼合的消息，皇帝下落不明，八天后却举行了葬礼。记载葬礼可以证明当时的朝廷如何处置此事，辨认遗体还需要另一层证据。地图因此停在城破这一天。','A funeral was recorded eight days later. Evidence for a ceremony cannot by itself establish whose remains were buried.'],['1377年生，1402年城破后下落未明','Born 1377, fate unknown after 1402']);
+  person('qitai','齐泰','Qi Tai','ming',[1384,1402],'初名德 · 兵部尚书','Minister of War',['齐德'],jianwenCourt,'《明史》卷一四一·齐泰传',courtBook(4),
+    '齐泰是溧水人，洪武年间从礼、兵二部主事升至兵部左侍郎。朱允炆即位后，他与黄子澄同参国政。在削藩的顺序上两人各有所见。燕兵起后，齐泰主张公开声讨。南京失守，他在外谋求恢复建文政权，被捕后遇害。','A veteran of the War Ministry, Qi debated which prince to confront first and advocated a public denunciation of Yan.',
+    '两位大臣意见完全一致吗？','黄子澄传记齐泰想先针对燕王，黄子澄则主张先削周王。两人赞成削藩，次序上有分歧。','Both favoured curbing the princes but differed over the first target.',oceanArt(0,0),
+    [[1384,'溧水','籍贯','Native county','标籍贯。洪武十七年在应天乡试中名列第一。','Native county, not the examination venue.',['籍贯','Origin']],
+     [1395,'应天府（金陵）','升兵部左侍郎','Vice minister','本传记他熟悉边将履历和军中图籍。','Known for his command of military records.'],
+     [1399,'北平府','议削燕王属籍','Denouncing Yan','标军令所指，议事在南京。','Target of the order issued in Nanjing.',true],
+     [1402,'应天府（金陵）','被执归京','Taken to the capital','城破后被捕，押回京师遇害。','He was brought back and killed.']],
+    [1399,'政','宗室名册上的战事','A name on the register','北平 · 朝廷军令所指','Beiping, 1399','燕军以讨伐齐泰、黄子澄为出兵的理由。齐泰反过来主张削去燕王的宗室属籍，先让天下知道朝廷将以什么身份处置这位皇叔。檄文传到州县，地方官面对的问题便是究竟该接哪一方的命令。','Yan targeted the ministers. Qi urged removing the prince from the imperial register, clarifying which orders officials were expected to obey.'],['生年未详—1402','Birth unknown–1402']);
+  person('huangzicheng','黄子澄','Huang Zicheng','ming',[1385,1402],'名湜 · 以字行','Imperial adviser',['黄湜'],jianwenCourt,'《明史》卷一四一·黄子澄传',courtBook(4),
+    '黄子澄是江西分宜人，洪武十八年会试第一，曾伴读东宫。朱允炆在皇太孙时期便向他问及诸王拥兵之事。即位后，两人再议削藩，黄子澄主张先动周王。燕军南下后，他曾谋求援兵，最后在嘉兴谋举事时被捕。','A former companion to the heir, Huang advocated acting first against Zhou. He was captured while organising resistance in Jiaxing.',
+    '开封这个点代表什么？','周王封地在开封。黄子澄在朝廷提议，由李景隆领兵执行，不能把行动地点当成他的亲历。','Kaifeng marks the target. Li Jinglong led the operation.',historical('Huang_Zicheng.png',350,527,413,1119,1543),
+    [[1385,'分宜','故里','Home county','只标籍贯。','Origin only.',['籍贯','Origin']],
+     [1385,'应天府（金陵）','会试第一','Examination','中会试第一，后入翰林。','He topped the metropolitan examination.'],
+     [1398,'开封','议先削周','Zhou first','周王被废。此处标封地。','The prince was deposed.',true],
+     [1402,'嘉兴','谋举事','Resistance','本传记赴嘉兴与杨任谋划，事泄被捕。','He was captured after conferring with Yang Ren.']],
+    [1398,'政','为什么先到开封','Why Kaifeng came first','洪武三十一年 · 削藩','Kaifeng, 1398','要阻止北平的燕王起兵，第一支军队却开往了开封。黄子澄认为燕王戒备严密，仓促动手未必有胜算。先夺周王的力量，也就削弱了燕王可能得到的支援。把两地在图上一对照，便看出这是一场关于先后顺序的争论。','Huang hoped to isolate Yan by moving first against Zhou, whose seat lay far to the south.'],['生年有异说—1402','Birth disputed–1402']);
+  person('fangxiaoru','方孝孺','Fang Xiaoru','ming',[1357,1402],'字希直 · 正学先生','Teacher and scholar',['方希直','方正学'],jianwenCourt,'《明史》卷一四一·方孝孺传',courtBook(4),
+    '方孝孺是浙江宁海人，师从宋濂。曾在汉中任教授，又受蜀王礼聘为世子师。建文帝召他入朝讲读，军兴后诏檄多出其手。南京失守，他拒绝替朱棣起草即位诏书，遭到杀害。后世对这次拒绝的叙说日益繁多。','A student of Song Lian, Fang taught in Hanzhong and advised Jianwen. He refused to draft the new ruler’s accession proclamation.',
+    '能写出确切的株连数字吗？','本传记亲友、门生受牵连，也记下若干姓名。后世流传的十族说和精确人数不据此坐实。','The biography names victims. Later totals and categories are not treated as settled.',print('Fang-xiaoru.jpg',94,124,189,422,618),
+    [[1380,'宁海','宁海故里','Ninghai','标籍贯。','Native county.',['籍贯','Origin']],
+     [1392,'南郑','汉中讲学','Teaching','汉中府学所在区域。','Seat of the prefectural school.',['洪武年间','Hongwu era']],
+     [1398,'应天府（金陵）','入为侍讲','Court lecturer','建文帝即位后征召。','Summoned by Jianwen.'],
+     [1402,'应天府（金陵）','拒草诏书','Refusal','拒为新君草诏，被杀。','He refused and was killed.']],
+    [1402,'史','谁来写即位诏书','Who writes an accession edict?','南京 · 两朝之间','Nanjing, 1402','方孝孺此前替建文朝起草声讨燕王的文字。南京易主后，同一支笔被要求向天下宣布燕王即位。新朝需要借重他的声望，方孝孺的拒绝也因此有了分量。关于临刑场面的传说很多，先看他被要求写的究竟是哪一份文书。','The court wanted the former author of denunciations to announce Yan’s accession. Refusal carried weight because the writer was already known.']);
+
+
+  const greatBook='https://www.nlc.cn/pcab/xctg/bd/20190321_176962.shtml';
+  path('燕府与文渊阁 · 谁来辅政','From Yan to the imperial library','一个僧人守城，一群翰林编书。到榆木川兵营，起草文书又成了决定继承秩序的大事。','A monk defends the city. Scholars compile books and face a succession at a frontier camp.');
+  person('yaoguangxiao','姚广孝','Yao Guangxiao','ming',[1335,1418],'僧名道衍 · 太子少师','Monk and adviser',['道衍','姚少师'],ms(145),'《明史》卷一四五·姚广孝传',greatBook,
+    '姚广孝是长洲人，少年出家，法名道衍。随燕王朱棣到北平，住持庆寿寺，参与燕府谋议。靖难期间留守北平。朱棣即位后赐名广孝，他仍着僧衣居寺，参与重修《太祖实录》和编纂《永乐大典》，晚年卒于北京。','A monk from Changzhou, Yao served the prince of Yan and helped compile the imperial encyclopaedia after the war.',
+    '庆寿寺和燕王府是同一处吗？','本传分记住持寺院和出入王府。地图以庆寿寺旧址附近标居所，守城事件另标北平全城。','The monastery was his residence. The wider city marks the defence.',historical('明人画姚广孝像轴.png',169,33,182,500,770),
+    [[1382,'庆寿寺','随燕王北上','To Beiping','随燕王到北平，住持庆寿寺。','He became abbot of Qingshou.'],
+     [1399,'北平府','协守北平','Defending Beiping','燕王袭大宁时，道衍协助世子守城。','He helped the heir defend the city.'],
+     [1407,'应天府（金陵）','大典进呈','Encyclopaedia presented','标进书朝廷，缮写仍在继续。','Presentation at court preceded final copying.',true],
+     [1418,'庆寿寺','病中会面','Last visits','明成祖赴寺探病。','The emperor visited his sick adviser.']],
+    [1399,'史','燕王离城以后','In the prince’s absence','北平 · 建文元年','Beiping, 1399','朱棣往大宁去，李景隆赶来围北平。翻开仁宗本纪，守城的是燕世子朱高炽。翻到姚广孝传，夜里从城头缒下士兵袭击围军的细节又浮现出来。把两传并排放着，一位主持城守的世子和一位参与布防的僧人便站到了同一座城墙上。','The annals follow the heir. Yao’s biography adds a night sortie. Both describe the defence during Zhu Di’s absence.']);
+  addChapter('yaoguangxiao',[1407,'史','定稿之后还有多少笔墨','After the presentation','永乐五年 · 类书进呈','Presentation, 1407','读到永乐五年进呈和永乐六年成书，先看两处说的是什么工序。大部头类书定稿、进呈、定名之后，还要依次缮写。书中按韵排字，字下收录许多旧书中的整段文字。后人能从残卷中找回散佚文献，正得益于这种编法。','Presentation and fair copying were distinct stages. Long passages grouped under rhyme headings preserve fragments of lost works.',greatBook]);
+  person('xiejin','解缙','Xie Jin','ming',[1369,1415],'字大绅 · 翰林学士','Hanlin scholar',['解大绅','解縉'],ms(147),'《明史》卷一四七·解缙传',greatBook,
+    '解缙出身江西吉水，洪武年间中进士。朱棣即位后，解缙与黄淮等入直文渊阁，参与机务，受命编纂大型类书。后来遭贬远行，入京奏事时曾谒见太子，这次会面又成为政敌攻击他的理由。他被捕入狱，死于永乐十三年。','Xie joined the Wenyuan scholars and led an early compilation. A later visit to the crown prince figured in the accusations preceding his imprisonment.',
+    '书名从一开始就叫《永乐大典》吗？','早期编本称《文献大成》，后来扩大编纂规模，进呈后才有《永乐大典》的书名。','The earlier compilation bore the name Wenxian dacheng. The new title came later.',historical('解縉.png',66,96,221,345,400),
+    [[1388,'吉水','籍贯','Native county','吉水为家乡，非殿试地。','His home county.',['籍贯','Origin']],
+     [1402,'文渊阁南京','入直文渊阁','Wenyuan Hall','与黄淮、杨士奇等参与机务。','Joined a circle of court advisers.'],
+     [1403,'应天府（金陵）','奉命编书','Compilation begins','朱棣命解缙等编纂类书。','The emperor commissioned the work.'],
+     [1410,'应天府（金陵）','入京见太子','Visiting the heir','皇帝北征时解缙谒见太子，后来因此被攻讦。','The audience was later used against him.']],
+    [1403,'史','怎样在万卷书中找一个字','A path through thousands of books','永乐元年 · 开局编书','The commission of 1403','朝廷想把散在群书中的知识汇为一编。解缙等先编成《文献大成》，后来又扩大搜罗范围。读《永乐大典》，先循韵找字，再看字下聚集的解释、掌故和文献。一个字就能把相隔几个朝代的书带到同一页。','Entries assembled material from many books under characters arranged by rhyme. A single search could bring together sources centuries apart.',greatBook]);
+  person('yangrong','杨荣','Yang Rong','ming',[1371,1440],'字勉仁 · 建安人','Grand secretary',['杨子荣','东杨'],threeYang,'《明史》卷一四八·杨荣传',courtBook(7),
+    '杨荣初名子荣，建安人，建文二年进士。朱棣即位后入直文渊阁，多次随驾出塞，参与军务。成祖死在北征归途中，杨荣与金幼孜等商量如何报丧。仁宗、宣宗和英宗初年继续辅政，与杨士奇、杨溥并称三杨。','Yang accompanied northern campaigns and brought news of the emperor’s death to the heir. He continued serving under three successors.',
+    '榆木川能精确落在今天哪里吗？','本纪和列传都写榆木川。沿用主图多伦附近的区域示意，营地确址不作断定。','The marker follows the atlas near Duolun, without locating the camp precisely.',historical('Yang_Rong.png',86,154,229,390,539),
+    [[1400,'建安县','建安故里','Jianan','标福建建安故里。','Family origin in Fujian.',['籍贯','Origin']],
+     [1402,'文渊阁南京','参预机务','Court service','与解缙等入直。','He joined Xie Jin.'],
+     [1424,'榆木川','行营议事','Council in camp','北征回师，成祖病逝，商议报丧。','The emperor died on the return march.'],
+     [1424,'北京','驰报太子','News to the heir','杨荣与海寿先行，向太子报丧。','Yang and Haishou rode ahead.']],
+    [1424,'史','一封不能称作敕书的信','A message without an imperial seal','榆木川 · 永乐二十二年','Yumuchuan, 1424','军队离京还远，有人提议借别的事情写一道敕书，把消息带给太子。杨荣和金幼孜反对，皇帝既已去世，谁还能用他的名义发令？他们最后决定由人先行报丧。在新君即位之前，连一封信的署名都关系到权力的交接。','The advisers rejected issuing an edict in a dead emperor’s name. Messengers rode ahead to inform the heir.',null,'榆木川']);
+  person('yangshiqi','杨士奇','Yang Shiqi','ming',[1365,1444],'名寓 · 以字行','Grand secretary',['杨寓','西杨'],threeYang,'《明史》卷一四八·杨士奇传',ms(147),
+    '杨士奇是江西泰和人，早年在湖湘等地教书，在江夏停留很久。建文初年参与修《太祖实录》，后入文渊阁，辅导太子朱高炽。仁宗即位后他多次参与朝政讨论，到英宗年幼即位时又成为辅臣。政务之外，还留下清新的水乡诗篇。','A teacher before entering court, Yang advised the crown prince and several emperors. His poems include a quiet view of Huaian.',
+    '为什么淮安这一站没有确年？','诗题能确定出发地，诗中未记哪一年经过。图上只标淮安一带，不推断当日登船的具体河埠。','The title supplies a departure place but no year or exact pier.',historical('Yang_Shiqi.png',101,160,238,399,557),
+    [[1390,'江夏县','授徒自给','Teaching','本传记早年在江夏居留最久。','He spent years teaching in Jiangxia.',['入仕前','Before court service']],
+     [1402,'文渊阁南京','入直','Court appointment','奉命入直文渊阁。','He served in Wenyuan Hall.'],
+     [1424,'北京','议继位礼','Succession','杨荣报丧抵京，太子命与杨士奇等议事。','The heir consulted senior advisers.'],
+     [1426,'淮安府','舟行淮安','A boat at Huaian','诗题关联地。','Location supplied by the title.',yongleUndated]],
+    [1424,'政','太子怎样听到不同意见','Private advice','北京 · 新君与旧臣','Beijing, 1424','朱高炽即位后，杨士奇与杨荣、金幼孜等获赐银章，可以密封进言。消息从榆木川传到北京，靠的是先行的使者。轮到身边的臣子指出政事过失，皇帝又给了他们一条可以不经众人传阅的途径。','Special seals allowed confidential advice. The arrangement gave the new ruler another channel for criticism.']);
+  addChapter('yangshiqi',[1426,'诗','发淮安','Leaving Huaian','诗题所见 · 淮安水乡','A waterside scene','前三种颜色分给了蓼花、水荇和茨菰。读到第三句才发现，船头还有一位采菱人。她背过身去，诗人的目光也停在那里。四句写一次擦船而过，连一句对话都没有。','Three colours lead to a girl gathering water chestnuts. Her turn away ends the encounter without a spoken word.','https://www.guwendao.net/shiwenv_aacda5e3e84e.aspx']);
+
+
+  const changle='https://data.fjdsfzw.org.cn/upload/Annals/2011/%E7%A6%8F%E5%B7%9E%E5%B8%82%E5%BF%97%28%E7%AC%AC8%E5%86%8C%29/epub/ops/657.htm';
+  const feiPreface='星槎勝覽/星槎勝覽序';
+  path('万里海疆 · 使者、通译与水手','Envoys, interpreters and sailors','把长乐碑与两位随行者的书放在一起。打开航海图可逐航查港口、贡使和分遣记录。','Compare the Changle inscription with two eyewitness accounts and explore the seven voyages.');
+  person('wangjinghong','王景弘','Wang Jinghong','ming',[1405,1431],'下西洋正使','Fleet envoy',['王景宏'],mingEnvoys,'《明史》卷三〇四·郑和传',changle,
+    '王景弘是明初出使西洋的宦官。《明史》在永乐三年的出使命令中将他与郑和并列。费信追记从刘家港启程时，也写到两位正使。到了宣德年间，长乐碑的末尾仍能找到王景弘的名字。他的事迹分散在同行者的传记与碑文中。','Wang appears beside Zheng He in the first commission, Fei Xin’s departure account and the inscription at Changle.',
+    '七次航行都有他的逐日记录吗？','正使署名能证实他参与这项使命。每次分船由谁带领、某日谁在哪一港，需要逐条另查。','A joint commission does not identify the commander of each detachment.',oceanArt(2,0),
+    [[1405,'刘家港','同奉使西洋','First commission','《郑和传》记王景弘等奉命出使。标船队出发地。','Departure area of the fleet.',true],
+     [1409,'刘家港','九月开船','Departure','费信记从太仓刘家港开船。','Fei names both envoys.'],
+     [1409,'长乐太平港','十月驻泊','Anchorage','十月到港，十二月出五虎门。','Anchored before the offshore crossing.'],
+     [1431,'长乐南山','碑尾列名','Signatures','郑和、王景弘同列正使。','Both men appear as principal envoys.']],
+    [1409,'旅','从内河到外海要多久','Before the open sea','永乐七年 · 农历九月至十二月','Lunar months nine to twelve','费信把几个时间分得很清楚。九月从刘家港开船，十月泊在长乐，十二月才从五虎门入海。到了占城，笔下又换成按昼夜数日子。一次下西洋有好几个可以称为出发的时刻，读史时先问写的是哪一个港。','Fei dates departure from Taicang, anchorage at Changle and passage through Wuhumen separately. His next measure is days and nights at sea.',xingcha,'刘家港'],['生卒未详，永乐至宣德间见载','Dates unknown, recorded under Yongle and Xuande']);
+  addChapter('wangjinghong',[1431,'史','两位正使，八位副使','Names at the foot of the stone','长乐 · 碑尾署名','Changle inscription','碑文开头以郑和等人自称，读到末尾，才看见王景弘与他并列，下面接着是李兴、朱良、周满、洪保等副使。把这份名单同航海图里的分遣记录对读，就知道为什么同一次出航会留下不同方向的行程。','The names below the two principal envoys help explain how separate squadrons could travel on different missions.',changle]);
+  person('mahuan','马欢','Ma Huan','ming',[1413,1451],'会稽山樵 · 随船通译','Interpreter and author',['瀛涯胜览','马宗道'],yingya,'马欢《瀛涯胜览》自序及各国条',courtBook(326),
+    '马欢在《瀛涯胜览》序中自述，永乐十一年因能翻译番书，随郑和使团出海。书里既有从一地到另一地要走几昼夜的记载，也有各地买卖、度量衡和起居习惯。书中不同年代的题署，让人看见一部海上见闻录在回航后如何继续生长。','Ma joined the voyages as an interpreter. His account combines sailing times, trading practices and customs, with dated material from several decades.',
+    '书里写天方，便能确定他去过吗？','天方条写通事等七人借当地船前往，没有列出姓名。只凭这一段文字不能确认马欢本人在七人之中。','The seven travellers are unnamed. The passage alone cannot establish Ma’s presence.',oceanArt(0,1),
+    [[1413,'长乐太平港','通译随行','Interpreter','自序记本年应命，取船队常用驻泊区示意，不指受命地点。','Fleet anchorage for orientation, not the place of appointment.',true],
+     [1416,'绍兴府','会稽山樵署序','First preface','据序末署名标会稽，写作地点未定。','Association from his signature, not a writing site.',true],
+     [1431,'长乐南山','末航分遣','Last expedition','标船队驻泊地，分遣记录另见航海图。','Fleet anchorage. See the voyage chart for the separate mission.',true],
+     [1451,'绍兴府','景泰辛未题署','A later date','卷末另有景泰辛未署名，地点同取会稽之意。','A later signature again names Kuaiji.',true]],
+    [1416,'史','古里港的一次击掌','A bargain at Calicut','随自序合读 · 交易未系年','Read with the preface, transaction undated','在古里，买卖双方谈妥价钱，写下约定，各收一份。牙人当众报出交易年月日，击掌为定。这里最值得细看的是纸和手，纸上存着数目，当众的动作让周围的人都知道交易已经成立。通译的笔记把一座港口写到了桌面上。','A written agreement recorded prices. A broker announced the date and sealed the deal with a clap. Ma gives us the workings of a port at table level.',yingya,null,['古里贸易 · 见闻未系年','Calicut trade, undated observation']],['生卒未详，自序署永乐十四年','Dates unknown, preface dated 1416']);
+  addChapter('mahuan',[1431,'旅','从古里换船的七个人','Seven travellers changed ships','随第七航合读 · 分遣日期未详','A detachment of the last expedition','《瀛涯胜览》写到古里有船往天方，使团选派通事等七人，带着麝香、瓷器等物搭船同行。往返用了一年，还带回一幅图。读到这里，航海图需要分出一个新的标记，主船队和换乘当地船只的七个人走的是两条路。','Seven delegates took passage on a local vessel. The year-long round trip brought back goods and a drawing. Their destination has its own marker.',yingya,null,['第七航 · 分遣未系确日','Seventh voyage, exact departure unknown']]);
+  person('feixin','费信','Fei Xin','ming',[1409,1436],'字公晓 · 《星槎胜览》作者','Author of Xingcha Shenglan',['星槎胜览','费公晓'],feiPreface,'费信《星槎胜览》自序',xingcha,
+    '费信自述祖籍昆山，十四岁代兄从军，家贫而借书自学。随使团出海后，他将各地见闻编成《星槎胜览》，书中既写行程与物产，也用诗收束见闻。正统元年所作的序，特意向读者交代了亲历和采辑传译两种材料的区别。','Fei served in place of his brother and borrowed books to study. His preface distinguishes personal observations from material gathered through others.',
+    '怎样使用前集和后集？','依费信自序，前集重在目见，后集多采辑与传译。即使列在前集，也要分别看行程记载、当地传闻和作者评语。','The preface distinguishes what he saw from what he compiled. Even eyewitness chapters include reported material.',oceanArt(1,1),
+    [[1409,'刘家港','随船开行','Setting out','《占城国》条从刘家港写起。','His Champa chapter begins at Liujiagang.'],
+     [1409,'长乐太平港','候风开洋','Waiting to sail','停泊长乐后，从五虎门出海。','The ships sailed through Wuhumen.'],
+     [1436,'昆山','玉峰署序','Preface','以自序所述祖籍定位，不据此判断作序地点。','Family origin, not a claim about where he wrote.',true]],
+    [1409,'诗','星槎胜览·占城国附诗','Poem on Champa','占城国条 · 随出航合读','Poem appended to the Champa account','这首诗从使节出发写到香木、纸张和大象，最后才交代写诗要献给谁。读时不妨把开头和结尾先放在一起，再看中间的物产描写。作者写给朝廷的目的，也影响他怎样称呼异乡人。原文中的旧称保留了当时的偏见。','The opening and ending reveal a court audience. The catalogue in between reflects both observation and the prejudices of its period.',xingcha,'长乐太平港',['随1409年行程合读 · 作年未详','Read with the 1409 voyage, poem undated']],['生卒未详，1436年署序','Dates unknown, preface dated 1436']);
+  addChapter('feixin',[1436,'史','两册书，两种见闻','Two kinds of evidence','正统元年 · 自序','Preface, 1436','费信替后人做了一道重要的区分。他亲眼看到的地方编入前集，搜求来的材料和经人翻译的见闻另编后集。若要把这部书画成地图，翻到国名时还要看看它在书的哪一半。','Which half of the book contains a place matters when deciding whether to plot a personal visit.']);
+
+
+  path('仁宣之间 · 两道相反的诏令','Two reigns and two decisions','仁宗即位时停罢西洋宝船，宣宗后来重新遣使。这几年里，东宫旧臣也走进了内阁。','Follow the suspension and renewal of voyages and the return of an imprisoned adviser.');
+  person('mingrenzong','明仁宗','Hongxi Emperor','ming',[1378,1425],'朱高炽 · 洪熙皇帝','Zhu Gaochi',['朱高炽','洪熙帝'],courtBook(8),'《明史》卷八·仁宗本纪',mingEnvoys,
+    '朱高炽是明成祖长子。靖难中守北平，永乐二年立为太子，成祖北征时多次监国。即位后停罢西洋宝船等事务，召回旧臣，又筹划还都南京。他在位不足一年，迁都计划未能完成，太子朱瞻基从南京北返继位。','Zhu Gaochi defended Beiping and governed during his father’s campaigns. He suspended the voyages and considered returning the capital to Nanjing.',
+    '为什么1424年就有洪熙皇帝的政策？','永乐二十二年八月即位，次年才改元洪熙。在位起点和年号起点相差几个月。','His first orders preceded the first year of the Hongxi era.',court('53.jpg',75,37,107,250,364),
+    [[1399,'北平府','留守燕府','Defence','协同道衍等守城。','He held the city with Daoyan.'],
+     [1404,'应天府（金陵）','册立太子','Heir apparent','奉召入京，立为皇太子。','Designated heir.'],
+     [1424,'北京','即位停罢宝船','Suspension','即位之初下令停罢西洋宝船。','The voyages were suspended.'],
+     [1425,'应天府（金陵）','筹划还都','Return proposed','命郑和守备南京，后又命太子居守。标命令所及。','Destination of orders, not a royal visit.',true]],
+    [1424,'政','宝船暂歇，船队去了哪里','What followed the suspension?','永乐二十二年 · 即位诏','Accession, 1424','仁宗本纪把西洋宝船、西北买马和云南交趾的采办写在一起，读者由此看见新君首先收束了哪些事务。再往后翻，洪熙元年二月，郑和被派往南京守备。远航暂停后，人和军队仍有新的差遣。','The annals place the voyages alongside horse purchases and regional procurement. Zheng He was subsequently assigned to Nanjing.']);
+  addChapter('mingrenzong',[1425,'政','还都的诏令先到了南京','A capital in prospect','洪熙元年 · 两京','The two capitals','朝廷准备还都，先改北京各官署的称呼，随后命太子赴南京谒孝陵并留守。几周后，催太子返京的命令又从北方送来。地图上两道命令方向相反，夹在其中的是仁宗最后一场病。','The heir went south to Nanjing and was summoned back north when his father fell ill.']);
+  person('yangpu','杨溥','Yang Pu','ming',[1372,1446],'字弘济 · 石首人','Grand secretary',['南杨','杨弘济'],threeYang,'《明史》卷一四八·杨溥传',ms(147),
+    '杨溥是石首人，和杨荣同年中进士，曾在东宫辅佐朱高炽。永乐十二年，太子迎驾迟缓，杨溥等受牵连入狱。仁宗即位后他才获释，后来入阁，与杨士奇、杨荣共事。英宗即位时年幼，杨溥又参与辅政。','Yang spent a decade in prison over a court reception. Freed by Hongxi, he entered the cabinet and later helped advise a child emperor.',
+    '是哪两位杨姓官员同年中进士？','本传说杨溥与杨荣同举进士。杨士奇早年授徒，后因修史进入朝廷，入仕经历不同。','Yang Pu and Yang Rong passed together. Yang Shiqi entered through historical compilation.',oceanArt(1,0),
+    [[1400,'应天府（金陵）','同榜进士','Examination','建文二年与杨荣同榜。','He passed with Yang Rong.'],
+     [1414,'北京','受牵连下狱','Imprisonment','东宫官员因迎驾事获罪，标北京狱事。','The crown prince’s officials were punished.',true],
+     [1424,'北京','获释','Released','仁宗即位，释出，授翰林学士。','He was released on the accession.'],
+     [1425,'北京','入阁','Joining the cabinet','宣宗即位后召入内阁。','Xuande brought him into the cabinet.']],
+    [1424,'史','书页上过去的十年','Ten years of reading','北京 · 东宫旧臣','The former household','传记写杨溥在狱中读书，把经史诸子读过好几遍。再看同卷的杨荣传，这十年间另一位同榜进士已多次随皇帝出塞。等到两人在京师重新共事，一人带回边地的见闻，一人刚从狱中出来。','While Yang Pu reread the classics in confinement, his examination contemporary travelled with the army. The court brought them together again.']);
+  person('mingxuanzong','明宣宗','Xuande Emperor','ming',[1399,1435],'朱瞻基 · 宣德皇帝','Zhu Zhanji',['朱瞻基','宣德帝'],courtBook(9),'《明史》卷九·宣宗本纪',mingEnvoys,
+    '朱瞻基是仁宗长子，少年时随祖父朱棣出行。父亲病危时他从南京北返，即位次年亲征乐安，平定叔父朱高煦之乱。宣德年间明廷从交趾撤军，又重新派遣郑和、王景弘等出海。他还留下不少赐给臣下的诗文。','Zhu Zhanji returned from Nanjing to succeed his father, put down a princely revolt and commissioned the last voyage.',
+    '第七航从1430年还是1431年算起？','宣德五年是下令之年，龙湾开船在该年闰十二月，已跨入公历1431年。长乐碑另以宣德六年记出使。','The commission, departure at Longwan and anchorage at Changle belong to different calendar conventions.',court('54.jpg',76,24,101,250,315),
+    [[1425,'应天府（金陵）','居守南京','Nanjing','父病后奉召返京。','Summoned back during his father’s illness.'],
+     [1426,'乐安州','平汉王之乱','Revolt of Han','朱高煦在乐安降，今山东惠民一带。','The prince surrendered near modern Huimin.'],
+     [1427,'北京','赐夏原吉诗','Verse for Xia Yuanji','据御制诗题记系年，标朝廷。','Dated by the colophon, court marker.',true],
+     [1430,'北京','复遣使西洋','New commission','命郑和等出使。标发令地。','Seat of the order.',true]],
+    [1427,'诗','赐夏原吉','To Xia Yuanji','宣德二年四月 · 赐诗','Fourth lunar month, 1427','皇帝给户部尚书写祝寿诗，先把寿星请到天上，再用古代贤臣申伯和仲山甫比拟眼前的人，末句又请出传说中长寿的广成子。四句都在说长久，既祝老臣长寿，也盼他继续支撑朝政。','A star of longevity, exemplary ministers and an immortal turn a birthday wish into a request for lasting service.','宣宗皇帝御製詩']);
+  addChapter('mingxuanzong',[1430,'政','一纸命令与两季海风','The order and the winds','宣德五年 · 最后一次遣使','Last commission','从北京发令，到长江边备船，再到闽江口等风，船队还没驶出近海，史料里已经出现了不同的年份。翻到《前闻记》，龙湾、刘家港、长乐各有日子。长乐碑写到这一航时，使团还在港内，后来的归期当然要另找证据。','The court order, river departure and wait for wind have separate dates. The inscription predates the fleet’s return.',mingEnvoys]);
+
+  path('土木堡之后 · 北京的抉择','After Tumu','沿去程与回程看亲征，再从北京城里读留守、被俘与复位。','Follow the road out and back, then read the capital’s response.');
+  person('wangzhenming','王振','Wang Zhen','ming',[1435,1449],'蔚州人 · 司礼太监','Palace eunuch',['王振太监'],mingEnvoys,'《明史》卷三〇四·王振传',courtBook(10),
+    '王振是蔚州人，曾在内书堂读书，英宗为太子时便在身旁侍奉。英宗即位后，他在宫中掌握越来越多的权力。正统十四年瓦剌入侵，王振力主皇帝亲征。大军抵大同后回撤，在土木被围，王振死于乱军之中。','Wang served the future emperor in the palace and urged a personal campaign in 1449. He died during the retreat at Tumu.',
+    '回军是否真的经过蔚州？','王振传记的是一度拟议的路线。英宗本纪记大同回师，次宣府，后至土木。地图没有把回乡的打算画成已经走过的路。','A proposed detour through his home county is not plotted as a completed march.',oceanArt(2,1),
+    [[1435,'蔚州','故乡','Home county','标籍贯，与回军路线分开。','Origin only.',['籍贯','Origin']],
+     [1442,'北京','宫中权势变化','Changing court','太皇太后去世，王振权势日重。','His influence grew after the grand empress dowager died.'],
+     [1449,'宣府镇','随军出关','With the army','传记写军行遇风雨，廷臣再谏。','Ministers renewed their warnings.'],
+     [1449,'土木堡','撤军败亡','Death at Tumu','明军溃败，王振死。','Wang died as the army collapsed.']],
+    [1449,'史','没有走成的回乡路','A proposed detour','宣府 · 两种记载','Xuanfu, 1449','王振传把一度打算绕道家乡和后来改走宣府连在一起。本纪则用干支逐日列出驻地。把一条动机的解释和一张行军日程分开，便能看清哪些地方大军确实经过，哪些地名只在议论中出现。','The biography recounts a proposed detour. The annals list actual camps, separating intention from movement.',null,'宣府镇'],['生年未详—1449','Birth unknown–1449']);
+  person('mingyingzong','明英宗','Emperor Yingzong','ming',[1427,1464],'朱祁镇 · 正统与天顺','Zhu Qizhen',['朱祁镇','正统帝','天顺帝'],courtBook(10),'《明史》英宗前纪、后纪',courtBook(12),
+    '朱祁镇年幼即位，初由太皇太后和重臣辅政，后来信任王振。正统十四年亲征瓦剌，在土木被俘。弟弟朱祁钰即位，次年朱祁镇获释回京，居南宫。景泰八年他在政变中复位，改元天顺，成为明代两次登基的皇帝。','Captured at Tumu, Zhu Qizhen returned to confinement in Beijing. A coup restored him in 1457 under a second era name.',
+    '为什么一人对应两段在位期？','1449年之后景泰帝在位。英宗回京时身份是太上皇，到1457年才恢复帝位。','His brother ruled between the two reigns. Returning to Beijing did not restore him to power.',court('55.jpg',87,60,78,250,334),
+    [[1435,'北京','幼主即位','Accession','宣宗去世，太子继位。','The crown prince succeeded Xuande.'],
+     [1449,'居庸关','北出居庸','Crossing the pass','随军出关。','The emperor crossed the pass.'],
+     [1449,'大同','议旋师','Turning back','抵大同后议还。','The army turned back.'],
+     [1449,'宣府镇','再经宣府','Back through Xuanfu','标回军时所经。','Return passage.'],
+     [1449,'土木堡','被围遇俘','Capture','明军溃败，英宗被俘。','The emperor was captured.'],
+     [1450,'北京南宫','回京居南宫','Return to Beijing','以太上皇身份居南宫。','Returned as retired emperor.'],
+     [1457,'北京','夺门复位','Restoration','石亨、徐有贞等迎复，改元天顺。','Restored in the coup.']],
+    [1449,'史','一天之隔，两种身份','From commander to captive','土木堡 · 正统十四年','Tumu, 1449','本纪把抵达土木、遭到包围和次日溃败分作两天。此前记皇帝从哪座关口出入，此后却要追着被俘的皇帝往哪里去。把视线移回北京，守城的人此时又得决定，面对敌方带来的皇帝，城门究竟开不开。','The annals change from an imperial itinerary to the movements of a captive. The capital now faced the danger of coercion. ',null,'土木堡']);
+  addChapter('mingyingzong',[1457,'史','从南宫到奉天殿','From the Southern Palace','天顺元年 · 复位','Restoration, 1457','从土木被俘到获释回京，前后约一年。回到北京之后，从南宫到皇位却又隔了六年多。景泰帝病重时，石亨、徐有贞等迎他复位。次日朝臣面对的是一位见过的皇帝和刚刚改变的政局。于谦的命运也随之逆转。','The return from captivity came in 1450. More than six years in the Southern Palace followed before the coup that also sealed Yu Qian’s fate.',courtBook(12)]);
 
 
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));

@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,60);
-assert.equal(nine.bios.length,179);
+assert.equal(nine.paths.length,65);
+assert.equal(nine.bios.length,195);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,71);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,77);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -611,3 +611,21 @@ const folkSong=works['醉太平·堂堂大元'];
 assert.deepEqual(forReading(riseChapters.find(r=>r.person==='liufutong'&&r.year===1351)),['醉太平·堂堂大元']);
 assert.equal(folkSong.author,'元代无名氏');
 assert.equal(folkSong.lines.join(''),'堂堂大元，奸佞专权，开河变钞祸根源。惹红巾万千。官法滥，刑法重，黎民发怨。人吃人，钞买钞，何曾见？贼做官，官做贼，混愚贤。哀哉可怜。');
+
+require('../js/voyages.js');
+const sea=window.ATLAS_VOYAGES;
+assert.deepEqual(sea.trips.map(t=>t[3].length),[5,4,5,2,6,3,12]);
+for(const [period,zh,en,stops] of sea.trips){
+  assert(/^14\d\d–14\d\d$/.test(period)&&zh&&en);
+  for(const [key,kind,ref,cn,english] of stops){
+    const [label,labelEn,x,y]=sea.sites[key];
+    assert(label&&labelEn&&x>31&&x<127&&y>-13&&y<39);
+    assert([0,1,2].includes(kind)&&cn&&english&&sea.sources[ref][2].startsWith('https://'));
+  }
+}
+assert(sea.trips[4][3].every(row=>row[1]===1));
+assert.deepEqual(sea.trips[6][3].at(-1).slice(0,3),['mecca',2,5]);
+for(const [title,count] of Object.entries({'发淮安':2,'赐夏原吉':2,'星槎胜览·占城国附诗':11,'瀛涯胜览纪行诗':24,'咏石灰':2})){
+  assert.equal(window.ATLAS_VERSE[title].lines.length,count);
+}
+assert.deepEqual(nine.paths.slice(-5).map(p=>p.keys.length),[4,6,6,5,3]);
