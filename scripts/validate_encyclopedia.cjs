@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,70);
-assert.equal(nine.bios.length,210);
+assert.equal(nine.paths.length,76);
+assert.equal(nine.bios.length,229);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,83);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,89);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -651,3 +651,32 @@ for(const [id,title] of [['qijiguang-1563','望阙台'],['wangyangming-1508','�
   assert(window.ATLAS_TEXTS.forReading(r).includes(title));
   assert.equal(works[title].lines.join('').match(/\p{Script=Han}/gu).length,28);
 }
+
+require('../js/jiashen.js');
+const transition=window.ATLAS_TRANSITION;
+assert.deepEqual(nine.paths.slice(70,76).map(p=>p.keys.length),[5,4,5,5,6,3]);
+assert.deepEqual(transition.liaodong.map(f=>f[0]),[1619,1621,1626,1629,1631,1641,1642]);
+assert.deepEqual(transition.jiashen.map(f=>f[0]),Array.from({length:12},(_,i)=>i+1));
+for(const frames of [transition.liaodong,transition.jiashen]){
+  for(const [date,zh,en,rows] of frames){
+    assert(zh&&en&&rows.length>=2&&rows.length<=5);
+    for(const [place,id,ref,z,e] of rows){
+      yearCheck(id,frames===transition.jiashen?1644:date);
+      const [label,english,x,y]=transition.places[place];
+      assert(label&&english&&x>=100&&x<=126&&y>=28&&y<=44);
+      assert(z&&e);
+      link(transition.sources[ref][2]);
+    }
+  }
+}
+assert.deepEqual(transition.liaodong.at(-1)[3].map(row=>row[0]),['song','jin','ning']);
+assert.equal(transition.jiashen[3][3][1][1],'wusangui');
+assert.equal(transition.jiashen[7][3][0][1],'shunzhi');
+for(const [id,title,size,last] of [['chenzilong-1645','点绛唇·春日风雨有感',41,'泪洒胭脂雨。'],['xiawanchun-1647','别云间',40,'灵旗空际看。']]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(window.ATLAS_TEXTS.forReading(r).includes(title));
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size);
+  assert(text.endsWith(last));
+}
+assert(stopAt('chenzilong',1645).period);

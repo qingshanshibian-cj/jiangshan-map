@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -2348,6 +2348,218 @@
        [1590,'金陵书坊','金陵付刻','Printing project','标胡承龙刻书地，非到访记录。','Printing centre, not a personal visit.',true]],
       [1578,'史','两个药名，究竟是几种东西','Counting names and things','把两本旧书摊开，如果同一样东西在两地有不同名字，照抄就会多出一条；如果两样东西碰巧同名，又会少掉一条。李时珍先要辨明每个名字究竟指什么，才能决定怎样编排条目。读这部书，可以先从辨名的方法入手。','Different names could duplicate a single item, while one name could hide two things. Identification preceded classification.'],
       [1590,'史','一部书的三个年份','Three dates for one book','据湖北文旅部门介绍，1578年是书稿初成的节点，1590年胡承龙在金陵开始刻印，1596年金陵本问世。作者写完一部书，书坊还要备版、刊刻、校印。把三个年份分开，才看得清作者与刻书人的接力。','The Hubei account distinguishes the draft in 1578, work on the blocks in 1590 and publication in 1596.',book]);
+  }
+
+
+
+  // XVII. A month in the annals refers to the traditional calendar.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,jiashen:true,
+    title:['日暮大明·辽东烽火与山河易代','Ming twilight · Liaodong and the transition of 1644']});
+  {
+    const art=(x,y)=>({sheet:17,crop:[512*x,512*y,512,1536,1024]});
+    const native=['籍贯 · 非行程','Native place only'];
+    const uncertainDates={
+      yanghao:['生年未详，1629年卒','Birth unknown, died 1629'],
+      zudashou:['生年未详，1656年卒','Birth unknown, died 1656'],
+      wusangui:['生年有异说，1678年卒','Birth disputed, died 1678']
+    };
+    const qing=n=>wiki('清史稿/卷'+n);
+    const history=n=>wiki('明史/卷'+n);
+    const source=x=>typeof x==='number'?history(x):x;
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,source(ref),site];
+      };
+      const isQing=['dorgon','shunzhi'].includes(id);
+      const [title,link]=typeof vol==='number'?['《明史》卷'+vol,history(vol)]:vol;
+      person(id,zh,en,isQing?'qing':'ming',[start,end],style,english,aliases,link,title,source(extra),
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]),uncertainDates[id]);
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    const qvol=n=>['《清史稿》卷'+n,qing(n)];
+    const exam=(y)=>[y,'北京','登进士第','Examination','中进士，进入仕途。','Passed the palace examination.'];
+    const home=(y,city)=>[y,city,'籍贯','Home region','图示籍贯，未确定出生地点。','Native county, not a precise birthplace.',native];
+    Object.assign(places,{
+      商丘县:['Shangqiu',115.62,34.38],辽阳城:['Liaoyang',123.17,41.27],萨尔浒一带:['Sarhu',124.08,41.88],
+      山海关城:['Shanhai Pass',119.76,40.01],宁远卫城:['Ningyuan',120.71,40.62],高阳城:['Gaoyang',115.78,38.69],
+      仁和县:['Renhe',120.17,30.27],镇江堡:['Zhenjiang on the Yalu',124.4,40.13],皮岛东江镇:['Pidao',124.33,39.5],旅顺双岛:['Shuangdao',121.16,38.86],
+      乾清宫:['Qianqing Palace',116.397,39.921],
+      肃宁县:['Suning',115.83,38.43],阜城途中:['Fucheng area',116.15,37.87],
+      锦州城:['Jinzhou',121.13,41.12],大凌河城:['Dalinghe',121.36,41.17],松山堡:['Songshan',121.13,41.04],盛京城:['Mukden',123.46,41.8],
+      福建南安:['Nanan',118.55,25],黑水峪:['Heishui valley',108.2,34.05],汝州城:['Ruzhou',112.84,34.16],潼关故城:['Tong Pass',110.32,34.61],
+      武昌城:['Wuchang',114.31,30.54],西充一带:['Xichong',105.89,30.99],重庆府城:['Chongqing',106.58,29.56],成都府城:['Chengdu',104.07,30.66],
+      煤山:['Coal Hill',116.397,39.926],正阳门:['Zhengyang Gate',116.397,39.899],
+      武英殿:['Wuying Hall',116.393,39.914],通州城:['Tongzhou',116.66,39.91],北京南郊:['Southern altar',116.408,39.883],
+      洛阳福王府:['Fu residence',112.47,34.68],南京宫城:['Nanjing palace',118.82,32.04],太平府城:['Taiping',118.49,31.56],
+      浦口江岸:['Pukou',118.71,32.1],扬州城:['Yangzhou',119.43,32.4],南京城:['Nanjing',118.79,32.05]
+    });
+    path('辽东烽火 · 四路出师与一座前城','Four columns and a forward city','杨镐在辽阳安排四路出兵，孙承宗后来把守线推到宁远。翻到毛文龙的海岛，还能看到另一条补给线。','Compare a field campaign, a forward garrison and an island base.');
+    life('yanghao','杨镐','Yang Hao',1580,1629,'商丘人 · 辽东经略','Liaodong commissioner',['杨经略'],259,qing(1),art(0,0),
+      '杨镐是商丘人，曾赴朝鲜督师。万历末年，抚顺、清河接连失守，明廷再度任用他经略辽东。他从各地调兵，分四路向后金进军。三路败后，杨镐被捕，久系狱中，直到崇祯二年才被处死。','A veteran of the Korean war, Yang coordinated the four columns of 1619. He was executed a decade later.',
+      '四路明军都在萨尔浒覆没了吗？','萨尔浒直接关联杜松一路。马林、刘綎各有战场，李如柏接到撤令后回师。战役总名不能代替每一路的经历。','Du Song fought at Sarhu. Li Rubai withdrew while two other columns lost separate battles.',
+      [[1618,'辽阳城','经略辽东','Liaodong command','抚顺失陷后受命。','Appointed after Fushun fell.'],
+       [1619,'萨尔浒一带','西路败绩','Western column lost','杜松所部战场。杨镐在后方调度。','Site of Du Song’s battle.',true],
+       [1629,'北京','伏法','Execution','崇祯二年，距败战已十年。','Ten years after the defeat.']],
+      [1619,'史','同一份军令，四条山路','Orders across four roads','从开原、抚顺、清河、宽甸分别出发，约期会师，地图上看似可以同时抵达。真正传递消息要靠人马。杜松部败讯传来时，另几路所处的位置已经不同。读到杨镐下令撤军，可以沿路去看谁还来得及接到命令。','After Du Song’s defeat, the recall order reached columns at very different stages of their journeys.']);
+    life('sunchengzong','孙承宗','Sun Chengzong',1563,1638,'字稚绳 · 高阳人','Grand secretary',['孙稚绳'],250,259,historical('孙承宗.png',204,111,184,580,557),
+      '孙承宗以翰林出身，曾给熹宗讲学，后来亲自出关巡视。他支持守宁远，安排祖大寿兴工、袁崇焕等驻守。崇祯年间再次受命处理关外军务，大凌河失利后归乡。清军进攻高阳时，他率家人守城，城破身亡。','An imperial tutor, Sun backed the Ningyuan garrison and later died defending his hometown.',
+      '宁远大捷时，他还在前线吗？','孙承宗在天启五年去职。次年守城者可利用此前修筑的城防，应把主持营建与临阵守御分开。','Sun had left office before the siege of 1626.',
+      [[1622,'山海关城','出镇关门','Frontier command','天启二年出镇。','Took up command.'],
+       [1623,'宁远卫城','议守宁远','Forward defence','巡边后支持在此设防。','Backed a forward garrison.'],
+       [1631,'大凌河城','前沿再筑','Rebuilding','标工程与围城地点。','Site of the works.',true],
+       [1638,'高阳城','守乡城','Defending home','高阳城破，孙承宗死。','He died after the city fell.']],
+      [1623,'政','山海关外还要不要筑城','Beyond the pass','城墙往东移一步，运粮的路就要多走一段。孙承宗仍然支持守宁远，因为明军若退至关内，关外居民和沿海据点都将失去依托。他把兴工和守城交给不同将领，城防才从一次争论变成一项持续的工程。','Defending Ningyuan meant accepting longer supply lines to protect communities beyond the pass.'],
+      [1638,'史','回到高阳','Return to Gaoyang','在辽西，他可以向朝廷请饷、调将、议筑城。到了高阳，传记写得最具体的却是家人怎样登城。把这两处放在一起，能看到一位退居乡里的旧督师最后可以动用的力量。','The frontier commissioner ended his life defending a county town with his family.']);
+    life('maowenlong','毛文龙','Mao Wenlong',1576,1629,'字振南 · 东江总兵','Dongjiang commander',['毛振南'],259,22,art(1,0),
+      '毛文龙是浙江仁和人。辽沈失守后，他从海路袭击鸭绿江边的镇江堡，后来在皮岛建立东江镇，收纳辽民，从海上牵制后金。兵额、军饷与指挥权屡起争议。崇祯二年，袁崇焕在双岛将他处死。','Mao established a maritime base on Pidao. Disputes over troop strength and command culminated in his execution.',
+      '镇江堡和今天江苏镇江有何关系？','此处在鸭绿江下游，图示今丹东一带。皮岛则在朝鲜半岛西北近海。','This Zhenjiang was on the Yalu near Dandong.',
+      [home(1576,'仁和县'),[1621,'镇江堡','海路袭镇江','Yalu raid','天启元年攻取镇江堡。','A raid near the Yalu.'],
+       [1622,'皮岛东江镇','海岛设镇','Island command','以皮岛为基地经营东江，设镇过程跨年。','The island base developed over time.',['天启初年','Early Tianqi']],
+       [1629,'旅顺双岛','双岛之会','Meeting at Shuangdao','袁崇焕以阅兵为名召会。','Summoned for an inspection.']],
+      [1621,'史','鸭绿江边的镇江','A fortress on the Yalu','先把视线从辽阳移向江口，再回望山东海岸。毛文龙从海上绕到辽东东侧，使明廷在陆路失利之后仍有一处可以联系当地军民的据点。后来运粮还得走海路，风季和船只都成了军务的一部分。','The sea offered another approach after land routes were lost. It also dictated supply conditions.'],
+      [1629,'史','列罪与定论之间','Reading the charges','《袁崇焕传》记下袁当场宣读的罪状。那份清单首先说明袁用哪些理由处置部将。至于岛上有多少兵、军粮实际发到谁手中，还要有名册和支领记录才能逐项核实。','The biography records Yuan’s accusations. A payroll audit would require separate evidence.']);
+
+    path('宫门内外 · 万历之后的七年','A succession and a purge','从储位之争到移宫、东林诏狱，沿一道奏疏看见皇帝、宦官和言官。','Follow a succession and the consequences of a memorial.');
+    life('mingguangzong','明光宗','Taichang Emperor',1582,1620,'朱常洛 · 泰昌皇帝','Zhu Changluo',['朱常洛','泰昌帝'],21,244,court('63.jpg',125,84,80,330,507),
+      '朱常洛是神宗长子。朝臣围绕储位反复争论，万历二十九年他才正式成为皇太子。即位后不久就患病，鸿胪寺官李可灼进药，次日皇帝去世。此事后来演成红丸案，与宫廷继承和官员问责纠缠在一起。','The long-awaited heir died a month after accession. The dispute over medicine became a political case.',
+      '服药和病逝先后相接，能认定死因吗？','本纪可以核对进药与去世的次序，单凭先后关系无法作出医学诊断。','Chronology alone cannot establish the cause of death.',
+      [[1601,'北京宫城','册立太子','Investiture','万历二十九年十月。','Tenth lunar month.'],
+       [1620,'北京','八月即位','Accession','万历四十八年八月初一。','First day of the eighth month.'],
+       [1620,'乾清宫','九月病逝','Death','九月初一去世。','First day of the ninth month.']],
+      [1620,'史','等了多年，在位一月','A reign of one month','先把两页日历并在一起。八月初一，新皇帝即位。九月初一，他已去世。次年原定启用的泰昌年号怎么办？朝廷最后将这一年八月以后追称泰昌元年，次年另起天启。','The court retrospectively assigned the closing months to Taichang before beginning Tianqi.']);
+    life('mingxizong','明熹宗','Tianqi Emperor',1605,1627,'朱由校 · 天启皇帝','Zhu Youjiao',['朱由校','天启帝'],22,305,court('64.jpg',48,43,23,120,155),
+      '朱由校是光宗长子。父亲突然去世，宫中为李选侍应否迁出乾清宫发生争执。他在位时辽沈失守，关外转向经营宁远。内廷的魏忠贤与客氏势力上升，杨涟等官员死于诏狱。熹宗死后，弟弟信王继位。','His reign saw the loss of Liaodong cities and the rise of Wei Zhongxian.',
+      '移宫案中，谁要搬走？','争议焦点是光宗的李选侍是否迁出乾清宫，涉及新君起居和谁能接近新君。','The dispute concerned Lady Li’s residence and access to the heir.',
+      [[1620,'乾清宫','移宫争议','Palace dispute','光宗去世后发生。','After his father’s death.'],
+       [1621,'辽阳城','辽阳失陷','Loss of Liaoyang','战场关联，皇帝在北京。','Battle site only.',true],
+       [1626,'北京宫城','批准建祠','Approval of a shrine','准浙江巡抚为魏忠贤建生祠。','Approved a shrine to Wei.'],
+       [1627,'乾清宫','熹宗去世','Death','天启七年八月。','Eighth lunar month.']],
+      [1620,'史','乾清宫里谁来照看新君','Access to the heir','新君尚未正式登基，谁能传话、召见阁臣、安排起居，取决于谁在身边。杨涟等人坚持先解决李选侍迁宫的问题。读这场争论，宫殿的门槛也成了政治权力的一道界线。','Whoever controlled access to the young heir could influence messages and audiences.',244]);
+    life('yanglian','杨涟','Yang Lian',1572,1625,'字文孺 · 应山人','Remonstrating official',['杨文孺'],244,305,print('楊漣.jpg',98,91,193,390,505),
+      '杨涟在常熟任知县时以清廉闻名。光宗去世后，他参与迎护皇长子，力主李选侍移宫。天启四年，他上疏列举魏忠贤二十四项罪状。翌年被捕入京，在诏狱中受酷刑而死。','Yang defended the succession and impeached Wei. He died under interrogation the following year.',
+      '弹劾和下狱是同一次事件吗？','奏疏在天启四年六月提出。次年的逮捕另借汪文言案牵连，须分开阅读。','A separate case was used against him the following year.',
+      [exam(1607),[1620,'乾清宫','力争移宫','Palace intervention','参与迎护皇长子。','Helped escort the heir.'],
+       [1624,'北京','上疏劾魏','Impeachment','天启四年六月。','Sixth lunar month.'],
+       [1625,'北京宫城','死于诏狱','Death in custody','以京城概示，不定位牢房。','Capital marker only.',true]],
+      [1624,'政','二十四条如何送到皇帝手里','A memorial in transit','一纸奏疏要经过内廷才能送到皇帝面前。杨涟弹劾的却正是能够影响这条通道的人。读完列举的事项，再看本传怎样描述奏疏呈进、皇帝答复和言官接连上言，文书传递本身也成了争议的一部分。','The official under accusation could influence how the memorial reached the emperor.']);
+    life('weizhongxian','魏忠贤','Wei Zhongxian',1568,1627,'肃宁人 · 司礼监秉笔太监','Palace eunuch',['李进忠'],305,22,art(0,1),
+      '魏忠贤入宫后与熹宗乳母客氏结为助力，掌东厂，借助内廷职务与外朝官员往来。杨涟等人上疏弹劾后，东林人士接连遭追捕。信王即位，魏忠贤失势，被命前往凤阳，途中自缢。','Wei combined palace access with the Eastern Depot. He lost power after Tianqi’s death.',
+      '建生祠能说明地方百姓都拥护他吗？','最早的一批奏请由地方官发起。官员的奏章与百姓的态度需要分别考察。','Official petitions do not establish popular opinion.',
+      [home(1568,'肃宁县'),[1624,'北京','遭杨涟弹劾','Impeached','皇帝仍留用。','Retained by the emperor.'],
+       [1626,'北京宫城','浙江请建生祠','Shrine petition','朝廷批准奏请。','Approval at court.',true],
+       [1627,'阜城途中','失势身亡','Death en route','奉命往凤阳途中自缢。','Died before reaching Fengyang.']],
+      [1626,'史','谁在为活人建祠','Shrines for a living official','浙江巡抚潘汝桢上请建生祠，得到朝廷允准。地方官于是看见了一种可以公开表达政治立场的办法。次年甚至有人提议在太学附近建祠。这样的建筑，从选址到奏请都值得追问。','Approval encouraged further petitions, even one for a shrine near the Imperial Academy.',22]);
+
+    path('两座孤城 · 松山与锦州','Songshan and Jinzhou','守城者等援军，援军也被围。把两座城的日历翻到同一年，再看两位降将各自的选择。','Read the siege through the garrison and the relief army.');
+    life('zudashou','祖大寿','Zu Dashou',1622,1656,'字复宇 · 辽东将领','Liaodong general',['祖复宇'],qvol(234),250,art(2,0),
+      '祖大寿早年在辽东从军，参与宁远城防，后来长期驻守锦州。大凌河被围时，他粮尽出降，又得以返回锦州，继续为明朝守城。十余年后松山失守，援军已败，祖大寿再次出降，此后留在清廷。','Zu returned to Ming service after surrendering at Dalinghe. His surrender at Jinzhou came more than a decade later.',
+      '为什么地图上有两次出降？','1631年发生在大凌河，1642年发生在锦州。两次出降中间还有长期守锦州的经历。','The first surrender did not end his Ming command.',
+      [[1626,'宁远卫城','守宁远','Defended Ningyuan','协助袁崇焕等守城。','Served with Yuan.'],
+       [1631,'大凌河城','粮尽出降','Surrender','后金围困大凌河。','Besieged by the Later Jin.'],
+       [1631,'锦州城','复归锦州','Return','回到明军据守的锦州。','Rejoined the Ming garrison.'],
+       [1642,'锦州城','举城降清','Final surrender','崇德七年三月。','Third lunar month.']],
+      [1631,'史','回到锦州以后','Back in Jinzhou','后金希望借祖大寿返回锦州的机会一并取城，计划没有成功。再读此后十年的军报，祖大寿仍以明将身份守在锦州。若只给人物标上一次归属，读者便很难理解他为何还会在这座城里等候明朝援军。','A plan to take Jinzhou through Zu failed. He remained there awaiting Ming relief.'],
+      [1642,'史','城外的援军已经不在了','No relief in sight','锦州被围时，洪承畴的援军驻在南面的松山。后来松山也被围。清方本纪将两次失守分别记在二月和三月。地图上这段很短的距离，到此成了无法打通的最后一段路。','Songshan fell in the second lunar month. Jinzhou surrendered in the third.',qing(3)]);
+    life('hongchengchou','洪承畴','Hong Chengchou',1593,1665,'字亨九 · 福建南安人','Commander and minister',['洪亨九'],qvol(237),qing(3),print('洪承畴.jpg',192,75,159,550,942),
+      '洪承畴进士出身，长期在陕西等地与起义军作战，后调任蓟辽总督。他集结各镇兵马救锦州，失利后困守松山，被俘降清。清军入关后，他参与中枢政务，后来又奉命经略南方。','A Ming commissioner captured at Songshan, Hong later served the Qing court and directed campaigns in the south.',
+      '被俘、归降、重新任官是同一天吗？','松山陷落时先被俘，清方另记召见劝降。顺治元年六月的任命又是两年后的事。','Capture, submission and appointment were separate events.',
+      [home(1593,'福建南安'),exam(1616),
+       [1641,'松山堡','援锦受困','Relief stalled','援军受阻，退守松山。','The relief force was trapped.'],
+       [1642,'松山堡','城破被俘','Captured','守军内部有人接应清军。','The garrison was betrayed.'],
+       [1642,'盛京城','降清','Submission','被俘后转至盛京。','Taken to the Qing capital.'],
+       [1644,'北京','佐理机务','Court appointment','顺治元年六月。','Sixth lunar month.']],
+      [1641,'史','援军为何也成了守军','The besieged rescuers','洪承畴要解决的是锦州的粮道。各镇军队集中在松山附近，自己也要靠南面的粮运。一旦营伍分散、退路被截，留下的人只能依托城堡等待新的援兵。此时若从宁远向北读地图，挡在救兵面前的已经有两层包围。','The army sent to relieve Jinzhou depended on supplies from the south. It became a second besieged garrison.'],
+      [1644,'政','旧官衔，新朝廷','An office across dynasties','顺治元年六月，清廷命洪承畴仍以兵部尚书身份协助内院处理政务。官名听来熟悉，发令和受命的关系却已改变。把这条任命接在松山被俘之后，才能看清他的军事经历如何转成新朝所用的地方经验。','The Qing retained Hong’s ministerial title when assigning him to assist the Inner Academies.',qing(4)]);
+    life('wusangui','吴三桂','Wu Sangui',1612,1678,'字长伯 · 辽东将领','Frontier general',['吴长伯','平西王'],qvol(474),qing(4),print('Wu_Sangui.jpg',82,0,116,283,375),
+      '吴三桂早年在辽东从军，参加松锦之战，后守宁远。北京失陷之际，他的部队转至山海关。李自成东征，吴三桂遣使向多尔衮求援，清军入关后与吴军合击大顺军。后来他镇守云南，又举兵反清。','Wu moved from Ningyuan to Shanhai Pass, served the Qing and later rebelled against it.',
+      '一段爱情传说足以解释开关吗？','可以落实到时序的是调兵、北京陷落、双方书信和关前交战。个人情感的具体分量难由这些记载判断。','Military orders, letters and battle are documented. Private motives remain uncertain.',
+      [[1641,'松山堡','参加援锦','Relief expedition','随洪承畴赴援。','Served in Hong’s army.'],
+       [1644,'宁远卫城','撤离宁远','Leaving Ningyuan','奉调撤兵入关。','Recalled towards the capital.'],
+       [1644,'山海关城','遣使求援','Appeal for help','四月清军抵关。','Qing troops arrived in month four.']],
+      [1644,'史','从请求援兵到开关','From appeal to entry','把四月的记事逐条排开，多尔衮先从盛京出师，行军途中接到吴三桂的求援书，随后再接催促。山海关前的会合有一个过程。后来的戏曲和诗歌常把它浓缩成一个瞬间，史书留下的却是几次往返。','Dorgon had already set out when the appeals arrived. Several exchanges preceded the joint battle.']);
+
+    path('潼关以东 · 北京与成都','Tong Pass, Beijing and Chengdu','从孙传庭最后的出关，追到北京城破。长江上游，张献忠的军队又走出另一条路线。','Follow the collapse of the western defence and a separate campaign up the Yangtze.');
+    life('sunchuanting','孙传庭','Sun Chuanting',1593,1643,'字百雅 · 代州人','Ming field commander',['孙百雅'],262,309,print('孙传庭.jpg',173,31,198,544,812),
+      '孙传庭在陕西招练士卒，曾于黑水峪擒获高迎祥。此后因与朝廷意见不合而下狱，重新起用时又要组织新军。崇祯十六年，他率军出潼关，在河南失利，退至关口附近战死。','Sun captured Gao Yingxiang, endured imprisonment and died in the collapse of the Tong Pass defence.',
+      '地图为何不标确切殉难点？','记载涉及潼关及其西侧战事，战后遗体未能确指。图中只取故关一带。','The pass represents a battle area, not a known place of death.',
+      [exam(1619),[1636,'黑水峪','擒高迎祥','Capture of Gao','今陕西周至一带。','Zhouzhi area.'],
+       [1643,'汝州城','豫西战局','Western Henan','以汝州一带标粮道受威胁的地区。','Threatened supply area.',true],
+       [1643,'潼关故城','退兵战死','Death in battle','关城与附近战场。','Pass and surrounding area.']],
+      [1636,'史','高迎祥被俘以后','After Gao was captured','孙传庭在黑水峪擒获高迎祥。传记接下来写到李自成被推为闯王。对朝廷，这是一次可以奏报的大捷；从对方阵营看，旧首领被俘以后，部众又聚集到另一位首领身边。','Gao’s capture was a victory for Sun, but his followers chose Li Zicheng to lead them.'],
+      [1643,'史','军粮落在了队伍后面','A column without supplies','出潼关后，明军一度推进。连雨、缺粮和粮道受到威胁，使将领不得不分兵回迎辎重。当队伍掉头时，前后军对撤退的理解并不一致。潼关一失，从河南通向关中的局势便倒转过来。','Rain and shortages forced a change of direction. The retreat exposed the approaches to Guanzhong.',309]);
+    life('zhangxianzhong','张献忠','Zhang Xianzhong',1606,1647,'号八大王 · 大西政权','Leader of the Great West',['八大王','西王'],309,'明史紀事本末/卷77',print('張獻忠.jpg',1250,1550,730,3067,4104),
+      '张献忠起兵于明末，部众转战陕西、河南、湖广和四川。攻取武昌后，他又向长江上游进军，在成都建立大西政权。地方文献和正史都留下战争与杀戮的记载。顺治三年岁末，公历已入1647年，他在川北与清军交战时身亡。','Zhang founded the Great West in Chengdu after campaigns across central China. He died fighting Qing forces in northern Sichuan.',
+      '为什么不在地图上填写屠杀总数？','战争、杀戮、疫病和逃亡都影响人口记录。不同材料的统计对象和时段不一，不能把夸大的斩杀数当作可信普查。','Accounts of mass violence do not supply reliable population totals.',
+      [[1643,'武昌城','攻入武昌','Wuchang captured','崇祯十六年。','Chongzhen 16.'],
+       [1644,'重庆府城','进入重庆','Chongqing taken','沿长江入川。','Campaign up the Yangtze.'],
+       [1644,'成都府城','建立大西','Great West','攻入成都后在此建政。','Capital of the new regime.'],
+       [1647,'西充一带','川北战死','Death in Sichuan','顺治三年岁末，今四川西充一带。','Late in Shunzhi 3, early 1647.']],
+      [1644,'史','从武昌看长江上游','Looking upriver','北京换主时，四川的战事仍有自己的节奏。张献忠自夔州、万县一线进入，经过重庆，再向成都推进。在成都，他以原蜀王府为宫，设置官署。顺着江路来看，战局的转折与北京相隔数月。','The campaign through Chongqing to Chengdu had a chronology distinct from the fall of Beijing.',309,'成都府城'],
+      [1647,'史','两个年份，同一次战事','One event, two calendars','有些记载把张献忠之死列在顺治三年，有些年表却写1647年。顺治三年大部分在公历1646年，最后一个月已经跨年。沿用原纪年并注明换算后的公历年，就能避免把西充战事重复算作两次。','Shunzhi 3 extended into the opening weeks of 1647. This accounts for the different year labels.','https://www.rmzxw.com.cn/c/2019-07-25/2395308.shtml']);
+    life('chongzhen','崇祯帝','Chongzhen Emperor',1611,1644,'朱由检 · 明思宗','Zhu Youjian',['明思宗','朱由检','信王','明毅宗'],24,23,court('104.jpg',64,143,145,330,755),
+      '朱由检原封信王，继兄长熹宗即位。早年处置魏忠贤，起用袁崇焕。此后辽东战事、各地起义与灾荒同时加重财政压力。崇祯十七年李自成军逼近北京，京城失守，他在煤山自缢。南方随后仍有明朝宗室相继建政。','Chongzhen inherited several crises. He died on Coal Hill as Beijing fell. Ming claimants continued in the south.',
+      '北京城破就是各地同时易代吗？','三月北京陷落，五月南京福王即位。许多地方此后仍经历多轮政权变动。','The court in Nanjing and regional struggles continued.',
+      [[1627,'北京宫城','信王即位','Accession','天启七年即位，次年改元。','Era name changed the following year.'],
+       [1630,'北京','处死袁崇焕','Execution of Yuan','崇祯三年。','Chongzhen 3.'],
+       [1644,'煤山','京城陷落','Fall of the capital','三月十九，今北京景山。','Nineteenth day of month three.']],
+      [1644,'史','三月十九，城内和城外','Inside and outside Beijing','把视线从煤山移到西北面。太原、大同、宣府和居庸关相继失守，北京接到的军报越来越近。等到三月十九日，皇帝已无法从宫中指挥各地的守军。而远在长江下游的官员还要等消息传到，才知道该向谁请令。','The court collapsed before officials far away could learn what had happened.']);
+
+    path('甲申两京 · 谁在何处即位','The two capitals','南京拥立福王时，清朝皇帝尚在盛京。跟随两个朝廷的诏令、车驾与书信，看南京、扬州、北京如何相互牵动。','Track two courts through journeys, edicts and letters.');
+    life('dorgon','多尔衮','Dorgon',1612,1650,'睿亲王 · 摄政王','Prince Regent',['睿亲王'],qvol(218),qing(4),print('Dorgon,_the_Prince_Rui_(17th_century).jpg',234,146,229,700,958),
+      '多尔衮是努尔哈赤第十四子，曾随皇太极出征。皇太极去世后，福临即位，多尔衮与济尔哈朗辅政。顺治元年多尔衮率军入关，先于福临进入北京，随后主持接收官署、安排迁都等事务。','A son of Nurhaci, Dorgon shared the regency and entered Beijing before the young emperor.',
+      '五月到北京的是谁？','五月初二入北京的是多尔衮所部。福临八月才从盛京动身，九月到北京。','Dorgon entered Beijing in month five. Fulin arrived in month nine.',
+      [[1631,'大凌河城','参与围城','Siege','随皇太极出征。','Campaign with Hong Taiji.'],
+       [1643,'盛京城','受命辅政','Co-regency','与济尔哈朗辅政。','Shared the regency with Jirgalang.'],
+       [1644,'山海关城','四月入关','Entry at the pass','与吴三桂部合击大顺军。','Fought alongside Wu.'],
+       [1644,'武英殿','五月入京','Entered Beijing','入居武英殿。','Took up quarters in Wuying Hall.']],
+      [1644,'政','城门打开，官署怎么办','Taking over a capital','五月初二，多尔衮进北京，住进武英殿。接下来要派谁守城，如何让原有官员继续办事，怎样向各地传达新的命令？在皇帝尚未抵达的几个月里，接收城市的日常工作已陆续展开。','Guarding gates and staffing offices began months before the young emperor arrived.',qing(4),'武英殿']);
+    life('shunzhi','顺治帝','Shunzhi Emperor',1638,1661,'福临 · 清世祖','Fulin',['爱新觉罗·福临','福临','清世祖'],qvol(4),qing(218),court('65.jpg',43,23,36,120,197),
+      '福临是皇太极之子，幼年在盛京即位，由济尔哈朗、多尔衮辅政。顺治元年秋天，他离开盛京，经山海关进入北京，在南郊祭天，再次举行即位典礼。多尔衮去世后，福临亲政，后来由玄烨继位。','Fulin succeeded in Mukden before a second accession ceremony at Beijing. He later ruled personally.',
+      '第一次即位在北京吗？','崇德八年已在盛京继位。次年北京的仪式是在迁都之后举行的。','The first accession was in Mukden in 1643.',
+      [[1643,'盛京城','八月继位','Accession in Mukden','次年改元顺治。','The era began the next year.'],
+       [1644,'盛京城','八月出发','Departure','离开盛京。','Left the old capital.'],
+       [1644,'山海关城','九月过关','Crossing the pass','此时距关前交战已数月。','Months after the battle.'],
+       [1644,'通州城','迎驾','Reception','多尔衮等到行殿迎接。','Met by the regent.'],
+       [1644,'正阳门','进入北京','City gate','从正阳门入宫。','Entered via Zhengyang Gate.'],
+       [1644,'北京南郊','十月告祭','Southern altar','十月初一举行典礼。','Ceremony on the first day.']],
+      [1643,'史','先有盛京的皇位','The earlier accession','皇太极去世时没有预先确定继承人。诸王议定奉福临继位，由两位亲王辅政。读到次年山海关前的军令时，要记得那道命令发自一座已经有了新君的都城。','The princes agreed on a child ruler and two regents before the next year’s campaign.'],
+      [1644,'政','从正阳门入宫之后','After the city gate','九月，清帝的车驾经通州、正阳门入京。十月初一，福临赴南郊告祭天地，同日颁行时宪历。都城、礼仪、历书在这里相接，新朝的时间很快就会出现在各地的公文上。','A reception and entry in month nine preceded a ceremony and calendar promulgation in month ten.',qing(4),'北京南郊']);
+    life('hongguang','弘光帝','Hongguang Emperor',1607,1646,'朱由崧 · 福王','Zhu Yousong',['朱由崧','明安宗'],120,274,court('105.jpg',119,61,112,330,448),
+      '朱由崧是万历帝之孙。洛阳失陷后，他逃离河南的王府，后来袭封福王。北京失陷，南京官员和江北将领商议拥立，朱由崧先监国、后称帝。次年清军渡江，他逃往太平府方向，被俘后押往北方。','The Prince of Fu became regent and then emperor at Nanjing. He was captured after the Qing crossed the Yangtze.',
+      '为什么甲申年五月还不是弘光元年？','五月即位，诏定次年改元。史料里的弘光元年对应1645年。','The new era began in 1645.',
+      [[1641,'洛阳福王府','洛阳失陷','Flight from Luoyang','父亲遇害，朱由崧逃出。','His father died in the city.'],
+       [1644,'南京宫城','监国与即位','Accession in Nanjing','四月入南京，五月即位。','Entered in month four and acceded in month five.'],
+       [1645,'太平府城','离开南京','Flight','图示今安徽当涂一带。','Present Dangtu area.']],
+      [1644,'政','南京如何选出一位皇帝','Choosing a ruler in Nanjing','北方消息传来以后，南京既要追问太子下落，也要决定眼下由谁主持军政。福王是神宗之孙，又有江北诸将支持。随着他进入南京，围绕宗室人选的书信往来很快转为监国与即位的礼仪安排。','Royal descent and the backing of several commanders helped determine the succession.']);
+    life('shikefa','史可法','Shi Kefa',1602,1645,'字宪之 · 祥符人','Minister and commander',['史忠正'],274,'復多爾袞書',print('史可法像.jpg',443,155,548,1508,2694),
+      '史可法曾督漕运，任南京兵部尚书。甲申年他渡江至浦口，得知北京失陷。福王即位后，他出督江北，调解各镇驻地争端，并与多尔衮通信。弘光元年清军围攻扬州，史可法在城破时殉难。','Shi managed grain transport and military affairs before directing the northern bank defences. He died at Yangzhou.',
+      '梅花岭墓能定位他的遗体吗？','城破后遗体未能确定。梅花岭有衣冠冢，地图将殉难地点标在扬州城范围。','The memorial is a cenotaph. The city is marked rather than a precise grave.',
+      [[1644,'浦口江岸','闻京师失守','News at Pukou','北上勤王途中闻变。','News reached the relief expedition.'],
+       [1644,'南京城','议立新君','Succession debate','参与南都议政。','Joined the deliberations.'],
+       [1644,'扬州城','督师江北','Northern bank command','处置各镇争驻之事。','Negotiated garrison assignments.'],
+       [1645,'扬州城','扬州失守','Fall of Yangzhou','弘光元年四月。','Fourth lunar month.']],
+      [1644,'史','一封信要走多久','A letter across the front','多尔衮遣书的时间与史可法作答的时间，常被压在同一个月份里。《小腆纪年》特意把七月遣使与九月十五日答书分开。南北道路阻隔，送出、收到和答复各有自己的日期。','A chronological note distinguishes the seventh-month mission from the reply dated the fifteenth day of month nine.','小腆紀年/卷07','扬州城'],
+      [1645,'史','城墙以内的人','Inside Yangzhou','前一年史可法就在为哪支军队可以驻进扬州而奔走。次年清军逼近时，城外援军无法及时解围。史可法的传记写到守臣的结局，城中居民经历的屠杀与流离也应留在这座城市的历史里。','The history of the siege includes the deaths and displacement of civilians as well as the fate of the commander.']);
+
+    path('云间余响 · 两代人的故乡','Voices of Songjiang','以松江师生的两篇作品收卷。陈子龙的春雨与夏完淳临别的山河，各有自己的声调。','Read a lyric and a farewell poem by two generations of Songjiang writers.');
+    const lyric='點絳脣·春日風雨有感';
+    const songjiang='https://www.songjiang.gov.cn/sjsz/sjnj/sjnj2019/files/basic-html/page346.html';
+    life('chenzilong','陈子龙','Chen Zilong',1608,1647,'字卧子 · 华亭人','Poet of Songjiang',['陈卧子'],277,lyric,art(1,1),
+      '陈子龙是松江华亭人，工诗词和骈文，曾任绍兴推官。福王即位后，他在南京上疏议论防守，批评朝廷在危急时刻因循自安。南京失守后，他在江南继续组织抵抗，后来被捕，乘隙投水而死。','A Songjiang poet and official, Chen urged the Nanjing court to prepare its defences. He died after capture.',
+      '词里的故国可以直接换成某场战役吗？','这首词没有写出具体战役或日期。此处按故乡与作者经历合读，时间仅作篇目编排。','The lyric names neither a battle nor a date.',
+      [exam(1637),[1644,'南京城','上疏议防','Defence proposals','在南京朝廷进言。','Advised the court.'],
+       [1645,'松江华亭','云间词人','Songjiang lyric','故乡关联。','Hometown association.',['作年未详 · 故乡合读','Undated lyric, hometown association']],
+       [1647,'松江华亭','兵败身死','Final resistance','标松江活动区，未标确切投水处。','Regional marker only.',true]],
+      [1644,'政','新朝廷的太平气象','Too soon to celebrate','在南京新君即位以后，陈子龙把庆贺的声响与眼下的处境放在一起。他担心朝廷沉浸在安定的表象里，因而要求及早筹防。把这篇传记与江北驻军的争议合读，更能理解他为什么着急。','Chen contrasted court celebrations with the unresolved dangers north of the river.'],
+      [1645,'诗','点绛唇·春日风雨有感','Spring wind and rain','全词从满眼春色起笔，先让风吹走花，再让烟雾遮住它。下片写梦中寻路，醒目的三个字把无人护花的无奈推到无人护春。最后杜鹃的声音、红色的雨和泪水落到一起。','Wind, mist and a cuckoo’s cry turn the loss of flowers into a question about who will protect spring.',lyric]);
+    life('xiawanchun','夏完淳','Xia Wanchun',1631,1647,'字存古 · 松江人','Songjiang poet',['夏存古'],['《松江年鉴》',songjiang],'別雲間',art(2,1),
+      '夏完淳是夏允彝之子，少时从陈子龙问学。清军进入江南，他随父参加抵抗。父亲殉难后，夏完淳继续奔走联络，事泄被捕，押往南京，最终遇害。他的诗把少年人的家庭之痛与易代时的故国之思写在了一起。','A pupil of Chen Zilong, Xia continued the resistance after his father died. He was executed in Nanjing.',
+      '云间在哪里？','云间是松江的旧称。诗题能说明告别的故乡，无法精确复原押送途中的每一站。','Yunjian is an old name for Songjiang. The transport route is not reconstructed.',
+      [home(1631,'松江华亭'),[1645,'松江华亭','随父起事','Joined his father','图示松江一带。','Songjiang region.'],
+       [1647,'松江华亭','辞别云间','Farewell','诗题所指为故乡。','The place in the title.',true],
+       [1647,'南京城','押赴南京','Taken to Nanjing','被押至南京后遇害。','Executed in Nanjing.']],
+      [1647,'诗','别云间','Farewell to Songjiang','开头的三年把奔走的日子收紧到今日，下一联却忽然把眼前的地方放大到整个天地。明知生命将尽，真正难以割舍的仍是故乡。末联再把目光向上移，越过眼前的囚途，想象身后仍能看到的旗帜。','Three years narrow into today. The view then expands to heaven and earth before returning to the pain of leaving home.','別雲間','松江华亭']);
   }
 
 

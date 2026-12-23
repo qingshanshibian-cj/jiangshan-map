@@ -4829,7 +4829,7 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "北京",
       "siteEn": "Beijing",
-      "zh": "李自成破北京崇祯自缢；旋即清军入关定都北京",
+      "zh": "李自成军入北京，崇祯帝自缢。清军随后入关，六月议定建都北京",
       "en": "Li Zicheng captures Beijing; Qing forces soon enter and make Beijing their capital"
     },
     {
@@ -9940,8 +9940,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "松山·锦州",
       "siteEn": "Songshan & Jinzhou (Liaoning)",
-      "zh": "松锦大战：皇太极围点打援生擒明督师洪承畴与大将祖大寿",
-      "en": "Battle of Song-Jin: Hong Taiji crushes the last Ming field armies outside Shanhaiguan Pass"
+      "zh": "松锦之战：二月松山陷，洪承畴被俘；三月祖大寿在锦州出降",
+      "en": "Hong Chengchou was captured at Songshan. Zu Dashou surrendered at Jinzhou the following month."
     },
     {
       "dynastyKey": "qing",
@@ -12624,8 +12624,8 @@ window.ATLAS_LORE_DATA = {
       ],
       "site": "松山·锦州",
       "siteEn": "Songshan / Jinzhou",
-      "zh": "松锦大战：清太宗皇太极击溃明蓟辽总督洪承畴十三万军，尽取关外",
-      "en": "Battle of Song-Jin: Hong Taiji crushes Ming governor Hong Chengchou's army and takes all of Liaoxi"
+      "zh": "松锦之战：清军攻取松山、锦州，明军仍守宁远",
+      "en": "The Qing took Songshan and Jinzhou. Ming forces still held Ningyuan."
     },
     {
       "dynastyKey": "ming",
@@ -12665,15 +12665,15 @@ window.ATLAS_LORE_DATA = {
     },
     {
       "dynastyKey": "qing",
-      "year": 1646,
+      "year": 1647,
       "coord": [
         105.8,
         31
       ],
       "site": "西充凤凰山",
       "siteEn": "Mount Fenghuang (Xichong)",
-      "zh": "清肃亲王豪格统兵入川，大西帝张献忠于西充凤凰山拒战中箭身亡",
-      "en": "Fighting Qing prince Haoge's invasion of Sichuan, Zhang Xianzhong is killed by an arrow at Mount Fenghuang"
+      "zh": "顺治三年岁末（公历1647年初），张献忠在西充一带与清军交战身亡",
+      "en": "Zhang Xianzhong died fighting Qing forces near Xichong in early 1647, late in Shunzhi 3."
     },
     {
       "dynastyKey": "roc",
@@ -25575,8 +25575,8 @@ window.ATLAS_LORE_DATA = {
       "aliases": [
         "关外大清"
       ],
-      "summaryZh": "1636年皇太极于盛京（沈阳）受满蒙汉尊号称帝，改后金国号为“大清”，改元崇德，建满洲、蒙古、汉军八旗，臣服漠南蒙古与朝鲜。1641—1642年松锦大战击溃洪承畴十万明军，尽取山海关外锦州、松山诸城；1644年李自成破北京后，多尔衮率八旗军入山海关定鼎北京。",
-      "summaryEn": "In 1636 Hong Taiji proclaimed the Great Qing Empire at Shengjing (Shenyang), organizing the Manchu, Mongol and Han Eight Banners and subduing Inner Mongolia and Joseon. The decisive victory at Songshan–Jinzhou (1641–1642) cleared all Ming strongholds outside Shanhai Pass before Dorgon led Qing forces through the pass to Beijing in 1644."
+      "summaryZh": "1636年皇太极于盛京（沈阳）受满蒙汉尊号称帝，改后金国号为“大清”，改元崇德，建满洲、蒙古、汉军八旗，臣服漠南蒙古与朝鲜。1641—1642年清军击败明朝援军，攻取松山、锦州，明军仍守宁远；1644年李自成破北京后，多尔衮率八旗军入山海关定鼎北京。",
+      "summaryEn": "In 1636 Hong Taiji proclaimed the Great Qing Empire at Shengjing (Shenyang), organizing the Manchu, Mongol and Han Eight Banners and subduing Inner Mongolia and Joseon. The decisive victory at Songshan–Jinzhou (1641–1642) left Ningyuan in Ming hands before Dorgon led Qing forces through the pass to Beijing in 1644."
     },
     {
       "key": "dashun",
@@ -25601,8 +25601,8 @@ window.ATLAS_LORE_DATA = {
       "aliases": [
         "李自成大顺"
       ],
-      "summaryZh": "闯王李自成于中原连破洛阳、围开封，1643年于襄阳称新顺王，十月破潼关入据西安；1644年正月于西安称帝，国号大顺，建元永昌，三月十九日攻克北京，明崇祯帝自缢。旋于山海关一片石之战败于吴三桂与多尔衮清军，退回西安再转战湖广，1645年于通山九宫山遇害。",
-      "summaryEn": "After conquering Henan and taking Xi'an in late 1643, \"Dashing King\" Li Zicheng proclaimed the Great Shun dynasty at Xi'an in early 1644 and captured Beijing in the third month, ending the Ming dynasty. Defeated at Shanhai Pass by Wu Sangui and Dorgon's Qing army, he retreated through Xi'an to Hubei and died at Mount Jiugong in 1645."
+      "summaryZh": "闯王李自成于中原连破洛阳、围开封，1643年于襄阳称新顺王，十月破潼关入据西安；1644年正月于西安称王，建大顺，改元永昌。三月十九日攻克北京，崇祯帝自缢。四月山海关战败，回北京称帝后撤至西安，再转战湖广，1645年在湖北一带身亡，具体情形有异说。",
+      "summaryEn": "After conquering Henan and taking Xi'an in late 1643, \"Dashing King\" Li Zicheng proclaimed the Great Shun dynasty at Xi'an in early 1644 and captured Beijing in the third month, ending the Ming court in Beijing. Defeated at Shanhai Pass by Wu Sangui and Dorgon's Qing army, he retreated through Xi'an to Hubei and died in Hubei in 1645, in disputed circumstances."
     },
     {
       "key": "daxi",
@@ -25627,8 +25627,8 @@ window.ATLAS_LORE_DATA = {
       "aliases": [
         "张献忠大西"
       ],
-      "summaryZh": "明末农民军领袖“八大王”张献忠于1641年袭破襄阳，1643年攻占武昌称大西王；1644年率军溯江入蜀攻克重庆、成都，于成都称帝，国号大西，建元大顺，改成都为西京。1646年底清肃亲王豪格入川，张献忠于西充凤凰山中箭身亡；余部由李定国、孙可望率领入滇黔联明抗清。",
-      "summaryEn": "Peasant rebel leader Zhang Xianzhong took Wuchang as King of Great Xi in 1643, marched into Sichuan in 1644 and proclaimed the Great Xi Empire at Chengdu. Killed in battle against Qing prince Haoge at Mount Fenghuang in late 1646, his adopted sons Li Dingguo and Sun Kewang led the surviving Great Xi forces into Yunnan and Guizhou to uphold the Southern Ming."
+      "summaryZh": "明末农民军领袖“八大王”张献忠于1641年袭破襄阳，1643年攻占武昌称大西王；1644年率军溯江入蜀攻克重庆、成都，于成都称帝，国号大西，建元大顺，改成都为西京。顺治三年岁末（公历1647年初），张献忠在西充一带与豪格所率清军交战身亡；余部由李定国、孙可望率领入滇黔联明抗清。",
+      "summaryEn": "Peasant rebel leader Zhang Xianzhong took Wuchang as King of Great Xi in 1643, marched into Sichuan in 1644 and proclaimed the Great Xi Empire at Chengdu. Killed in battle against Qing prince Haoge near Xichong in early 1647, his adopted sons Li Dingguo and Sun Kewang led the surviving Great Xi forces into Yunnan and Guizhou to uphold the Southern Ming."
     },
     {
       "key": "nanming",

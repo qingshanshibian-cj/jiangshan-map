@@ -644,3 +644,49 @@ body,#scrubber-dock {background:#f7fafc}
 .cj-sea-anchor::after {width:var(--distance);height:1px;transform-origin:left;transform:rotate(var(--angle))}
 .cj-sea-pin {z-index:1}
 .cj-sea-detail .cj-defence-read {display:block;margin:6px 0 0;text-align:left}
+
+/* Late Ming campaign and month-by-month atlas */
+.cj-reader.cj-chronicle {width:min(890px,96vw)}
+.cj-chronicle .cj-page {padding:14px 20px 20px}
+.cj-chronicle .cj-head {z-index:3}
+.chron-seal {color:#ffe3a5;border:1px solid currentColor;padding:4px;border-radius:4px;font:600 16px serif}
+.chron-tabs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+.chron-tabs.months {grid-template-columns:repeat(12,minmax(0,1fr))}
+.chron-tabs .cj-link,.chron-list .cj-link {margin:0;padding:9px 3px;text-align:center;background:#edf4f5;color:#13565c;font-size:14px;min-width:0}
+.chron-tabs [aria-pressed=true],.chron-list [aria-pressed=true] {color:white;background:#106568}
+.chron-caption {font:600 21px/1.45 "Noto Serif SC",serif;color:#123e67;display:block;margin-bottom:10px}
+.chron-stage {display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-bottom:14px}
+.chron-map {position:relative;isolation:isolate}
+.chron-map canvas {display:block;width:100%;border-radius:12px}
+.chron-pin {position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#155d61;color:white;font:bold 14px sans-serif;border-radius:50%;width:27px;height:27px;padding:0;cursor:pointer;box-shadow:0 1px 5px #20344250}
+.chron-pin[aria-pressed=true] {width:40px;height:40px;outline:2px solid #aa461c;z-index:1}
+.chron-pin .cj-face {width:100%;height:100%;display:grid;margin:0}
+.chron-list,.chron-foot {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.chron-list {margin-top:8px}
+.chron-list .cj-link {padding:7px 10px}
+.chron-side {display:flex;flex-direction:column;justify-content:space-between}
+.chron-detail {color:#163b61;line-height:1.7}
+.chron-detail p {margin:5px 0}
+.chron-detail .cj-link {margin-right:8px}
+.chron-foot {justify-content:space-between;border-top:1px solid #dce6ed;margin-top:10px;padding-top:8px}
+.chron-foot :disabled {opacity:.42;cursor:default}
+.cj-chronicle-open {margin:5px 4px 5px 0}
+@media(max-width:730px){
+  .chron-stage {display:block}
+  .chron-detail {margin-top:10px}
+  .chron-tabs.months {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cj-chronicle .cj-page {padding:10px 12px 16px}
+  .chron-tabs .cj-link {font-size:12px;padding:9px 0}
+  .chron-caption {font-size:17px}
+  .chron-pin[aria-pressed=true] {width:34px;height:34px}
+  .chron-list .cj-link {padding:6px;font-size:13px}
+}
+.chron-links:not([hidden]) {display:flex;gap:6px;margin:4px 0 10px}
+.chron-links .cj-chronicle-open {width:auto;flex:1;margin:0;padding:10px 4px;background:#0d5f65;font-size:14px}
+.chron-links .cj-chronicle-open:hover {background:#083f4c}
+.chron-seal {flex:none}
+@media(max-width:380px){
+  .cj-chronicle .cj-head {gap:8px;padding:12px}
+  .cj-chronicle .cj-head h2 {font-size:16px}
+  .chron-seal,.chron-links .cj-chronicle-open {font-size:12px}
+}

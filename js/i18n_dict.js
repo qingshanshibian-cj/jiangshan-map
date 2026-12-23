@@ -825,7 +825,7 @@ window.EN_LOCALE = {
       "Hetu Ala"
     ],
     "ming:1619": [
-      "Battle of Sarhū: Nurhaci defeats the four Ming expeditionary columns piecemeal",
+      "Battle of Sarhū: three Ming columns defeated, Li Rubai recalled",
       "Sarhū"
     ],
     "ming:1627": [
