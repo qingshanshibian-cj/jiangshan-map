@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,84);
-assert.equal(nine.bios.length,255);
+assert.equal(nine.paths.length,88);
+assert.equal(nine.bios.length,268);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -749,3 +749,40 @@ assert(stopAt('nalanxingde',1678).period);
 assert(!datedIndex.get(1678)?.has('nalanxingde'));
 assert(stopAt('zhengbanqiao',1756).period);
 assert(!datedIndex.get(1756)?.has('zhengbanqiao'));
+
+require('../js/jindai.js');
+const jd=window.ATLAS_JINDAI;
+const jdPart=nine.parts.find(p=>p.jindai);
+assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
+assert.equal(people.size,400);
+assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
+assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
+assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
+for(const frames of [jd.jindai,jd.qimeng]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=jd.places[place];
+      assert(label&&english&&x>=105&&x<=123&&y>=20&&y<=42);
+      assert(z&&e);
+      link(jd.sources[ref][2]);
+    }
+  }
+}
+for(const [id,title,size,last] of [
+  ['gongzizhen-1839','己亥杂诗·其五',28,'化作春泥更护花。'],
+  ['gongzizhen-1840','己亥杂诗·其一二五',28,'不拘一格降人材。'],
+  ['tansitong-1898','狱中题壁',28,'去留肝胆两昆仑。'],
+  ['zhoushuren-1903','自题小像',28,'我以我血荐轩辕。']
+]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
+  assert(text.endsWith(last),title);
+}
+assert(stopAt('gongzizhen',1840).period);
+assert(!datedIndex.get(1840)?.has('gongzizhen'));
+assert(stopAt('zhoushuren',1903).period);
+assert(!datedIndex.get(1903)?.has('zhoushuren'));

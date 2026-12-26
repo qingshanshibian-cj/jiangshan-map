@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -2886,6 +2886,149 @@
        [1799,'北京','嘉庆赐死','Executed by Jiaqing','嘉庆四年正月十八日（1799年2月）赐自尽。','Ordered to commit suicide in February 1799.']],
       [1776,'政','二十六岁入军机：乾隆晚年的财政与宠臣','A twenty-six-year-old Grand Councillor','和珅绝非不学无术的庸人：他精通多语、善于筹措乾隆晚年高昂的巡游与军费开销，因而深合老迈君主心意。当议罪银等机制把朝廷财政与私人进献捆在一起，清代中枢的监督防线便随之松动。','Able and multilingual, Heshen met late Qianlong’s vast fiscal demands through informal surcharges that blurred public revenue and private graft.'],
       [1799,'史','正月十八的赐死令与盛世转折','The reckoning of 1799','1799年正月初三乾隆帝驾崩，十五日后和珅便在狱中自尽。嘉庆帝迅雷不及掩耳地抄没权臣家产，却未能扭转白莲教战事与官僚系统的结构性疲态——康乾盛世的余晖至此正式转入嘉道中衰。','Executing Heshen fifteen days after Qianlong’s death filled the treasury briefly, yet could not halt the wider fiscal and administrative decline of the 1790s.']);
+  }
+
+  // XX. Late Qing transformation, reform, engineering, and modern cultural awakening (400-person milestone).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,jindai:true,
+    title:['嘉道变局与近代启蒙 · 维新、铁路与新文化','Modern transition · reform, railways & New Culture']});
+  {
+    const qing=n=>wiki('清史稿/卷'+n);
+    const source=x=>typeof x==='number'?qing(x):x;
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,source(ref),site];
+      };
+      const [title,link]=typeof vol==='number'?['《清史稿》卷'+vol,qing(vol)]:vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,title,source(extra),
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]));
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    const wref=(label,page)=>[label,'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page)];
+    Object.assign(places,{
+      镇江京口:['Zhenjiang',119.45,32.20],丹阳:['Danyang',119.60,32.00],镇南关:['Zhennan Pass (Guangxi)',106.71,21.97],
+      钦州:['Qinzhou',108.65,21.98],广州万木草堂:['Guangzhou',113.26,23.13],天津:['Tianjin',117.20,39.08],
+      八达岭青龙桥:['Badaling & Qinglongqiao',116.01,40.35],张家口:['Zhangjiakou',114.88,40.82],
+      北京大学红楼:['Peking University, Beijing',116.41,39.93],北京清华园:['Tsinghua & Summer Palace',116.32,40.00],
+      上海:['Shanghai',121.47,31.23],安庆:['Anqing',117.05,30.51],绩溪:['Jixi',118.59,30.07],
+      绍兴:['Shaoxing',120.58,30.00],日本仙台:['Sendai (overseas study)',121.47,31.23],
+      北京菜市口:['Caishikou, Beijing',116.37,39.89],香港:['Hong Kong',114.17,22.32]
+    });
+
+    path('睁眼看世界 · 嘉道危机与边海抗争','Awakening & frontier defence (1839–1885)','鸦片战争前夜，龚自珍在南归途中发出风雷警钟；战后魏源在扬州写下《海国图志》；四十年后近七旬老将冯子材在镇南关跃出长墙迎战法军。','From Gong Zizhen’s 1839 poems and Wei Yuan’s world geography to Feng Zicai’s victory at Zhennan Pass.');
+    life('gongzizhen','龚自珍','Gong Zizhen','qing',1792,1841,'字璱人 · 号定庵','Late-Qing poet and thinker',['龚定庵'],486,wiki('己亥雜詩'),print('Gong_Zizhen.jpg',20,35,390,433,574),
+      '龚自珍是浙江仁和（今杭州）人，道光九年进士，官至礼部主事。他以敏锐史识批评嘉道之际官场沉闷与土地兼并，呼吁“更法”并力挺林则徐南下禁烟。1839年愤然辞官南归，沿途写下三百一十五首《己亥杂诗》，1841年暴卒于江苏丹阳云阳书院。',
+      'A Hangzhou poet and reform-minded scholar who warned of dynastic stagnation on the eve of the Opium War. Resigning office in 1839, he wrote 315 poems on his journey south before dying suddenly in Danyang in 1841.',
+      '《己亥杂诗》是在哪一年写的？','道光十九年岁次己亥（1839年）。龚自珍四月辞官离开北京，一路南行至杭州，随后北返迎眷，沿途以绝句日记体写下三百一十五首。','Written throughout the Jihai year (1839) as a poetic travel diary after resigning his post in Beijing.',
+      [[1829,'北京','中进士任礼部','Office in Beijing','道光九年中进士，呼吁“更法”并送别林则徐赴粤。','Passed the palace exam and urged institutional reform.'],
+       [1839,'北京','辞官出都赋《其五》','Leaving Beijing','四月离京南归，作《己亥杂诗·其五》“落红不是无情物”。','Composed his fifth Jihai quatrain on leaving Beijing.'],
+       [1840,'镇江京口','镇江赋《其一二五》','At Zhenjiang','1839年十月过镇江作“九州生气恃风雷”，随鸦片战争前夜合读。','Written in late 1839 at Zhenjiang, read with the 1840 crisis.',['1839年十月作 · 变局合读','Written late 1839, crisis context']],
+       [1841,'丹阳','卒于云阳书院','Death in Danyang','道光二十一年八月暴卒于江苏丹阳。','Died suddenly in Danyang in 1841.']],
+      [1839,'诗','己亥杂诗·其五','Jihai Poem No. 5','辞官出都本是失意之行，龚自珍却用“落红”与“春泥”完成反转：离开朝堂并非心灰意冷，化作春泥仍愿护持新生。二十八字把个人去留写出了开阔的代际担当。','Turning resignation into renewal, fallen blossoms become spring soil nourishing the next generation.',wiki('己亥雜詩'),'北京'],
+      [1840,'诗','己亥杂诗·其一二五','Jihai Poem No. 125','鸦片战争爆发前一年，龚自珍在镇江一语道破嘉道朝野“万马齐喑”的沉寂，呼唤风雷震荡与不拘一格的变局人才。这首绝句后来成为整个近代改革浪潮反复引用的宣言。','On the eve of the Opium War, Gong diagnosed an empire’s eerie silence and pleaded for storm and unorthodox talent.',wiki('己亥雜詩'),'镇江京口']);
+    life('weiyuan','魏源','Wei Yuan','qing',1794,1857,'字默深 · 邵阳人','Geographer and statecraft thinker',['魏默深'],486,wiki('海國圖誌'),{source:'Wei_Yuan.png',ext:'png',crop:[255,85,200,658,991]},
+      '魏源是湖南邵阳人，嘉道经世致用思潮的核心人物，早年佐贺长龄辑《皇朝经世文编》，协助陶澍推行海运与票盐改革。鸦片战争爆发后受好友林则徐托付，在扬州据《四洲志》等译料编成《海国图志》，系统介绍世界地理与西洋船炮，首倡“师夷长技以制夷”。',
+      'A leading statecraft thinker from Hunan who compiled Illustrated Treatise on the Maritime Kingdoms in Yangzhou from Lin Zexu’s translations, introducing world geography and urging China to learn Western technology.',
+      '《海国图志》在东亚产生了什么影响？','该书自1843年初刊五十卷扩至百卷，不仅启发晚清洋务自强，1850年代传入日本后更被多次翻刻，深刻影响了幕末维新志士的世界观。','Expanded to 100 chapters, it influenced both China’s Self-Strengthening Movement and late-Tokugawa reformers in Japan.',
+      [[1826,'扬州城','辑《皇朝经世文编》','Statecraft anthology','协助筹划漕运海运与两淮票盐改革。','Assisted grain-transport and salt reforms in Jiangsu.'],
+       [1843,'扬州城','初刊《海国图志》','Haiguo Tuzhi published','据林则徐所赠《四洲志》成书，首倡“师夷长技以制夷”。','Published his landmark world geography in Yangzhou in 1843.'],
+       [1857,'杭州城','病逝杭州','Death in Hangzhou','咸丰七年卒于杭州东园僧舍。','Died in Hangzhou in 1857.']],
+      [1843,'政','海国图志：从天朝天下观到万国舆图','From Tianxia to world geography','《海国图志》的真正突破不只在介绍轮船枪炮，而在于把五大洲各国的疆域、政制与商贸并列于同一套世界地图中。魏源提出“师夷长技以制夷”，标志着中国士人开始主动正视近代世界秩序。','Beyond ships and cannon, Wei Yuan placed continents and foreign polities side by side on modern maps, inaugurating China’s global awakening.',wiki('海國圖誌')]);
+    life('fengzicai','冯子材','Feng Zicai','qing',1818,1903,'字南干 · 钦州人','Hero of Zhennan Pass',['冯萃亭'],459,459,print('Feng_Zicai.jpg',78,12,92,253,380),
+      '冯子材是广东钦州（今属广西）人，行伍出身，历任广西提督。1885年中法战争危急之际，清廷起用已退隐在乡的近七旬老将冯子材帮办广西军务。他在镇南关前筑长墙御敌，三月亲执长矛率两子跃出战壕冲锋，大破法军并收复谅山，取得晚清对外战争中罕见的陆战大捷。',
+      'Called out of retirement at nearly seventy during the Sino-French War, General Feng Zicai built a defensive wall at Zhennan Pass and personally led a spear charge in March 1885 that routed French forces.',
+      '镇南关大捷后为何仍签了《中法新约》？','虽然前线大捷并直接导致法国茹费理内阁倒台，但清廷主和派担心战事扩大及沿海受袭，旋即下令停战撤军并签约，留下“不败而败”的近代悲叹。','Though victory toppled the French cabinet in Paris, Beijing’s peace faction feared coastal escalation and halted the advance.',
+      [[1862,'镇江京口','镇守江防','Jiangsu command','早年转战江南，后升广西提督。','Commanded river defences before serving in Guangxi.'],
+       [1885,'镇南关','镇南关大捷','Battle of Zhennan Pass','年近七旬跃出长墙亲冒矢石，大破法军克谅山。','Led a decisive charge at Zhennan Pass in March 1885.'],
+       [1903,'钦州','卒于故里','Death in Qinzhou','光绪二十九年病卒，年八十六。','Died in Qinzhou aged eighty-five.']],
+      [1885,'史','镇南关长墙：老将亲征与外交转折','The trench wall at Zhennan Pass','面对配备后膛枪炮的法军，冯子材在关前隘口深沟高垒、以近战短兵破敌火网。然而前线将士浴血收复谅山的消息尚未传遍天下，朝廷的停战撤兵电报已先一步抵达南疆。','Using entrenchments to neutralize French firepower, Feng won on the battlefield only to be halted by telegraphed orders from Beijing.']);
+
+    path('维新与变法 · 甲午之后的救亡图存','Reform & survival after 1895','《马关条约》的震荡把变法推上历史前台：康有为、梁启超奔走公车上书与《时务报》，谭嗣同在菜市口以鲜血警世，严复在天津译出《天演论》。','Shocked by defeat in 1895, Kang Youwei, Liang Qichao, Tan Sitong and Yan Fu reshaped political thought.');
+    life('kangyouwei','康有为','Kang Youwei','qing',1858,1927,'字广厦 · 南海先生','Leader of the 1898 Reform',['康南海'],wref('康有为','康有为'),464,print('Kang_Yu-wei_cph.3a45114.jpg',310,115,360,960,1242),
+      '康有为是广东南海人，1891年在广州设万木草堂讲学，著《新学伪经考》《孔子改制考》托古改制。1895年《马关条约》签字之际在北京发起“公车上书”，1898年获光绪帝召见主持百日维新。政变后流亡海外十六年，组建保皇会，民国后仍坚持尊孔复辟立场，1927年卒于青岛。',
+      'A Cantonese scholar who taught at Wanmu Caotang, organized the 1895 exam-candidates’ petition, and led Emperor Guangxu’s 1898 Hundred Days’ Reform before spending sixteen years in exile.',
+      '康有为的一生为何前后评价悬殊？','1895至1898年他站在中国制度维新的最前沿；但辛亥革命后他反对共和并参与1917年张勋复辟，昔日维新先驱反成时代保守派，折射出近代变革的疾速。','A bold institutional reformer in 1898, he later opposed republicanism and backed the 1917 Manchu restoration attempt.',
+      [[1891,'广州万木草堂','设万木草堂讲学','Wanmu Caotang','在广州授徒讲学，梁启超等拜门。','Taught reformist thought to Liang Qichao and others in Guangzhou.'],
+       [1895,'北京','发起公车上书','1895 petition','借会试举人联名上书拒签《马关条约》、请求变法。','Organized scholars’ protest against the Treaty of Shimonoseki.'],
+       [1898,'北京','主持戊戌维新','Hundred Days’ Reform','获光绪帝召见推行百日新政，九月政变出亡海外。','Guided the 1898 reforms before fleeing into exile.']],
+      [1898,'政','百日维新：从万木草堂到颐和园召见','From Guangzhou academy to the throne','1898年夏，光绪帝在颐和园召见康有为两个多小时，随后一百零三天内连发百余道变法上谕，涉及科举、学校、铁路与官制。然而急切革旧触动庞大守旧利益，九月政变令这场自上而下的改良戛然而止。','In 103 days over a hundred reform edicts poured from the throne—until conservative backlash halted the movement in September.']);
+    life('liangqichao','梁启超','Liang Qichao','roc',1873,1929,'字卓如 · 任公','Journalist, reformer and historian',['梁任公','饮冰室主人'],wref('梁启超','梁启超'),wiki('少年中國說'),print('Liang_Qichao_portrait.jpg',210,165,480,899,1055),
+      '梁启超是广东新会人，康有为高足。1896年在上海主笔《时务报》，1898年参与戊戌维新，政变后流亡日本创办《清议报》《新民丛报》，撰《少年中国说》以奔放“新民体”文章影响整代青年。民国后历任司法、财政总长，晚年退出政坛执教清华国学研究院，撰《中国历史研究法》，1929年卒于北京。',
+      'Kang Youwei’s brilliant disciple whose Shanghai and exile journalism—especially Young China—inspired generations. Later a Republican cabinet minister and Tsinghua professor who modernized Chinese historiography.',
+      '“中华民族”一词与梁启超有关吗？','是的。1902年梁启超在《论中国学术思想变迁之大势》等文中首次系统使用“中华民族”概念，把近代民族国家意识带入汉语公共讨论。','In 1902 Liang pioneered the modern concept of the ‘Chinese nation’ (Zhonghua minzu) in public discourse.',
+      [[1896,'上海','主笔《时务报》','Editing Shiwubao','在上海创办并主笔维新喉舌，风靡海内。','Edited the influential reform journal Shiwubao in Shanghai.'],
+       [1898,'北京','参与戊戌变法','1898 Reform','主办京师译书局，政变后流亡日本撰《少年中国说》。','Served in the 1898 reforms before fleeing to Japan.'],
+       [1925,'北京清华园','执教清华国学院','Tsinghua Institute','与王国维等同任四大导师，深耕史学与清代学术史。','Taught modern historiography at Tsinghua’s National Studies Institute.']],
+      [1896,'文','新民体与《少年中国说》的笔锋','The journalism that moved a generation','从上海《时务报》到流亡日本写下“故今日之责任，不在他人，而全在我少年”，梁启超打破传统古文藩篱，把报刊评论写得笔锋常带情感，成为晚清民初最具号召力的公共知识分子。','Breaking classical prose conventions, Liang’s passionate journalism made newspapers the decisive arena of modern Chinese public opinion.',wiki('少年中國說')]);
+    life('tansitong','谭嗣同','Tan Sitong','qing',1865,1898,'字复生 · 号壮飞','Martyr of the 1898 Reform',['谭复生'],464,wiki('獄中題壁'),print('Tansitong.jpg',125,30,130,369,770),
+      '谭嗣同是湖南浏阳人，早年游历西北与东南十余省，著《仁学》猛烈抨击君主专制与三纲名教。1898年入京任军机章京参预新政。九月戊戌政变爆发，友人劝他东渡日本，他直言“各国变法，无不从流血而成”，毅然留京被捕，于刑部狱中题壁绝句，九月二十八日就义北京菜市口，年三十三。',
+      'A Hunan thinker whose Renxue challenged autocracy and rigid hierarchy. Serving in the 1898 reform, he refused to escape after the coup, writing his famous prison quatrain before execution at Caishikou aged thirty-three.',
+      '“去留肝胆两昆仑”的“两昆仑”指谁？','历来有康有为与大刀王五、康有为与梁启超等多种解读，梁启超注称一指走避海外者、一指留京赴死者，意在托付未竟之志。','Scholars interpret the ‘two Kunluns’ variously—often as those who went into exile to carry on and those who stayed to die.',
+      [[1897,'长沙城','筹办湖南时务学堂','Shiwu Academy in Changsha','与黄遵宪、梁启超在湖南推行维新新政。','Helped launch modern academies and newspapers in Hunan.'],
+       [1898,'北京','任军机章京参新政','1898 Reform council','光绪帝擢为四品卿衔军机章京，主持维新诏令。','Served on the Grand Council staff during the Hundred Days.'],
+       [1898,'北京菜市口','狱中题壁与就义','Execution at Caishikou','拒绝出逃，九月二十八日与戊戌六君子同殉难。','Refused flight and was executed at Caishikou in September 1898.']],
+      [1898,'诗','狱中题壁','Written on the Prison Wall','前两句借东汉党锢中张俭流亡与杜根忍死待时分写走避与留守，后两句“我自横刀向天笑，去留肝胆两昆仑”把赴死升华为坦然托付。二十八字既是绝命辞，也是近代中国最早的维新宣言之一。','Invoking Han-dynasty parallels for exile and endurance, Tan’s closing couplet turned execution into a fearless pledge for future reform.',wiki('獄中題壁'),'北京菜市口']);
+    life('yanfu','严复','Yan Fu','roc',1854,1921,'字又陵 · 几道','Translator of Western classics',['严几道'],wref('严复','严复'),wiki('天演論'),print('Yan_fu.jpg',30,35,320,380,500),
+      '严复是福建侯官（今福州）人，早年考入福州船政学堂并赴英国格林威治海军学院留学，归国后长期主持天津北洋水师学堂。甲午战败后发表《原强》《救亡决论》，1898年刊行译作《天演论》，继译《原富》《法意》等八部西学名著，提出“信、达、雅”翻译标准，1912年出任北京大学首任校长。',
+      'Trained at the Royal Naval College in Greenwich and long head of the Beiyang Naval Academy in Tianjin, Yan Fu’s 1898 translation of Huxley’s Evolution and Ethics transformed Chinese thought before he became Peking University’s first president in 1912.',
+      '《天演论》是逐字直译赫胥黎原著吗？','严复采用雅驯古文意译并加入大量按语，借赫胥黎演说阐发斯宾塞社会演进观，把“物竞天择，适者生存”化作警醒国人自强保种的危机宣言。','Rather than a literal rendering, Yan adapted Huxley into classical prose with extensive commentaries urging national self-strengthening.',
+      [[1880,'天津','主持北洋水师学堂','Beiyang Naval Academy','自英国留学归来，在天津执掌海军教育二十年。','Headed naval education in Tianjin for two decades after studying in Britain.'],
+       [1898,'天津','刊行《天演论》','Tianyanlun published','在天津正式出版《天演论》，“物竞天择”震动全国。','Published Evolution and Ethics in Tianjin in 1898.'],
+       [1912,'北京大学红楼','任北京大学首任校长','First President of PKU','京师大学堂改称北京大学，严复出任首任校长。','Became the first president of renamed Peking University in 1912.']],
+      [1898,'文','天演论：物竞天择与“信达雅”','Evolution and the art of translation','1898年《天演论》问世后，从胡适（原名嗣穈，改名“适之”即取自“适者生存”）到青年鲁迅，无数读书人第一次在演化论的尺度下重新审视国家存亡。严复的译例言更奠定了中国近代翻译理论的基石。','Tianyanlun reshaped an entire generation—even inspiring Hu Shih’s adopted name—while its preface defined modern Chinese translation theory.',wiki('天演論')]);
+
+    path('实业、铁路与新学 · 近代中国的制度转型','Railways, universities & scholarship','詹天佑用八达岭“人字形”铁轨回应外国质疑，蔡元培把京师大学堂改造成思想自由的现代大学，王国维则在甲骨文与诗词之间架起新旧学术之桥。','Engineering independence at Badaling, academic freedom at Peking University, and new historical methods at Tsinghua.');
+    life('zhantianyou','詹天佑','Zhan Tianyou','roc',1861,1919,'字眷诚 · 中国铁路之父','Chief engineer of Jingzhang Railway',['Jeme Tien Yow'],wref('詹天佑','詹天佑'),'https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%BC%A0%E9%93%81%E8%B7%AF',print('1918年詹天佑.jpg',55,50,175,273,374),
+      '詹天佑祖籍安徽婺源、生于广东南海，1872年作为首批留美幼童赴美，毕业于耶鲁大学土木工程系。归国后参与修建津芦、关内外等铁路，1905至1909年主持设计建造京张铁路，创青龙桥“人字形”折返线与竖井法开凿八达岭隧道，提前两年全线通车，1919年积劳病逝汉口。',
+      'One of the first boys sent to study in the United States in 1872 and a Yale civil engineering graduate, Zhan Tianyou designed and built the 1905–1909 Beijing–Zhangjiakou Railway wholly with Chinese engineers.',
+      '青龙桥“人字形”线路解决什么难题？','八达岭山势陡峭，单靠直爬坡度远超当时蒸汽机车牵引力；詹天佑设前后两台机车推拉、在青龙桥折返爬升，大幅降低了坡度与隧道工程造价。','The switchback with push-pull locomotives conquered Badaling’s steep gradient while slashing excavation costs.',
+      [[1872,'上海','首批留美幼童放洋','First overseas cohort','十二岁随容闳主持的留美幼童自上海启程，后入耶鲁大学。','Departed Shanghai at twelve for schooling in the United States and Yale.'],
+       [1909,'八达岭青龙桥','京张铁路全线通车','Jingzhang Railway opens','提前两年完工，以“人字形”线与八达岭隧道闻名中外。','Completed the Beijing–Zhangjiakou line ahead of schedule in 1909.'],
+       [1919,'武昌城','卒于汉口','Death in Hankou','主持粤汉、川汉铁路督办期间病逝于汉口。','Died in Hankou in 1919 while directing trunk railway projects.']],
+      [1909,'科','八达岭“人字形”：中国自主铁路的起点','The Badaling switchback','1905年清廷决定自修京张铁路时，外媒曾嘲讽“能修此路的中国工程师尚未出生”。詹天佑背着标杆踏勘险峰，用竖井对挖法打通八达岭隧道，1909年全线通车不仅省下数十万两经费，更树立了近代中国工程自信。','Mocked by foreign papers as impossible for Chinese engineers, Zhan’s switchback and shaft-dug tunnel opened two years early and under budget.']);
+    life('caiyuanpei','蔡元培','Cai Yuanpei','roc',1868,1940,'字鹤卿 · 号孑民','Educator and PKU president',['蔡孑民'],wref('蔡元培','蔡元培'),wiki('就任北京大學校長之演說'),print('Cai_Yuanpei-loc-nodate-crop.jpg',125,18,345,553,662),
+      '蔡元培是浙江山阴（今绍兴）人，光绪进士、翰林院编修，戊戌后弃官投身新教育并留学德国莱比锡大学。1912年任中华民国首任教育总长，1917年出任北京大学校长，推行“思想自由，兼容并包”与教授治校，使北大成为新文化运动与五四运动策源地；晚年创办中央研究院，1940年卒于香港。',
+      'A Qing Hanlin scholar who studied in Leipzig, Cai Yuanpei became the Republic’s first Minister of Education in 1912 and transformed Peking University from 1917 through academic freedom and faculty governance.',
+      '“兼容并包”在北大意味着什么？','北大同时聘请提倡白话文的陈独秀、胡适、李大钊，也保留拖着辫子的辜鸿铭与主守旧学的刘师培、黄侃，以学术造诣而非单一派别延揽师资。','Cai recruited radical reformers alongside staunch traditionalists, judging faculty by scholarship rather than ideological conformity.',
+      [[1912,'南京城','任首任教育总长','First Education Minister','在南京临时政府主持制定民国新学制，提倡美育。','Framed modern Republican education policy in Nanjing in 1912.'],
+       [1917,'北京大学红楼','掌校北大倡导兼容并包','President of Peking Univ.','发表就职演说，重塑大学精神，汇聚新文化名师。','Transformed Peking University under academic freedom from 1917.'],
+       [1940,'香港','病逝香港','Death in Hong Kong','晚年主持中央研究院并投身抗日救亡，1940年卒。','Died in Hong Kong in 1940 after founding Academia Sinica.']],
+      [1917,'政','思想自由，兼容并包：现代大学的诞生','Birth of the modern Chinese university','1917年蔡元培走进积习甚深的北京大学，第一场演说便直言“大学者，研究高深学问者也”，反对把学校当作做官发财的阶梯。在他护持下，不同学术流派在红楼自由论辩，塑造了中国现代大学的典范。','Telling students that a university existed for scholarship rather than climbing official ladders, Cai turned Peking University into modern China’s intellectual beacon.',wiki('就任北京大學校長之演說')]);
+    life('wangguowei','王国维','Wang Guowei','roc',1877,1927,'字静安 · 号观堂','Scholar of oracle bones and poetics',['王静安','王观堂'],wref('王国维','王国维'),wiki('人間詞話'),print('王國維.jpg',220,120,540,960,1290),
+      '王国维是浙江海宁人，早年入上海《时务报》馆，留学日本并研习康德、叔本华哲学，著《红楼梦评论》《人间词话》《宋元戏曲考》开创近代文艺美学与戏曲史研究。辛亥后转攻甲骨文与金文，提出地下新材料与纸上文献互证的“二重证据法”，1925年任清华国学研究院导师，1927年自沉颐和园昆明湖。',
+      'A pioneering bridge between classical scholarship and modern humanities, Wang Guowei wrote Renjian Cihua, founded Chinese drama history, and applied oracle bones to Shang history before his death at the Summer Palace in 1927.',
+      '什么是王国维提出的“二重证据法”？','1925年在清华讲授《古史新证》时，他主张把新出土的甲骨、金文、简牍等“地下之新材料”与传世古籍“纸上之材料”互相印证，奠定了现代中国古史研究方法。','His 1925 ‘dual-evidence method’ cross-checks newly excavated oracle bones and inscriptions against transmitted classical texts.',
+      [[1908,'北京','撰《人间词话》','Renjian Cihua','提出“境界说”与古今成大事业者三境界。','Authored Renjian Cihua in Beijing around 1908.'],
+       [1925,'北京清华园','任清华国学院导师','Tsinghua Institute','讲授《古史新证》，系统阐发“二重证据法”。','Taught his dual-evidence historical method at Tsinghua in 1925.'],
+       [1927,'北京清华园','自沉昆明湖','Death at Kunming Lake','1927年6月2日于颐和园鱼藻轩投水辞世，年五十。','Died at the Summer Palace’s Kunming Lake in June 1927.']],
+      [1925,'文','二重证据法：从纸上文献到地下甲骨','Dual evidence: texts and oracle bones','1917至1925年间，王国维利用安阳殷墟甲骨卜辞印证了《史记·殷本纪》商王世系，打破疑古派全盘否定先秦文献的困局。他在清华园留下的治学方法，至今仍是历史与考古研究的基本准则。','By verifying the Shang king list in Sima Qian’s Shiji against Anyang oracle bones, Wang established the cornerstone of modern Chinese historiography.']);
+
+    path('新声与呐喊 · 现代文学与白话启蒙','New Youth & vernacular literature','陈独秀在上海创办《新青年》，胡适倡言白话文学改良，鲁迅以《狂人日记》与上海十年杂文直面国民灵魂。','How New Youth, vernacular reform and Lu Xun’s fiction forged modern Chinese literature.');
+    life('chenduxiu','陈独秀','Chen Duxiu','roc',1879,1942,'字仲甫 · 怀宁人','Founder of New Youth',['陈仲甫'],wref('陈独秀','陈独秀'),wiki('敬告青年'),print('Chen_Duxiu4.jpg',95,85,290,485,678),
+      '陈独秀是安徽怀宁（今安庆）人，早年留学日本参与反清革命。1915年在上海创办《青年杂志》（后改名《新青年》），发表《敬告青年》高举民主与科学大旗；1917年任北京大学文科学长，成为新文化运动与五四运动的核心领袖之一，后参与创建中国共产党，晚年客居四川江津，1942年病逝。',
+      'Founder of New Youth in Shanghai in 1915 and Dean of Letters at Peking University from 1917, Chen Duxiu galvanized the New Culture Movement with his call for democracy and science before co-founding the CCP.',
+      '“德先生”与“赛先生”出处在哪里？','1919年1月陈独秀在《新青年·本志罪案之答辩书》中正式将 Democracy 与 Science 音译并称“德先生”“赛先生”，成为五四时期最具标志性的启蒙口号。','In January 1919 Chen famously personified Democracy and Science as ‘Mr. De’ and ‘Mr. Sai’ in New Youth.',
+      [[1915,'上海','创办《青年杂志》','Founding New Youth','9月在上海创刊并撰发刊词《敬告青年》。','Launched Youth Magazine (New Youth) in Shanghai in 1915.'],
+       [1917,'北京大学红楼','任北大文科学长','Dean of Letters at PKU','应蔡元培之邀北上，将《新青年》迁入北京。','Moved New Youth’s editorial center to Peking University in 1917.'],
+       [1942,'重庆府城','晚年病逝江津','Death in Jiangjin','1942年5月卒于今重庆江津，终年六十三。','Died in Jiangjin (near Chongqing) in 1942.']],
+      [1915,'文','敬告青年：从上海弄堂吹起的启蒙风','Call to Youth from Shanghai','1915年秋上海法租界里创刊的《青年杂志》起初印数寥寥，却以《敬告青年》六条呼吁击中了民国初年复辟乱象下的青年苦闷：自主的、进步的、进取的、世界的、实利的、科学的。','Issued from a Shanghai lane in 1915, Chen’s six appeals to youth challenged political stagnation and launched the New Culture era.',wiki('敬告青年')]);
+    life('hushi','胡适','Hu Shih','roc',1891,1962,'字适之 · 绩溪人','Leader of vernacular Chinese',['胡适之'],wref('胡适','胡适'),wiki('文學改良芻議'),print('Hu_Shih_1960_color_Crop.jpg',15,20,315,345,518),
+      '胡适祖籍安徽绩溪、生于上海，1910年考取庚款留美，入康奈尔大学与哥伦比亚大学师从杜威。1917年在《新青年》发表《文学改良刍议》首倡白话文运动，归国执教北京大学，著《中国哲学史大纲》《红楼梦考证》引入现代实证考据，历任驻美大使、北京大学校长与中央研究院院长，1962年卒于台北。',
+      'Educated at Cornell and Columbia under John Dewey, Hu Shih ignited China’s vernacular language revolution with his 1917 essay in New Youth and later served as ambassador to the United States and president of Peking University.',
+      '胡适为什么主张用白话取代文言？','他认为文言已成脱离口语的“死文字”，只有以活的日常白话写作，才能让现代科学、文学与公共教育真正普及到普通国民。','He argued classical Chinese had become detached from living speech; vernacular prose was essential for mass literacy and modern literature.',
+      [[1917,'上海','发表《文学改良刍议》','Literary Reform essay','《新青年》刊出此文，倡“须言之有物、不避俗字俗语”。','Published his vernacular manifesto in New Youth in 1917.'],
+       [1917,'北京大学红楼','执教北大倡新诗','Teaching at PKU','归国任北大教授，出版中国首部白话新诗集《尝试集》。','Joined Peking University and pioneered modern vernacular poetry.'],
+       [1946,'北京大学红楼','出任北京大学校长','President of PKU','抗战胜利后返北平掌校，1962年卒于台北。','Returned as president of Peking University in 1946.']],
+      [1917,'文','文学改良刍议：让汉语回到活的口语','Returning literature to living speech','胡适在留美期间寄回上海的这篇文章，用温和商榷的语气提出“八不主义”，却掀起了两千年来汉语书写体系最深刻的一次变革——现代散文、小说、报刊与教科书由此全面步入白话时代。','Written in a modest, persuasive tone from America, Hu’s eight proposals reshaped two millennia of Chinese written prose into modern vernacular.',wiki('文學改良芻議'),'上海']);
+    life('zhoushuren','鲁迅','Lu Xun','roc',1881,1936,'原名周树人 · 字豫才','Founder of modern Chinese literature',['周树人','周豫才'],wref('鲁迅','鲁迅'),wiki('吶喊/自序'),print('LuXun1930.jpg',220,40,560,960,1281),
+      '鲁迅原名周树人，浙江绍兴人。早年东渡日本学医，1903年作《自题小像》，因“幻灯片事件”决意弃医从文。1918年在《新青年》发表《狂人日记》，继作《阿Q正传》《孔乙己》《药》《朝花夕拾》《野草》，奠定中国现代文学基石。1927年定居上海虹口，以犀利杂文与木刻运动投身时代抗争，1936年病逝上海。',
+      'Born Zhou Shuren in Shaoxing, Lu Xun abandoned medical studies in Japan to heal the national spirit through literature. His 1918 A Madman’s Diary, The True Story of Ah Q, and Shanghai essays define modern Chinese writing.',
+      '《自题小像》写于哪里？为什么图上标在东京/上海方向？','此诗1903年作于日本东京留学期间，后于1931年在上海手书赠友人许寿裳；境内底图以早年故乡绍兴与留日东渡口岸为阅读背景，不把东京标在国内。','Composed in Tokyo in 1903 and brushed again in Shanghai in 1931; the map anchors his early life in Shaoxing and Shanghai without placing Tokyo inside China.',
+      [[1903,'绍兴','东渡留日与《自题小像》','Self-Portrait poem','1903年留日东京作此诗，以故乡绍兴标故园背景。','Wrote his 1903 Self-Portrait poem in Tokyo; Shaoxing marks his homeland.',['1903年东京作 · 故园合读','Written in Tokyo, 1903; homeland context']],
+       [1918,'北京大学红楼','发表《狂人日记》','A Madman’s Diary','5月刊于《新青年》，并在北大讲授《中国小说史略》。','Published A Madman’s Diary in May 1918 and taught at PKU.'],
+       [1927,'上海','定居上海虹口','Final decade in Shanghai','1927至1936年居上海，写下大量杂文并倡导新兴木刻运动。','Spent his final nine years in Shanghai until his death in 1936.']],
+      [1903,'诗','自题小像','Inscribed on My Portrait','二十二岁的青年剪去辫发留影，写下“风雨如磐暗故园”。明知寒星微弱、故园沉暗，仍决意“我以我血荐轩辕”，这二十八字预演了鲁迅此后三十余年弃医从文、横眉冷对的一生。','Written at twenty-two after cutting his queue in Tokyo, twenty-eight words foreshadowed a lifetime devoted to awakening his homeland.',wiki('自題小像')],
+      [1918,'文','狂人日记：从铁屋子中发出的第一声呐喊','A Madman’s Diary and the iron house','1918年发表的《狂人日记》是第一篇彻底用白话写成的现代小说。鲁迅在《呐喊》自序中把沉睡的旧社会比作绝无窗户的铁屋子，而狂人从满页“仁义道德”缝隙中看出的两个字，成了五四新文学最震撼的开篇。','Comparing traditional society to a windowless iron house, Lu Xun’s first vernacular story opened modern Chinese fiction with unforgettable force.',wiki('吶喊/自序')]);
   }
 
 

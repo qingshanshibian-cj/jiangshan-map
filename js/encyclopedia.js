@@ -1,6 +1,44 @@
 // Links describe documented relationships, never inferred from coordinates.
 window.ATLAS_CONNECTIONS = [
   {
+    "year": 1842,
+    "who": [
+      "linzexu",
+      "weiyuan"
+    ],
+    "title": "京口夜谈与《海国图志》之托",
+    "kind": "托付",
+    "body": "1841年夏林则徐谪戍伊犁途经镇江京口，与挚友魏源长谈并将所辑《四洲志》译稿托付于他；魏源据以在扬州扩编成《海国图志》，1843年初刊。",
+    "en": "En route to exile in Xinjiang, Lin Zexu entrusted his world-geography translations to Wei Yuan at Zhenjiang, forming the core of Wei’s 1843 Haiguo Tuzhi.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B5%B7%E5%9C%8B%E5%9C%96%E8%AA%8C"
+  },
+  {
+    "year": 1898,
+    "who": [
+      "kangyouwei",
+      "liangqichao",
+      "tansitong"
+    ],
+    "title": "戊戌维新与百日变法",
+    "kind": "同道",
+    "body": "1898年康有为、梁启超师徒与谭嗣同并肩参与光绪帝百日维新；政变后康、梁流亡海外，谭嗣同留京从容就义。",
+    "en": "Kang Youwei, his pupil Liang Qichao, and Tan Sitong spearheaded the 1898 Hundred Days’ Reform; after the coup Kang and Liang fled while Tan stayed to die.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7464"
+  },
+  {
+    "year": 1917,
+    "who": [
+      "caiyuanpei",
+      "chenduxiu",
+      "hushi"
+    ],
+    "title": "北大红楼与新文化运动",
+    "kind": "共事",
+    "body": "1917年蔡元培出任北京大学校长，延聘陈独秀任文科学长、胡适任教授，以“兼容并包”推动《新青年》与白话文运动走向全国。",
+    "en": "As Peking University president in 1917, Cai Yuanpei recruited Chen Duxiu and Hu Shih, turning the campus into the cradle of the New Culture Movement.",
+    "url": "https://zh.wikisource.org/wiki/%E5%B0%B1%E4%BB%BB%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%B8%E6%A0%A1%E9%95%B7%E4%B9%8B%E6%BC%94%E8%AA%AA"
+  },
+  {
     "year": 1683,
     "who": [
       "kangxi",

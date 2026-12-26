@@ -47,6 +47,7 @@ const STATIC_TAG_ASSETS = [
   'js/jiashen.js',
   'js/nanming.js',
   'js/kangqian.js',
+  'js/jindai.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
