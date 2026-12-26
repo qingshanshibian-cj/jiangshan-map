@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -2560,6 +2560,176 @@
        [1647,'松江华亭','辞别云间','Farewell','诗题所指为故乡。','The place in the title.',true],
        [1647,'南京城','押赴南京','Taken to Nanjing','被押至南京后遇害。','Executed in Nanjing.']],
       [1647,'诗','别云间','Farewell to Songjiang','开头的三年把奔走的日子收紧到今日，下一联却忽然把眼前的地方放大到整个天地。明知生命将尽，真正难以割舍的仍是故乡。末联再把目光向上移，越过眼前的囚途，想象身后仍能看到的旗帜。','Three years narrow into today. The view then expands to heaven and earth before returning to the pain of leaving home.','別雲間','松江华亭']);
+  }
+
+  // XVIII. Southern Ming courts, maritime resistance, and scholars/painters across the transition.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,nanming:true,
+    title:['南明孤帆·海上风云与山河故人','Southern Ming · seas, courts and survivors']});
+  {
+    const aiCrops=[[72,130,310,1344,756],[500,120,340,1344,756],[960,145,310,1344,756]];
+    const art=idx=>({sheet:18,crop:aiCrops[idx]});
+    const native=['籍贯 · 非行程','Native place only'];
+    const uncertainDates={
+      sunkewang:['生年未详，1660年卒','Birth unknown, died 1660']
+    };
+    const qing=n=>wiki('清史稿/卷'+n);
+    const history=n=>wiki('明史/卷'+n);
+    const xt=n=>wiki('小腆紀年/卷'+String(n).padStart(2,'0'));
+    const source=x=>typeof x==='number'?history(x):x;
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,source(ref),site];
+      };
+      const [title,link]=typeof vol==='number'?['《明史》卷'+vol,history(vol)]:vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,title,source(extra),
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]),uncertainDates[id]);
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    const qvol=n=>['《清史稿》卷'+n,qing(n)];
+    const xvol=n=>['《小腆纪年》卷'+n,xt(n)];
+    const exam=(y)=>[y,'北京','登进士第','Examination','中进士，进入仕途。','Passed the palace examination.'];
+    Object.assign(places,{
+      福州城:['Fuzhou',119.30,26.08],延平府城:['Yanping (Nanping)',118.18,26.64],汀州城:['Tingzhou (Changting)',116.36,25.84],
+      泉州南安:['Nan’an, Quanzhou',118.38,24.96],绍兴城:['Shaoxing',120.58,30.00],芜湖城:['Wuhu',118.38,31.33],
+      杭州城:['Hangzhou',120.16,30.27],肇庆城:['Zhaoqing',112.46,23.05],桂林城:['Guilin',110.29,25.27],
+      安龙城:['Anlong',105.44,25.10],昆明城:['Kunming',102.71,25.04],缅甸阿瓦:['Ava (Burma)',96.00,21.85],
+      长沙城:['Changsha',112.94,28.23],衡阳城:['Hengyang',112.57,26.89],勐腊:['Mengla',101.56,21.48],
+      常熟城:['Changshu',120.75,31.65],余姚城:['Yuyao',121.15,30.05],昆山城:['Kunshan',120.98,31.38],
+      吴中旧居:['Wu region',120.98,31.38],济南城:['Jinan',117.00,36.67],曲沃城:['Quwo',111.47,35.64],
+      湘西草堂:['Hengyang (Chuanshan)',112.30,26.95],南昌城:['Nanchang',115.86,28.68],奉新山寺:['Fengxin hills',115.39,28.70],
+      宣城城:['Xuancheng',118.76,30.95]
+    });
+
+    path('闽浙孤帆 · 隆武与海疆','Fujian and Zhejiang · Longwu and the sea','南京失守后，福州隆武朝廷与绍兴鲁监国在闽浙同时立起。沿着隆武帝、郑芝龙与张煌言的行迹，看清陆上关隘与海上舟师之间的拉锯。','After Nanjing fell, parallel Ming courts rose in Fuzhou and Shaoxing. Follow the tension between mountain passes and maritime fleets.');
+    life('longwu','隆武帝','Longwu Emperor','ming',1602,1646,'朱聿键 · 明绍宗','Zhu Yujian',['朱聿键','唐王','明绍宗'],xvol(11),history(118),court('107.jpg',30,15,280,330,434),
+      '朱聿键原封唐王，崇祯间曾因擅自勤王遭废锢凤阳。南京弘光朝覆灭后，郑芝龙、黄道周等迎他在福州即位，改元隆武。他立意亲征北伐，却处处受制于郑氏兵饷与浙东鲁监国分歧。1646年清军越仙霞关入闽，隆武帝退走汀州被俘遇害。',
+      'Formerly Prince of Tang, Zhu Yujian took the throne in Fuzhou in 1645 as the Longwu emperor. Constrained by Zheng Zhilong’s hold on funds and rivalry with the Shaoxing regency, he was captured at Tingzhou in 1646.',
+      '隆武朝廷与浙东鲁监国是上下级关系吗？','1645年闰六月，朱聿键在福州称帝与鲁王朱以海在绍兴监国几乎同时发生，两地互不统属，甚至为诏书名分产生摩擦。','Fuzhou and Shaoxing operated as rival courts in 1645–1646 rather than a single chain of command.',
+      [[1645,'福州城','福州即位','Accession in Fuzhou','闰六月称帝，升福州为天兴府。','Enthroned in Fuzhou in intercalary month 6.'],
+       [1646,'延平府城','驻跸延平','Forward court at Yanping','亲征受阻，驻今福建南平筹措出关。','Halted at Yanping while preparing to cross the passes.'],
+       [1646,'汀州城','汀州遇害','Captured at Tingzhou','八月清军入闽，退至长汀被执身亡。','Captured and died at Tingzhou in month 8.']],
+      [1645,'政','福州建元与仙霞关的困局','A court behind mountain passes','隆武帝即位后接连下诏整肃吏治、筹划出师，然而福建的税源与水师掌握在郑芝龙手中。黄道周等臣子仓促募兵出关遇害，皇帝本人的诏令很难越过仙霞关变成前线兵粮。','Imperial edicts could not override local control of Fujian’s revenue and passes.'],
+      [1646,'史','延平到汀州：为什么走不出福建','From Yanping to Tingzhou','1646年夏郑芝龙撤回仙霞关守兵后，清军迅速南下。隆武帝自延平匆忙西行，试图经赣南赴湖广，却在汀州被追兵截获。地图上短短一段闽西山路，终结了东南陆上行朝的最后一次北伐设想。','Once the passes were abandoned, the hasty flight west from Yanping ended at Tingzhou.',xt(12)]);
+    life('zhengzhilong','郑芝龙','Zheng Zhilong','ming',1604,1661,'字飞黄 · 福建南安人','Maritime magnate',['郑一官','南安伯'],qvol(224),xt(12),print('Portrait_of_Zheng_Zhilong.jpg',120,70,115,300,548),
+      '郑芝龙出身泉州南安，早年往来澳门、日本平户与台湾海峡，凭借武装商船纵横东南沿海。崇祯初接受明廷招抚，历任总兵，掌握闽海通商与水师。隆武朝立后他把持军政，1646年权衡利害赴福州降清，后被软禁北京，因招抚其子郑成功不成于1661年遇害。',
+      'A maritime magnate from Nan’an whose armed merchant fleet dominated the Fujian coast, Zheng backed the Longwu court before submitting to the Qing in 1646. Executed in Beijing in 1661 after failing to persuade his son Zheng Chenggong to surrender.',
+      '郑芝龙降清时，郑成功随行了吗？','没有。郑芝龙赴福州降清之际，郑成功痛哭劝阻不成，与父决裂，率旧部在闽南与金厦继续抗清。','Zheng Chenggong opposed his father’s submission and broke away to continue maritime resistance.',
+      [[1628,'泉州南安','受抚明廷','Commissioned by Ming','崇祯元年受招抚，控制闽海航道。','Accepted a Ming naval commission while controlling coastal trade.'],
+       [1645,'福州城','拥立隆武','Backing Longwu','立唐王于福州，掌握兵饷大权。','Backed the Fuzhou court and held financial control.'],
+       [1646,'福州城','赴福州降清','Submission to Qing','撤仙霞关守兵，十一月降于贝勒博洛。','Submitted to Qing forces in Fuzhou in late 1646.'],
+       [1661,'北京','柴市遇害','Execution in Beijing','顺治十八年十月，因招抚郑成功无果被杀。','Executed in Beijing in late 1661.']],
+      [1646,'史','降清之前：海上商团的筹码','A merchant fleet’s wager','从泉州南安到福州，郑芝龙首先是一支跨海贸易武装的首领。他以为交出福建关隘能换取清廷封王与原有海上垄断权，却在进入福州清营后立刻失去人身自由，被挟持北上，也彻底撕裂了郑氏家族。','Hoping to preserve his coastal empire by trading away Fujian’s passes, Zheng lost both his freedom and his son’s allegiance.',xt(12),'福州城']);
+    life('zhanghuangyan','张煌言','Zhang Huangyan','ming',1620,1664,'字玄著 · 号苍水','Zhejiang resistance leader and poet',['张苍水'],xvol(20),wiki('八月辭故里'),print('张煌言.jpg',58,28,178,294,368),
+      '张煌言是浙江鄞县人，崇祯十五年举人。1645年清军下江南后，他与钱肃乐等在浙东起兵迎立鲁王监国，此后十九年间辗转舟山、闽浙海岛坚持抗清。1659年随郑成功入长江北伐，独率偏师收复皖南二十余州县。1664年在象山悬嶴被执，押赴杭州就义。',
+      'A Zhejiang scholar-commander who rallied to the Prince of Lu in 1645 and waged nineteen years of coastal resistance. After spearheading the Anhui wing of the 1659 Yangtze expedition, he was captured in 1664 and executed in Hangzhou.',
+      '《入武林》里的“于氏墓”“岳家祠”指哪两位前人？','指葬于杭州西湖畔的明代于谦墓与南宋岳飞祠。张煌言赴杭州就义途中借两位守土忠烈明志。','They refer to the West Lake tombs of Ming defender Yu Qian and Song general Yue Fei.',
+      [[1645,'绍兴城','浙东起兵','Zhejiang uprising','迎鲁王监国于绍兴，奔走江海。','Joined the Prince of Lu’s resistance in eastern Zhejiang.'],
+       [1659,'芜湖城','独进皖南','Anhui advance','随郑成功入江，自芜湖传檄徽宁太平诸郡。','Advanced from Wuhu across southern Anhui during the 1659 campaign.'],
+       [1664,'杭州城','就义西湖','Execution in Hangzhou','康熙三年九月初七在杭州遇害，葬南屏山麓。','Executed in Hangzhou in autumn 1664.']],
+      [1659,'史','长江北伐中的偏师：自舟山到芜湖','The Anhui wing of 1659','1659年郑成功主攻瓜洲、镇江与南京时，张煌言率偏师溯江西上芜湖，未遇大规模血战便传檄二十余城。南京败讯传来后退路尽断，他弃舟改走徽州、天台山路潜返浙东海岛，留下《北征录》逐日纪事。','While Zheng besieged Nanjing, Zhang rallied over twenty districts from Wuhu before escaping overland through the mountains back to the coast.',xt(19)],
+      [1664,'诗','入武林','Entering Hangzhou','这首七律作于被执押往杭州途中。前两联直接把目光投向西湖边的岳飞祠与于谦墓，将明末海疆抗争接续到南宋与景泰的守土记忆；末联借伍子胥素车白马的钱塘怒涛作结，不作哀鸣而声气凛然。','Written on the way to execution in Hangzhou, the poem aligns his death with Yue Fei and Yu Qian beside West Lake before closing on the surging Qiantang tide.',wiki('八月辭故里')]);
+
+    path('西南行朝 · 桂林、安龙与缅甸','The southwestern courts · Guilin, Anlong and Burma','永历朝廷辗转肇庆、桂林、安龙、昆明直至缅甸，历经绍武并立、瞿式耜留守与大西军联明。把不同政权驻地与人物路线分开读，才看得清西南十六年。','Trace the Yongli court across Guangdong, Guangxi, Guizhou, Yunnan and Burma through officials and allied commanders.');
+    life('yongli','永历帝','Yongli Emperor','ming',1623,1662,'朱由榔 · 桂王','Zhu Youlang',['朱由榔','桂王','明昭宗'],120,xt(20),art(0),
+      '朱由榔是万历帝之孙、桂端王朱常瀛之子。1646年隆武朝覆灭后，他在肇庆监国称帝，以次年为永历元年，是南明延续最久的政权。朝廷先后依托瞿式耜留守桂林、李定国联明抗清，辗转两广、贵州安龙与云南昆明，1659年避入缅甸，1662年被吴三桂押回昆明缢杀。',
+      'Grandson of the Wanli emperor, Zhu Youlang reigned as the Yongli emperor from 1646 to 1662—the longest-lived Southern Ming court. Shifting from Zhaoqing and Guilin to Anlong, Kunming and Burma, he was surrendered and executed in Kunming in 1662.',
+      '1646年冬两广有几个南明朝廷？','两个。十一月朱由榔在肇庆称帝，同月隆武帝弟朱聿鐭在广州称帝改元绍武，两朝内讧交战，至十二月清军突袭广州，绍武政权覆亡。','Two rival Ming courts existed simultaneously in Zhaoqing (Yongli) and Guangzhou (Shaowu) in late 1646.',
+      [[1646,'肇庆城','肇庆即位','Accession at Zhaoqing','十月监国，十一月称帝，与广州绍武并立。','Enthroned at Zhaoqing while Shaowu reigned in Guangzhou.'],
+       [1652,'安龙城','移驻安龙','Court at Anlong','应孙可望之请移居贵州安隆所，改安龙府。','Relocated to Anlong in Guizhou under Sun Kewang.'],
+       [1656,'昆明城','李定国奉迎入滇','Escorted to Kunming','脱离孙可望挟持，入驻昆明。','Escorted into Kunming by Li Dingguo.'],
+       [1659,'缅甸阿瓦','避入缅甸','Exile in Burma','清军入滇后西走，居阿瓦江畔咒水城。','Crossed into Burma near Ava in 1659.'],
+       [1662,'昆明城','昆明遇害','Death in Kunming','康熙元年四月被吴三桂缢杀于昆明。','Executed by Wu Sangui in Kunming in 1662.']],
+      [1646,'史','肇庆与广州：四十天的两朝并立','Two courts in forty days','1646年冬清军尚在闽赣，广东境内的肇庆永历与广州绍武却因正统之争在三水一带先期开战。结果清将李成栋轻骑突袭广州，绍武朝廷仅存四十日即灭，广东防线随之瓦解。','Before Qing troops even reached Guangdong’s core, the Zhaoqing and Guangzhou Ming courts fought each other, leaving Guangzhou exposed to a surprise raid.',xt(12)],
+      [1662,'史','从阿瓦回到昆明：行朝的终点','Return from Ava to Kunming','1661年缅甸咒水之难杀戮随行文武，岁末吴三桂陈兵阿瓦江畔，缅王交出永历帝。次年四月永历父子遇害于昆明，大陆上的南明行朝终结，而台湾的明郑政权仍继续奉用永历年号直至1683年。','Surrendered by Burma in late 1661 and executed in Kunming in 1662, Yongli’s reign title nonetheless continued to be used in Taiwan until 1683.',xt(20),'昆明城']);
+    life('qushisi','瞿式耜','Qu Shisi','ming',1590,1651,'字起田 · 常熟人','Defender of Guilin',['瞿稼轩'],280,xt(17),print('Qu_Shisi.jpg',60,180,380,500,760),
+      '瞿式耜是江苏常熟人，万历进士，尝从钱谦益问学。1646年他与丁魁楚等在肇庆拥立永历帝，清军西逼后力主留守桂林，以文臣督军三度击退清军围城。1650年十一月孔有德破桂林，瞿式耜与张同敞端坐署中不屈被执，于顺治七年闰十一月十七日（公历1651年1月8日）就义。',
+      'A Changshu official who helped enthrone the Yongli emperor in 1646 and held Guilin through three sieges. Captured when Guilin fell in late 1650, he was executed in January 1651.',
+      '为何瞿式耜卒年常见1650与1651两种写法？','他就义于顺治七年闰十一月十七日；顺治七年大部分在1650年，但闰十一月已跨入公历1651年1月，本图按公历换算标1651年并注明旧历。','Intercalary month 11 of Shunzhi 7 fell in January 1651 on the Gregorian calendar.',
+      [exam(1616),
+       [1646,'肇庆城','拥立永历','Enthroning Yongli','任吏部右侍郎，主拥立桂王于肇庆。','Helped establish the Yongli court at Zhaoqing.'],
+       [1647,'桂林城','留守桂林','Holding Guilin','永历帝西走全州，瞿式耜誓死留守桂林屡退清军。','Defended Guilin repeatedly while the court evacuated.'],
+       [1651,'桂林城','从容就义','Execution in Guilin','顺治七年闰十一月十七日（公历1651年1月）遇害。','Executed in January 1651 after Guilin fell.']],
+      [1647,'史','留守桂林：行朝背后的支点','Holding the gate at Guilin','永历初年行朝屡闻警即走，瞿式耜却坚持留守桂林。城池守住一日，湘桂与粤西的州县便仍有一处联络中心。读他与焦琏并肩守城的奏疏，能看见一位地方文臣在朝廷摇摆时的定力。','While the court fled repeatedly, Qu’s steadfast defence of Guilin gave southwestern loyalists a stable anchor.'],
+      [1651,'史','顺治七年岁末与公历1651年','Crossing the calendar year','1650年十一月桂林陷落，瞿式耜被囚四十余日，与张同敞赋《浩气吟》唱和，闰十一月十七日就义。因顺治七年闰月跨入公历新年，整理南明人物年表时必须将破城（1650冬）与就义（1651初）分开换算。','Guilin fell in late 1650, while Qu’s execution after forty days in custody occurred in January 1651.',history(280),'桂林城']);
+    life('sunkewang','孙可望','Sun Kewang','ming',1620,1660,'原大西军将领 · 秦王','Former Great West commander',['秦王'],xvol(18),qing(248),art(2),
+      '孙可望是张献忠养子及大西军主要将领。张献忠战死川北后，他率余部南下入滇经营云南，并于1652年迎奉永历帝居贵州安龙，受封秦王，一度主导联明抗清大局。后因专擅挟制朝廷，与李定国爆发内讧，1657年败走长沙降清，献出云贵山川图册，1660年病卒北京。',
+      'Leading remnant Great West forces into Yunnan after Zhang Xianzhong’s death, Sun allied with the Yongli court and hosted it at Anlong. After losing a power struggle with Li Dingguo, he defected to the Qing in 1657 with intelligence on Yunnan and Guizhou.',
+      '孙可望降清对西南战局影响有多大？','他长期经营云贵，降清时详陈西南兵力与山川险要，使清廷次年得以分三路直入云南，加速了永历朝廷的覆亡。','His defection supplied the Qing with crucial intelligence for their 1658 three-pronged invasion of Yunnan.',
+      [[1647,'昆明城','入据云南','Base in Yunnan','张献忠死后率大西军余部入滇平定土司。','Secured Yunnan with remnant Great West forces.'],
+       [1652,'安龙城','迎永历居安龙','Hosting the court','奉永历帝移驻安龙，掌控行朝军政。','Controlled the court at Anlong as Prince of Qin.'],
+       [1657,'长沙城','兵败降清','Defection at Changsha','交水内讧败于李定国，赴长沙向洪承畴投降。','Defected to Hong Chengchou at Changsha after losing to Li Dingguo.'],
+       [1660,'北京','病卒京师','Death in Beijing','封义王，顺治十七年卒。','Died in Beijing in 1660.']],
+      [1657,'史','安龙内讧之后：为何转身降清','From ally to defector','大西军余部与南明行朝本是危难中的政治同盟。孙可望在安龙谋求禅让与专权，与忠于永历的李定国兵戎相见；交水一败，他径赴长沙降清，西南抗清阵营遂由内而外彻底瓦解。','A bitter rift over control of the Yongli court ended with Sun’s surrender at Changsha, exposing Yunnan to Qing invasion.']);
+    life('lidingguo','李定国','Li Dingguo','ming',1621,1662,'字宁宇 · 晋王','Southern Ming general',['李晋王','安西王'],xvol(18),xt(20),art(1),
+      '李定国出身陕西延安，早年为张献忠部将，大西军转入云南后力主联明抗清。1652年他率军出贵州连克桂林、衡阳，先后毙清定南王孔有德与敬谨亲王尼堪，史称“两蹶名王”。1656年奉永历帝入昆明，清军入滇后仍转战滇缅边境谋求营救，1662年闻永历遇害，悲愤病卒勐腊。',
+      'A former Great West commander who became the Yongli court’s fiercest champion. In 1652 he killed two Qing princes at Guilin and Hengyang; after escorting Yongli to Kunming in 1656, he died on the Burma border in 1662 upon hearing of the emperor’s death.',
+      '“两蹶名王”发生在哪两座城？','1652年七月克桂林，清定南王孔有德自焚；十一月衡阳伏击战，清敬谨亲王尼堪阵亡。两场大捷相隔仅数月。','Kong Youde died when Guilin fell in month 7 of 1652, and Prince Nikan fell in an ambush near Hengyang in month 11.',
+      [[1652,'桂林城','克桂林毙孔有德','Victory at Guilin','七月攻克桂林，孔有德自焚。','Captured Guilin in lunar month 7.'],
+       [1652,'衡阳城','衡阳毙尼堪','Victory at Hengyang','十一月诱伏清军，敬谨亲王尼堪战死。','Killed Qing commander Nikan outside Hengyang.'],
+       [1656,'昆明城','奉迎永历入滇','Escort to Kunming','自安龙迎永历帝入昆明，封晋王。','Escorted the Yongli emperor to Kunming.'],
+       [1662,'勐腊','病卒滇边','Death at Mengla','六月闻永历遇害，呕血病逝于西双版纳勐腊一带。','Died at Mengla in 1662 after learning of Yongli’s death.']],
+      [1652,'史','两蹶名王：桂林与衡阳的半年','Two victories in six months','1652年下半年，李定国以严明军纪与象阵奇兵，短短数月间在桂林、衡阳接连击毙两位清军主帅，令东南抗清士气大振。然而背后孙可望的猜忌与补给局限，使这场北伐最终未能向长江推进。','In half a year Li Dingguo stunned the Qing at Guilin and Hengyang, though factional distrust behind him checked any wider advance.',xt(18),'衡阳城'],
+      [1662,'史','勐腊：没能走通的营救之路','The last camp at Mengla','清军占领昆明后，李定国在磨盘山设伏重创清军，随后数年徘徊于中缅边境多方联络营救永历帝，终因瘴疠与孤军粮绝无功。临终遗嘱部众“宁死荒徼，无降也”，成为南明抗清的悲壮绝响。','Stranded in malarial borderlands after Kunming fell, Li died still trying to rescue the emperor.',xt(20)]);
+
+    path('山河故人 · 经世之学与三大儒','Scholars in transition · practical statecraft','当行朝接连覆灭，士人把痛楚写进政论、考据与史评。对照钱谦益的曲折晚节，看黄宗羲、顾炎武、王夫之如何在余姚、曲沃与石船山重塑清初思想。','As Ming courts fell, scholars turned defeat into political theory, philology and historical critique.');
+    life('qianqianyi','钱谦益','Qian Qianyi','qing',1582,1664,'字受之 · 号牧斋','Poet, bibliophile and official',['钱牧斋','虞山先生'],qvol(484),wiki('列朝詩集小傳'),print('錢謙益.jpg',180,10,210,612,948),
+      '钱谦益是江苏常熟人，万历探花，晚明文坛领袖，在南京弘光朝任礼部尚书。1645年清军抵南京时率先迎降，赴京任礼部侍郎，次年即托病南归常熟。此后二十年间他编纂《列朝诗集》存录明诗，并暗中与郑成功、张煌言等海上抗清力量通联，1664年卒于故里。',
+      'A leading late-Ming poet and bibliophile from Changshu who submitted to the Qing in 1645 before returning home in 1646. He compiled a monumental anthology of Ming verse and quietly corresponded with coastal loyalists.',
+      '钱谦益降清后为何又被卷入反清案件？','他归里后因“黄毓祺案”被捕入狱，获释后仍与柳如是暗通郑成功、张煌言，清乾隆朝将其著作列入禁毁并入《贰臣传》。','After returning south he was arrested in a loyalist plot and later secretly corresponded with Zheng Chenggong and Zhang Huangyan.',
+      [exam(1610),
+       [1645,'南京城','迎降清军','Submission at Nanjing','弘光元年五月率南京诸臣迎降多铎。','Submitted to Qing forces entering Nanjing in 1645.'],
+       [1646,'常熟城','归居绛云楼','Return to Changshu','托病辞官南归，著书并暗通海上义旅。','Returned to Changshu, compiling Ming verse and aiding loyalists.'],
+       [1664,'常熟城','病卒故里','Death in Changshu','康熙三年卒于常熟。','Died in Changshu in 1664.']],
+      [1645,'史','迎降之后：官衔、故园与晚年转向','Submission and second thoughts','1645年南京迎降令钱谦益背负终生争议，但他的晚年并非单一标签所能概括：半年后即辞清官归常熟，与柳如是守望绛云楼，借编订《列朝诗集》保存明代文献，也在1659年郑成功入江时赋诗寄望。','His 1645 surrender stained his reputation, yet his rapid retirement to Changshu and preservation of Ming poetry reveal a far more conflicted afterlife.']);
+    life('huangzongxi','黄宗羲','Huang Zongxi','qing',1610,1695,'字太冲 · 号梨洲','Political thinker and historian',['黄梨洲','南雷先生'],qvol(480),wiki('明夷待訪錄/原君'),print('Huang_Zong-Xi.jpg',300,65,265,865,1200),
+      '黄宗羲是浙江余姚人，东林名臣黄尊素之子，崇祯初曾袖铁锥入京讼父冤。1645年清军南下，他在浙东招募“世忠营”辅佐鲁王监国，奔走江海数年。抗清无望后归隐余姚、鄞县讲学著述，1663年撰成《明夷待访录》，又编《明儒学案》，终生拒不应清廷博学鸿词科征召。',
+      'Son of a martyred Donglin official, Huang Zongxi fought for the Prince of Lu in Zhejiang before retiring to teach and write. His 1663 Mingyi Daifanglu mounted a penetrating critique of unchecked autocracy.',
+      '《明夷待访录》的书名有什么含义？','“明夷”出自《周易》，喻光明受挫、贤人隐晦；“待访”意为把反思君权、学校与田赋的制度方案留待后世明君采择。','From the Yijing hexagram for ‘darkening of the light’, meaning institutional proposals preserved for future rulers.',
+      [[1628,'北京','入京讼父冤','Petition in Beijing','崇祯元年赴京诉魏党杀父之冤。','Petitioned in Beijing over his father’s murder under Wei Zhongxian.'],
+       [1645,'绍兴城','浙东起兵','Zhejiang resistance','纠合义旅辅鲁王监国，后随奔海上。','Raised troops for the Prince of Lu in Zhejiang.'],
+       [1663,'余姚城','著《明夷待访录》','Mingyi Daifanglu','康熙二年撰成，直指“为天下之大害者，君而已矣”。','Completed his critique of autocracy in 1663.'],
+       [1695,'余姚城','卒于余姚','Death in Yuyao','康熙三十四年卒，年八十六。','Died in Yuyao aged eighty-five.']],
+      [1663,'政','明夷待访录：把君主放回制度中检验','Testing monarchy by institutions','经历明亡的黄宗羲没有停留在道德指责，而在《原君》《原臣》《学校》诸篇中追问：为何一家之私可以凌驾天下之公？他主张以宰相分权、以学校公议制衡君主，把明末惨痛教训化成了清初最具锋芒的政论。','Rather than blaming individuals alone, Huang proposed institutional checks—strong ministers and public schools—to restrain imperial autocracy.',wiki('明夷待訪錄/原君')]);
+    life('guyanwu','顾炎武','Gu Yanwu','qing',1613,1682,'字宁人 · 号亭林','Scholar of statecraft and philology',['顾亭林','顾绛'],qvol(481),wiki('日知錄/卷13'),print('Gu_yanwu.jpg',340,50,280,960,1344),
+      '顾炎武原名绛，江苏昆山人。1645年参与昆山抗清，嗣母王氏绝食殉明并遗命勿事二姓。此后二十余年他以两马两骡载书北游齐鲁、燕赵、晋陕，实地勘查边塞地理与碑刻金石，著《日知录》《天下郡国利病书》《音学五书》，开清代朴学先河，1682年卒于山西曲沃。',
+      'After joining the 1645 defence of Kunshan, Gu Yanwu spent over two decades travelling northern China with pack-animals loaded with books, pioneering empirical philology and historical geography in his Rizhilu.',
+      '“天下兴亡，匹夫有责”是顾炎武原句吗？','原句见《日知录》卷十三《正始》：“保国者，其君其臣肉食者谋之；保天下者，匹夫之贱与有责焉耳矣。”后由梁启超凝练为八字名言。','His original passage in Rizhilu distinguishes defending a dynasty from defending civilization itself; Liang Qichao later coined the eight-character motto.',
+      [[1645,'昆山城','昆山抗清','Defence of Kunshan','弘光元年夏参与家乡抗清。','Joined the defence of his native Kunshan in 1645.'],
+       [1651,'吴中旧居','咏《精卫》明志','Jingwei poem','作年未详，随江南易代旧事合读。','Undated poem read with his Jiangnan transition years.',['作年未详 · 易代合读','Undated poem, transition context']],
+       [1657,'济南城','北游齐鲁','Northern travels','渡江北上，载书考察山川关塞。','Began twenty years of northern geographical fieldwork.'],
+       [1670,'曲沃城','初刻《日知录》与久居晋陕','Rizhilu & Shanxi years','1670年淮安初刻《日知录》八卷，晚年久居晋陕增订。','Published the first edition of Rizhilu in 1670 and revised it in Shanxi.'],
+       [1682,'曲沃城','卒于曲沃','Death in Quwo','康熙二十一年正月初九卒于山西曲沃。','Died in Quwo, Shanxi, in early 1682.']],
+      [1651,'诗','精卫','The Jingwei Bird','全诗借神话中精卫衔木填海自况。前四句借旁人发问“尔何空自苦”，中间陡转“大海无平期，我心无绝时”，末句把奔走筑巢的众鸟与孤身衔木者并置，写尽易代遗民明知不可为而守志不移的心境。','Borrowing the myth of the bird trying to fill the sea with twigs, Gu contrasts his unending resolve against the crowd of birds hurrying to build comfortable nests.',wiki('精衛_(顧炎武)')],
+      [1670,'文','日知录：亡国与亡天下之辨','Dynasty versus civilization','《日知录》是顾炎武三十年读书与行旅的札记总汇。卷十三把改朝换代的“亡国”与礼义伦常崩塌的“亡天下”严加区分，指出维持文化底线并非朝堂肉食者独责，而是普通读书人亦须担当的本分。','In Rizhilu, Gu separates dynastic collapse from the collapse of moral culture—placing responsibility for the latter on every ordinary person.',wiki('日知錄/卷13')]);
+    life('wangfuzhi','王夫之','Wang Fuzhi','qing',1619,1692,'字而农 · 号船山','Philosopher and historian',['王船山','姜斋'],qvol(480),wiki('讀通鑑論'),print('王夫之.jpg',155,30,185,500,779),
+      '王夫之是湖南衡阳人，崇祯举人。1648年在衡山举兵抗清失败，1650年南赴肇庆任永历朝廷行人司行人，因目睹党争排挤愤而辞归。此后隐居衡阳石船山湘西草堂四十余年，穷困中手写著述百余种，撰《读通鉴论》《宋论》《周易外传》，至晚清刊刻始大显于世。',
+      'A Hunan thinker who raised forces on Mount Heng in 1648 and briefly served the Yongli court at Zhaoqing in 1650 before retreating to Chuanshan for forty years to write over a hundred works of philosophy and history.',
+      '王夫之的著作生前为何很少流传？','他隐居湘西草堂刻意避祸，书稿多藏于山中故家，直到十九世纪中叶（晚清同治年间）才由曾国藩等系统刊行《船山遗书》。','His manuscripts remained hidden in Hunan for nearly two centuries until printed in the mid-nineteenth century.',
+      [[1648,'衡阳城','衡山举兵','Uprising at Mount Heng','在南岳衡山起兵抗清，兵败退走。','Raised an anti-Qing force near Mount Heng.'],
+       [1650,'肇庆城','赴永历行朝','At the Yongli court','任行人司行人，遭党争排挤遂辞归。','Served briefly at Zhaoqing before resigning over factional strife.'],
+       [1675,'湘西草堂','石船山著书','Writing at Chuanshan','康熙十四年建湘西草堂，闭门著书至卒。','Built his thatched study at Chuanshan and wrote until his death in 1692.']],
+      [1650,'史','辞别行朝：从肇庆回到湘西草堂','Leaving court for Chuanshan','1650年王夫之奔赴肇庆投效永历，却见朝中楚党、吴党互相倾轧，连瞿式耜与严起恒都遭构陷。他看透行朝内部已难成事，辞官退回衡阳深山，把未能施展的经世之志全部转入书斋。','Disillusioned by bitter court infighting at Zhaoqing, Wang withdrew to the hills of Hengyang to pursue his lifelong writing.'],
+      [1675,'文','船山遗书：孤山中的历史长卷','History from a mountain study','在湘西草堂纸笔匮乏的岁月里，王夫之逐卷重读《资治通鉴》，写成三十卷《读通鉴论》。他以“势”与“理”剖析秦汉以降郡县、兵制与民力兴衰，在孤绝山村中留下了明清之际最系统的历史哲学。','Working in poverty at Chuanshan, Wang re-read the entire Comprehensive Mirror to craft a rigorous philosophy of institutional change.',wiki('讀通鑑論')]);
+
+    path('墨痕遗民 · 宗室画僧的山水','Ink and exile · royal painter-monks','当刀兵渐息、山河定鼎，两位明朝宗室后裔披上袈裟。看朱耷在南昌以极简笔墨写孤愤，石涛在宣城与扬州以“一画”劈开清初画坛。','Two descendants of Ming royal houses took monastic vows—turning exile into two of the boldest visual revolutions in Chinese art.');
+    life('zhuda','朱耷','Zhu Da (Bada Shanren)','qing',1626,1705,'号八大山人 · 个山','Painter and calligrapher',['八大山人','个山','雪个'],qvol(504),wiki('清史稿/卷504'),print('个山小像（局部）.jpg',280,55,360,960,1504),
+      '朱耷是明太祖子宁王朱权九世孙，生于江西南昌。甲申明亡后避难削发为僧，隐居奉新、进贤山寺三十余年，曾号雪个、个山。晚年还俗居南昌青云谱前后，始署“八大山人”，画中鱼鸟多翻白眼、山水枯寂荒寒，落款连写似“哭之”“笑之”，开创大写意花鸟新境。',
+      'Ninth-generation descendant of Ming Prince of Ning, Zhu Da became a monk in Jiangxi after 1644. Later signing himself Bada Shanren in Nanchang, his stark birds, fish and landscapes transformed ink painting.',
+      '“八大山人”四个字为何常被解读为“哭之笑之”？','晚年朱耷常把“八大山人”四字草书连缀，上二字形近“哭”或“笑”，下二字连写如“之”，将宗室亡国之痛藏进笔墨署名之中。','He linked the four characters of his signature in cursive script so they visually resembled ‘weeping’ and ‘laughing’.',
+      [[1626,'南昌城','生于南昌宗室','Born in Nanchang','明宁王朱权九世孙。','Born into the Ming Prince of Ning lineage in Nanchang.'],
+       [1648,'奉新山寺','削发避难','Monastic retreat','明亡后遁入赣北奉新山寺为僧。','Took monastic vows in the hills of Fengxin after Ming’s fall.'],
+       [1684,'南昌城','始署八大山人','Bada Shanren','康熙二十三年起多署“八大山人”，寓居南昌作画终老。','Adopted the signature Bada Shanren around 1684 in Nanchang.']],
+      [1684,'文','八大山人：白眼鱼鸟里的身世密码','Silent ink in Nanchang','不靠长篇政论，朱耷用一根枯枝、一只白眼向天的孤鸟、一尾悬在空白里的鱼，把易代后的疏离与倔强压进最克制的笔墨。晚年还俗居南昌，身世隐在署名之间，却影响了此后三百年中国写意画。','With a single branch and a bird turning white eyes to the sky, Zhu Da distilled royal exile into the sparsest ink brushwork in Chinese art.']);
+    life('shitao','石涛','Shitao','qing',1642,1707,'原济 · 苦瓜和尚','Painter and art theorist',['原济','苦瓜和尚','清湘老人'],qvol(504),wiki('苦瓜和尚畫語錄'),print('石濤.jpg',78,145,92,280,478),
+      '石涛本姓朱，名若极，明靖江王朱赞仪十世孙，生于广西桂林。甲申国变后家族遭难，幼年被内官携出削发为僧，法名原济。青年时漫游庐山、宣城、黄山与金陵，主张“搜尽奇峰打草稿”；晚年定居扬州大涤草堂，撰《苦瓜和尚画语录》，提出“笔墨当随时代”与“一画”论。',
+      'Born into the Ming Prince of Jingjiang branch in Guilin, Shitao escaped childhood massacre by becoming a monk. Travelling across Mount Huang and Xuancheng before settling in Yangzhou, he authored a landmark treatise on painting.',
+      '石涛与朱耷见过面吗？','两人虽同为明宗室画僧且曾有书信往还、合作画作（如《兰竹图》），但现存文献未证实两人曾经当面相见，画作系隔地寄题合作。','Though both Ming royal monks corresponded and collaborated on paintings by mail, no source confirms a face-to-face meeting.',
+      [[1642,'桂林城','生于靖江王府','Born in Guilin','明靖江王后裔，国变后幼年避难为僧。','Born in the Jingjiang princely household before fleeing as a child.'],
+       [1666,'宣城城','游历宣城黄山','Xuancheng & Mount Huang','寓居宣城敬亭山十余年，屡登黄山写生。','Spent over a decade based in Xuancheng, sketching Mount Huang.'],
+       [1689,'扬州城','定居扬州大涤草堂','Yangzhou studio','晚年客居扬州，撰《苦瓜和尚画语录》。','Settled in Yangzhou and composed his painting treatise.']],
+      [1666,'旅','搜尽奇峰打草稿：宣城与黄山','Sketching every peak','清初画坛盛行临摹古人，青年石涛却在宣城与黄山之间反复穿行，把奇松、云海与山岩直接化作笔势。他反对一味泥古，提出“笔墨当随时代”，把亡国孤僧的流浪变成了亲眼丈量山川的契机。','Rejecting slavish imitation of old masters, Shitao roamed Xuancheng and Mount Huang to draw directly from living mountains.'],
+      [1689,'文','苦瓜和尚画语录与“一画”之法','The Single Brushstroke','晚年居扬州时，石涛把数十年写生心得凝结为《苦瓜和尚画语录》十八章。开篇以“一画”为众有之本，主张法从心出而不为旧法所缚——在清初严密的文化秩序下，为绘画守住了一方自由天地。','In Yangzhou he distilled decades of travel into his treatise on the Single Brushstroke, asserting artistic freedom against orthodox convention.',wiki('苦瓜和尚畫語錄')]);
   }
 
 

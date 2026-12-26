@@ -9723,6 +9723,19 @@ window.ATLAS_LORE_DATA = {
       "en": "Zheng Chenggong bases his naval command at Xiamen, renaming it Siming Prefecture for overseas trade"
     },
     {
+      "dynastyKey": "qing",
+      "year": 1662,
+      "datedReading": true,
+      "coord": [
+        120.16,
+        23.0
+      ],
+      "site": "安平（台南）",
+      "siteEn": "Anping (Tainan, Taiwan)",
+      "zh": "荷兰东印度公司于热兰遮城缔约撤离台湾，数月后郑成功病逝安平",
+      "en": "Dutch VOC signs capitulation at Fort Zeelandia and withdraws; Zheng Chenggong dies months later"
+    },
+    {
       "dynastyKey": "qin",
       "year": -209,
       "coord": [

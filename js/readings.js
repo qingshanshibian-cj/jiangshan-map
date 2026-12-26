@@ -532,5 +532,31 @@ window.ATLAS_READINGS = [
     "bodyEn": "Sima Guang challenged the reforms in writing. Wang replied by questioning the terms of the accusations. Their exchange distinguishes aims, authority and implementation.",
     "url": "https://zh.wikisource.org/zh-hant/%E8%88%87%E7%8E%8B%E4%BB%8B%E7%94%AB%E6%9B%B8",
     "extraUrl": "https://www.rmfzw.org.cn/article/0/287658"
+  },
+  {
+    "person": "zhengchenggong",
+    "year": 1659,
+    "siteHint": "镇江",
+    "kind": "史",
+    "title": "长江北伐：从瓜洲镇江到南京城下",
+    "lead": "杨英《从征实录》及《清史稿·郑成功传》",
+    "body": "1659年夏，郑成功与张煌言合兵北上，舟师入长江口，连克瓜洲、镇江，直抵南京城下。清方援军集结后突袭松懈的明郑前军，北伐功败垂成。此役迫使郑成功退回厦门，成为两年后决意渡海东进台湾的重要转折。",
+    "en": "The 1659 Yangtze campaign",
+    "bodyEn": "Sailing up the Yangtze with Zhang Huangyan in 1659, Zheng captured Guazhou and Zhenjiang before suffering a sharp repulse outside Nanjing—a setback that turned his attention across the Taiwan Strait.",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%9E%E5%BE%81%E5%AF%A6%E9%8C%84",
+    "extraUrl": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7224"
+  },
+  {
+    "person": "zhengchenggong",
+    "year": 1662,
+    "siteHint": "安平",
+    "kind": "诗",
+    "title": "复台",
+    "lead": "开辟荆榛逐荷夷，十年始克复先基。",
+    "body": "1662年2月1日，荷兰东印度公司长官揆一签署缔和协议撤离热兰遮城，数月后郑成功在安平病逝。《复台》前两句把十余年海疆经营与逐荷复基收进十四字，后两句借田横五百壮士化出“三千客”，把孤悬海外的随行将士写进故国情怀。",
+    "en": "Recovering Taiwan",
+    "bodyEn": "Paired with the February 1662 Dutch capitulation at Fort Zeelandia, this quatrain links a decade of maritime struggle to the classical allusion of Tian Heng’s loyal followers.",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%A9%E8%87%BA",
+    "extraUrl": "https://www.dpm.org.cn/lemmas/242403.html"
   }
 ];

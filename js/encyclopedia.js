@@ -1,6 +1,42 @@
 // Links describe documented relationships, never inferred from coordinates.
 window.ATLAS_CONNECTIONS = [
   {
+    "year": 1659,
+    "who": [
+      "zhengchenggong",
+      "zhanghuangyan"
+    ],
+    "title": "长江北伐会师",
+    "kind": "同役",
+    "body": "1659年夏郑成功水师北上，与浙东张煌言会师入江；郑成功攻克镇江进逼南京，张煌言率偏师深入皖南传檄二十余州县，南京败退后张煌言间道返浙。",
+    "en": "Zheng Chenggong and Zhang Huangyan joined forces in the 1659 Yangtze expedition, with Zheng advancing on Nanjing while Zhang rallied prefectures in southern Anhui.",
+    "url": "https://zh.wikisource.org/wiki/%E5%B0%8F%E8%85%86%E7%B4%80%E5%B9%B4/%E5%8D%B719"
+  },
+  {
+    "year": 1641,
+    "who": [
+      "qianqianyi",
+      "liurushi"
+    ],
+    "title": "半野堂结缡与绛云楼",
+    "kind": "结缡",
+    "body": "崇祯十四年钱谦益与柳如是成婚于松江舟中，归居常熟筑绛云楼共校诗史。易代后柳如是劝钱谦益辞清官南归，并暗中联络海上抗清义旅。",
+    "en": "Qian Qianyi and Liu Rushi wed in 1641 and built Jiangyun Tower in Changshu to collate poetry; after 1645 Liu encouraged Qian’s return south and quietly aided anti-Qing contacts.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7484"
+  },
+  {
+    "year": 1656,
+    "who": [
+      "yongli",
+      "lidingguo"
+    ],
+    "title": "安龙奉迎入滇",
+    "kind": "君臣",
+    "body": "1656年李定国击破孙可望挟持，自贵州安龙奉迎永历帝入驻昆明；此后清军三路入滇，李定国转战滇缅边境谋救永历直至1662年病卒勐腊。",
+    "en": "In 1656 Li Dingguo escorted the Yongli emperor from Sun Kewang’s custody at Anlong to Kunming, remaining his staunchest defender until dying on the Burma border in 1662.",
+    "url": "https://zh.wikisource.org/wiki/%E5%B0%8F%E8%85%86%E7%B4%80%E5%B9%B4/%E5%8D%B718"
+  },
+  {
     "year": 744,
     "who": [
       "libai",

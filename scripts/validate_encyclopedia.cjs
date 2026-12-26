@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,76);
-assert.equal(nine.bios.length,229);
+assert.equal(nine.paths.length,80);
+assert.equal(nine.bios.length,242);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,89);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,92);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -680,3 +680,36 @@ for(const [id,title,size,last] of [['chenzilong-1645','点绛唇·春日风雨�
   assert(text.endsWith(last));
 }
 assert(stopAt('chenzilong',1645).period);
+
+require('../js/nanming.js');
+const nanming=window.ATLAS_NANMING;
+const nmPart=nine.parts.find(p=>p.nanming);
+assert.deepEqual([nmPart.route,nmPart.portrait],[76,229]);
+assert.deepEqual(nine.paths.slice(76,80).map(p=>p.keys.length),[5,7,6,3]);
+assert.deepEqual(nanming.nanming.map(f=>f[0]),['hongguang','longwu','yuegui','daxi','burma']);
+assert.deepEqual(nanming.taiwan.map(f=>f[0]),['1','2','3','4','5']);
+for(const frames of [nanming.nanming,nanming.taiwan]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length>=3&&rows.length<=4);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=nanming.places[place];
+      assert(label&&english&&x>=94&&x<=124&&y>=20&&y<=34);
+      assert(z&&e);
+      link(nanming.sources[ref][2]);
+    }
+  }
+}
+for(const [id,title,size,last] of [
+  ['zhengchenggong-1662','复台',28,'茹苦间关不忍离。'],
+  ['zhanghuangyan-1664','入武林',56,'怒涛岂必属鸱夷！'],
+  ['guyanwu-1651','精卫',54,'鹊来燕去自成窠。']
+]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
+  assert(text.endsWith(last),title);
+}
+assert(stopAt('guyanwu',1651).period);
+assert(!datedIndex.get(1651)?.has('guyanwu'));

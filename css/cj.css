@@ -652,6 +652,7 @@ body,#scrubber-dock {background:#f7fafc}
 .chron-seal {color:#ffe3a5;border:1px solid currentColor;padding:4px;border-radius:4px;font:600 16px serif}
 .chron-tabs {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
 .chron-tabs.months {grid-template-columns:repeat(12,minmax(0,1fr))}
+.chron-tabs.phases {grid-template-columns:repeat(5,minmax(0,1fr))}
 .chron-tabs .cj-link,.chron-list .cj-link {margin:0;padding:9px 3px;text-align:center;background:#edf4f5;color:#13565c;font-size:14px;min-width:0}
 .chron-tabs [aria-pressed=true],.chron-list [aria-pressed=true] {color:white;background:#106568}
 .chron-caption {font:600 21px/1.45 "Noto Serif SC",serif;color:#123e67;display:block;margin-bottom:10px}
@@ -675,6 +676,8 @@ body,#scrubber-dock {background:#f7fafc}
   .chron-stage {display:block}
   .chron-detail {margin-top:10px}
   .chron-tabs.months {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .chron-tabs.phases {display:flex;flex-wrap:wrap}
+  .chron-tabs.phases .cj-link {flex:1 1 auto;padding:8px 8px}
   .cj-chronicle .cj-page {padding:10px 12px 16px}
   .chron-tabs .cj-link {font-size:12px;padding:9px 0}
   .chron-caption {font-size:17px}

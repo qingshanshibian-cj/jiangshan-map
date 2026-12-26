@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const nanmingGroup=el('details','cj-poem cj-grove');
     const jiashenGroup=el('details','cj-poem cj-grove');
     const wanliGroup=el('details','cj-poem cj-grove');
     const oceanGroup=el('details','cj-poem cj-grove');
@@ -374,9 +375,10 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming);
+        nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!start.jiashen;
+        topicLinks.hidden=!(start.jiashen||start.nanming);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -411,6 +413,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.nanming){
+        topicLinks.replaceChildren(chronicleLink(a,'nanming'),chronicleLink(a,'taiwan'));
+        const nmRelated=[['zhengchenggong-1659','zhengchenggong-1661','zhengchenggong-1662'],['hongguang-1644','shikefa-1645'],['liurushi-1645'],['zhengchenggong-1662']];
+        for(const id of nmRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.jiashen){
         topicLinks.replaceChildren(chronicleLink(a,'liaodong'),chronicleLink(a,'jiashen'));
         const parallelsByRoute=[['nurhaci-1616'],['mingshenzong-1582'],['huangtaiji-1636','yuanchonghuan-1630'],['lizicheng-1644'],['liurushi-1645'],['zhengchenggong-1661']];
@@ -492,6 +502,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [nanmingGroup,tr('前后合读 · 海疆与故国','Related lives · Southern Ming & early Qing'),['zhengchenggong','liurushi','hongguang','shikefa','chenzilong','xiawanchun']],
         [jiashenGroup,tr('前后合读 · 辽东与江南','Related lives · Liaodong and Jiangnan'),['nurhaci','huangtaiji','yuanchonghuan','lizicheng','liurushi','zhengchenggong']],
         [wanliGroup,tr('同时代合读 · 心学、海疆与山河','Related lives · Ming'),['wangyangming','qijiguang','zhangjuzheng','xuxiake']],
         [oceanGroup,tr('明初合读 · 两京与江海','Further lives · Ming'),['zhudi','zhenghe','yuqian','zhuyuanzhang','xuda','songlian']],
@@ -1388,13 +1399,19 @@
 
   // Earlier or undated sites cannot reliably use a dated political snapshot.
   const transition=window.ATLAS_TRANSITION;
-  const transitionTitles={liaodong:['辽东攻防演变图','The Liaodong front'],jiashen:['甲申纪事 · 十二个月','1644 · Twelve lunar months']};
+  const nanmingMaps=window.ATLAS_NANMING;
+  const chronicleMeta={
+    liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
+    jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
+    nanming:{data:nanmingMaps,title:['南明山河流亡图','Southern Ming courts & frontiers'],seal:['南明','SM'],peer:'taiwan',tabs:{hongguang:['弘光','Hongguang'],longwu:['隆武·鲁','Longwu/Lu'],yuegui:['绍武·永历','Shaowu/YL'],daxi:['桂林·联明','Guilin/SW'],burma:['昆明·缅甸','Burma']},intro:['1644—1662 · 按政权与阶段切换视角。闽浙、粤桂曾多朝并立，勿将不同朝廷驻地连成单人逃亡线。','Switch by court and phase. Rival regimes overlapped; sites are not one continuous escape track.']},
+    taiwan:{data:nanmingMaps,title:['海上明月 · 郑成功与台湾','Zheng Chenggong & Taiwan'],seal:['东都','TW'],peer:'nanming',tabs:{'1':['1646–55','1646–55'],'2':['1659北伐','1659'],'3':['1661.4登岸','Apr 1661'],'4':['1661–62围城','1661–62'],'5':['1662缔约','1662']},intro:['1646—1662 · 兼采明郑与荷方档案，区分1661登岸与1662缔约撤离，不以直线冒充确证航线。','Cross-checks Ming-Zheng and VOC records; separates 1661 landing from 1662 treaty without drawing speculative sea tracks.']}
+  };
   function chronicleLink(a,key,at=0,stop=0){
-    return button(t(a,...transitionTitles[key])+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
+    return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
   }
   function chronicleFor(a,container,person,year){
-    for(const key of Object.keys(transitionTitles)){
-      const frames=transition[key];
+    for(const key of Object.keys(chronicleMeta)){
+      const frames=chronicleMeta[key].data[key];
       const relevant=frames.flatMap(([date,,,rows],i)=>rows.map(([,who],j)=>({date,i,j,who}))).filter(x=>x.who===person);
       if(!relevant.length)continue;
       const target=relevant.find(x=>key==='liaodong'&&x.date===year)||relevant[0];
@@ -1403,8 +1420,9 @@
   }
   function chronicle(a,key,index,selected){
     a.stopAutoplay();
-    const tr=(z,e)=>t(a,z,e),calendar=key==='jiashen',frames=transition[key];
-    const title=tr(...transitionTitles[key]);
+    const meta=chronicleMeta[key],srcData=meta.data;
+    const tr=(z,e)=>t(a,z,e),calendar=!!meta.calendar,frames=srcData[key];
+    const title=tr(...meta.title);
     const modal=el('dialog','cj-reader cj-book cj-chronicle');
     modal.setAttribute('aria-label',title);
     const head=el('div','cj-head'),close=button('×','cj-close',()=>modal.close());
@@ -1412,6 +1430,7 @@
     head.append(el('h2','',title),close);
     const page=el('div','cj-page'),tabs=el('div','chron-tabs'),caption=el('strong','chron-caption');
     tabs.classList.toggle('months',calendar);
+    tabs.classList.toggle('phases',!!meta.tabs);
     const stage=el('div','chron-stage'),map=el('div','chron-map'),canvas=el('canvas',''),side=el('div','chron-side');
     const detail=el('section','chron-detail'),list=el('div','chron-list'),foot=el('div','chron-foot');
     detail.setAttribute('aria-live','polite');
@@ -1419,11 +1438,11 @@
     const next=button(tr('下一处 ›','Next ›'),'cj-link',()=>move(1));
     const share=el('a','cj-cite',tr('本点链接 ↗','Permalink ↗'));
     const months='正 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ');
-    const period=d=>calendar?tr(months[d-1]+'月','M'+d):String(d);
+    const period=d=>calendar?tr(months[d-1]+'月','M'+d):meta.tabs?.[String(d)]?tr(...meta.tabs[String(d)]):String(d);
     canvas.width=960;canvas.height=540;
     const ctx=canvas.getContext('2d');
     function draw(rows){
-      const sites=rows.map(([k])=>transition.places[k]);
+      const sites=rows.map(([k])=>srcData.places[k]);
       const xs=sites.map(s=>s[2]),ys=sites.map(s=>s[3]);
       const x0=(Math.min(...xs)+Math.max(...xs))/2,y0=(Math.min(...ys)+Math.max(...ys))/2;
       const factor=Math.cos(y0*Math.PI/180);
@@ -1480,19 +1499,19 @@
       const coords=draw(rows),pins=[];
       function pick(k){
         selected=k;
-        const [siteId,who,ref,z,e]=rows[k],p=byKey.get(who),src=transition.sources[ref];
+        const [siteId,who,ref,z,e]=rows[k],p=byKey.get(who),src=srcData.sources[ref];
         pins.forEach((pin,m)=>{
           pin.replaceChildren(m===k?face(a,p):String(m+1));
           pin.setAttribute('aria-pressed',m===k);
           list.children[m].setAttribute('aria-pressed',m===k);
         });
         const person=button(name(a,p)+' · '+tr('读小传','Life')+' ›','cj-link',()=>biography(a,p));
-        detail.replaceChildren(el('strong','',(k+1)+' · '+tr(...transition.places[siteId])),el('p','',tr(z,e)),person,cite(a,src[2],tr(...src)));
+        detail.replaceChildren(el('strong','',(k+1)+' · '+tr(...srcData.places[siteId])),el('p','',tr(z,e)),person,cite(a,src[2],tr(...src)));
         prior.disabled=i===0&&k===0;next.disabled=i===frames.length-1&&k===rows.length-1;
         share.href='?'+key+'='+date+'&stop='+(k+1)+(['en','zh-tw'].includes(a.locale)?'&lang='+a.locale:'');
       }
       rows.forEach(([siteId,who],k)=>{
-        const label=(k+1)+' · '+tr(...transition.places[siteId]);
+        const label=(k+1)+' · '+tr(...srcData.places[siteId]);
         const pin=button('','chron-pin',()=>pick(k));
         pin.setAttribute('aria-label',label+' · '+name(a,byKey.get(who)));
         pin.style.left=coords[k][0]/9.6+'%';pin.style.top=coords[k][1]/5.4+'%';
@@ -1502,13 +1521,13 @@
       pick(rows[j]?j:0);
     }
     frames.forEach(([d],i)=>tabs.append(button(period(d),'cj-link',()=>show(i))));
-    head.prepend(el('span','chron-seal',calendar?'甲申':tr('辽东','NE')));
+    head.prepend(el('span','chron-seal',tr(...meta.seal)));
     foot.append(prior,share,next);side.append(detail,foot);
     const left=el('div','chron-left');left.append(map,list);stage.append(left,side);
-    const intro=calendar?tr('1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.'):tr('1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.');
+    const intro=tr(...meta.intro);
     page.append(el('small','cj-volume-note',intro),tabs,caption,stage,
       el('small','cj-volume-note',tr('编号为阅读顺序，引线指向地点，头像指关联人物。古地按今地概示，底图为现代中国省界，不表示当时疆域。','Numbers show reading order, portraits related people. Approximate sites on modern provincial outlines.')),
-      chronicleLink(a,calendar?'liaodong':'jiashen'));
+      chronicleLink(a,meta.peer));
     modal.append(head,page);modal.onclose=()=>modal.remove();
     modal.onkeydown=e=>{
       e.stopPropagation();
@@ -1937,7 +1956,7 @@
       }
       if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen):d.key==='qing'?item.jiashen:item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming):item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');
@@ -2014,8 +2033,8 @@
     const v=volumes.find(v=>v.id===params.get('volume'));
     const work=params.get('poem');
     const defence=defenceYears.indexOf(Number(params.get('defence')));
-    const topic=Object.keys(transitionTitles).find(key=>transition[key].some(row=>String(row[0])===params.get(key)));
-    if(topic)chronicle(a,topic,transition[topic].findIndex(row=>String(row[0])===params.get(topic)),Number(params.get('stop'))-1);
+    const topic=Object.keys(chronicleMeta).find(key=>chronicleMeta[key].data[key].some(row=>String(row[0])===params.get(key)));
+    if(topic)chronicle(a,topic,chronicleMeta[topic].data[topic].findIndex(row=>String(row[0])===params.get(topic)),Number(params.get('stop'))-1);
     else if(defence>=0)voyageMap(a,defence+1,true);
     else if(/^[1-7]$/.test(params.get('voyage')))voyageMap(a,Number(params.get('voyage')));
     else if(['1','coverage'].includes(params.get('moment')))moment(a,a.year,params.get('moment')==='coverage');
