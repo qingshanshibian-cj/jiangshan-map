@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const kangqianGroup=el('details','cj-poem cj-grove');
     const nanmingGroup=el('details','cj-poem cj-grove');
     const jiashenGroup=el('details','cj-poem cj-grove');
     const wanliGroup=el('details','cj-poem cj-grove');
@@ -375,10 +376,11 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian);
+        kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -413,6 +415,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.kangqian){
+        topicLinks.replaceChildren(chronicleLink(a,'kangqian'),chronicleLink(a,'qingwen'));
+        const kqRelated=[['kangxi-1689','zhengchenggong-1662'],['guyanwu-1670'],['liurushi-1645'],['qianlong-1771']];
+        for(const id of kqRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.nanming){
         topicLinks.replaceChildren(chronicleLink(a,'nanming'),chronicleLink(a,'taiwan'));
         const nmRelated=[['zhengchenggong-1659','zhengchenggong-1661','zhengchenggong-1662'],['hongguang-1644','shikefa-1645'],['liurushi-1645'],['zhengchenggong-1662']];
@@ -502,6 +512,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [kangqianGroup,tr('前后合读 · 康雍乾三朝','Related lives · High Qing'),['kangxi','yongzheng','qianlong','zhengchenggong','guyanwu','huangzongxi']],
         [nanmingGroup,tr('前后合读 · 海疆与故国','Related lives · Southern Ming & early Qing'),['zhengchenggong','liurushi','hongguang','shikefa','chenzilong','xiawanchun']],
         [jiashenGroup,tr('前后合读 · 辽东与江南','Related lives · Liaodong and Jiangnan'),['nurhaci','huangtaiji','yuanchonghuan','lizicheng','liurushi','zhengchenggong']],
         [wanliGroup,tr('同时代合读 · 心学、海疆与山河','Related lives · Ming'),['wangyangming','qijiguang','zhangjuzheng','xuxiake']],
@@ -1400,11 +1411,14 @@
   // Earlier or undated sites cannot reliably use a dated political snapshot.
   const transition=window.ATLAS_TRANSITION;
   const nanmingMaps=window.ATLAS_NANMING;
+  const kangqianMaps=window.ATLAS_KANGQIAN;
   const chronicleMeta={
     liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
     nanming:{data:nanmingMaps,title:['南明山河流亡图','Southern Ming courts & frontiers'],seal:['南明','SM'],peer:'taiwan',tabs:{hongguang:['弘光','Hongguang'],longwu:['隆武·鲁','Longwu/Lu'],yuegui:['绍武·永历','Shaowu/YL'],daxi:['桂林·联明','Guilin/SW'],burma:['昆明·缅甸','Burma']},intro:['1644—1662 · 按政权与阶段切换视角。闽浙、粤桂曾多朝并立，勿将不同朝廷驻地连成单人逃亡线。','Switch by court and phase. Rival regimes overlapped; sites are not one continuous escape track.']},
-    taiwan:{data:nanmingMaps,title:['海上明月 · 郑成功与台湾','Zheng Chenggong & Taiwan'],seal:['东都','TW'],peer:'nanming',tabs:{'1':['1646–55','1646–55'],'2':['1659北伐','1659'],'3':['1661.4登岸','Apr 1661'],'4':['1661–62围城','1661–62'],'5':['1662缔约','1662']},intro:['1646—1662 · 兼采明郑与荷方档案，区分1661登岸与1662缔约撤离，不以直线冒充确证航线。','Cross-checks Ming-Zheng and VOC records; separates 1661 landing from 1662 treaty without drawing speculative sea tracks.']}
+    taiwan:{data:nanmingMaps,title:['海上明月 · 郑成功与台湾','Zheng Chenggong & Taiwan'],seal:['东都','TW'],peer:'nanming',tabs:{'1':['1646–55','1646–55'],'2':['1659北伐','1659'],'3':['1661.4登岸','Apr 1661'],'4':['1661–62围城','1661–62'],'5':['1662缔约','1662']},intro:['1646—1662 · 兼采明郑与荷方档案，区分1661登岸与1662缔约撤离，不以直线冒充确证航线。','Cross-checks Ming-Zheng and VOC records; separates 1661 landing from 1662 treaty without drawing speculative sea tracks.']},
+    kangqian:{data:kangqianMaps,title:['康乾万里经略图','High Qing frontier campaigns'],seal:['康乾','KQ'],peer:'qingwen',tabs:{sanfan:['平三藩','Sanfan'],penghu:['澎湖·台湾','Taiwan'],nerchinsk:['尼布楚','Nerchinsk'],junggar:['准噶尔·伊犁','Ili'],torghut:['土尔扈特','Torghuts']},intro:['1673—1771 · 按五大战区与外交阶段展开康雍乾三朝边疆定型历程，古地按今地概示。','Five phases of High Qing frontier consolidation across southwest, Taiwan, Amur, Ili and Chengde.']},
+    qingwen:{data:kangqianMaps,title:['盛清文坛与四库行迹图','High Qing letters & Siku Quanshu'],seal:['文苑','LIT'],peer:'kangqian',tabs:{nalan:['饮水词','Nalan'],liaozhai:['聊斋','Liaozhai'],taohua:['桃花扇','Peach Fan'],rulin:['儒林·红楼','Fiction'],siku:['随园·四库','Siku']},intro:['1670—1798 · 串联关外行营、淄川柳泉、秦淮随园、北京西山与文渊阁，读盛世下的多元文心。','Five literary landscapes connecting Shanhai Pass, Zichuan, Nanjing, Beijing’s Western Hills and Wenyuan Hall.']}
   };
   function chronicleLink(a,key,at=0,stop=0){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
@@ -1956,7 +1970,7 @@
       }
       if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming):item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian):item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

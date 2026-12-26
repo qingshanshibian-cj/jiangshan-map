@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,80);
-assert.equal(nine.bios.length,242);
+assert.equal(nine.paths.length,84);
+assert.equal(nine.bios.length,255);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,92);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,97);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -713,3 +713,39 @@ for(const [id,title,size,last] of [
 }
 assert(stopAt('guyanwu',1651).period);
 assert(!datedIndex.get(1651)?.has('guyanwu'));
+
+require('../js/kangqian.js');
+const kq=window.ATLAS_KANGQIAN;
+const kqPart=nine.parts.find(p=>p.kangqian);
+assert.deepEqual([kqPart.route,kqPart.portrait],[80,242]);
+assert.deepEqual(nine.paths.slice(80,84).map(p=>p.keys.length),[6,5,4,5]);
+assert.deepEqual(kq.kangqian.map(f=>f[0]),['sanfan','penghu','nerchinsk','junggar','torghut']);
+assert.deepEqual(kq.qingwen.map(f=>f[0]),['nalan','liaozhai','taohua','rulin','siku']);
+for(const frames of [kq.kangqian,kq.qingwen]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=kq.places[place];
+      assert(label&&english&&x>=79&&x<=129&&y>=22&&y<=55);
+      assert(z&&e);
+      link(kq.sources[ref][2]);
+    }
+  }
+}
+for(const [id,title,size,last] of [
+  ['nalanxingde-1682','长相思·山一程',36,'故园无此声。'],
+  ['nalanxingde-1678','木兰花令·拟古决绝词柬友',56,'比翼连枝当日愿。'],
+  ['zhengbanqiao-1746','潍县署中画竹呈年伯包大中丞括',28,'一枝一叶总关情。'],
+  ['zhengbanqiao-1756','竹石',28,'任尔东西南北风。']
+]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
+  assert(text.endsWith(last),title);
+}
+assert(stopAt('nalanxingde',1678).period);
+assert(!datedIndex.get(1678)?.has('nalanxingde'));
+assert(stopAt('zhengbanqiao',1756).period);
+assert(!datedIndex.get(1756)?.has('zhengbanqiao'));

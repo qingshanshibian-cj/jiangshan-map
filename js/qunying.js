@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -2730,6 +2730,162 @@
        [1689,'扬州城','定居扬州大涤草堂','Yangzhou studio','晚年客居扬州，撰《苦瓜和尚画语录》。','Settled in Yangzhou and composed his painting treatise.']],
       [1666,'旅','搜尽奇峰打草稿：宣城与黄山','Sketching every peak','清初画坛盛行临摹古人，青年石涛却在宣城与黄山之间反复穿行，把奇松、云海与山岩直接化作笔势。他反对一味泥古，提出“笔墨当随时代”，把亡国孤僧的流浪变成了亲眼丈量山川的契机。','Rejecting slavish imitation of old masters, Shitao roamed Xuancheng and Mount Huang to draw directly from living mountains.'],
       [1689,'文','苦瓜和尚画语录与“一画”之法','The Single Brushstroke','晚年居扬州时，石涛把数十年写生心得凝结为《苦瓜和尚画语录》十八章。开篇以“一画”为众有之本，主张法从心出而不为旧法所缚——在清初严密的文化秩序下，为绘画守住了一方自由天地。','In Yangzhou he distilled decades of travel into his treatise on the Single Brushstroke, asserting artistic freedom against orthodox convention.',wiki('苦瓜和尚畫語錄')]);
+  }
+
+  // XIX. High Qing frontiers, court institutions, poetry, fiction, and the Siku library.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,kangqian:true,
+    title:['康乾盛世·万里经略与人间世相','High Qing · frontiers, statecraft and literature']});
+  {
+    const aiCrops=[[68,45,290,1248,832],[480,28,290,1248,832],[890,35,290,1248,832],[78,455,260,1248,832],[495,455,260,1248,832]];
+    const art=idx=>({sheet:19,crop:aiCrops[idx]});
+    const uncertainDates={
+      caoxueqin:['约1715—约1763（生卒有异说）','c. 1715–c. 1763, disputed']
+    };
+    const qing=n=>wiki('清史稿/卷'+n);
+    const source=x=>typeof x==='number'?qing(x):x;
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,source(ref),site];
+      };
+      const [title,link]=typeof vol==='number'?['《清史稿》卷'+vol,qing(vol)]:vol;
+      person(id,zh,en,'qing',[start,end],style,english,aliases,link,title,source(extra),
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]),uncertainDates[id]);
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    const exam=(y)=>[y,'北京','登进士第','Examination','中进士，步入仕途。','Passed the palace examination.'];
+    Object.assign(places,{
+      铜山港:['Tongshan (Dongshan)',117.43,23.70],澎湖列岛:['Penghu',119.57,23.57],台湾府城:['Taiwan Prefecture (Tainan)',120.20,23.00],
+      尼布楚:['Nerchinsk',116.58,51.98],桐城:['Tongcheng',116.95,31.05],西宁城:['Xining',101.78,36.62],
+      山海关外:['Beyond Shanhai Pass',119.85,40.08],北京纳兰宅:['Beijing (Shichahai)',116.39,39.94],
+      淄川柳泉:['Zichuan (Zibo)',117.97,36.64],宝应县:['Baoying',119.32,33.23],曲阜城:['Qufu',116.99,35.59],
+      全椒县:['Quanjiao',118.27,32.09],北京西山:['Western Hills, Beijing',116.20,39.99],
+      潍县署中:['Weixian (Weifang)',119.10,36.71],南京随园:['Suiyuan, Nanjing',118.77,32.05],
+      乌鲁木齐:['Urumqi',87.62,43.82],北京文渊阁:['Wenyuan Hall, Beijing',116.40,39.92]
+    });
+
+    path('海疆与中枢 · 康雍两朝经略','Frontiers & council · Kangxi and Yongzheng','从澎湖海战、尼布楚缔约到军机处设立与青海大捷，看康熙、雍正两朝的武将与枢臣怎样把辽阔边疆纳入常态治理。','Follow naval expeditions, border treaties, frontier campaigns and the Grand Council across Kangxi and Yongzheng.');
+    life('shilang','施琅','Shi Lang',1621,1696,'字尊侯 · 靖海侯','Qing naval admiral',['施靖海'],260,wiki('恭陳臺灣棄留疏'),art(0),
+      '施琅是福建晋江人，早年曾为郑芝龙、郑成功部将，因与郑成功产生嫌隙且父弟遇害而归降清廷，屡任福建水师提督。1683年六月他统率水师自铜山出征，在澎湖大破刘国轩主力，促使明郑归降。随后上《恭陈台湾弃留疏》力陈海防要冲，促成清廷1684年在台湾设府置县。',
+      'Originally a commander under the Zheng clan before defecting to Qing after a family feud, Admiral Shi Lang defeated Ming-Zheng naval forces at Penghu in 1683 and persuaded Kangxi to retain Taiwan as a prefecture.',
+      '澎湖海战胜利后，清廷最初想保留台湾吗？','朝议一度主张“迁其人、弃其地”。施琅呈上《恭陈台湾弃留疏》，逐条分析台湾屏藩江浙闽粤的海防地位，康熙帝才最终拍板设府。','Many officials initially favoured evacuating Taiwan; Shi Lang’s memorial convinced Kangxi of its coastal defence importance.',
+      [[1683,'铜山港','誓师东渡','Sailing from Tongshan','康熙二十二年六月率战船二百余艘出海。','Launched over 200 ships from Tongshan in summer 1683.'],
+       [1683,'澎湖列岛','澎湖海战','Battle of Penghu','激战七日重创明郑水师主力。','Decisively defeated Liu Guoxuan’s fleet at Penghu.'],
+       [1684,'台湾府城','设府置县','Taiwan Prefecture','清廷采纳《恭陈台湾弃留疏》，设台湾府隶福建。','Taiwan Prefecture established under Fujian in 1684.']],
+      [1683,'史','澎湖七日：风向、潮汐与水师决战','Seven days at Penghu','1683年六月施琅力主乘南风攻澎湖，恰与清廷内部稳妥缓进的意见相反。激战中清军依托风潮与炮火击毁明郑主力战舰，澎湖既失，台湾本岛已无险可守，遂迎来了郑克塽的和平受降。','Riding the summer monsoon into Penghu, Shi Lang broke the Ming-Zheng fleet so thoroughly that Taiwan surrendered without a mainland-style siege.'],
+      [1684,'政','恭陈台湾弃留疏：一座海岛的去留辩论','Debating Taiwan’s retention','战事结束后，更关键的决断发生在朝堂。施琅指出若弃台湾，西方商船与海盗必将复据，东南四省永无宁日。这篇奏疏把台湾从“海外孤岛”重新定义为东南海防的锁钥，直接促成设府建制。','Shi’s memorial reframed Taiwan from a remote frontier into the protective screen of four coastal provinces.',wiki('恭陳臺灣棄留疏')]);
+    life('songgotu','索额图','Songgotu',1636,1703,'赫舍里氏 · 领侍卫内大臣','Manchu statesman and diplomat',['索相'],269,7,art(1),
+      '索额图出身赫舍里氏，索尼第三子、孝诚仁皇后之叔。康熙八年协助年轻的康熙帝智擒鳌拜，历任保和殿大学士、领侍卫内大臣。1689年奉命率团赴尼布楚，与沙俄全权使节戈洛文谈判并签订《尼布楚条约》。晚年深卷皇太子胤礽储位党争，1703年遭圈禁病死宗人府。',
+      'Son of regent Sonin who helped young Kangxi oust Oboi in 1669, Songgotu led the Qing delegation that negotiated the 1689 Treaty of Nerchinsk with Russia before falling victim to succession factionalism.',
+      '《尼布楚条约》签字文本用的是哪种语言？','条约以满、俄、拉丁三种文字写就，并由随行耶稣会士张诚、徐日升担任拉丁语译员，以拉丁文本作为双方核对的正式基准。','The treaty was drafted in Manchu, Russian and Latin, with Jesuit interpreters using Latin as the authoritative text.',
+      [[1669,'北京','协助擒鳌拜','Ousting Oboi','康熙八年助皇帝亲政，历任大学士。','Helped Kangxi remove regent Oboi and assume personal rule.'],
+       [1689,'尼布楚','签订尼布楚条约','Treaty of Nerchinsk','康熙二十八年与俄方划定外兴安岭至额尔古纳河边界。','Negotiated the northeastern border with Russia in 1689.'],
+       [1703,'北京','储位党争获罪','Downfall in Beijing','因结党干预皇太子事被圈禁病卒。','Imprisoned and died in 1703 during succession struggles.']],
+      [1689,'政','尼布楚谈判桌上的地图与拉丁文','Maps and Latin at Nerchinsk','1689年夏索额图率万余八旗护军与耶稣会士译员抵尼布楚，在两度雅克萨之战的军事筹码下，清俄双方以近代外交条约形式划定东北边界，换来了此后百余年黑龙江流域的相对安宁。','Backed by troops and Jesuit Latin interpreters, Songgotu secured a treaty that stabilized the Amur frontier for over a century.']);
+    life('zhangtingyu','张廷玉','Zhang Tingyu',1672,1755,'字衡臣 · 桐城人','Grand Councillor and historian',['张文和'],288,9,print('Zhang_Tingyu.jpg',95,10,110,300,400),
+      '张廷玉是安徽桐城人，大学士张英之子，康熙三十九年进士。历仕康熙、雍正、乾隆三朝五十余年，在雍正朝深得倚重，参与筹设军机处并草拟军机章程，又总裁官修《明史》于乾隆四年刊成。他是清代唯一配享太庙的汉族大臣，晚年因致仕配享风波遭乾隆申饬，卒归桐城。',
+      'Son of Grand Secretary Zhang Ying, Zhang Tingyu served three emperors for over fifty years, helping establish the Grand Council under Yongzheng and overseeing the completion of the official History of Ming.',
+      '军机处最初是为了取代内阁吗？','并非直接废除内阁。雍正七年（1729年）为西北用兵保密与速递军报设“军机房”，后演变为常设军机处，承旨出政而内阁渐理例行题本。','Created in 1729 as a secret military office for northwestern campaigns, it gradually superseded the Grand Secretariat in major policymaking.',
+      [exam(1700),
+       [1729,'北京','筹设军机处','Grand Council','雍正七年西北用兵，与允祥等筹办军机房。','Helped establish the confidential Grand Council in 1729.'],
+       [1739,'北京','总裁《明史》告成','History of Ming','乾隆四年三百三十二卷《明史》正式刊行。','Oversaw final publication of the official History of Ming.'],
+       [1755,'桐城','卒于故里','Death in Tongcheng','乾隆二十年卒，谥文和，配享太庙。','Died at home in Tongcheng in 1755.']],
+      [1729,'政','一间简陋值房如何改变清代中枢','The modest room of the Grand Council','军机处起初只是隆宗门内数间值房，没有独立衙署与属官，却凭“廷寄”直达督抚，绕开繁复的内阁票拟流程。张廷玉拟定的日值、抄录与保密规制，奠定了此后近两百年清朝最高中枢的运转方式。','With no formal ministry building, the Grand Council’s direct secret dispatches reshaped Qing imperial governance for nearly two centuries.'],
+      [1739,'文','历时九十余年的《明史》定稿','Ninety years to finish Ming History','自顺治二年开明史馆起，历经黄宗羲弟子万斯同、王鸿绪等人几代修纂，至张廷玉总裁最终于1739年刊布。今天阅读明代与南明人物时，仍要将这部官修定本与明末清初私家野史相互参校。','Completed in 1739 after nine decades of work by multiple generations, the official History of Ming remains a baseline best read alongside private memoirs.']);
+    life('niangengyao','年羹尧','Nian Gengyao',1679,1726,'字亮工 · 抚远大将军','Frontier general under Yongzheng',['年大将军'],295,9,art(2),
+      '年羹尧出身汉军镶黄旗，康熙进士，早年任四川巡抚、川陕总督，妹妹为雍正帝敦肃皇贵妃。1723至1724年任抚远大将军出镇西宁，与岳钟琪奇袭平定青海罗卜藏丹津之乱，权势煊赫一时。旋因傲慢专权、结党贪渎触怒雍正，1725年连贬至杭州将军，岁末（公历1726年1月）赐自尽。',
+      'Governor-General of Sichuan and Shaanxi whose sister was Yongzheng’s consort, Nian Gengyao crushed the 1723–1724 Qinghai uprising before his arrogance and patronage networks led Yongzheng to order his suicide in early 1726.',
+      '年羹尧赐死在雍正三年还是1726年？','雍正三年十二月十一日赐自尽；十二月已跨入公历1726年1月，故本图按公历标1726年并注旧历。','The eleventh day of lunar month 12 in Yongzheng 3 fell in January 1726.',
+      [exam(1700),
+       [1724,'西宁城','平定青海','Pacifying Qinghai','雍正二年与岳钟琪破罗卜藏丹津，封一等公。','Crushed Lobzang Danjin’s revolt from Xining in 1724.'],
+       [1726,'北京','罗列九十二罪赐死','Ordered to suicide','雍正三年十二月（公历1726年1月）赐自尽。','Ordered to commit suicide in January 1726.']],
+      [1724,'史','青海大捷与“年选”的由盛转衰','Triumph in Qinghai and sudden fall','雍正初年皇帝在朱批中屡称年羹尧为“恩人”，准其荐举官吏号称“年选”。然而青海凯旋还京后，他在王公面前倨傲失礼，不到一年便从一等公连降为看守城门的小卒，留下清代君臣关系最剧烈的翻转样本。','Within a single year of his triumph in Qinghai, extravagant imperial favour turned into ninety-two articles of indictment.']);
+
+    path('词心与志怪 · 康熙文坛的三面镜子','Lyrics, tales & drama under Kangxi','相府侍卫在山海关外写乡心，落第塾师在淄川柳泉记狐鬼，圣裔文人在秦淮旧院问兴亡。三部作品从三种位置照见康熙时代。','An imperial guardsman, a village tutor and a playwright mirror three worlds of Kangxi’s reign.');
+    life('nalanxingde','纳兰性德','Nalan Xingde',1655,1685,'原名成德 · 字容若','Manchu ci poet',['纳兰容若','纳兰成德'],484,wiki('長相思_(納蘭性德)'),print('Nalan_Xingde.jpg',355,80,260,960,1288),
+      '纳兰性德是满洲正黄旗人，大学士明珠长子，康熙十五年进士，官至一等侍卫。他虽身处显贵，却厌倦官场应酬，结交顾贞观、朱彝尊等江南名士，并倾力营救流放宁古塔的吴兆骞。1682年随康熙帝东巡出山海关，三十一岁英年早逝，所著《饮水词》清丽真挚，被王国维誉入清词之冠。',
+      'Eldest son of Grand Secretary Mingju and an imperial guardsman, Nalan Xingde befriended Jiangnan literati and helped ransom exiled poet Wu Zhaoqian. Dying at thirty, his candid ci lyrics became classics of Qing literature.',
+      '《长相思》里的“榆关”是哪里？','榆关即山海关。康熙二十一年（1682年）春，纳兰性德随康熙帝东巡盛京谒陵，出山海关遇风雪写下此词。','Yuguan is Shanhai Pass, which Nalan crossed during Kangxi’s 1682 eastern tour to Mukden.',
+      [[1676,'北京纳兰宅','中进士授侍卫','Palace guardsman','康熙十五年中进士，选授御前侍卫。','Passed the palace exam and became an imperial guardsman.'],
+       [1678,'北京纳兰宅','木兰花令 · 京师赠友','Lyric for a friend','作年未详，随京师交游合读。','Undated lyric read with his Beijing circle.',['作年未详 · 京师合读','Undated lyric, Beijing context']],
+       [1682,'山海关外','扈从出榆关','Crossing Shanhai Pass','随康熙东巡盛京，风雪营中赋《长相思》。','Composed Changxiangsi in snow beyond Shanhai Pass.'],
+       [1685,'北京纳兰宅','英年早逝','Early death','康熙二十四年五月病逝，年三十一。','Died at thirty in summer 1685.']],
+      [1678,'诗','木兰花令·拟古决绝词柬友','If Life Were Only Like Our First Meeting','首句“人生若只如初见”几乎成了汉语记忆里的公共叹息。全词先用班婕妤秋扇、唐明皇与杨贵妃骊山私语层层铺垫，把友朋离合与男女情变写进同一个问题：初见时的真心为何总敌不过岁月推移？','Opening with one of the most quoted lines in Chinese verse, the lyric weaves classical allusions of autumn fans and Li Mountain vows into a meditation on how time alters devotion.',wiki('木蘭花_(人生若只如初見)')],
+      [1682,'诗','长相思·山一程','Crossing Mountains and Rivers','全词仅三十六字，白描如话。上片“山一程，水一程”把行军跋涉推向夜幕下连绵不绝的“千帐灯”；下片骤转风雪打帐，一句“故园无此声”把御前侍卫身在盛世巡游中的孤寂轻轻点破。','In thirty-six plain characters, a thousand glowing imperial camp tents give way to wind and snow—ending on the quiet realization that home knows no such sound.',wiki('長相思_(納蘭性德)')]);
+    life('pusongling','蒲松龄','Pu Songling',1640,1715,'字留仙 · 聊斋先生','Short-story writer',['蒲留仙','柳泉居士'],485,wiki('聊齋自誌'),print('Pu_Songling_Portrait.jpg',200,290,175,564,1080),
+      '蒲松龄是山东淄川人，十九岁童子试连夺县、府、道三个第一，此后却屡应乡试不第，直至七十二岁始补岁贡生。除早年短赴江苏宝应入幕外，一生多在故乡淄川设馆教书，1679年作《聊斋自志》，穷数十年心血撰成文言短篇集《聊斋志异》，以孤愤之笔借狐鬼写人间冷暖。',
+      'A brilliant examinee who repeatedly failed the provincial exams until aged seventy-one, Pu Songling taught in his native Zichuan while crafting Strange Tales from a Chinese Studio—using ghosts and fox-spirits to illuminate human society.',
+      '《聊斋志异》是1679年就全部写完的吗？','不是。1679年（康熙十八年）他写下《聊斋自志》时已具规模，此后直到晚年仍在陆续增补润色，生前一直以手抄本流传。','His 1679 preface marked a major milestone, yet he kept adding and revising stories for decades; printed editions appeared only after his death.',
+      [[1670,'宝应县','南游入幕','Secretary in Baoying','应同乡孙蕙之邀赴江苏宝应任幕宾。','Served briefly as private secretary in Baoying, Jiangsu.'],
+       [1679,'淄川柳泉','作《聊斋自志》','Preface to Strange Tales','康熙十八年写定《聊斋自志》，“集腋为裘，妄续幽冥之录”。','Wrote his celebrated preface at Willow Spring in 1679.'],
+       [1715,'淄川柳泉','卒于故里','Death in Zichuan','康熙五十四年正月病卒，年七十六。','Died in Zichuan in early 1715.']],
+      [1679,'文','聊斋自志：集腋成裘的孤愤之书','The lonely preface at Willow Spring','《聊斋自志》开篇自比被贬人间的苦行僧，直言“浮白载笔，仅成孤愤之书”。从《促织》的官逼民反到《席方平》的阴司贪墨，蒲松龄把落第读书人看透的基层实情，全藏进了鬼狐世界的奇诡外壳里。','Calling his collection a book of ‘solitary indignation’, Pu used supernatural courts and spirits to expose tax cruelty, corruption and exam obsession.',wiki('聊齋自誌')]);
+    life('kongshangren','孔尚任','Kong Shangren',1648,1718,'字聘之 · 号东塘','Playwright of The Peach Blossom Fan',['孔东塘','云亭山人'],484,wiki('桃花扇'),print('孔尚任.jpg',45,40,230,333,500),
+      '孔尚任是山东曲阜人，孔子六十四代孙。1684年康熙帝南巡至曲阜祭孔，他御前讲经受赏，破格授国子监博士。后随员赴淮扬治河三年，屡游南京秦淮、栖霞与明孝陵，访问遗老搜集史料，三易其稿于1699年在北京写成传奇《桃花扇》，与洪昇《长生殿》并称清代戏曲双璧。',
+      'A sixty-fourth-generation descendant of Confucius appointed after lecturing before Kangxi in Qufu in 1684, Kong Shangren gathered Southern Ming memories in Nanjing to write The Peach Blossom Fan in 1699.',
+      '《桃花扇》写的是爱情故事还是南明史？','作者在凡例中明言“借离合之情，写兴亡之感”。剧中侯方域与李香君的聚散，每一折都严格对应弘光朝自1643至1645年的政局转折。','Kong explicitly framed the romance of Hou Fangyu and Li Xiangjun as a vehicle to chronicle the rise and collapse of the 1644–1645 Hongguang court.',
+      [[1684,'曲阜城','御前讲经受赏','Lecture before Kangxi','康熙南巡曲阜，破格授国子监博士。','Appointed to court after lecturing before Kangxi in Qufu.'],
+       [1689,'扬州城','淮扬治河访遗老','River works & interviews','随员治河并屡访南京秦淮搜集南明史料。','Gathered Southern Ming accounts in Yangzhou and Nanjing.'],
+       [1699,'北京','《桃花扇》脱稿','The Peach Blossom Fan','康熙三十八年完稿搬演轰动京师，次年罢官。','Completed the play in Beijing in 1699; dismissed the next year.']],
+      [1684,'史','曲阜讲经：从圣裔布衣到京官','From Qufu scholar to court official','1684年康熙帝亲至曲阜行三跪九叩礼祭孔，既是对儒家道统的政治宣示，也让布衣孔尚任一步踏入清廷官场。然而随后江南治河的三年，却让他亲耳听见了南京遗老口中另一种未曾平息的历史记忆。','Kangxi’s ceremonial visit to Qufu launched Kong’s career, yet his subsequent posting in Jiangsu immersed him in lingering memories of the fallen Ming.'],
+      [1699,'文','桃花扇：借离合之情写兴亡之感','Love and dynastic collapse','《桃花扇》脱稿于康熙三十八年，此时距弘光朝覆灭已逾半个世纪。孔尚任把史可法、左良玉、马士英、阮大铖与秦淮歌妓李香君同置一台，末折“哀江南”一套曲把南明故都的残山剩水定格在戏曲史巅峰。','Half a century after Nanjing fell, Kong placed generals, corrupt ministers and courtesan Li Xiangjun on one stage to examine how a dynasty unravels.',wiki('桃花扇')]);
+
+    path('世态与孤愤 · 雍乾小说与扬州墨竹','Satire, dreams & bamboo','吴敬梓冷眼笑看儒林科举，曹雪芹在西山以十年心血写家族浮沉，郑板桥在潍县与扬州把民间疾苦画进一枝墨竹。','Three masterpieces of satire, family tragedy and ink bamboo across Nanjing, Beijing and Yangzhou.');
+    life('wujingzi','吴敬梓','Wu Jingzi',1701,1754,'字敏轩 · 号粒民','Satirical novelist',['吴敏轩','文木老人'],485,wiki('儒林外史'),art(3),
+      '吴敬梓出身安徽全椒科举世家，早年散财好客、家道中落，雍正十一年（1733年）移居南京秦淮水亭，拒应乾隆博学鸿词科。他熟知八股取士对士人人格的扭曲，历经十余年于1749年前后写成章回小说《儒林外史》，塑造范进、严监生、杜少卿等经典人物，1754年客死扬州。',
+      'Born into a scholarly family in Quanjiao, Wu Jingzi moved to Nanjing after his fortune waned and refused imperial examination recommendations. Completed around 1749, his novel The Scholars remains China’s sharpest satire of exam culture.',
+      '《儒林外史》为什么把背景设在明代？','全书托言明代成化至万历间，实则处处写雍正、乾隆年间的科举、幕府与江南名士风气，以古写今既避文网，也拉开了审视礼教的距离。','Set nominally in the Ming dynasty, the novel vividly satirizes High Qing examination obsession, gentry hypocrisy and literati pretensions.',
+      [[1701,'全椒县','生于科举世家','Born in Quanjiao','祖父与族中多位进士，早年家境丰厚。','Born into a prominent exam-passing lineage in Quanjiao.'],
+       [1749,'南京城','《儒林外史》成书','The Scholars completed','寓居南京秦淮十余年，约乾隆十四年定稿。','Completed The Scholars in Nanjing around 1749.'],
+       [1754,'扬州城','客死扬州','Death in Yangzhou','乾隆十九年冬客游扬州病逝。','Died while visiting Yangzhou in winter 1754.']],
+      [1749,'文','儒林外史：没有主角的士林群像','A satire without a single hero','与传统演义不同，《儒林外史》没有贯穿全书的单一主角：范进中举发疯、严监生临终伸两根指头、杜少卿携妻游清凉山，一个个登场又退场。吴敬梓用近乎冷酷的克制白描，写透了功名制度对人心的塑形。','Moving seamlessly from character to character, Wu’s understated realism exposes how the quest for official rank reshapes human dignity.',wiki('儒林外史')]);
+    life('caoxueqin','曹雪芹','Cao Xueqin',1715,1763,'名霑 · 号雪芹','Author of Dream of the Red Chamber',['曹霑','芹圃','梦阮'],485,wiki('紅樓夢'),art(4),
+      '曹雪芹出身清初内务府正白旗包衣世家，祖父曹寅久任江宁织造，康熙南巡多次驻跸曹家。雍正六年（1728年）曹家因亏空获罪抄家，少年曹雪芹随家北归北京，晚年困居西山黄叶村一带，在“举家食粥酒常赊”的清贫中披阅十载写成《石头记》（《红楼梦》），约卒于乾隆二十七或二十八年岁末。',
+      'Descendant of the imperial textile commissioners in Nanjing whose household was confiscated in 1728, Cao Xueqin lived in poverty near Beijing’s Western Hills, spending a decade crafting Dream of the Red Chamber.',
+      '曹雪芹的生卒年为何学界至今有争论？','清代正史未为曹雪芹立传，其生年有1715年、1724年等说，卒年有壬午除夕（1763年2月）与癸未除夕（1764年2月）两说，均据敦诚、敦敏诗文与脂砚斋批语考订。','No official biography survives; scholars deduce his approximate birth and death (early 1763 or 1764) from friends’ poems and manuscript commentaries.',
+      [[1728,'南京城','江宁织造抄家','Confiscation in Nanjing','雍正六年曹家获罪抄产，举家迁回北京。','The Cao family’s Nanjing estate was confiscated in 1728.'],
+       [1754,'北京西山','《石头记》甲戌本','Jiaxu manuscript','乾隆十九年脂砚斋重评《石头记》甲戌本问世。','The annotated 1754 Jiaxu manuscript of Story of the Stone.'],
+       [1763,'北京西山','泪尽而逝','Death in Western Hills','约乾隆二十七或二十八年岁末病逝，前八十回流传。','Died around 1763–1764 leaving the first eighty chapters.']],
+      [1754,'文','石头记：从江宁繁华到西山黄叶村','From Nanjing splendour to Western Hills','1728年江宁织造府的抄家，让曹雪芹亲历了钟鸣鼎食之家瞬间倾覆的全过程。二十余年后他在北京西山写大观园里的诗词灯火与“白茫茫大地真干净”，把一家一族的兴衰升华为中国古典小说的最高峰。','Having witnessed his family’s abrupt fall in Nanjing, Cao turned memory into an unmatched portrait of impermanence and compassion.',wiki('紅樓夢')]);
+    life('zhengbanqiao','郑板桥','Zheng Banqiao',1693,1766,'名燮 · 字克柔 · 兴化人','Painter, calligrapher and magistrate',['郑燮','板桥道人'],504,wiki('濰縣署中畫竹呈年伯包大中丞括'),{source:'Zheng_Xie.png',ext:'png',crop:[225,65,225,686,998]},
+      '郑燮号板桥，江苏兴化人，乾隆元年进士，“扬州八怪”代表人物，诗、书、画称“三绝”，创“六分半书”。曾任山东范县、潍县知县十二年，逢山东大饥擅自开仓贷谷救民，触怒大吏于1753年罢官归扬州，以卖画自给并公开张贴《板桥润格》，1766年初（乾隆三十年十二月）病逝兴化。',
+      'Jinshi of 1736 and leading figure of the Eight Eccentrics of Yangzhou, Zheng Xie served twelve years as magistrate in Shandong, opening granaries during famine before retiring to Yangzhou to sell his famed bamboo paintings.',
+      '郑板桥为什么公开给自己的画明码标价？','罢官后他不愿攀附权贵换取润笔，遂写《板桥润格》明确大幅六两、中幅四两，直言“画竹多于买竹钱”，既维持生计，也宣示文人自立的坦荡姿态。','Posting an explicit price list freed him from flattery and patron obligations, turning commercial painting into a declaration of independence.',
+      [exam(1736),
+       [1746,'潍县署中','潍县画竹悯民','Magistrate in Weixian','乾隆十一年任潍县知县，灾年赈济并赋画竹诗。','Served in Weixian, writing his celebrated bamboo poem for the governor.'],
+       [1756,'扬州城','扬州卖画与《竹石》','Bamboo & rock in Yangzhou','作年未详，随罢官后扬州卖画岁月合读。','Undated poem read with his Yangzhou years.',['作年未详 · 扬州合读','Undated poem, Yangzhou context']],
+       [1766,'扬州城','卒于兴化','Death in early 1766','乾隆三十年十二月（公历1766年1月）卒，图示江淮故里一带。','Died in January 1766 in the Jianghuai region.']],
+      [1746,'诗','潍县署中画竹呈年伯包大中丞括','Hearing Bamboo in the Weixian Office','首联把夜深衙斋外风吹竹叶的萧萧声，直接听成灾年百姓的叹息；后两句自称“些小吾曹州县吏”，把一官之责落到每一枝一叶的日常关切中。画竹在此不再是雅玩，而是基层官吏的良心自白。','Listening to wind-swept bamboo outside his county office, Zheng hears the sighs of famine-stricken peasants—turning ink bamboo into a magistrate’s pledge.',wiki('濰縣署中畫竹呈年伯包大中丞括')],
+      [1756,'诗','竹石','Bamboo on the Rock','二十八字全篇无一字直接言志，只写竹根死死咬住破岩缝隙，任凭四季八面狂风吹打而不折。这是郑板桥无数幅墨竹画的灵魂题跋，也是他罢官卖画后孤傲骨气的写照。','Without once naming virtue, twenty-eight words anchor bamboo roots into cracked cliff rock against winds from every quarter.',wiki('竹石')]);
+
+    path('四库与盛世背影 · 乾隆朝文臣与权臣','The Siku library & late Qianlong','南京随园里提倡真性情，紫禁城文渊阁中编纂三千五百种巨帙，而盛世末年的军机处里，和珅的骤贵与覆灭已映出王朝转折的暗影。','Poetic freedom in Nanjing, monumental compilation in Beijing, and the shadow of late-Qianlong corruption.');
+    life('yuanmei','袁枚','Yuan Mei',1716,1798,'字子才 · 随园老人','Poet and critic',['袁子才','简斋'],485,wiki('隨園詩話'),print('袁枚.jpg',330,225,265,960,1578),
+      '袁枚是浙江钱塘人，乾隆四年进士，曾任溧水、江浦、沭阳、江宁知县。1748年三十二岁辞官，购南京小仓山旧园改筑“随园”，此后五十年徜徉山水、著书立说，撰《随园诗话》《小仓山房诗文集》《随园食单》，提倡“性灵说”并广泛收授女弟子，是乾隆朝最具影响力的在野文坛领袖。',
+      'Retiring from his Nanjing magistracy at thirty-two in 1748, Yuan Mei built Suiyuan Garden, championed emotional authenticity in poetry, authored a classic cookbook, and openly mentored women poets.',
+      '袁枚为什么要招收女弟子？','在清代礼教日趋严密之际，袁枚公开为江南闺秀评诗刻集（《随园女弟子诗选》），遭章学诚等正统学者痛斥，却保存了大量清代女性诗人的真实声音。','Publishing anthologies of his women students drew orthodox attacks yet preserved vital voices of Qing women’s literature.',
+      [exam(1739),
+       [1748,'南京随园','辞官营筑随园','Building Suiyuan','乾隆十三年辞江宁知县，购小仓山筑随园。','Resigned office and built Suiyuan Garden in Nanjing in 1748.'],
+       [1798,'南京随园','卒于随园','Death at Suiyuan','嘉庆二年十一月（公历1798年1月）卒于南京。','Died at Suiyuan in early 1798.']],
+      [1748,'文','随园诗话：在格律与考据之外谈性灵','Spontaneity at Suiyuan Garden','乾隆学界崇尚考据与格调，袁枚却在南京随园里旗帜鲜明地主张“诗者，人之性情也”，反对堆砌典故、束缚真情。从《随园诗话》到《随园食单》，他写出了盛清江南士人最鲜活的日常生活审美。','In an age of austere philology, Yuan Mei insisted poetry belonged to genuine feeling—capturing the vivid everyday culture of High Qing Jiangnan.',wiki('隨園詩話')]);
+    life('jiyun','纪昀','Ji Yun',1724,1805,'字晓岚 · 献县人','Chief editor of Siku Quanshu',['纪晓岚','石云'],320,wiki('閱微草堂筆記'),print('Ji_Yun.jpg',100,5,200,400,836),
+      '纪昀字晓岚，直隶献县人，乾隆十九年进士，历官礼部尚书、协办大学士。1768年因泄露卢见曾盐案消息谪戍乌鲁木齐两年，赦归后于1773年出任《四库全书》总纂官，主持审定三千余种古籍并定稿二百卷《四库全书总目提要》。晚年撰《阅微草堂笔记》，以简淡史笔记人间奇闻与世态。',
+      'Exiled to Urumqi in 1768 before being recalled to serve as chief editor of the 3,500-title Siku Quanshu imperial library, Ji Yun also authored the witty, sceptical Notes of the Thatched Abode of Close Observations.',
+      '《四库全书》只是保存古籍吗？','它是中国古代规模最大的丛书工程，抄成七部入藏南北七阁；但编纂同时伴随严厉的禁毁与抽改，大量明末清初文献遭删改或销毁，须两面并看。','While preserving over 3,400 works in seven imperial libraries, the project simultaneously censored or destroyed thousands of books deemed politically sensitive.',
+      [exam(1754),
+       [1768,'乌鲁木齐','谪戍乌鲁木齐','Exile in Urumqi','乾隆三十三年因卢见曾案发往新疆军台效力。','Exiled to Urumqi for two years in 1768.'],
+       [1773,'北京文渊阁','总纂《四库全书》','Siku Quanshu editor','乾隆三十八年任总纂官，历时十余年成书与《提要》。','Appointed chief editor of Siku Quanshu in 1773.'],
+       [1805,'北京','卒于京师','Death in Beijing','嘉庆十年卒，谥文达。','Died in Beijing in 1805.']],
+      [1768,'旅','乌鲁木齐两年：边塞见闻怎样进入笔记','Two years in Urumqi','1768年纪昀因私泄盐案被发往乌鲁木齐，反倒亲眼看见了天山北路屯田、多民族商旅与边塞风物。他写下《乌鲁木齐杂诗》百六十首，晚年更将西域见闻融进《阅微草堂笔记》，比书斋空谈多出一层辽阔视野。','Exile gave the court scholar firsthand knowledge of Xinjiang’s garrisons and peoples, later woven into his poems and celebrated notebooks.'],
+      [1773,'文','四库全书总目：整理与审查并行的巨典','Cataloguing and censoring an empire’s books','自1773年开馆至全书告成，纪昀领衔审阅全国征集典籍，写出二百卷《四库全书总目提要》，为传统目录学立下丰碑；但同样在这套标准下，明末抗清文集与违碍字句遭到系统删毁，成为盛世文化政策的双面注脚。','The 200-chapter Siku catalogue set a high-water mark in bibliography even as the same imperial mandate purged sensitive late-Ming writings.']);
+    life('heshen','和珅','Heshen',1750,1799,'钮祜禄氏 · 字致斋','Powerful late-Qianlong minister',['和致斋'],319,15,print('Hesen.jpg',250,95,310,800,1485),
+      '和珅出身满洲正红旗，早年为三等轻车都尉、乾清门侍卫，乾隆四十年后骤获乾隆帝极度宠信，历任户部尚书、军机大臣、文华殿大学士，兼掌内务府与崇文门税务二十余年。他精明强干、通晓满汉蒙藏四语，却大肆纳贿揽权，助长乾隆晚年吏治腐败。1799年乾隆崩后旬日，嘉庆帝宣布二十大罪赐其自尽。',
+      'Fluent in Manchu, Chinese, Mongolian and Tibetan, Heshen rose rapidly from imperial guardsman to dominate the Grand Council and treasury for over twenty years under aging Qianlong—until Jiaqing arrested him days after Qianlong’s death in 1799.',
+      '“和珅跌倒，嘉庆吃饱”的抄家数额确切吗？','民间常传抄家银高达八亿两，远超清廷当时年财政收入；正史与近代档案研究显示确有巨额田产、当铺与珍宝充公，但八亿两之说多出野史夸大，不可作精确统计。','Popular claims of 800 million taels are exaggerated folklore; archival research confirms immense confiscated wealth, though far below that figure.',
+      [[1776,'北京','入值军机处','Entering the Grand Council','乾隆四十一年年仅二十六岁任军机大臣、户部侍郎。','Entered the Grand Council at twenty-six in 1776.'],
+       [1790,'北京','权倾内务府与户部','Peak of power','兼掌财政、税务与理藩事务，并受命编修《平定台湾功臣像赞》。','Controlled imperial finances and key ministries across late Qianlong.'],
+       [1799,'北京','嘉庆赐死','Executed by Jiaqing','嘉庆四年正月十八日（1799年2月）赐自尽。','Ordered to commit suicide in February 1799.']],
+      [1776,'政','二十六岁入军机：乾隆晚年的财政与宠臣','A twenty-six-year-old Grand Councillor','和珅绝非不学无术的庸人：他精通多语、善于筹措乾隆晚年高昂的巡游与军费开销，因而深合老迈君主心意。当议罪银等机制把朝廷财政与私人进献捆在一起，清代中枢的监督防线便随之松动。','Able and multilingual, Heshen met late Qianlong’s vast fiscal demands through informal surcharges that blurred public revenue and private graft.'],
+      [1799,'史','正月十八的赐死令与盛世转折','The reckoning of 1799','1799年正月初三乾隆帝驾崩，十五日后和珅便在狱中自尽。嘉庆帝迅雷不及掩耳地抄没权臣家产，却未能扭转白莲教战事与官僚系统的结构性疲态——康乾盛世的余晖至此正式转入嘉道中衰。','Executing Heshen fifteen days after Qianlong’s death filled the treasury briefly, yet could not halt the wider fiscal and administrative decline of the 1790s.']);
   }
 
 

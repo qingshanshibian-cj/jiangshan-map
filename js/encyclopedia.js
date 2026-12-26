@@ -1,6 +1,42 @@
 // Links describe documented relationships, never inferred from coordinates.
 window.ATLAS_CONNECTIONS = [
   {
+    "year": 1683,
+    "who": [
+      "kangxi",
+      "shilang"
+    ],
+    "title": "命督水师平定台湾",
+    "kind": "君臣",
+    "body": "康熙二十二年，康熙帝力排众议起用福建水师提督施琅东渡澎湖；明郑归降后，又采纳施琅《恭陈台湾弃留疏》，次年设台湾府隶福建省。",
+    "en": "Kangxi entrusted Admiral Shi Lang with the 1683 Penghu expedition and adopted his memorial to retain Taiwan as a prefecture under Fujian in 1684.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7260"
+  },
+  {
+    "year": 1724,
+    "who": [
+      "yongzheng",
+      "niangengyao"
+    ],
+    "title": "青海大捷与君臣反目",
+    "kind": "君臣",
+    "body": "雍正二年年羹尧任抚远大将军平定青海罗卜藏丹津，宠遇一时无两；旋因骄纵专权遭雍正帝步步削权，次年赐自尽。",
+    "en": "Initially showered with favour by Yongzheng after pacifying Qinghai in 1724, Nian Gengyao was stripped of offices and ordered to commit suicide the next year.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7295"
+  },
+  {
+    "year": 1773,
+    "who": [
+      "qianlong",
+      "jiyun"
+    ],
+    "title": "诏开四库全书馆",
+    "kind": "君臣",
+    "body": "乾隆三十八年乾隆帝诏开四库全书馆，起用曾谪戍乌鲁木齐的纪昀任总纂官，历时十余年成《四库全书》及二百卷《总目提要》。",
+    "en": "In 1773 Qianlong launched the Siku Quanshu imperial library project, appointing formerly exiled scholar Ji Yun as chief editor.",
+    "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7320"
+  },
+  {
     "year": 1659,
     "who": [
       "zhengchenggong",
