@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3327,6 +3327,140 @@
        [1943,'敦煌莫高窟','西入大漠筹建敦煌研究所','Arriving at Mogao Caves','1943年春抵敦煌莫高窟，1944年任国立敦煌艺术研究所首任所长，开启近半世纪坚守。','Reached the Mogao Caves in 1943 and became founding director of the Dunhuang institute in 1944.'],
        [1994,'敦煌莫高窟','逝世归葬三危山畔','Eternal rest facing Mogao','1994年病逝北京，骨灰依遗愿安葬于莫高窟对面三危山下，生生世世守望敦煌。','Died in 1994; his ashes rest on Mount Sanwei facing the Mogao Caves.']],
       [1943,'史','大漠五十年：从塞纳河畔到莫高窟三危山','From the Seine to fifty years in the desert','1943年的敦煌没有自来水、没有电灯，只有漫天黄沙与摇摇欲坠的千年彩塑。常书鸿用一生回答了一个画家对文明的承诺——“如果来生再活一次，我还要到敦煌去。”','Trading Paris studios for freezing desert mud huts in 1943, Chang devoted his life to saving a millennium of Silk Road art.',wurl('敦煌研究院')]);
+  }
+
+  // XXIII. PRC “Two Bombs, One Satellite” and modern Chinese scientific pioneers (100 routes in Vol. IX).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,liangdan:true,
+    title:['新中国两弹一星与现代科学群星','Two Bombs, One Satellite & modern science']});
+  {
+    const wref=(label,page)=>[label,'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page)];
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,'prc',[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site]);
+    };
+    Object.assign(places,{
+      青海海晏221基地:['Haiyan Base 221, Qinghai',100.90,36.96],新疆罗布泊:['Lop Nur, Xinjiang',89.95,40.80],
+      新疆马兰基地:['Malan Base, Xinjiang',87.22,42.16],甘肃酒泉:['Jiuquan Launch Center, Gansu',100.29,40.96],
+      辽宁葫芦岛:['Huludao, Liaoning',120.84,40.71],湖南怀化安江:['Anjiang, Huaihua (Hunan)',110.15,27.32],
+      湖南长沙:['Changsha, Hunan',112.94,28.23],海南三亚:['Sanya, Hainan',109.51,18.25],
+      福建厦门:['Xiamen, Fujian',118.09,24.48],昆明:['Kunming, Yunnan',102.71,25.05]
+    });
+
+    path('航天奠基与核盾初成 · 归国赤子','Aerospace & nuclear foundations (1948–1970)','钱学森冲破五年阻挠归国掌舵导弹与航天，钱三强筹建核物理团队统筹“两弹”攻关，郭永怀在空难瞬间以身护住绝密试验数据。','Qian Xuesen’s aerospace leadership, Qian Sanqiang’s nuclear organization, and Guo Yonghuai’s ultimate sacrifice.');
+    life('qianxuesen','钱学森','Qian Xuesen',1911,2009,'祖籍杭州 · 中国航天之父','Father of Chinese rocketry & spaceflight',['钱老'],wref('钱学森','钱学森'),wurl('东方红一号'),{source:'歸國後的錢學森.png',ext:'png',crop:[40,10,330,393,554]},
+      '钱学森祖籍浙江杭州、生于上海，毕业于交通大学，留美获麻省理工硕士与加州理工博士学位，师从冯·卡门创立卡门-钱学森公式。1955年冲破美方五年软禁归国，受命组建国防部第五研究院，主持我国近程导弹、“两弹结合”试验与东方红一号人造卫星总体系统工程，奠定中国航天与系统科学基石，获“两弹一星”功勋奖章。',
+      'Caltech-trained aerodynamicist who broke through five years of US detention to return in 1955 and lead China’s missile, spaceflight, and systems-engineering programs.',
+      '钱学森为何能以一人之力带动整个中国航天体系？','他不仅精通空气动力学与喷气推进，更把《工程控制论》与现代系统工程管理方法引入科研，在百废待兴的1956年即起草《建立我国国防航空工业的意见书》，培养出孙家栋、王永志等数代航天总师。','Beyond aerodynamics, he introduced systems engineering and trained generations of chief designers starting from his 1956 blueprint.',
+      [[1955,'上海','冲破阻挠乘船归国','Returning to China','历经五年软禁交涉，1955年10月由香港抵穗再赴沪京投身国防建设。','Returned to China in October 1955 after five years of detention.'],
+       [1966,'甘肃酒泉','主持“两弹结合”试验','Missile-nuclear test','在酒泉发射场组织东风二号甲导弹携带核弹头飞行命中罗布泊靶区。','Directed the 1966 nuclear-tipped missile test from Jiuquan to Lop Nur.'],
+       [1970,'甘肃酒泉','东方红一号成功升空','Dong Fang Hong 1 launch','1970年4月24日东方红一号卫星由长征一号送入太空，中国迈入航天时代。','Oversaw China’s first satellite launch on 24 April 1970.']],
+      [1970,'史','酒泉发射场与东方红一号：中国航天元年','Dong Fang Hong 1 and China’s space age','1955年归国时，面对“中国人能不能自己造导弹”的提问，钱学森答道：“外国人能搞的，难道中国人不能搞？”十五年后，东方红乐曲从酒泉升空响彻苍穹，成为新中国自立自强的响亮注脚。','Fifteen years after returning in 1955, Qian’s systems engineering carried Dong Fang Hong 1 into orbit from the Gobi Desert.',wurl('东方红一号')]);
+    life('qiansanqiang','钱三强','Qian Sanqiang',1913,1992,'浙江湖州人 · 核物理学家','Organizer of China’s nuclear program',['钱所长'],wref('钱三强','钱三强'),wurl('596工程'),print('年轻的钱三强.jpg',75,50,700,850,1176),
+      '钱三强原籍浙江湖州、生于绍兴，毕业于清华大学，1937年赴法国巴黎师从约里奥-居里夫妇，与夫人何泽慧共同发现铀核三分裂、四分裂现象。1948年放弃海外学术盛名归国，新中国成立后创建中国科学院近代物理研究所（后原子能研究所），在“两弹一星”工程中荐举邓稼先、于敏、王淦昌等核心栋梁，被誉为“中国原子弹之父”。',
+      'Paris-trained nuclear physicist who co-discovered ternary uranium fission with He Zehui, returned in 1948, and recruited and organized the scientific core behind China’s atomic and hydrogen bombs.',
+      '钱三强在“两弹”工程中最不可替代的贡献是什么？','除自身杰出的核物理成就外，他以卓越的科学眼光组建了中国第一代核科研“满门忠烈”：亲自点将邓稼先担纲核弹理论、安排于敏提前预研氢弹，为原子弹与氢弹接连突破打下组织根基。','His scientific vision built China’s nuclear research base—personally selecting Deng Jiaxian for atomic design and assigning Yu Min early hydrogen-bomb research.',
+      [[1948,'北京','辞巴黎归国执教清华','Returning to Beijing','与何泽慧放弃法国科研条件回到北平，筹建清华大学原子能实验室。','Returned from Paris with He Zehui in 1948 to build nuclear research in Beijing.'],
+       [1958,'北京','建成首座重水反应堆','First nuclear reactor','主持北京房山原子能所建成我国第一座实验性重水反应堆与回旋加速器。','Built China’s first experimental heavy-water reactor and cyclotron in 1958.'],
+       [1964,'新疆罗布泊','第一颗原子弹试验成功','First atomic test','所统筹培养的核物理核心团队于1964年10月16日在罗布泊成功起爆。','His recruited teams achieved China’s first atomic detonation on 16 October 1964.']],
+      [1964,'史','点将邓稼先与提前布局氢弹：核盾背后的伯乐','Architect of China’s nuclear talent','1958年组建核武器研究所时，钱三强力荐年仅三十四岁的邓稼先挑大梁；1961年原子弹尚未试爆，他又前瞻性安排于敏启动氢弹原理预研，使中国从原子弹到氢弹仅用两年零八个月。','By recruiting Deng Jiaxian in 1958 and initiating Yu Min’s hydrogen-bomb studies in 1961, Qian enabled China’s remarkably swift nuclear breakthroughs.',wurl('596工程')]);
+    life('guoyonghuai','郭永怀','Guo Yonghuai',1909,1968,'山东荣成人 · 力学大师','Aerodynamics & nuclear weapons pioneer',['郭先生'],wref('郭永怀','郭永怀'),wurl('两弹一星'),print('郭永怀烈士.jpg',120,10,720,957,1337),
+      '郭永怀是山东荣成人，先后就读北京大学、西南联大，1945年获加州理工博士学位，任康奈尔大学教授，创立跨声速流动与奇异摄动理论（PLK方法）。1956年焚毁手稿冲破阻挠归国，任中科院力学所副所长与九院副院长，是唯一在核弹、导弹与人造卫星三个领域均获追授“两弹一星”功勋奖章的科学家。1968年12月5日乘机返京失事，遇难瞬间与警卫员牟方东紧紧抱住装有热核试验绝密数据的公文包。',
+      'Cornell aerodynamics professor who returned in 1956 to work across China’s nuclear, missile and satellite programs; in a 1968 plane crash he shielded classified test data with his own body.',
+      '郭永怀为何是唯一横跨“两弹一星”三领域的功勋科学家？','他既用力学与结构分析解决原子弹、氢弹内爆与弹头再入气动加热难题，又参与导弹与东方红一号卫星总体力学攻关；1968年他护住的热核数据完好无损，二十二天后该次试验圆满成功。','His mechanics expertise bridged nuclear implosion, missile reentry, and satellite design; the data he shielded in the 1968 crash enabled a successful test 22 days later.',
+      [[1956,'北京','归国任中科院力学所副所长','Returning to Mechanics Institute','放弃康奈尔大学终身教职，携夫人李佩归国与钱学森共事。','Left a tenured Cornell chair in 1956 to co-lead the Institute of Mechanics in Beijing.'],
+       [1963,'青海海晏221基地','赴青海高原攻关核弹力学','Working at Qinghai Base 221','常年奔波北京与海拔三千多米的青海金银滩基地，攻克内爆结构难关。','Worked at 3,200-meter Qinghai Base 221 solving nuclear structural mechanics.'],
+       [1968,'北京','空难瞬间以身护绝密资料','Final sacrifice','1968年12月5日自青海返京在首都机场迫降失事，与警卫员以身护住绝密文件袋。','Died in a Beijing landing crash on 5 December 1968 while shielding classified test data.']],
+      [1968,'史','1968年12月5日：烈火中完好无损的公文包','The intact briefcase in the 1968 crash','当人们在首都机场失事飞机残骸中艰难分开两具紧抱在一起的遗体时，夹在郭永怀与警卫员胸口之间的那份绝密热核数据公文包竟完好无损。二十二天后，罗布泊上空再次升起蘑菇云。','Separated from his bodyguard’s embrace in the wreckage, the briefcase of thermonuclear test data between their chests survived unscathed—guiding a successful test 22 days later.',wurl('两弹一星')]);
+
+    path('大漠惊雷与氢弹丰碑 · 隐姓埋名','Atomic & hydrogen bomb pioneers (1958–1986)','邓稼先隐姓埋名二十八载扎根青海与罗布泊，于敏在上海“百日会战”突破氢弹构型，王淦昌以一句“我愿以身许国”化名王京铸剑大漠。','Deng Jiaxian’s 28 years in secrecy, Yu Min’s hydrogen-bomb breakthrough, and Wang Ganchang’s pledge to serve the nation.');
+    life('dengjiaxian','邓稼先','Deng Jiaxian',1924,1986,'安徽怀宁人 · 两弹元勋','Chief theorist of China’s atomic & hydrogen bombs',['老邓'],wref('邓稼先','邓稼先'),wurl('596工程'),print('Deng_Jiaxian_1949.jpg',100,20,330,537,806),
+      '邓稼先是安徽怀宁人，西南联大物理系毕业，1950年获美国普渡大学物理学博士学位，第九天即启程归国，被称为“娃娃博士”。1958年受命担任核武器研究所理论部主任，告别妻儿隐姓埋名二十八年，在青海金银滩221基地与新疆罗布泊用算盘与手摇计算机完成第一颗原子弹与氢弹核心理论设计；1979年因徒手寻找未爆弹片遭受强辐射，1986年病逝前仍与于敏联名上书推动核武器技术跨越。',
+      'Purdue PhD who returned nine days after graduation in 1950 and spent 28 years in strict secrecy designing China’s first atomic and hydrogen bombs at Qinghai Base 221 and Lop Nur.',
+      '邓稼先隐姓埋名二十八年，连家人都不知道他在做什么吗？','1958年接受任务当晚他只对夫人许鹿希说“要调动工作，以后家里的事我就不能管了”。直到1986年他病重弥留之际，国家才首次解密并公开“两弹元勋邓稼先”的事迹。','He told his wife only that he was changing jobs and could no longer manage family affairs; his role remained classified until shortly before his death in 1986.',
+      [[1958,'北京','领命出任核武器理论部主任','Taking charge of nuclear theory','带领二十八位刚毕业的大学生从零推导原子弹起爆状态方程。','Led 28 young graduates in deriving atomic implosion equations from scratch.'],
+       [1964,'新疆罗布泊','第一颗原子弹成功起爆','First atomic detonation','1964年10月16日主持理论设计的中国首颗原子弹在罗布泊试验成功。','Saw his team’s first atomic bomb detonate at Lop Nur on 16 October 1964.'],
+       [1986,'北京','病逝北京 · 绝笔建言核科技','Final memorandum & death','长期受核辐射侵蚀，1986年7月逝世前与于敏联合提交关键技术建议书。','Died in July 1986 after co-authoring a strategic nuclear-technology proposal with Yu Min.']],
+      [1964,'史','算盘算出的原子弹：二十八年隐姓埋名','Calculated by abacus: 28 years in secrecy','苏联专家撤走后，邓稼先率领平均年龄二十三岁的理论团队三班倒用手摇计算尺与算盘反复验算九次，硬是攻破了高压状态方程难关。1964年10月16日戈壁巨响那一刻，中国拥有了捍卫和平的核盾牌。','Working three shifts with slide rules and abacuses after Soviet advisers withdrew, Deng’s young team cracked implosion physics and gave China its nuclear shield.',wurl('596工程')]);
+    life('yumin','于敏','Yu Min',1926,2019,'河北宁河人 · 中国氢弹之父','Father of China’s hydrogen bomb',['于老'],wref('于敏','于敏'),wurl('于敏构型'),print('于敏早年照.jpg',90,25,580,796,1116),
+      '于敏生于河北宁河（今天津宁河），毕业于北京大学物理系，是未曾留洋却享誉世界的本土理论物理学家。1961年受钱三强之托转向氢弹原理探索，隐姓埋名二十八年。1965年秋在上海嘉定利用国产计算机开展“百日会战”，从成堆纸带数据中洞察热核材料自持燃烧机制，独创与美苏迥异的“于敏构型”，使中国于1967年6月17日成功引爆第一颗氢弹，获国家最高科学技术奖与共和国勋章。',
+      'Entirely China-educated theoretical physicist who decoded thermonuclear self-ignition during Shanghai’s 1965 “Hundred-Day Campaign”, creating the Yu Min configuration for China’s 1967 hydrogen bomb.',
+      '为什么国际核物理界称赞“于敏构型”独树一帜？','世界上独立掌握氢弹构型只有泰勒-乌拉姆构型与于敏构型两种。于敏在缺乏大型电子计算机的条件下凭深厚物理直觉独立开创轻小型化氢弹路径，为中国核威慑的长期可靠性奠定了决定性基础。','One of only two known hydrogen-bomb configurations worldwide, Yu’s independent design enabled compact, long-term reliable thermonuclear weapons.',
+      [[1961,'北京','奉命转向氢弹原理预研','Starting hydrogen-bomb research','在原子能所组建轻核理论组，提前三年探索热核聚变基础物理。','Began foundational thermonuclear physics research in Beijing in 1961.'],
+       [1965,'上海','上海“百日会战”突破构型','Shanghai Hundred-Day Campaign','在上海嘉定华东计算所夜以继日分析打印纸带，发现氢弹自持燃烧关键原理。','Discovered the key thermonuclear ignition mechanism in Shanghai in autumn 1965.'],
+       [1967,'新疆罗布泊','第一颗氢弹空爆试验成功','First hydrogen bomb test','1967年6月17日三百万吨当量氢弹在罗布泊成功空爆，震撼世界。','China’s first hydrogen bomb detonated successfully at Lop Nur on 17 June 1967.']],
+      [1965,'史','上海百日会战：一叠纸带里的氢弹密码','The Shanghai Hundred-Day Campaign','1965年秋，于敏在上海一间闷热机房里捧着堆积如山的穿孔计算纸带，忽然从细微数值变化中捕捉到热核点火的物理奥秘，给北京拍出那封著名的暗语电报——“我们几个人去打了一次猎，打上了一只松鼠”。','Porings over stacks of computer printouts in Shanghai in 1965, Yu cracked thermonuclear ignition and telegraphed Beijing in code: “We went hunting and caught a squirrel.”',wurl('于敏构型')]);
+    life('wangganchang','王淦昌','Wang Ganchang',1907,1998,'江苏常熟人 · 核物理泰斗','Nuclear physicist & initiator of Project 863',['王京'],wref('王淦昌','王淦昌'),wurl('863计划'),print('年轻时的王淦昌.jpg',105,40,420,618,859),
+      '王淦昌是江苏常熟人，清华大学毕业后赴德国柏林大学师从迈特纳获博士学位。早年曾提出验证中微子存在的经典实验方案，1959年在苏联杜布纳发现反西格马负超子震撼世界。1961年受命主持核武器试验研究，当场写下“我愿以身许国”，化名“王京”在青海221基地与罗布泊隐姓埋名十七年；1986年与王大珩、杨嘉墀、陈芳允联名倡议“863计划”，开启中国高技术发展新篇章。',
+      'Berlin-trained physicist who proposed neutrino detection and discovered the anti-sigma-minus hyperon before adopting the alias “Wang Jing” for 17 years of nuclear work and co-initiating China’s 863 high-tech program.',
+      '王淦昌的“我愿以身许国”发生在哪一年？','1961年4月，五十四岁的王淦昌已在国际粒子物理界功成名就，却毅然放弃继续角逐诺贝尔奖的前沿课题，以“王京”化名奔赴海拔三千多米的青海金银滩爆轰试验场，一去便是十七年。','In April 1961, already an international star in particle physics, he abandoned open research for 17 years under the alias “Wang Jing” at Qinghai’s high-altitude test range.',
+      [[1961,'青海海晏221基地','化名“王京”扎根金银滩','Alias “Wang Jing” at Base 221','誓言“我愿以身许国”，在青海高原顶风雪主持爆轰物理实验。','Adopted the alias “Wang Jing” to lead implosion experiments in Qinghai.'],
+       [1964,'新疆罗布泊','见证原子弹试验与激光聚变','Lop Nur test & inertial fusion','保障1964年首颗原子弹起爆成功，并同年独立提出激光惯性约束聚变构想。','Helped secure the 1964 atomic test and independently proposed laser inertial fusion.'],
+       [1986,'北京','联名倡议“863计划”','Initiating Project 863','1986年3月与王大珩等四位科学家上书中央，推动国家高技术研究发展计划启动。','Co-authored the March 1986 proposal launching China’s 863 high-tech program.']],
+      [1961,'政','“我愿以身许国”：从前沿粒子物理到青海爆轰场','“I pledge myself to the nation”','从国际顶尖高能物理舞台骤然消失，在青海风沙中与年轻技术员一起搅炸药、看示波器，王淦昌把一生最黄金的十七年化作“王京”二字；晚年又以八旬高龄倡议“863计划”，目光始终投向国家未来。','Stepping off the world stage of particle physics into Qinghai’s freezing blast ranges, Wang later spent his eighties championing China’s next-generation technology strategy.',wurl('863计划')]);
+
+    path('东方红与深海核盾 · 核试、卫星与潜艇','Nuclear tests, satellites & submarines (1958–1988)','程开甲扎根新疆马兰基地主持三十余次核试验，赵九章奠基东方红一号卫星蓝图，黄旭华隐姓埋名三十年铸就中国第一代核潜艇。','Cheng Kaijia at Malan Base, Zhao Jiuzhang’s satellite blueprint, and Huang Xuhua’s thirty-year nuclear submarine quest.');
+    life('chengkaijia','程开甲','Cheng Kaijia',1918,2018,'江苏吴江人 · 中国核司令','Chief designer of China’s nuclear testing',['程司令'],wref('程开甲','程开甲'),wurl('马兰基地'),print('年轻程开甲.jpg',60,40,520,640,941),
+      '程开甲是江苏吴江人，浙江大学毕业后赴英国爱丁堡大学师从玻恩获博士学位，1950年归国。1960年起奉命参与核武器研制，1962年受命组建核试验技术研究所，扎根新疆罗布泊马兰基地二十余年，从零建立完整的核试验监测、抗辐射加固与地下平洞/竖井试验体系，主持和参与了三十余次核试验，荣获“两弹一星”功勋奖章、国家最高科学技术奖与“八一勋章”。',
+      'Edinburgh-trained physicist who led China’s nuclear testing technology at Malan Base in Xinjiang for over twenty years, overseeing more than thirty atmospheric and underground tests.',
+      '程开甲为何被称为“中国核司令”？','核武器不仅要造得出来，更要精准测出百万分之一秒内的爆炸物理数据并安全转入地下试验；程开甲设计了首颗原子弹百米铁塔方案，并在罗布泊戈壁坚守二十余载，建立了中国完整的核试验科学体系。','He engineered the first atomic test tower, millisecond diagnostics, and China’s transition to underground testing during two decades in the Xinjiang desert.',
+      [[1962,'新疆马兰基地','扎根马兰建核试验所','Founding Malan test institute','深入新疆罗布泊戈壁筹建核试验技术研究体系，设计首爆铁塔与测试方案。','Established China’s nuclear testing science system at Malan Base in 1962.'],
+       [1964,'新疆罗布泊','主持首颗原子弹试验测试','1964 atomic test diagnostics','10月16日首爆获取97%以上关键测试数据，随后主持1967年氢弹空爆与首次地下核试。','Captured over 97% of diagnostic data in 1964 and later led underground tests.'],
+       [2018,'北京','百岁辞世 · 功勋永存','Centenarian laureate','晚年获国家最高科学技术奖与八一勋章，2018年卒于北京，享年百岁。','Honored with the State Preeminent Science Award before dying aged 100 in 2018.']],
+      [1962,'史','马兰花开：扎根罗布泊二十余年的核试验总师','Twenty years in the desert at Malan','走进罗布泊“死亡之海”时，程开甲已年过四十；他不仅亲下地下核试验坑道勘察，更建立起世界先进的抗核加固学科，把人生最宝贵的二十余载献给了大漠深处的马兰基地。','Spending over twenty years in the Taklamakan margins, Cheng turned Lop Nur’s harsh testing ground into a world-class scientific proving range.',wurl('马兰基地')]);
+    life('zhaojiuzhang','赵九章','Zhao Jiuzhang',1907,1968,'浙江吴兴人 · 东方红卫星奠基人','Pioneer of Chinese satellites & geophysics',['赵所长'],wref('赵九章','赵九章'),wurl('东方红一号'),print('1936年的赵九章.jpg',95,5,175,473,630),
+      '赵九章祖籍浙江吴兴、生于河南开封，清华大学毕业，德国柏林大学气象学博士，中国现代气象学、地球物理学与空间科学奠基人。1958年苏联发射人造卫星后，他敏锐提出“我们也要搞人造卫星”，担任中科院“581组”副组长，主持制定了东方红一号卫星的总体方案与空间探测计划，推动探空火箭与磁层物理研究，1999年被追授“两弹一星”功勋奖章。',
+      'Berlin-trained geophysicist who championed China’s first artificial satellite program in 1958 and laid the scientific blueprint for Dong Fang Hong 1 and Chinese space physics.',
+      '赵九章与东方红一号人造卫星有什么渊源？','早在1958年他就牵头开展人造卫星预研，1964年上书中央建议正式立项，1965年出任中科院卫星设计院院长，确立了东方红一号“上得去、抓得住、听得见、看得见”的总体构想。','From 1958 he led satellite feasibility studies and in 1965 headed the Academy’s satellite design institute, shaping Dong Fang Hong 1’s core architecture.',
+      [[1947,'南京','主持中央研究院气象所','Directing meteorology','继承竺可桢事业将数学物理引入气象学，推动现代动力气象研究。','Introduced mathematical physics into modern Chinese meteorology in Nanjing.'],
+       [1958,'北京','倡议研制中国首颗人造卫星','Launching China’s satellite quest','出任中科院“581组”副组长，开启探空火箭与空间环境探测研究。','Co-led China’s first satellite planning group in Beijing in 1958.'],
+       [1965,'北京','任卫星设计院院长定总体方案','Dong Fang Hong 1 blueprint','主持东方红一号总体方案论证，1968年含冤逝世，1999年获追授“两弹一星”功勋奖章。','Directed the Dong Fang Hong 1 design blueprint; posthumously honored in 1999.']],
+      [1958,'史','“581组”与卫星蓝图：把目光投向近地轨道','Project 581 and China’s first satellite blueprint','1958年秋，赵九章率代表团赴苏考察空间技术后敏锐意识到自力更生的重要性，回国即组建中国第一支空间科学队伍，从探空火箭到热控电源逐项突破，为十二年后东方红一号升空铺平了道路。','Recognizing the need for self-reliance in 1958, Zhao built China’s first space-physics teams, laying every scientific stone for the 1970 launch.',wurl('东方红一号')]);
+    life('huangxuhua','黄旭华','Huang Xuhua',1926,2025,'广东汕尾人 · 中国核潜艇之父','Chief designer of China’s first nuclear submarines',['黄总师'],wref('黄旭华','黄旭华'),wurl('09I型核潜艇'),print('Huang_Xuhua_in_1952_(image_only).jpg',30,10,350,392,432),
+      '黄旭华是广东海丰（今汕尾）人，毕业于上海交通大学造船系。1958年受命调入北京参与中国第一代核潜艇（09I型攻击核潜艇与09II型战略核潜艇）研制，从此隐姓埋名三十年，三十年未曾回乡探母。在无外援、无计算机的年代，他带领团队用算盘与磅秤精确计算艇体配重，1970年我国首艘核潜艇在辽宁葫芦岛下水；1988年以六十二岁高龄亲自随艇下潜至水下三百米极限深度，成为世界首位亲历极限深潜的核潜艇总设计师，获共和国勋章。',
+      'Naval architect who spent thirty years in secrecy designing China’s first nuclear submarines—using abacuses and scales to balance hull weight—and personally joined the 1988 300-meter deep-dive test at age sixty-two.',
+      '黄旭华为什么在1988年坚持亲自参加300米极限深潜？','极限深潜风险极高，他作为总设计师说“深潜不是为了冒险，而是对全艇数据有底，同时给全艇一百七十名官兵吃颗定心丸”。那次试验圆满成功，中国由此具备了可靠的深海战略威慑能力。','At sixty-two he boarded the submarine to reassure its 170 crewmen and verify his calculations firsthand during the high-risk 300-meter test dive.',
+      [[1958,'北京','奉命隐姓埋名研核潜艇','Secret nuclear submarine mission','被选调入京参与09工程，此后三十年严格保密、与家乡断绝音信。','Joined the top-secret nuclear submarine design team in Beijing in 1958.'],
+       [1970,'辽宁葫芦岛','首艘核潜艇“长征一号”下水','First nuclear submarine launched','1970年12月26日我国第一艘攻击核潜艇在葫芦岛造船厂下水，1974年服役。','China’s first nuclear submarine launched at Huludao on 26 December 1970.'],
+       [1988,'武汉','主持极限深潜 · 扎根七一九所','Deep dive & Wuhan institute','长期扎根武汉中国船舶719所，1988年亲随艇完成水下300米极限深潜试验，2025年卒于武汉。','Based in Wuhan, he joined the 1988 300-meter deep dive and died in 2025 aged 98.']],
+      [1970,'史','算盘与磅秤造出的核潜艇：赫赫而无名三十年','Built with abacuses and scales: thirty years unnamed','为了确保核潜艇重心毫厘不差，黄旭华要求每块钢板、每截电缆进艇前都用磅秤过称记账；为了保密，他三十年里只给老母亲寄汇款单却从不言明去处。1970年葫芦岛一声汽笛，中国成为世界第五个拥有核潜艇的国家。','Weighing every cable and steel plate on scales to balance the hull, Huang kept his mission secret even from his mother for thirty years until Huludao’s historic launch.',wurl('09I型核潜艇')]);
+
+    path('稻穗、医仁与哥德巴赫 · 民生与纯粹科学','Rice, medicine & pure math (1953–2021)','袁隆平从安江稻田到海南三亚攻克杂交水稻，林巧稚在协和亲手迎接五万新生命，顾方舟在昆明研成小儿麻痹糖丸，陈景润在六平米小屋摘下哥德巴赫猜想明珠。','Yuan Longping’s hybrid rice, Lin Qiaozhi’s obstetrics, Gu Fangzhou’s polio vaccine sugar pills, and Chen Jingrun’s Goldbach theorem.');
+    life('yuanlongping','袁隆平','Yuan Longping',1930,2021,'江西德安人 · 杂交水稻之父','Father of hybrid rice',['袁老'],wref('袁隆平','袁隆平'),wurl('杂交水稻'),{source:'Yuan_Longping_at_news_conference_(cropped).png',ext:'png',crop:[40,25,460,538,717]},
+      '袁隆平祖籍江西德安、生于北平，毕业于西南农学院，1953年赴湖南怀化安江农校任教。面对饥荒记忆，他打破国际遗传学界“水稻无杂交优势”的定论，1964年在稻田发现天然雄性不育株，1970年其团队在海南三亚发现野生稻雄性不育株（“野败”），1973年成功实现三系法杂交水稻配套，亩产跃升两成以上，随后又引领两系法与超级杂交稻攻关，获首届国家最高科学技术奖与共和国勋章。',
+      'Agronomist who challenged textbook dogma from a rural Hunan school, discovered the “wild abortive” rice line in Hainan in 1970, and developed high-yield hybrid rice that helped feed hundreds of millions.',
+      '海南三亚的“野败”对杂交水稻成功起了什么决定性作用？','此前人工培育的不育系难以稳定保持不育特性；1970年助手李必湖在三亚南红农场沼泽地发现一株花粉败育的野生稻（“野败”），袁隆平慷慨将其材料分享给全国协作组，三年内即攻克三系配套难关。','The 1970 discovery of a wild male-sterile rice plant in Sanya—shared openly by Yuan with nationwide teams—unlocked stable three-line hybrid rice within three years.',
+      [[1964,'湖南怀化安江','安江稻田发现不育株','First sterile rice plant','在湖南安江农校烈日下排查一万四千余穗稻株，找到六株天然雄性不育株。','Found six naturally male-sterile rice plants after inspecting 14,000 panicles in Hunan.'],
+       [1970,'海南三亚','南繁基地发现“野败”','“Wild abortive” breakthrough','在海南三亚发现野生稻不育株“野败”，为全国三系法杂交稻打开突破口。','Team discovered the crucial “wild abortive” wild rice line in Sanya in 1970.'],
+       [1973,'湖南长沙','三系法杂交水稻育成推广','Hybrid rice nationwide','在长沙及全国大面积推广杂交水稻并惠及亚非数十国，2021年卒于长沙。','Scaled hybrid rice across China and globally before dying in Changsha in 2021.']],
+      [1973,'政','禾下乘凉梦：从安江农校到海南南繁田','Dreaming of shade beneath giant rice stalks','从偏远湘西的安江农校起步，穿着胶鞋下田六十余年，袁隆平把论文写在了中国与世界的万里稻浪里。他一生只有两个朴素梦想：一是禾下乘凉梦，二是杂交水稻覆盖全球梦。','Starting in a remote Hunan agricultural school, Yuan spent over sixty years wading through paddies to turn hybrid rice into a global pillar of food security.',wurl('杂交水稻')]);
+    life('linqiaozhi','林巧稚','Lin Qiaozhi',1901,1983,'福建厦门人 · 万婴之母','Founder of modern Chinese obstetrics & gynecology',['林大夫'],wref('林巧稚','林巧稚'),wurl('北京协和医院'),print('林巧稚.jpg',55,35,310,416,551),
+      '林巧稚生于福建厦门鼓浪屿，1929年毕业于北京协和医学院获医学博士学位，后赴英美深造，成为北京协和医院首位中国籍妇产科主任与1955年中国科学院首批学部委员中唯一的女性。她一生未婚，却亲手接生五万余名婴儿，开创中国现代胎儿宫内呼吸、新生儿溶血换血治疗与妇科肿瘤普查，临终前仍在病榻间口述急诊叮嘱，把全部积蓄捐给幼儿园与医学教育。',
+      'Xiamen-born Peking Union Medical College graduate who became its first Chinese OB-GYN chair and the sole female founding academician of the Chinese Academy of Sciences, delivering over 50,000 babies.',
+      '林巧稚为什么被尊称为“万婴之母”？','她从医五十余年，在协和与北京街头巷尾亲手迎接了五万多名新生命，许多孩子被父母起名为“念林”“爱林”“敬林”；她更牵头在全国推行妇科常见病普查，大幅降低了孕产妇与新生儿死亡率。','Delivering over 50,000 infants across five decades and pioneering nationwide maternal screenings, she dramatically reduced maternal and infant mortality.',
+      [[1921,'福建厦门','离鼓浪屿考入北京协和','Leaving Xiamen for PUMC','在厦门考场上因救护晕倒考生几乎误场，反以镇定医德获协和医学院破格录取。','Admitted to Peking Union Medical College after calmly aiding a fainting examinee in Xiamen.'],
+       [1940,'北京','任协和首位中国籍妇产科主任','Chair of OB-GYN at PUMC','在战乱关闭协和期间于北京东堂子胡同开私人诊所坚持接诊贫苦产妇。','Became PUMC’s first Chinese OB-GYN chair and kept treating poor mothers through wartime.'],
+       [1955,'北京','当选首届中科院女学部委员','First female CAS academician','1955年成为首届中科院唯一女学部委员，主导全国妇产医学与绒癌研究，1983年卒于北京。','Named the sole female founding CAS academician in 1955; died in Beijing in 1983.']],
+      [1955,'史','协和五万次啼哭：一生未婚的“万婴之母”','Fifty thousand first cries at Peking Union','“我的唯一伴侣就是床头那部电话。”半个多世纪里，无论深夜风雪还是高龄病榻，只要产房来电林巧稚便即刻起身。她用一生把现代产科学从洋楼带进了中国千家万户。','“My only companion is the telephone beside my bed.” For over fifty years, Lin brought modern obstetrics from elite wards to ordinary Chinese families.',wurl('北京协和医院')]);
+    life('gufangzhou','顾方舟','Gu Fangzhou',1926,2019,'浙江宁波人 · 糖丸爷爷','Creator of China’s oral polio vaccine sugar pills',['糖丸爷爷'],wref('顾方舟','顾方舟'),wurl('脊髓灰质炎疫苗'),print('人民科学家顾方舟.jpg',30,15,375,435,580),
+      '顾方舟生于浙江宁波，北京大学医学院毕业，留苏获病毒学副博士学位。1957年国内多地暴发脊髓灰质炎（小儿麻痹症），他临危受命率队攻关，1959年赴云南昆明深山自建医科院医学生物学研究所疫苗基地。为检验活疫苗安全性，他不仅以身试药，更毅然给刚满月的儿子服下首批疫苗；为方便农村儿童服用与储运，又独创“脊灰减毒活疫苗糖丸”，使中国于2000年被世卫组织认证为无脊灰国家，获“人民科学家”国家荣誉称号。',
+      'Virologist who built China’s polio vaccine production base in Kunming, tested the live vaccine on himself and his infant son, and invented sweet vaccine sugar pills that eradicated polio in China.',
+      '顾方舟为什么把脊灰疫苗做成“糖丸”？','液态疫苗不仅口感微苦让幼童抗拒，而且在当时中国农村极难冷藏运输；顾方舟团队用奶粉、奶油、葡萄糖包裹活疫苗制成常温下可保存数日的糖丸，让亿万城乡儿童在甜甜一笑中远离终身残疾。','Liquid vaccines were bitter and required cold chains scarce in rural China; encapsulating live vaccine in sweet milk-sugar pills allowed mass immunization of hundreds of millions of children.',
+      [[1957,'北京','临危受命攻关脊灰疫苗','Polio vaccine mission','针对国内频发的小儿麻痹症疫情，受命研究脊髓灰质炎减毒活疫苗。','Tasked in 1957 with developing a polio vaccine for China’s children.'],
+       [1960,'昆明','昆明基地试产并发明糖丸','Sugar-pill vaccine in Kunming','在昆明玉案山白手起家建起疫苗基地，以身试药并研制出享誉世界的糖丸剂型。','Built the Kunming vaccine institute and developed the oral sugar-pill vaccine.'],
+       [2000,'北京','见证中国实现无脊灰认证','Polio-free China certified','2000年代表中国在世卫组织“中国消灭脊髓灰质炎证实报告”上签字，2019年卒于北京。','Signed the WHO certificate declaring China polio-free in 2000; died in 2019.']],
+      [1960,'史','一颗糖丸护两代人：昆明玉案山上的脊灰克星','One sweet pill protecting generations','1960年的昆明山沟里没有现成厂房，顾方舟和同事们自己挖洞、拉电线建起实验室；为了证明活疫苗对婴幼儿绝对安全，他瞒着妻子给满月幼子喂下第一勺疫苗。四十年后，七十四岁的他亲笔签下中国消灭脊灰的证书。','Testing the first infant dose on his own month-old son in Kunming, Gu lived to sign the 2000 WHO certification declaring China polio-free.',wurl('脊髓灰质炎疫苗')]);
+    life('chenjingrun','陈景润','Chen Jingrun',1933,1996,'福建福州人 · 数论大师','Mathematician who proved Chen’s theorem (1+2)',['陈先生'],wref('陈景润','陈景润'),wurl('陈氏定理'),print('Chen_Jingrun.jpg',30,15,385,445,600),
+      '陈景润是福建福州人，1953年毕业于厦门大学数学系，因发表改进华罗庚《堆垒素数论》的论文获华罗庚赏识，1957年破格调入中国科学院数学研究所。在仅有六平方米的简陋小屋里，他借煤油灯与几麻袋稿纸十年如一日钻研筛法，1966年发表简报、1973年发表完整论文证明“每一个充分大的偶数都可以表示为一个素数及一个不超过两个素数的乘积之和”（即哥德巴赫猜想“1+2”），被国际数学界命名为“陈氏定理”，至今仍是该猜想最接近终点的里程碑。',
+      'Xiamen University graduate recruited by Hua Luogeng who worked in a six-square-meter room to prove Chen’s theorem (1+2) on the Goldbach conjecture—still the closest major result to date.',
+      '“1+2”和“1+1”到底是什么意思？','哥德巴赫猜想（简称“1+1”）断言任何大于2的偶数都可写成两个素数之和；陈景润证明的“1+2”指任意充分大偶数可写成1个素数加最多2个素数的乘积，是两百余年来攻克这座数学皇冠明珠最辉煌的突破。','Goldbach’s conjecture (“1+1”) posits every even integer >2 is a sum of two primes; Chen’s “1+2” proved every sufficiently large even integer is a prime plus a product of at most two primes.',
+      [[1953,'福建厦门','毕业于厦门大学潜心数论','Xiamen University years','在厦大图书馆资料室任管理员期间研读华罗庚《堆垒素数论》并写出改进论文。','Studied Hua Luogeng’s number theory while working as a library clerk at Xiamen University.'],
+       [1957,'北京','获华罗庚赏识调入数学所','Recruited by Hua Luogeng','受华罗庚破格调入北京中科院数学研究所，开启冲击哥德巴赫猜想之路。','Joined the Chinese Academy of Sciences Institute of Mathematics in Beijing in 1957.'],
+       [1973,'北京','发表“1+2”陈氏定理全文','Chen’s theorem published','在六平方米小屋用数麻袋草稿纸完成完整证明，震动世界数学界，1996年卒于北京。','Published the full proof of Chen’s theorem in 1973; died in Beijing in 1996.']],
+      [1973,'史','六平方米小屋与几麻袋草稿纸：攀登哥德巴赫猜想','A six-square-meter room and Chen’s theorem','1978年徐迟报告文学《哥德巴赫猜想》发表后，埋首六平方米锅炉房小屋演算素数的陈景润成为改革开放前夕亿万青年的科学灯塔，也点燃了整代中国人向科学进军的春天。','Working by dim light with sacks of scratch paper, Chen’s 1973 theorem inspired an entire generation of young Chinese to embrace science in 1978.',wurl('陈氏定理')]);
   }
 
 

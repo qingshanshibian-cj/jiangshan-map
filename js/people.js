@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const liangdanGroup=el('details','cj-poem cj-grove');
     const silkWomenGroup=el('details','cj-poem cj-grove');
     const minguoGroup=el('details','cj-poem cj-grove');
     const jindaiGroup=el('details','cj-poem cj-grove');
@@ -379,14 +380,15 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan);
+        liangdanGroup.hidden=!start.liangdan;
         silkWomenGroup.hidden=!start.silkWomen;
         minguoGroup.hidden=!start.minguo;
         jindaiGroup.hidden=!start.jindai;
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -421,6 +423,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.liangdan){
+        topicLinks.replaceChildren(chronicleLink(a,'liangdan'),chronicleLink(a,'zhongqi'));
+        const ldRelated=[['lisiguang-1934','zhukezhen-1940'],['wujianxiong-1956'],['maoyisheng-1937','houdebang-1943'],['hualuogeng-1940']];
+        for(const id of ldRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.silkWomen){
         topicLinks.replaceChildren(chronicleLink(a,'hongzhuang'),chronicleLink(a,'silu'));
         const swRelated=[['banzhao-92','caiyan-207'],['liqingzhao-1127','linhuiyin-1934'],['hanshizhong-1130','liurushi-1645'],['zhangqian--138','banchao-91','zhenghe-1431']];
@@ -542,6 +552,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [liangdanGroup,tr('前后合读 · 现代科学先驱与共和国奠基','Related lives · modern science & PRC founders'),['maozedong','dengxiaoping','lisiguang','zhukezhen','houdebang','maoyisheng','hualuogeng','wujianxiong']],
         [silkWomenGroup,tr('前后合读 · 历代女性与丝路先驱','Related lives · women & Silk Road pioneers'),['banzhao','caiyan','wuzetian','liqingzhao','liurushi','qiujin','linhuiyin','zhangqian','banchao','xuanzang','zhenghe']],
         [minguoGroup,tr('前后合读 · 近代实业与大学先声','Related lives · modern science & universities'),['zhantianyou','caiyuanpei','wangguowei','hushi','zhoushuren','sunzhongshan','jiangjieshi']],
         [jindaiGroup,tr('前后合读 · 晚清至民国','Related lives · late Qing to Republic'),['linzexu','zengguofan','zuozongtang','lihongzhang','zhangzhidong','qiujin','sunzhongshan']],
@@ -1448,6 +1459,7 @@
   const jindaiMaps=window.ATLAS_JINDAI;
   const minguoMaps=window.ATLAS_MINGUO;
   const silkWomenMaps=window.ATLAS_SILKWOMEN;
+  const liangdanMaps=window.ATLAS_LIANGDAN;
   const chronicleMeta={
     liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
@@ -1460,7 +1472,9 @@
     lianda:{data:minguoMaps,title:['西南联大南迁与战时学脉图','Southwest Associated Univ. & wartime trek'],seal:['联大','SWU'],peer:'kexue',tabs:{beiping:['平津南迁','1937'],changsha:['长沙徒步','1937–38'],kunming:['昆明八年','1938–45'],lizhuang:['宜宾李庄','1940–45'],fuyuan:['烽火复员','1940–46']},intro:['1937—1946 · 沿着北平、天津、长沙、昆明与四川李庄，读抗战烽火中的“文军长征”与山河防线。','Five phases tracing the wartime evacuation of China’s universities to Changsha, Kunming and Lizhuang alongside frontline defence.']},
     kexue:{data:minguoMaps,title:['民国科学与实业兴邦图','Republican science, bridges & industry'],seal:['格致','SCI'],peer:'lianda',tabs:{nantong:['南通博物','1895–05'],tanggu:['塘沽制碱','1926–43'],qiantang:['钱塘·庐山','1934–37'],foguang:['佛光唐构','1931–44'],meitan:['浙大湄潭','1937–46']},intro:['1895—1946 · 串联南通、塘沽、杭州钱塘江、五台山佛光寺与贵州湄潭，看一代科学家与工程师的实业救国足迹。','Five landmarks of modern Chinese industry, chemical engineering, bridge-building, geology and architectural preservation.']},
     hongzhuang:{data:silkWomenMaps,title:['历代才女与巾帼行迹图','Women of letters, science & defence'],seal:['红妆','HER'],peer:'silu',tabs:{hantang:['汉唐和亲','33 BCE–680'],lingnan:['岭南·江淮','540–1130'],songyuan:['棉纺·丹青','1295–1310'],mingqing:['白杆·观星','1621–1797'],kexue:['古建·物理','1934–1997']},intro:['前33—1997 · 跨越两千年，从王昭君、谢道韫、文成公主、冼夫人到黄道婆、王贞仪、吴健雄，在地图上读中华女性的才学与担当。','Two millennia of Chinese women in diplomacy, poetry, textile innovation, astronomy, defence and modern physics.']},
-    silu:{data:silkWomenMaps,title:['丝路边疆与万里行纪图','Silk Road envoys & Dunhuang'],seal:['丝路','SR'],peer:'hongzhuang',tabs:{han:['两汉凿空','138 BCE–97'],tang:['唐蕃西行','629–680'],songyuan:['草原通途','1219–1295'],ming:['永乐双绝','1405–1420'],dunhuang:['守护敦煌','1936–1994']},intro:['前138—1994 · 串联长安、龟兹、喀什、拉萨、哈密与敦煌莫高窟，看张骞、甘英、玄奘、陈诚与常书鸿的万里行纪。','Five milestones across Chang’an, Kucha, Kashgar, Lhasa, Hami and Dunhuang from Zhang Qian and Gan Ying to Chen Cheng and Chang Shuhong.']}
+    silu:{data:silkWomenMaps,title:['丝路边疆与万里行纪图','Silk Road envoys & Dunhuang'],seal:['丝路','SR'],peer:'hongzhuang',tabs:{han:['两汉凿空','138 BCE–97'],tang:['唐蕃西行','629–680'],songyuan:['草原通途','1219–1295'],ming:['永乐双绝','1405–1420'],dunhuang:['守护敦煌','1936–1994']},intro:['前138—1994 · 串联长安、龟兹、喀什、拉萨、哈密与敦煌莫高窟，看张骞、甘英、玄奘、陈诚与常书鸿的万里行纪。','Five milestones across Chang’an, Kucha, Kashgar, Lhasa, Hami and Dunhuang from Zhang Qian and Gan Ying to Chen Cheng and Chang Shuhong.']},
+    liangdan:{data:liangdanMaps,title:['两弹一星大漠群星图','Two Bombs, One Satellite'],seal:['两弹','ATOM'],peer:'zhongqi',tabs:{guiguo:['赤子归国','1948–56'],ereryi:['青海221','1958–63'],luobupo:['1964罗布泊','1964'],qingdan:['氢弹丰碑','1965–67'],dongfanghong:['东方红一号','1958–70']},intro:['1948—1970 · 沿着北京、上海、青海金银滩221基地、新疆罗布泊马兰与甘肃酒泉，读“两弹一星”功勋科学家的自力更生之路。','Five phases tracing China’s atomic bomb, hydrogen bomb, missile, and Dong Fang Hong 1 satellite breakthroughs.']},
+    zhongqi:{data:liangdanMaps,title:['现代农医与大国重器图','Modern science, medicine & engineering'],seal:['重器','TECH'],peer:'liangdan',tabs:{heqianting:['深海核潜艇','1958–88'],shuidao:['杂交水稻','1964–73'],tangwan:['脊灰糖丸','1957–2000'],xiehe:['万婴之母','1921–83'],gedebahe:['陈氏定理','1953–73']},intro:['1921—2000 · 串联葫芦岛、安江与三亚、昆明玉案山、北京协和与中关村，看核潜艇、杂交水稻、糖丸疫苗与哥德巴赫猜想的中国篇章。','Five modern landmarks across nuclear submarines, hybrid rice, polio vaccines, obstetrics and number theory.']}
   };
   function chronicleLink(a,key,at=0,stop=0){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
@@ -2010,9 +2024,9 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing','roc'].includes(d.key)){
+      if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing','roc','prc'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang||item.silkWomen):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?(item.yuanRoads||item.silkWomen):d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian||item.jindai):d.key==='roc'?(item.jindai||item.minguo||item.silkWomen):item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang||item.silkWomen):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?(item.yuanRoads||item.silkWomen):d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian||item.jindai):d.key==='roc'?(item.jindai||item.minguo||item.silkWomen):d.key==='prc'?item.liangdan:item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

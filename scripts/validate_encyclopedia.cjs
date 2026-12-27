@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,96);
-assert.equal(nine.bios.length,294);
+assert.equal(nine.paths.length,100);
+assert.equal(nine.bios.length,307);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -754,7 +754,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,426);
+assert.equal(people.size,439);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -853,3 +853,23 @@ assert(stopAt('ganying',97).period);
 assert(!datedIndex.get(97)?.has('ganying'));
 assert(stopAt('chencheng',1414).period);
 assert(!datedIndex.get(1414)?.has('chencheng'));
+
+require('../js/liangdan.js');
+const ld=window.ATLAS_LIANGDAN;
+const ldPart=nine.parts.find(p=>p.liangdan);
+assert.deepEqual([ldPart.route,ldPart.portrait],[96,294]);
+assert.deepEqual(nine.paths.slice(96,100).map(p=>p.keys.length),[3,3,3,4]);
+assert.deepEqual(ld.liangdan.map(f=>f[0]),['guiguo','ereryi','luobupo','qingdan','dongfanghong']);
+assert.deepEqual(ld.zhongqi.map(f=>f[0]),['heqianting','shuidao','tangwan','xiehe','gedebahe']);
+for(const frames of [ld.liangdan,ld.zhongqi]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=ld.places[place];
+      assert(label&&english&&x>=86&&x<=123&&y>=18&&y<=43);
+      assert(z&&e);
+      link(ld.sources[ref][2]);
+    }
+  }
+}

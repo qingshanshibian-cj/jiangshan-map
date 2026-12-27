@@ -1111,5 +1111,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'In 1130 Han Shizhong trapped Jurchen forces along the Yangtze near Zhenjiang for 48 days while his wife Liang Hongyu beat the war drums from the command vessel.',url:'https://zh.wikisource.org/wiki/宋史/卷364'},
   {year:1310,who:['zhaomengfu','guandaosheng'],kind:'书画',title:'吴兴松雪斋与《我侬词》',
     body:'元代书画宗师赵孟頫与夫人管道昇伉俪情深、同擅墨竹与小楷；元仁宗曾命将夫妇墨迹同装一卷藏于秘府，世称“管夫人”墨竹与《我侬词》皆为艺林佳话。',
-    en:'Yuan master Zhao Mengfu and his wife Guan Daosheng formed China’s most celebrated artistic partnership, praised by the imperial court for their calligraphy and ink bamboo.',url:'https://zh.wikisource.org/wiki/元史/卷172'}
+    en:'Yuan master Zhao Mengfu and his wife Guan Daosheng formed China’s most celebrated artistic partnership, praised by the imperial court for their calligraphy and ink bamboo.',url:'https://zh.wikisource.org/wiki/元史/卷172'},
+  {year:1964,who:['qiansanqiang','dengjiaxian','wangganchang'],kind:'两弹',title:'罗布泊第一颗原子弹成功爆炸',
+    body:'1964年10月16日，由钱三强统筹组织、邓稼先主持理论设计、王淦昌隐姓埋名攻关爆轰物理的我国第一颗原子弹在新疆罗布泊成功起爆，打破超级大国核垄断。',
+    en:'On 16 October 1964 China’s first atomic bomb—organized by Qian Sanqiang with theoretical design by Deng Jiaxian and implosion research by Wang Ganchang—detonated successfully at Lop Nur.',url:'https://zh.wikipedia.org/wiki/596%E5%B7%A5%E7%A8%8B'},
+  {year:1967,who:['yumin','chengkaijia','guoyonghuai'],kind:'氢弹',title:'我国第一颗氢弹空爆试验成功',
+    body:'从原子弹到氢弹仅用两年零八个月：于敏在上海“百日会战”突破氢弹构型，郭永怀攻克力学与结构难关，程开甲在罗布泊主持1967年6月17日氢弹空爆试验取得圆满成功。',
+    en:'Just 32 months after its first atomic test, China tested its first hydrogen bomb at Lop Nur on 17 June 1967 through the breakthroughs of Yu Min, Guo Yonghuai and Cheng Kaijia.',url:'https://zh.wikipedia.org/wiki/%E4%B8%A4%E5%BC%B9%E4%B8%80%E6%98%9F'},
+  {year:1965,who:['qianxuesen','zhaojiuzhang'],kind:'航天',title:'东方红一号总体方案立项',
+    body:'赵九章1958年起倡议研制人造卫星并在1965年出任卫星设计院院长，与统筹火箭系统工程的钱学森共同推进东方红一号总体方案立项，为1970年4月24日成功发射奠定基石。',
+    en:'In 1965 Zhao Jiuzhang led the satellite design blueprint alongside systems engineer Qian Xuesen, launching the Dong Fang Hong 1 project that reached orbit in April 1970.',url:'https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BA%A2%E4%B8%80%E5%8F%B7'}
 );
