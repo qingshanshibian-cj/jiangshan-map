@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const xiquGroup=el('details','cj-poem cj-grove');
     const wenyiGroup=el('details','cj-poem cj-grove');
     const sijiaGroup=el('details','cj-poem cj-grove');
     const baigongGroup=el('details','cj-poem cj-grove');
@@ -383,7 +384,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu);
+        xiquGroup.hidden=!start.xiqu;
         wenyiGroup.hidden=!start.wenyi;
         sijiaGroup.hidden=!start.sijia;
         baigongGroup.hidden=!start.baigong;
@@ -394,7 +396,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -429,6 +431,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.xiqu){
+        topicLinks.replaceChildren(chronicleLink(a,'xiqu'),chronicleLink(a,'mingzhu'));
+        const xqRelated=[['guanhanqing-1290','mazhiyuan-1295'],['kongshangren-1699','meilanfang-1941'],['caoxueqin-1754','wujingzi-1749','pusongling-1679'],['tangyin-1505']];
+        for(const id of xqRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.wenyi){
         topicLinks.replaceChildren(chronicleLink(a,'wentan'),chronicleLink(a,'yishu'));
         const wyRelated=[['zhoushuren-1918','hushi-1917'],['linhuiyin-1934','wenyiduo-1926'],['changshuhong-1943','zhuda-1690'],['meiyiqi-1938','wenyiduo-1946']];
@@ -582,6 +592,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [xiquGroup,tr('前后合读 · 元曲、红楼与梨园同道','Related lives · Yuan drama, novels & opera'),['guanhanqing','mazhiyuan','kongshangren','pusongling','wujingzi','caoxueqin','meilanfang','tangyin']],
         [wenyiGroup,tr('前后合读 · 新文学与艺术同道','Related lives · modern letters & arts'),['zhoushuren','hushi','wangguowei','wenyiduo','linhuiyin','liangsicheng','changshuhong','zhuda']],
         [sijiaGroup,tr('前后合读 · 历代诸子与思想大家','Related lives · philosophers & thinkers'),['mozi','mengzi','zhuangzi','gehong','huiyuan','xuanzang','wangyangming','huangzongxi','guyanwu','wangfuzhi']],
         [baigongGroup,tr('前后合读 · 历代科技与丹青宗师','Related lives · science & art masters'),['zhangheng','zuchongzhi','lidaoyuan','shenkuo','guoshoujing','lishizhen','wangxizhi','gukaizhi','yanzhenqing','zhaomengfu','zhuda']],
@@ -1496,6 +1507,7 @@
   const baigongMaps=window.ATLAS_BAIGONG;
   const sijiaMaps=window.ATLAS_SIJIA;
   const wenyiMaps=window.ATLAS_WENYI;
+  const xiquMaps=window.ATLAS_XIQU;
   const chronicleMeta={
     liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
@@ -1516,7 +1528,9 @@
     rujia:{data:sijiaMaps,title:['儒家道统与书院讲学图','Confucian lineage & academies'],seal:['书院','RU'],peer:'daoshi',tabs:{qufu:['曲阜杏坛','518–479 BCE'],jixia:['稷下·太学','265–134 BCE'],bailudong:['白鹿洞','1060–1179'],ehu:['鹅湖之会','1175'],xinxue:['心学·启蒙','1508–1777']},intro:['前518—1777 · 从曲阜杏坛、临淄稷下、庐山白鹿洞与鹅湖书院，到阳明龙场与明清启蒙，在地图上读两千五百年儒学脉络。','Five epochs of Confucian education and philosophy from Qufu and Jixia to White Deer Grotto, Goose Lake and Ming–Qing thought.']},
     daoshi:{data:sijiaMaps,title:['道家名山与禅宗祖庭图','Daoist peaks & Buddhist patriarchs'],seal:['道释','ZEN'],peer:'rujia',tabs:{hangu:['函谷·漆园','518–300 BCE'],xiyu:['罗浮·长安','320–413'],tiantai:['天台祖庭','575–597'],caoxi:['曹溪六祖','661–713'],lunheng:['疾虚妄','27–1602']},intro:['前518—1602 · 沿着函谷关、罗浮山、天台山国清寺、黄梅与韶关曹溪南华寺，读道家哲思、佛学中国化与独立批判精神。','Five spiritual and critical landmarks across Hangu Pass, Mount Luofu, Mount Tiantai, Nanhua Temple and independent rationalism.']},
     wentan:{data:wenyiMaps,title:['近现代文坛与书城行迹图','Modern Chinese literary geography'],seal:['文坛','LIT'],peer:'yishu',tabs:{beiping:['北平胡同','1927–57'],shanghai:['上海书城','1931–47'],xiangxi:['湘西·成都','1896–34'],kunming:['昆明·重庆','1938–45'],xianggang:['香港·晚年','1941–98']},intro:['1896—1998 · 串联北平胡同、上海书城、湘西凤凰、重庆北碚与香港浅水湾，读老舍、沈从文、巴金、茅盾、朱自清、钱锺书与张爱玲的文学地图。','Five literary hubs tracing Lao She, Shen Congwen, Ba Jin, Mao Dun, Zhu Ziqing, Qian Zhongshu and Eileen Chang.']},
-    yishu:{data:wenyiMaps,title:['近现代丹青、梨园与音乐巨匠图','Modern painting, Peking Opera & music'],seal:['艺坛','ART'],peer:'wentan',tabs:{baishi:['白石变法','1864–57'],beihong:['徐悲鸿马','1927–53'],daqian:['大千敦煌','1941–83'],meipai:['梅派京剧','1913–61'],huanghe:['国歌·黄河','1935–39']},intro:['1864—1983 · 沿着湘潭、北京、敦煌莫高窟、上海、香港与延安窑洞，看齐白石、徐悲鸿、张大千、梅兰芳、聂耳与冼星海的艺术丰碑。','Five artistic peaks across Qi Baishi, Xu Beihong, Zhang Daqian, Mei Lanfang, Nie Er and Xian Xinghai.']}
+    yishu:{data:wenyiMaps,title:['近现代丹青、梨园与音乐巨匠图','Modern painting, Peking Opera & music'],seal:['艺坛','ART'],peer:'wentan',tabs:{baishi:['白石变法','1864–57'],beihong:['徐悲鸿马','1927–53'],daqian:['大千敦煌','1941–83'],meipai:['梅派京剧','1913–61'],huanghe:['国歌·黄河','1935–39']},intro:['1864—1983 · 沿着湘潭、北京、敦煌莫高窟、上海、香港与延安窑洞，看齐白石、徐悲鸿、张大千、梅兰芳、聂耳与冼星海的艺术丰碑。','Five artistic peaks across Qi Baishi, Xu Beihong, Zhang Daqian, Mei Lanfang, Nie Er and Xian Xinghai.']},
+    xiqu:{data:xiquMaps,title:['中华戏曲与名剧戏台图','Chinese opera & classic stages'],seal:['戏台','OPERA'],peer:'mingzhu',tabs:{dadu:['元大都西厢','1279–1330'],kunshan:['昆山水磨调','1522–66'],linchuan:['临川牡丹亭','1583–1616'],changan:['南洪北孔','1688–99'],jingju:['徽班京剧','1790–1880']},intro:['1279—1880 · 沿着元大都、昆山太仓、临川玉茗堂、南京秦淮与北京三庆班，读《西厢记》《牡丹亭》《长生殿》与京剧诞生的戏台地图。','Five epochs of Chinese theater from Yuan Zaju and Kunqu to The Peony Pavilion, Palace of Eternal Life and Peking Opera.']},
+    mingzhu:{data:xiquMaps,title:['古典名著与江南园林图','Classical novels & Jiangnan gardens'],seal:['名著','BOOK'],peer:'xiqu',tabs:{shuihu:['水浒·三国','1350–1400'],xiyou:['淮安西游','1550–82'],sanyan:['姑苏三言','1620–46'],yuanye:['吴江园冶','1631–42'],jieziyuan:['芥子园闲情','1662–80']},intro:['1350—1680 · 串联兴化、太原、淮安、苏州、吴江与南京芥子园，看《水浒》《三国》《西游》、“三言”与《园冶》《闲情偶寄》的江南风雅。','Five literary and architectural landscapes linking Water Margin, Three Kingdoms, Journey to the West, Sanyan, Yuanye and Mustard Seed Garden.']}
   };
   function chronicleLink(a,key,at=0,stop=0){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));

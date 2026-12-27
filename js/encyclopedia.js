@@ -1147,5 +1147,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'In spring 1935 Nie Er composed March of the Volunteers in Shanghai, where Xian Xinghai returned from Paris that autumn to carry forward China’s wartime choral movement.',url:'https://zh.wikipedia.org/wiki/%E4%B9%89%E5%8B%87%E5%86%9B%E8%BF%9B%E8%A1%8C%E6%9B%B2'},
   {year:1938,who:['laoshe','bajin'],kind:'文坛',title:'战火中的中华全国文艺界抗敌协会',
     body:'1938年中华全国文艺界抗敌协会在武汉成立并随后迁渝，老舍出任常务理事主持会务，巴金、茅盾、沈从文等作家以笔为枪共赴国难。',
-    en:'Founded in Wuhan in 1938 and moved to Chongqing, the All-China Resistance Association of Writers united Lao She, Ba Jin, Mao Dun and Shen Congwen in wartime literature.',url:'https://zh.wikipedia.org/wiki/%E8%80%81%E8%88%8D'}
+    en:'Founded in Wuhan in 1938 and moved to Chongqing, the All-China Resistance Association of Writers united Lao She, Ba Jin, Mao Dun and Shen Congwen in wartime literature.',url:'https://zh.wikipedia.org/wiki/%E8%80%81%E8%88%8D'},
+  {year:1290,who:['guanhanqing','wangshifu'],kind:'元曲',title:'大都勾栏瓦舍：关汉卿与王实甫',
+    body:'元代大都戏曲勃兴，关汉卿以《窦娥冤》写尽苍生悲愤，同城剧作家王实甫则以五本二十一折《西厢记》把元杂剧抒情诗意推向巅峰。',
+    en:'In Yuan Dadu, Guan Hanqing’s tragedies and Wang Shifu’s lyrical Romance of the Western Chamber crowned the golden age of Yuan drama.',url:'https://zh.wikisource.org/wiki/北西廂記/15'},
+  {year:1360,who:['shinaian','luoguanzhong'],kind:'小说',title:'元末明初章回双璧：《水浒传》与《三国演义》',
+    body:'元末明初之际，施耐庵集宋元水浒故事成《水浒传》，罗贯中编撰中国首部长篇历史演义《三国演义》，二人或传师徒，共同开启中国章回小说黄金时代。',
+    en:'At the Yuan–Ming transition, Shi Nai’an’s Water Margin and Luo Guanzhong’s Romance of the Three Kingdoms inaugurated China’s classic chapter-novel tradition.',url:'https://zh.wikipedia.org/wiki/%E6%B0%B4%E6%B5%92%E4%BC%A0'},
+  {year:1699,who:['hongsheng','kongshangren'],kind:'传奇',title:'南洪北孔：《长生殿》与《桃花扇》',
+    body:'康熙年间，杭州洪昇《长生殿》与曲阜孔尚任《桃花扇》先后轰动京师与江南戏坛，一写唐宫盛衰之爱，一写南明兴亡之叹，世称“南洪北孔”。',
+    en:'Hong Sheng’s Palace of Eternal Life and Kong Shangren’s Peach Blossom Fan became the twin peaks of Qing chuanqi drama.',url:'https://zh.wikisource.org/wiki/長生殿'}
 );

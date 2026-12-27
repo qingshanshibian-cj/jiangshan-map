@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3902,6 +3902,142 @@
        [1939,'陕西延安','延安窑洞六天谱成《黄河大合唱》','Yellow River Cantata in Yan’an','1939年3月在延安鲁艺窑洞中六天写成八乐章《黄河大合唱》，4月首演轰动全城。','Composed the eight-movement Yellow River Cantata in six days in Yan’an in March 1939.'],
        [1945,'陕西延安','远赴苏联配乐积劳病逝','Final years abroad','1940年奉派赴苏联为《延安与八路军》配乐，1945年病逝莫斯科（以延安鲁艺为国内背景）。','Sent to the USSR in 1940 for film scoring; died in Moscow in October 1945.',['1945年卒于莫斯科 · 延安鲁艺合读','Died in Moscow 1945; Yan’an context']]],
       [1939,'史','风在吼，马在叫：延安窑洞六昼夜的《黄河大合唱》','Six days in Yan’an: the Yellow River Cantata','没有交响乐团的华丽音乐厅，只有延安窑洞的土墙油灯与木桶、铁勺凑出的打击乐。1939年《黄河大合唱》首演之夜，从《黄河船夫曲》到《保卫黄河》，中华儿女的苦难与怒吼第一次以如此恢弘的现代交响响彻山河。','Without a concert hall or even a piano, Xian turned Yan’an’s cave walls into the birthplace of China’s greatest modern choral epic.',wurl('黄河大合唱')]);
+  }
+
+  // XXVII. Chinese Opera, Classical Novels & Garden Aesthetics (489 figures).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,xiqu:true,
+    title:['中华戏曲、小说与园林戏台','Opera, classical novels & gardens']});
+  {
+    const ai27=(col,row)=>({sheet:27,crop:[512*col,512*row,512,1536,1024]});
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter,dates)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site],dates);
+    };
+    Object.assign(places,{
+      山西永济:['Yongji, Shanxi',110.45,34.86],江苏昆山:['Kunshan, Jiangsu',120.98,31.38],
+      江西临川:['Linchuan, Jiangxi',116.36,27.95],浙江遂昌:['Suichang, Zhejiang',119.28,28.59],
+      安徽潜山:['Qianshan, Anhui',116.58,30.63],江苏兴化:['Xinghua, Jiangsu',119.85,32.91],
+      山西太原:['Taiyuan, Shanxi',112.55,37.87],江苏淮安:['Huai’an, Jiangsu',119.11,33.55],
+      福建寿宁:['Shouning, Fujian',119.51,27.46],江苏吴江:['Wujiang, Jiangsu',120.64,31.14],
+      浙江兰溪:['Lanxi, Zhejiang',119.46,29.21]
+    });
+
+    path('元明南戏与临川牡丹亭 · 水磨与至情','Yuan Zaju, Kunqu & The Peony Pavilion (1290–1616)','王实甫在大都写就《西厢记》长亭绝唱，魏良辅于昆山革新水磨调奠基昆曲，汤显祖在临川玉茗堂谱成《牡丹亭》。','Wang Shifu’s Western Chamber, Wei Liangfu’s Kunqu revolution, and Tang Xianzu’s Peony Pavilion.');
+    life('wangshifu','王实甫','Wang Shifu','yuan',1260,1336,'名德信 · 元大都剧作家','Yuan dramatist of Romance of the Western Chamber',['王德信'],
+      ['钟嗣成《录鬼簿》与《西厢记》',wiki('北西廂記/15')],wurl('王实甫'),ai27(0,0),
+      '王实甫名德信，元代大都（今北京）人，与关汉卿同时代并齐名。他一生专力杂剧创作，所著《崔莺莺待月西厢记》打破元杂剧一本四折常规，扩为五本二十一折宏篇，以清丽俊逸的曲词写张生与崔莺莺冲破礼教阻隔的爱情，发出“愿普天下有情的都成了眷属”的时代强音，被后世誉为“杂剧之冠”。',
+      'Yuan dynasty playwright from Dadu who expanded Romance of the Western Chamber into a five-part, 21-act lyrical masterpiece—celebrated as the crown of Yuan drama.',
+      '《西厢记》为什么被称为“花间美人”？','明人朱权评价王实甫文词“如花间美人，铺叙委婉，深得骚人之趣”；其中第四本《长亭送别》“碧云天，黄花地，西风紧，北雁南飞”更是化用范仲淹词境而青出于蓝的千古绝唱。','Ming critics praised its graceful lyricism; its autumn farewell aria transformed classical poetic imagery into unforgettable dramatic verse.',
+      [[1285,'大都','大都勾栏瓦舍写杂剧','Writing in Yuan Dadu','活跃于元代大都戏坛，与关汉卿等书会才人共创元杂剧黄金时代。','Active in Dadu’s thriving theater quarters alongside Guan Hanqing.',['元大德前 · 大都创作','Late 13th c.; Yuan Dadu']],
+       [1295,'大都','成五本二十一折《西厢记》','Romance of the Western Chamber','打破一本四折旧制，写成《西厢记》，《长亭送别》成为千古名段。','Completed his 21-act Romance of the Western Chamber in Dadu.',['约元大德间 · 曲作合读','c. 1295; play composition']],
+       [1310,'山西永济','蒲州普救寺故事传唱七百年','Legacy at Pujiu Temple','剧中故事发生地山西永济普救寺因《西厢记》流芳至今。','Pujiu Temple in Yongji, Shanxi became immortalized as the play’s setting.',['元代中后期 · 故事地合读','Early 14th c.; setting context']]],
+      [1295,'诗','西厢记·长亭送别·端正好','Farewell at the Pavilion (Western Chamber)','短短二十五字，以碧云、黄花、西风、南雁四笔勾勒出清秋阔远的离别画卷，末句“晓来谁染霜林醉？总是离人泪”更把满山红叶点化为痴情血泪，堪称元曲抒情之巅。','In twenty-five words, autumn clouds, yellow chrysanthemums, west wind and south-bound geese converge into frosted maples dyed by parting tears.',wiki('北西廂記/15')],
+      ['约1260年','约1336年']);
+    life('weiliangfu','魏良辅','Wei Liangfu','ming',1489,1566,'字尚泉 · 号此斋 · 昆曲之祖','Reformer & founder of Kunqu Opera',['魏尚泉'],
+      ['沈宠绥《度曲须知》与《南词引正》',wurl('魏良辅')],wurl('昆曲'),ai27(1,0),
+      '魏良辅字尚泉，原籍江西新建，长期寓居江苏太仓、昆山一带，明代杰出戏曲音乐家。嘉靖年间，他面对平直质朴的旧昆山腔，闭门十年不下楼，联合张野塘、过云适等乐师博采海盐、弋阳诸腔与北曲之长，以笛、箫、笙、琵琶伴奏创制细腻清柔、字正腔圆的“水磨调”，使昆曲一跃成为风靡明清三百年的“百戏之祖”，并著曲论《南词引正》。',
+      'Ming music theorist who spent ten years in Taicang and Kunshan refining local melodies with bamboo flute and pipa accompaniment into Kunqu’s silky “water-mill tune”, founding China’s classical opera standard.',
+      '为什么昆曲唱腔被称为“水磨调”？','因为魏良辅对唱腔吐字归韵、转音顿挫反复打磨，如同用水磨细细研磨糯米粉一般光滑细腻、圆润婉转，彻底确立了昆曲典雅含蓄的声乐美学。','Like fine rice flour ground on a water-mill, his melodies polished diction and tonal transitions to liquid smoothness.',
+      [[1522,'江苏昆山','寓居太仓昆山十年研音律','Ten years refining Kunqu','嘉靖初年潜心研究南北戏曲声腔，立志革新旧昆山腔。','Devoted a decade in Taicang and Kunshan to reforming regional opera singing.',['明嘉靖初 · 太仓昆山','c. 1522; Kunshan & Taicang']],
+       [1540,'江苏昆山','创“水磨调”著《南词引正》','Creating the water-mill tune','融合竹笛琵琶丝竹伴奏创立水磨调，后经梁辰鱼《浣纱记》推上戏台轰动江南。','Created Kunqu’s signature style and authored his treatise on southern singing.',['明嘉靖中期 · 昆曲成型','c. 1540; Kunqu maturation']],
+       [1566,'江苏苏州','水磨雅韵风靡姑苏与全国','Spread across Suzhou','昆曲自苏州迅速流传大江南北，成为明清雅部正宗并入选人类非物质文化遗产。','Spread from Suzhou nationwide, becoming China’s premier classical opera tradition.',['约嘉靖末 · 卒年合读','c. 1566; Suzhou legacy']]],
+      [1540,'文','十年不下楼与“水磨调”：昆曲百戏之祖的诞生','Ten years refining the “water-mill tune”','在没有录音设备的十六世纪，魏良辅凭耳朵与一支竹笛反复推敲每一字的平仄收音，把江南地方小调锻造成可与西洋歌剧比肩的古典声乐体系，开启了中国戏曲最雅致的时代。','With only his ear and a bamboo flute, Wei elevated a local Jiangnan tune into a classical operatic art form that dominated Chinese theater for three centuries.',wurl('昆曲')],
+      ['约1489年','约1566年']);
+    life('tangxianzu','汤显祖','Tang Xianzu','ming',1550,1616,'字义仍 · 号若士 · 江西临川人','Ming playwright of The Peony Pavilion',['汤若士','汤临川'],
+      ['《明史》卷二百八十七·文苑三',wiki('明史/卷287')],wiki('牡丹亭/驚夢'),print('湯顯祖.jpg',175,415,145,499,800),
+      '汤显祖字义仍，号若士，江西抚州临川人，万历十一年进士。因直言弹劾权贵贬谪广东徐闻典史，后调任浙江遂昌知县，政声卓著。1598年辞官归隐临川玉茗堂，写就《紫钗记》《牡丹亭》《南柯记》《邯郸记》（合称“临川四梦”）。其中《牡丹亭》歌颂杜丽娘“情不知所起，一往而深，生者可以死，死可以生”的至情理想，冲破理学礼教枷锁。1616年卒于临川，与英国剧作家莎士比亚同年辞世。',
+      'Jiangxi scholar-official who retired to Yuming Hall to write his Four Dreams—crowned by The Peony Pavilion (1598), a passionate ode to love conquering death—and died in 1616, the same year as Shakespeare.',
+      '汤显祖与莎士比亚同年辞世，二人作品有何呼应？','两人皆逝于公元1616年，分处欧亚东西两端：莎士比亚写下《罗密欧与朱丽叶》，汤显祖写下《牡丹亭》，同样以青春至情对抗僵化门第与礼教束缚，堪称人类文艺复兴时代的双子星。','Both died in 1616; like Romeo and Juliet, The Peony Pavilion championed youthful passion against rigid social orthodoxy across Eurasia.',
+      [[1583,'南京','中进士任南京太常博士与礼部','Early office in Nanjing','在南京任闲职期间结交李贽等名士，因上疏弹劾朝政遭贬岭南。','Served in Nanjing and befriended iconoclasts like Li Zhi before demotion.'],
+       [1593,'浙江遂昌','任遂昌知县留“纵囚观灯”佳话','Magistrate of Suichang','任浙江遂昌知县五年，兴学劝农、纵囚回家过年观灯，深得民心。','Served five humane years as magistrate of Suichang in Zhejiang.'],
+       [1598,'江西临川','归隐玉茗堂成《牡丹亭》','The Peony Pavilion in Linchuan','辞官归临川玉茗堂写就《牡丹亭》，1616年卒于故里。','Completed The Peony Pavilion at Yuming Hall in 1598 and died in 1616.']],
+      [1598,'诗','牡丹亭·惊梦·皂罗袍','Interrupted Dream (The Peony Pavilion)','十六岁的杜丽娘步入荒废后花园，一句“原来姹紫嫣红开遍，似这般都付与断井颓垣”唱碎了千年闺阁的沉闷。四百年来，这支【皂罗袍】始终是昆曲舞台上最动人心魄的青春觉醒。','Stepping into a neglected garden, Du Liniang’s aria lamenting wasted spring blossoms became Kunqu’s most haunting hymn to youthful awakening.',wiki('牡丹亭/驚夢')]);
+
+    path('长生殿与京剧徽班宗师 · 盛清戏坛','Qing chuanqi & founding Peking Opera (1688–1880)','洪昇十年磨一剑成《长生殿》与孔尚任并称“南洪北孔”，程长庚执掌北京三庆班融徽汉昆腔奠基京剧老生艺术。','Hong Sheng’s Palace of Eternal Life and Cheng Changgeng’s founding of Peking Opera.');
+    life('hongsheng','洪昇','Hong Sheng','qing',1645,1704,'字昉思 · 号稗畦 · 浙江钱塘人','Qing playwright of The Palace of Eternal Life',['洪昉思'],
+      ['《清史稿》卷四百八十四·文苑一',wiki('清史稿/卷484')],wiki('長生殿'),ai27(2,0),
+      '洪昇字昉思，号稗畦，浙江钱塘（今杭州）人。早年入北京国子监，师从王士禛、施闰章学诗。康熙二十七年（1688年）历时十余年三易其稿写成五十出传奇《长生殿》，写唐玄宗与杨贵妃的爱情悲剧与安史之乱兴亡之叹，轰动京师，与孔尚任《桃花扇》并称“南洪北孔”。次年因在佟皇后国丧期间集宴观演《长生殿》遭弹劾革除国子监籍，遂南归杭州，1704年游吴兴醉后堕水而逝。',
+      'Hangzhou dramatist who spent over a decade crafting The Palace of Eternal Life (1688)—the twin peak of Qing drama alongside Peach Blossom Fan—before a court mourning scandal forced his return south.',
+      '《长生殿》为何会引发康熙朝著名的“文字/演剧风波”？','1689年八月佟皇后丧期未满，洪昇在京师查家设宴演《长生殿》，遭御史黄六鸿借机弹劾“大不敬”，连累赵执信等数十名士革职，洪昇亦被斥归故里，却反而使《长生殿》名扬天下。','Staging the play during imperial mourning in 1689 triggered impeachment that stripped dozens of scholars of office—yet made the drama even more celebrated.',
+      [[1668,'杭州城','钱塘名门出身赴京入国子监','Youth in Hangzhou','出身杭州望族，早年工诗善曲，赴京入国子监交游名士。','Born to a Hangzhou gentry family before moving to Beijing’s Imperial Academy.'],
+       [1688,'北京','三易其稿成《长生殿》轰动京师','Palace of Eternal Life in Beijing','历十年写成《长生殿》五十出，京师名班竞演，翌年因国丧观演案遭斥南归。','Completed The Palace of Eternal Life in 1688 before the 1689 court scandal.'],
+       [1704,'吴兴','南归江南醉逝苕溪','Final years in Jiangnan','晚年往来杭州、南京与松江，康熙四十三年于浙江乌镇苕溪舟次醉后失足溺水卒。','Returned south to Hangzhou and died in a boating accident near Huzhou in 1704.']],
+      [1688,'文','南洪北孔：十年三易其稿的《长生殿》','Ten years crafting The Palace of Eternal Life','白居易用一首《长恨歌》写了唐明皇与杨贵妃，九百年后洪昇用五十出《长生殿》既写“在天愿作比翼鸟”的痴情，又借安史之乱暗寄明清易代的苍茫慨叹，成就清代传奇音律与文辞双绝。','Reimagining Bai Juyi’s Tang romance in fifty intricate acts, Hong Sheng blended timeless devotion with a quiet elegy for dynastic fall.',wiki('長生殿')]);
+    life('chengchanggeng','程长庚','Cheng Changgeng','qing',1811,1880,'名椿 · 字玉珊 · 安徽潜山人','Founder of Peking Opera & leader of Sanqing Troupe',['程玉珊','大老板'],
+      ['《清史稿》卷五百五与梨园史料',wurl('程长庚')],wurl('京剧'),print('程长庚.jpg',115,35,315,550,800),
+      '程长庚名椿，字玉珊，安徽潜山人，清代道光至光绪年间京剧奠基人，世尊“大老板”“徽班领袖”“京剧鼻祖”。他幼年随父习徽调，赴京后于1845年左右出任四大徽班之首“三庆班”班主长达三十余年，与余三胜、张二奎并称“老生三杰”。他兼收徽调、汉调、昆曲与京音韵白，完善皮黄唱腔与板式，又提携谭鑫培等后起之秀，亲手推动徽汉合流蜕变为成熟的国粹京剧。',
+      'Anhui-born actor-manager who led Beijing’s premier Sanqing Troupe for over thirty years, synthesizing Hui, Han and Kunqu styles into mature Peking Opera and mentoring Tan Xinpei.',
+      '梨园行为什么尊称程长庚为“大老板”与“京剧鼻祖”？','他不仅以《文昭关》《群英会》等老生戏唱绝京城，更以严整艺德整顿三庆班班规、出任精忠庙庙首调停全行业务，把四大徽班分散的地方声腔真正熔铸为京剧体系。','Beyond his commanding stage voice, his thirty-year leadership of Sanqing Troupe unified regional styles and professional ethics into Peking Opera.',
+      [[1825,'安徽潜山','潜山习徽调随班北上','Hui opera roots in Anhui','幼年于安徽潜山习徽剧，青年时北上北京加入四大徽班。','Trained in Huiju opera in Qianshan, Anhui before moving north to Beijing.',['清道光初 · 潜山启蒙','c. 1825; Anhui roots']],
+       [1845,'北京','执掌三庆班推动徽汉合流','Leading Sanqing Troupe','任北京三庆班班主三十余年，融徽调、汉调与昆曲创立京剧老生艺术。','Managed Beijing’s Sanqing Troupe for decades, forging Peking Opera’s core style.'],
+       [1880,'北京','任精忠庙首卒于光绪六年','Patriarch of Peking Opera','晚年任梨园公会精忠庙庙首并提携谭鑫培，1880年病逝北京。','Headed Beijing’s actors’ guild and mentored Tan Xinpei until his death in 1880.']],
+      [1845,'史','三庆班与徽汉合流：京剧国粹的诞生','Sanqing Troupe and the birth of Peking Opera','1790年四大徽班进京只是序幕，直到道光咸丰年间程长庚执掌三庆班，把安徽徽调、湖北汉调、江苏昆腔与北京语音熔于一炉，一门属于整个中国的国粹京剧才真正定型。','While the Four Hui Troupes reached Beijing in 1790, it was Cheng Changgeng’s synthesis at Sanqing Troupe after 1845 that truly forged Peking Opera.',wurl('京剧')]);
+
+    path('水浒、三国与西游话本 · 经典章回小说','Masterpieces of classical Chinese fiction (1350–1646)','施耐庵在兴化写就《水浒传》，罗贯中开长篇历史演义《三国演义》，吴承恩于淮安铸就《西游记》，冯梦龙在姑苏编纂“三言”话本。','Shi Nai’an’s Water Margin, Luo Guanzhong’s Three Kingdoms, Wu Cheng’en’s Journey to the West, and Feng Menglong’s Sanyan.');
+    life('shinaian','施耐庵','Shi Nai’an','yuan',1296,1370,'名彦端 · 元末明初小说家','Author of Water Margin',['施彦端'],
+      ['胡应麟《少室山房笔丛》与兴化志料',wurl('施耐庵')],wurl('水浒传'),print('Statue_of_Shi_Naian_(cropped).jpg',55,15,90,201,411),
+      '施耐庵（约1296—约1370），元末明初杰出小说家，传统文献多记其为钱塘或江苏兴化白驹场人。元末天下大乱，他淡泊仕进、隐居苏北水乡，博采两宋以来民间流传的宋江三十六人及梁山泊话本、元代水浒戏，加以艺术提炼与人物再造，写成百回英雄传奇巨著《水浒传》，以林冲风雪山神庙、鲁智深倒拔垂杨柳、武松景阳冈打虎等篇章，开创中国白话长篇英雄小说典范。',
+      'Late-Yuan/early-Ming novelist associated with Xinghua, Jiangsu, who synthesized centuries of Song–Yuan outlaw tales into the epic vernacular novel Water Margin.',
+      '《水浒传》里的梁山好汉全都是虚构的吗？','北宋末年《宋史》确有“淮南盗宋江等犯淮阳军”的三十六人起义记载；施耐庵在历史轮廓上融入两百年民间说书与元杂剧创造，把好汉群像扩展为一百单八将。','The Song History briefly records a real 36-leader rebellion under Song Jiang; Shi Nai’an expanded centuries of folk tales into the 108 heroes of Liangshan.',
+      [[1331,'杭州城','早年游学江南体察元末世态','Early years in Jiangnan','相传曾于钱塘、苏州一带读书游历，亲历元末苛政与民变。','Lived through late-Yuan unrest across Hangzhou and Jiangnan.',['元代中后期 · 江南游历','Mid-14th c.; Jiangnan']],
+       [1355,'江苏兴化','隐居兴化白驹场撰《水浒传》','Writing Water Margin','避乱隐居苏北兴化白驹场，汇集水浒话本写成英雄传奇巨著《水浒传》。','Compiled and wrote Water Margin while living quietly in Xinghua, Jiangsu.',['元末 · 兴化著书合读','Late Yuan; Xinghua']],
+       [1370,'江苏淮安','晚年卒于淮安兴化一带','Passing in northern Jiangsu','明初洪武年间卒于江苏淮安、兴化一带，今兴化存施耐庵纪念馆与陵园。','Died in northern Jiangsu around 1370; remembered today at his Xinghua memorial.',['明初洪武间 · 卒年合读','c. 1370; northern Jiangsu']]],
+      [1355,'文','风雪山神庙与梁山泊：中国白话英雄史诗的开端','Snowy temple and Mount Liang: China’s outlaw epic','在《水浒传》之前，英雄豪杰多活在说书人的惊堂木下；施耐庵用极其精准传神的白话动词与细节，把林冲的隐忍、鲁智深的豪爽与武松的刚烈定格在纸页间，写出了中国小说史上最鲜活的江湖。','Turning oral storytellers’ legends into razor-sharp vernacular prose, Water Margin created Chinese literature’s most vivid brotherhood of outlaws.',wurl('水浒传')],
+      ['约1296年','约1370年']);
+    life('luoguanzhong','罗贯中','Luo Guanzhong','ming',1330,1400,'名本 · 号湖海散人 · 太原人','Author of Romance of the Three Kingdoms',['罗本','湖海散人'],
+      ['贾仲明《录鬼簿续编》',wurl('罗贯中')],wurl('三国演义'),print('罗贯中_01.jpg',275,45,105,600,800),
+      '罗贯中名本，字贯中，号湖海散人，元末明初小说家与戏曲家，明初贾仲明《录鬼簿续编》记其为太原人（另有东原、钱塘诸说）。他亲历元末群雄逐鹿，深通史籍与兵法，以陈寿《三国志》及裴松之注为骨架，融合千年民间三国评话，写成《三国志通俗演义》（《三国演义》），以“七分实事、三分虚构”开创中国第一部长篇章回历史演义小说，诸葛亮、关羽、曹操形象由此深入东亚人心。',
+      'Late-Yuan/early-Ming writer from Taiyuan who wove Chen Shou’s Records of the Three Kingdoms and centuries of folk lore into Romance of the Three Kingdoms, China’s first historical novel.',
+      '《三国演义》和正史《三国志》是什么关系？','清代史学家章学诚精辟概括为“七实三虚”：赤壁、官渡、夷陵等大脉络依据正史，而桃园三结义、草船借箭、空城计等则是罗贯中融合民间艺术再创造的文学经典。','Qing scholar Zhang Xuecheng famously called it “seven parts history, three parts fiction”—blending real campaigns with unforgettable literary invention.',
+      [[1356,'山西太原','出身太原游历天下称湖海散人','Origins in Taiyuan','自号“湖海散人”，元末游历南北，相传曾入张士诚幕府体察兵事。','Known as the “Wanderer of Lakes and Seas,” he witnessed late-Yuan warfare firsthand.',['元末 · 太原与江南','Mid-14th c.; Taiyuan & travels']],
+       [1364,'杭州城','寓居杭州与施耐庵交游著述','Writing in Hangzhou','明初贾仲明记“至正甲辰（1364）复会”，罗贯中在江南完成《三国演义》初稿。','Met playwright Jia Zhongming in 1364 and drafted Romance of the Three Kingdoms in Jiangnan.',['元至正甲辰（1364）前后','c. 1364; Hangzhou']],
+       [1390,'杭州城','开创长篇章回历史演义传统','Legacy of historical fiction','所著《三国演义》与《隋唐两朝志传》等奠定了明清历史演义小说范式。','His work established the template for Ming–Qing historical fiction across East Asia.',['明洪武间 · 卒年合读','Late 14th c.; Ming legacy']]],
+      [1364,'文','滚滚长江东逝水：七实三虚的《三国演义》','Seven parts history, three parts fiction','从黄巾起义到三分归晋，罗贯中用一百二十回宏大叙事把近百年乱世写得波澜壮阔。无论是诸葛亮的鞠躬尽瘁还是赤壁的东风烈火，都已超越小说本身，成为整个东亚共有的历史想象。','Spanning a century from the Yellow Turbans to Jin reunification, Luo’s 120-chapter epic shaped how all of East Asia remembers the Three Kingdoms.',wurl('三国演义')],
+      ['约1330年','约1400年']);
+    life('wuchengen','吴承恩','Wu Cheng’en','ming',1500,1582,'字汝忠 · 号射阳山人 · 淮安人','Author of Journey to the West',['吴汝忠','射阳山人'],
+      ['天启《淮安府志》与《射阳先生存稿》',wurl('吴承恩')],wurl('西游记'),print('20240811_Bust_of_Wu_Cheng’en.jpg',330,410,130,800,600),
+      '吴承恩字汝忠，号射阳山人，明代南直隶淮安府山阳县（今江苏淮安）人。少年即以文才名重乡里，却屡试乡试不第，直至四十余岁方补岁贡生，曾短暂出任浙江长兴县丞，因不肯阿谀权贵愤然辞归。晚年闭门淮安故居“射阳簃”，把唐代玄奘西行取经史实与宋元民间猴子行者传说熔为一炉，写成百回神魔小说巅峰《西游记》，孙悟空、猪八戒等形象风靡世界。',
+      'Huai’an scholar frustrated in imperial exams who turned Xuanzang’s Tang pilgrimage and centuries of Monkey King folklore into the 100-chapter fantasy masterpiece Journey to the West.',
+      '《西游记》和真实历史上的玄奘西行有什么不同？','真实玄奘贞观三年孤身西行十七年赴天竺求法，靠坚韧毅力完成《大唐西域记》；吴承恩在此基础上创造出大闹天宫的孙悟空与幽默师徒四人，把取经路化作充满想象力的东方奇幻史诗。','While the historical Xuanzang trekked to India alone in 629, Wu added the rebellious Monkey King and three companions, turning pilgrimage into comic-heroic fantasy.',
+      [[1544,'南京','赴南京应天乡试补岁贡生','Nanjing exams','屡试不第后于嘉靖二十三年补岁贡生，曾旅居南京卖文交游并搜罗野史志怪。','Became a senior tribute student and frequented Nanjing’s literary circles.'],
+       [1566,'杭州城','任浙江长兴县丞辞官归里','Official stint in Zhejiang','短任浙江长兴县丞，深感官场污浊遂拂袖辞官，为《西游记》讽刺笔法积淀体验。','Resigned his Zhejiang county post in disgust at corruption, sharpening his satire.'],
+       [1575,'江苏淮安','闭门射阳簃成《西游记》','Writing Journey to the West','晚年归隐淮安故居射阳簃著《西游记》，万历十年（1582年）病逝故里。','Completed Journey to the West at his Huai’an studio before dying in 1582.',['明隆庆至万历初 · 淮安著书','c. 1570s; Huai’an']]],
+      [1575,'文','大闹天宫与八十一难：淮安射阳簃里的奇幻宇宙','The Monkey King and eighty-one trials','怀才不遇的淮安老书生，在晚年孤灯下造出了中国文学史上最自由叛逆的灵魂——孙悟空。从花果山到灵山，《西游记》既是瑰丽的神魔冒险，也是借天庭妖魔写透晚明世态人情的幽默寓言。','In his quiet Huai’an study, an overlooked scholar created China’s most irrepressible literary rebel—Sun Wukong—in a fantasy that still delights the world.',wurl('西游记')],
+      ['约1500年','约1582年']);
+    life('fengmenglong','冯梦龙','Feng Menglong','ming',1574,1646,'字犹龙 · 号墨憨斋 · 苏州人','Compiler of the Sanyan vernacular story collections',['冯犹龙','墨憨斋主人'],
+      ['冯梦龙《喻世明言》叙与《寿宁待志》',wurl('冯梦龙')],wurl('三言'),ai27(0,1),
+      '冯梦龙字犹龙，号墨憨斋主人，明末南直隶长洲（今江苏苏州）人。他深受晚明李贽解放思潮影响，一生致力于通俗文学的搜集、整理与再创作，于天启年间在苏州先后刊行《喻世明言》《警世通言》《醒世恒言》（合称“三言”），保存了一百二十篇宋元明话本与拟话本瑰宝；又编《情史》《笑府》《挂枝儿》民歌集。崇祯七年出任福建寿宁知县政声清廉，1646年忧愤明亡卒于故里。',
+      'Suzhou literatus inspired by late-Ming humanism who compiled 120 vernacular stories into the Sanyan trilogy, preserving classic tales of urban life, love and justice.',
+      '冯梦龙编的“三言”为什么在白话文学史上地位如此重要？','如果说《水浒》《三国》开创了长篇白话小说，冯梦龙的“三言”则第一次把短篇市井白话小说推上经典殿堂，留下了《杜十娘怒沉百宝箱》《卖油郎独占花魁》《白娘子永镇雷峰塔》等传世名篇。','His Sanyan trilogy elevated short vernacular stories about merchants, artisans and women into enduring literary classics.',
+      [[1620,'江苏苏州','姑苏刊行《喻世明言》开“三言”','Publishing Sanyan in Suzhou','1620至1627年间在苏州陆续编刊《喻世明言》《警世通言》《醒世恒言》百二十篇。','Compiled and published his 120-story Sanyan trilogy in Suzhou (1620–1627).'],
+       [1634,'福建寿宁','六十一岁出任寿宁知县','Magistrate of Shouning','崇祯七年赴福建偏远山区任寿宁知县，兴学减赋、禁溺女婴，著《寿宁待志》。','Served as an upright, reform-minded county magistrate in Shouning, Fujian at age 60.'],
+       [1646,'江苏苏州','明亡忧愤卒于故里苏州','Passing in Suzhou','甲申之变后积极编印抗清纪实《甲申纪事》，1646年忧愤卒于苏州，年七十三。','Chronicle of the 1644 fall occupied his final years before his death in Suzhou in 1646.']],
+      [1620,'文','“三言”百二十篇：让姑苏市井走入文学经典','Sanyan: bringing Suzhou’s citizens into literature','冯梦龙在《喻世明言》叙中直言，通俗小说感人之力远胜正史经传——“怯者勇，淫者贞，薄者敦，顽钝者汗下”。正因他的抢救与润色，晚明江南鲜活的市井声音得以穿越四百年直抵今天。','Declaring that vivid vernacular stories move human hearts more deeply than dry treatises, Feng preserved the living voice of late-Ming Suzhou.',wurl('三言')]);
+
+    path('江南园林与闲情戏台 · 造园与生活美学','Garden architecture & aesthetics of living (1631–1680)','计成在吴江与仪征写就世界首部造园专著《园冶》，李渔在南京芥子园著《闲情偶寄》将戏曲、园林与日常起居化为东方生活美学。','Ji Cheng’s Craft of Gardens and Li Yu’s Mustard Seed Garden aesthetics.');
+    life('jicheng','计成','Ji Cheng','ming',1582,1642,'字无否 · 江苏吴江人 · 造园大师','Master garden designer & author of Yuanye',['计无否'],
+      ['计成《园冶》自序与阮大铖序',wiki('園冶')],wiki('園冶'),ai27(1,1),
+      '计成字无否，明末江苏吴江（今苏州吴江）人。早年以善画山水闻名，仿荆浩、关仝笔意，壮年游历京华、两湖，中年定居润州（镇江），专力从事园林设计营造，先后为江南名士营建常州东第园、仪征影园与扬州寤园。崇祯四年（1631年）写成三卷《园冶》，系统总结相地、立基、屋宇、装折、借景、叠山理水之法，提出“虽由人作，宛自天开”，是世界最早的造园学理论专著。',
+      'Late-Ming painter-turned-architect from Wujiang who designed famous Jiangnan gardens and authored Yuanye (1631)—the world’s earliest systematic treatise on landscape architecture.',
+      '《园冶》中的“借景”和“虽由人作，宛自天开”是什么意思？','“借景”即通过漏窗、廊亭把园外远山、古塔、烟波引入视线，令咫尺小园生出千里气象；“虽由人作，宛自天开”则是江南园林追求自然天成的最高美学准则。','“Borrowed scenery” frames distant hills or pagodas through windows and pavilions so a small courtyard feels boundless, appearing shaped by nature itself.',
+      [[1610,'江苏吴江','吴江习画后游历南北名胜','Painter in Wujiang','早年以画名重江南，壮游燕赵荆楚，将真山真水胸次融入后日造园构思。','Trained as a landscape painter in Wujiang before traveling widely across China.',['明万历间 · 吴江与壮游','Early 17th c.; Wujiang & travels']],
+       [1631,'江苏吴江','撰成世界首部造园专著《园冶》','Completing Yuanye','崇祯四年写成《园冶》三卷，并在仪征营建影园，1634年正式刊行。','Completed the three-volume Craft of Gardens in 1631 and designed Yizheng’s Yingyuan.'],
+       [1642,'镇江京口','定居润州传艺终老','Final years in Zhenjiang','晚年寓居润州（今镇江），其《园冶》后来远传日本并深刻影响世界园林史。','Lived his later years in Zhenjiang; Yuanye later shaped garden design across East Asia.',['约崇祯末 · 卒年合读','c. 1642; Zhenjiang']]],
+      [1631,'文','虽由人作，宛自天开：《园冶》的江南空间哲学','“Appearing as if opened by heaven” in Yuanye','计成用画家的眼睛去造房子与庭院：一堵白墙、一扇冰裂纹花窗、几块太湖石与一池活水，便在闹市之中隔出一方山水宇宙。《园冶》不仅是中国古典园林的密码，也是现代建筑空间学的东方源头。','Seeing courtyards with a painter’s eye, Ji Cheng turned whitewashed walls, Taihu rocks and lattice windows into three-dimensional ink landscapes.',wiki('園冶')],
+      ['1582年','约1642年']);
+    life('liyu_qing','李渔','Li Yu','qing',1611,1680,'字谪凡 · 号笠翁 · 浙江兰溪人','Qing playwright, publisher & lifestyle theorist',['李笠翁','湖上笠翁'],
+      ['《清史稿》与李渔《闲情偶寄》',wiki('閒情偶寄')],wiki('閒情偶寄'),print('Portrait_of_Li_Yu.png',115,220,175,558,800),
+      '李渔字谪凡，号笠翁，祖籍浙江兰溪，生于江苏如皋。明末清初弃科举转入专业著述与出版，先后寓居杭州西湖与南京“芥子园”，自组家庭戏班巡演南北，著有《笠翁十种曲》（含《风筝误》）、白话小说《十二楼》及童蒙名著《笠翁对韵》。康熙十年（1671年）刊行《闲情偶寄》，纵论词曲结构、舞台导演、居室建筑、园林花卉与饮食养生，堪称中国古代最具现代意识的生活美学与戏曲理论大师。',
+      'Multi-talented Qing playwright, novelist, and publisher of Nanjing’s Mustard Seed Garden whose 1671 Casual Expressions pioneered Chinese dramatic theory, interior design, and the art of living.',
+      '李渔《闲情偶寄》为什么被现代读者称为“古代生活美学指南”？','他既在《词曲部》系统提出戏曲“立主脑、减头绪、密针线”的现代编剧法则，又在《居室》《饮馔》里发明“尺幅窗”“暖椅”并畅谈蟹、笋与茶道，把日常起居过成了艺术。','Combining sharp dramatic theory on plot unity with inventions like picture-frame windows and culinary essays, Li Yu turned everyday life into art.',
+      [[1640,'浙江兰溪','兰溪故里初展诗文剧才','Early years in Lanxi','早年回浙江兰溪伊山别业读书，明清鼎革后绝意仕进，专事戏曲小说创作。','Lived in Lanxi, Zhejiang before devoting himself fully to writing after 1644.'],
+       [1671,'南京','南京芥子园刊行《闲情偶寄》','Casual Expressions in Nanjing','寓居南京营建精巧芥子园，1671年刊《闲情偶寄》并推动《芥子园画传》问世。','Published Casual Expressions at his Mustard Seed Garden in Nanjing in 1671.'],
+       [1680,'杭州城','晚年迁居西湖层园终老','Final years by West Lake','康熙十六年移居杭州西湖层园，1680年病逝杭州，年七十。','Moved to West Lake in Hangzhou, where he died in 1680 aged 68.']],
+      [1671,'文','南京芥子园与《闲情偶寄》：把戏台与起居过成艺术','Mustard Seed Garden and the art of living','在清初文人或避世隐逸、或埋首考据之时，李渔却大大方方靠卖书、演戏与造园谋生。他提出“立主脑”的剧作理论领先时代，更用一双发现美的眼睛告诉世人：即使只有芥子般大的小园，也能装下整个江南的春风。','Unapologetically living by his pen and theater troupe, Li Yu proved that even a garden the size of a mustard seed can hold the whole spirit of Jiangnan.',wiki('閒情偶寄')]);
   }
 
 
