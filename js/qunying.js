@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3170,6 +3170,163 @@
        [1939,'广西昆仑关','血战克复昆仑关','Battle of Kunlun Pass','1939年12月率200师主攻昆仑关，击毙日军少将中村正雄，身负重伤不下火线。','Led the 200th Division in recapturing Kunlun Pass in December 1939.'],
        [1942,'云南畹町','远征入缅血战同古殉国','Toungoo & Burma Road','1942年经畹町出征缅甸，同古血战十二日后归途伤重殉国于缅北茅邦村（以出征口岸畹町标境内背景）。','Marched via Wanding into Burma, held Toungoo for 12 days, and died of wounds in northern Burma in May 1942.',['1942年缅北同古/茅邦村 · 畹町出征合读','Toungoo & Maobang, Burma (1942); Wanding border context']]],
       [1942,'史','同古血战与远征军200师：归途殉国','Toungoo and the 200th Division’s long march','1942年春，戴安澜率200师经云南畹町踏上滇缅公路，在异国同古以不足万人顶住日军精锐十二昼夜，赢得中外盟军盛赞。归国途中在缅北丛林身中两弹，临终前犹命部下扶起向北遥望祖国方向。','Crossing Wanding into Burma, his 200th Division held Toungoo for twelve days against elite Japanese troops; mortally wounded on the jungle retreat, he asked to face north toward China before dying.',wurl('同古保卫战')]);
+  }
+
+  // XXII. Cross-dynasty women of letters, science & defence, plus Silk Road envoys and Dunhuang guardians.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,silkWomen:true,
+    title:['跨代女性与边疆丝路 · 红妆才学与万里行纪','Cross-dynasty women & Silk Road journeys']});
+  {
+    const ai22=(col,row)=>({sheet:22,crop:[512*col,512*row,512,1024,1024]});
+    const wref=(label,page)=>[label,'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page)];
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter,dates)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site],dates);
+    };
+    Object.assign(places,{
+      秭归:['Zigui, Hubei',110.98,30.83],呼和浩特:['Hohhot (Inner Mongolia)',111.75,40.84],
+      会稽:['Kuaiji (Shaoxing)',120.58,30.00],拉萨:['Lhasa, Tibet',91.13,29.65],青海日月山:['Riyue Mountain, Qinghai',101.10,36.56],
+      海南崖州:['Yazhou, Hainan',109.17,18.36],松江乌泥泾:['Wunijing, Shanghai',121.43,31.14],
+      吴兴:['Huzhou (Wuxing)',120.09,30.89],大都:['Dadu (Beijing)',116.40,39.92],
+      太仓:['Taicang, Jiangsu',121.13,31.46],广东高州:['Gaozhou, Guangdong',110.85,21.92],海南儋州:['Danzhou, Hainan',109.58,19.52],
+      重庆石柱:['Shizhu, Chongqing',108.11,30.00],沈阳浑河:['Hun River, Shenyang',123.43,41.75],
+      新疆喀什:['Kashgar, Xinjiang',75.99,39.47],新疆哈密:['Hami, Xinjiang',93.51,42.83],
+      敦煌莫高窟:['Mogao Caves, Dunhuang',94.81,40.04]
+    });
+
+    path('汉唐巾帼与和亲远行 · 咏絮与雪域','Han–Tang women of letters & frontier peace (33 BCE–680 CE)','王昭君出塞北上阴山带来汉匈数十年和平，谢道韫在江南留下“咏絮之才”与《泰山吟》，文成公主入藏雪域促成唐蕃交融。','Wang Zhaojun’s northern peace, Xie Daoyun’s Eastern Jin verse, and Princess Wencheng’s journey to Lhasa.');
+    life('wangzhaojun','王昭君','Wang Zhaojun','xihan',-52,-15,'名嫱 · 南郡秭归人','Han envoy of northern peace',['王嫱'],
+      ['《汉书》卷九十四下·匈奴传',wiki('漢書/卷094下')],wiki('後漢書/卷89'),{source:'Wang_Zhaojun.png',ext:'png',crop:[290,115,210,756,1095]},
+      '王昭君名嫱，西汉南郡秭归（今湖北兴山）人。汉元帝竟宁元年（前33年），南匈奴呼韩邪单于入朝长安求亲，王昭君自请远嫁匈奴，封宁胡阏氏。她不仅促成汉匈边界数十年无战事、商旅往来不绝，更以其子孙推动中原农耕礼俗与草原文化交融，青冢遗迹至今犹存内蒙古呼和浩特南郊。',
+      'A palace lady from Zigui who volunteered in 33 BCE to marry Xiongnu Chanyu Huhanye, securing decades of Han–Xiongnu frontier peace and cultural exchange.',
+      '正史记载的“昭君出塞”与《西京杂记》画师毛延寿故事有何不同？','《汉书》仅载元帝赐单于宫女五人、昭君愿行；《后汉书》始言其“入宫数岁，不得见御，乃请掖庭令求行”；至于画工毛延寿贪贿点痣之说，则出自魏晋《西京杂记》的文学演义。','The Hanshu records her voluntary marriage concisely; the famous tale of the corrupt court painter Mao Yanshou comes from later literary anecdotes in Xijing Zaji.',
+      [[-52,'秭归','生于南郡秭归','Born in Zigui','西汉南郡秭归香溪人，后以良家子入选长安掖庭。','Born in Zigui before entering the Han imperial palace.',['约前52年生 · 生卒年无确载','c. 52 BCE; exact dates unrecorded']],
+       [-33,'长安','竟宁元年自请出塞','Volunteered in Chang’an','汉元帝竟宁元年辞别长安，嫁呼韩邪单于，号“宁胡阏氏”。','Left Chang’an in 33 BCE to marry Chanyu Huhanye.'],
+       [-31,'呼和浩特','定居阴山南北草原','Life on the northern steppe','在匈奴居阴山南北，维系汉匈数十年和平，今呼和浩特南郊存昭君墓。','Lived on the Yinshan steppe; her commemorative mound stands near Hohhot.',['约前31—前15年 · 阴山合读','c. 31–15 BCE; Yinshan context']]],
+      [-33,'史','竟宁元年出塞：一纸和亲换得边城数十年安宁','One journey that quieted the northern frontier','相较于卫青、霍去病横扫大漠的铁骑，王昭君于竟宁元年离开长安的背影同样改写了汉匈关系。呼韩邪单于归附称臣后，“边城晏闭，牛马布野，三世无犬吠之警”，和平本身便是最深沉的边疆伟业。','As decisive as military campaigns, Wang Zhaojun’s 33 BCE marriage ushered in three generations of peace along the Great Wall frontier.'],
+      ['约前52年','约前15年']);
+    life('xiedaoyun','谢道韫','Xie Daoyun','dongjin',340,399,'东晋才女 · 陈郡谢氏','Eastern Jin poet & scholar',['谢夫人'],
+      ['《晋书》卷九十六·列女传',wiki('晉書/卷096')],wiki('泰山吟_(謝道韞)'),print('Xie_Daoyun.jpg',295,210,220,857,1234),
+      '谢道韫是东晋名相谢安侄女、王羲之次子王凝之之妻。幼年即以“未若柳絮因风起”咏雪闻名，开“咏絮之才”千古美誉；曾施青绫步障为小叔王献之解围清谈。隆安三年（399年）孙恩起义攻破会稽，夫子遇害，她镇定抽刀出门手刃数人，以大义折服孙恩护全外孙，晚年寡居会稽著诗赋颂诔传世。',
+      'Niece of statesman Xie An and celebrated Eastern Jin poet who coined the “willow catkins in the wind” snow metaphor and calmly defended her grandson sword in hand during Sun En’s 399 uprising.',
+      '谢道韫仅以“咏絮”一句留名吗？','她的现存诗作《泰山吟》气象高旷、直追建安与玄言诗高峰；更难得的是其在399年会稽兵变中的临危胆魄，令《晋书》赞其“神情散朗，故有林下风气”。','Beyond her famous snow simile, her surviving poem Song of Mount Tai displays lofty grandeur, and her courage in 399 earned lasting praise in the Book of Jin.',
+      [[350,'建康','“未若柳絮因风起”','Willow catkins in the snow','东晋谢氏家庭雪日联句，以柳絮喻雪赢得叔父谢安大赞。','Coined her famous snow metaphor at a Xie family gathering in Jiankang.',['东晋早年 · 建康谢氏合读','Early youth in Jiankang']],
+       [375,'会稽','作《泰山吟》抒高旷之志','Song of Mount Tai','中年随夫赴任江浙，写下“峨峨东岳高，秀极冲青天”的旷达五言诗。','Composed her lofty five-character poem Song of Mount Tai.',['约东晋中后期 · 传世诗合读','Mid-to-late Eastern Jin; undated poem']],
+       [399,'会稽','孙恩之乱执刃护孙','Defending her grandson','隆安三年孙恩破会稽，夫子遇难，谢道韫抽刀手刃数贼，从容保全外孙。','Fought off rebels in Kuaiji in 399 to protect her grandson.']],
+      [375,'诗','泰山吟','Song of Mount Tai','全诗十句无一字闺阁柔靡气，开篇“峨峨东岳高，秀极冲青天”便直入云端，由自然造化写到人生寄托，淋漓展现东晋名士“林下风气”的开阔胸襟。','Free of conventional boudoir tropes, these ten lines soar straight to Mount Tai’s cloud-wrapped peak with serene Eastern Jin philosophical grandeur.',wiki('泰山吟_(謝道韞)')],
+      ['约340年','约399年']);
+    life('wencheng','文成公主','Princess Wencheng','tang',625,680,'唐宗室女 · 和亲入藏赞蒙','Tang princess who wed Songtsen Gampo',['文成'],
+      ['《旧唐书》卷一百九十六上·吐蕃传',wiki('舊唐書/卷196上')],wiki('新唐書/卷216上'),print('Princess_Wencheng.jpg',80,35,115,276,405),
+      '文成公主是唐太宗宗室女，贞观十五年（641年）奉诏和亲吐蕃，由礼部尚书江夏王李道宗护送，经青海日月山、柏海入藏嫁吐蕃赞普松赞干布。她携释迦牟尼十二岁等身像、经史农书、历算医典及工匠乐师入拉萨，推动大昭寺、小昭寺营建与汉藏技术文化深度交融，在雪域高原生活近四十年，深受藏族人民敬仰。',
+      'Tang imperial princess who journeyed across Qinghai to Lhasa in 641 to marry Tibetan king Songtsen Gampo, bringing Buddhist icons, texts, crafts and agricultural knowledge that reshaped Sino-Tibetan ties.',
+      '文成公主入藏对唐蕃关系与西藏文化有何深远影响？','她带去谷种、纺织、酿酒、造纸与历算医药典籍，并促成吐蕃派遣贵族子弟入长安国子监学习诗书，开启了唐蕃“和同为一家”的漫长文化交流史。','She introduced seeds, crafts, medicine and calendars to Tibet while encouraging Tibetan nobles to study in Chang’an, forging centuries of cultural exchange.',
+      [[641,'长安','贞观十五年辞长安和亲','Departing Chang’an','唐太宗许婚吐蕃，命江夏王李道宗持节护送文成公主西行。','Departed Chang’an in 641 escorted by Prince Li Daozong.'],
+       [641,'青海日月山','经青海日月山柏海迎亲','Crossing Qinghai','松赞干布亲率精锐至青海柏海迎候，礼敬甚厚。','Met Songtsen Gampo on the Qinghai plateau along the Tang–Tibet road.'],
+       [680,'拉萨','居雪域近四十年卒于拉萨','Forty years in Lhasa','在拉萨主持建小昭寺、传汉地艺文农桑，永隆元年（680年）逝世。','Lived nearly forty years in Lhasa until her death in 680.']],
+      [641,'史','唐蕃古道：贞观十五年入藏拉萨','The Tang–Tibet road of 641','从长安经日月山、河源柏海直抵拉萨，这段海拔数千米的唐蕃古道因641年的和亲使团而化作文明动脉。文成公主在雪域高原度过近四十载春秋，让拉萨大昭寺与长安宫阙在历史长河中遥相辉映。','Stretching from Chang’an across high Qinghai passes to Lhasa, the 641 bridal mission turned the Tang–Tibet road into a lasting cultural bridge.',null,'青海日月山'],
+      ['约625年','680年']);
+
+    path('宋元明清才女与科学女杰 · 织造、丹青与物理','Women of arts, craft & science (1262–1997)','黄道婆在松江革新棉纺衣被天下，管道昇以墨竹与《我侬词》冠绝元代，王贞仪在江宁用铜镜灯盏实证月食，吴健雄以钴-60实验改写现代物理学。','From Huang Daopo’s cotton-weaving revolution and Guan Daosheng’s ink bamboo to Wang Zhenyi’s astronomy and Chien-Shiung Wu’s nuclear physics.');
+    life('huangdaopo','黄道婆','Huang Daopo','yuan',1245,1330,'松江乌泥泾人 · 棉纺革新家','Pioneer of Chinese cotton weaving',['黄婆婆'],
+      ['陶宗仪《南村辍耕录》卷二十四',wiki('南村輟耕錄/卷24')],wurl('黄道婆'),ai22(0,0),
+      '黄道婆是松江府乌泥泾（今上海徐汇华泾）人，幼年家贫流落海南崖州（今三亚），随黎族织女习得精湛的棉纺与错纱配色技艺。元贞年间（约1295年）年逾半百乘船北归故里，将黎族技术改良推广，创制搅车、弹弓与三锭脚踏纺车，使松江棉布迅速跃居全国之冠，赢得“衣被天下”的美誉。',
+      'A Song–Yuan textile innovator who learned cotton weaving from the Li people in Hainan and returned to Shanghai around 1295 to revolutionize spinning and looms across Jiangnan.',
+      '黄道婆的棉纺革新为何改变了中国人的衣着史？','宋元以前普通百姓多穿麻布葛衣，御寒困难；黄道婆改良的轧花、弹花与三锭纺车大幅提升了棉布产量与品质，使松江成为明清全国纺织中心，棉布由此普及千家万户。','Her improved ginning, bowing and three-spindle spinning wheels made affordable, warm cotton cloth accessible to ordinary Chinese households for the first time.',
+      [[1265,'海南崖州','流落崖州习黎族棉纺','Learning weaving in Hainan','早年流落海南崖州三十余年，精研黎族植棉、捍弹与织锦技艺。','Learned advanced cotton weaving from Li artisans in Hainan.',['约13世纪下半叶 · 崖州学艺','Late 13th c.; years in Hainan']],
+       [1295,'松江乌泥泾','元贞间北归改革棉纺','Transforming Songjiang textiles','返回松江乌泥泾改良轧花搅车与三锭纺车，教乡人织造崖州被。','Returned to Shanghai around 1295 to spread improved spinning wheels and looms.',['约元贞年间（1295—1297）','c. 1295–1297']],
+       [1330,'松江乌泥泾','卒于故里乡人立祠祭祀','Honored in Songjiang','逝世后松江乡民感其恩德，立先棉祠世代纪念。','Honored by Songjiang weavers with a memorial shrine after her death.',['约1330年前后 · 卒年无确载','c. 1330; exact death year unknown']]],
+      [1295,'政','衣被天下：从海南崖州到松江乌泥泾','From Hainan cotton to Songjiang’s looms','正史常记帝王将相，却极少为一位普通农妇留名。黄道婆跨越琼州海峡带回江南的不只是一架三锭纺车，更是一场让亿万平民摆脱寒麻短褐的静默技术革命。','Rarely mentioned in dynastic annals, an ordinary woman’s return from Hainan sparked a quiet technological revolution that clothed millions in cotton.'],
+      ['约1245年','约1330年']);
+    life('guandaosheng','管道昇','Guan Daosheng','yuan',1262,1319,'字仲姬 · 吴兴人 · 书画家','Yuan painter, calligrapher & poet',['管夫人'],
+      ['《元史》卷一百七十二·赵孟頫传附',wiki('元史/卷172')],wiki('我儂詞'),print('Famous_Women,_1799_(O).jpg',360,365,115,560,800),
+      '管道昇字仲姬，浙江吴兴（今湖州）人，元代书画宗师赵孟頫之妻，受封魏国夫人。她工小楷、善画墨竹梅兰，创“晴竹新篁”一格，元仁宗曾命将赵孟頫、管道昇及子赵雍墨迹同装一卷入藏秘府。其传世名作《我侬词》以白话俚语写夫妻情深，直白炽烈，传诵七百年。',
+      'Acclaimed Yuan ink-bamboo painter, calligrapher and wife of Zhao Mengfu, whose colloquial lyric Song of You and Me remains one of China’s most beloved love poems.',
+      '管道昇在元代书画史上的地位有多高？','她绝非依附夫名的闺秀：其墨竹清劲秀雅，传世《竹石图》《水竹图卷》藏于台北故宫等处；元仁宗盛赞“使后世知我朝有一家夫妇父子皆善书，亦奇事也”。','An independent master whose ink-bamboo scrolls entered imperial collections alongside Zhao Mengfu’s, praised by Emperor Renzong as a rare family miracle.',
+      [[1289,'吴兴','嫁赵孟頫同居松雪斋','Marriage in Huzhou','于浙江吴兴与赵孟頫结缡，相伴切磋书画与古籍鉴藏。','Married Zhao Mengfu in Huzhou, beginning a lifelong artistic partnership.'],
+       [1310,'大都','墨竹入藏秘府作《我侬词》','Imperial honors & lyric','随夫入大都受元仁宗礼遇封魏国夫人，传世《我侬词》脍炙人口。','Honored at the Yuan court in Dadu; celebrated for her Song of You and Me.',['元大德至延祐间 · 传世词合读','Early 14th c.; lyric context']],
+       [1319,'吴兴','病逝舟中归葬德清','Death on the journey south','延祐六年五月离大都南归途中病逝于临清舟次，归葬吴兴德清东衡山。','Died in 1319 while returning south to Zhejiang.']],
+      [1310,'诗','我侬词','Song of You and Me','全词不用一典，全用江南日常口语，把“把一块泥，捻一个你，塑一个我，将咱两个一齐打破，用水调和”写得既活泼俏皮又深情决绝，堪称元代白话小令的绝唱。','Using lively Jiangnan colloquialisms without a single arcane allusion, Guan turned wet clay into an unforgettable emblem of inseparable devotion.',wiki('我儂詞')]);
+    life('wangzhenyi','王贞仪','Wang Zhenyi','qing',1768,1797,'字德卿 · 江宁人 · 女天文学家','Qing astronomer, mathematician & poet',['金陵女史'],
+      ['钱仪吉《碑传集》与《德风亭集》',wiki('作者:王貞儀')],wurl('王贞仪'),ai22(1,0),
+      '王贞仪字德卿，清代江宁（今南京）人。自幼随祖父与父亲游历吉林、宣化、京师等地，博览藏书，兼通天文历算、地理医学与诗词。她著《月食解》《地圆论》《岁差日至辨疑》及《术算简存》，在室内悬水晶灯、置圆桌与铜镜亲手模拟日、地、月三球运行解释月食成因，年仅二十九岁英年早逝；国际天文学联合会以她命名金星陨石坑。',
+      'A self-taught Qing astronomer and mathematician from Nanjing who built a tabletop lamp-and-mirror model to demonstrate lunar eclipses before dying at twenty-nine; a Venus crater bears her name.',
+      '王贞仪如何用日常器物向世人解释月食？','在民间仍迷信“天狗食月”的乾隆年间，她在《月食解》中记录用圆桌作地球、悬水晶灯作太阳、立圆镜作月亮，以几何光学实验清晰演示地影遮月原理，并力证大地为球形。','Using a round table as Earth, a hanging lamp as the Sun, and a mirror as the Moon, she proved lunar eclipses were caused by Earth’s shadow.',
+      [[1782,'北京','随父北游博览群书','Northern travels','少年随父赴吉林、京师、宣化等地，开阔山川眼界并习骑射算学。','Traveled north to Jilin and Beijing with her family, studying astronomy and classics.'],
+       [1792,'南京','居江宁著《月食解》','Treatise on Lunar Eclipses','定居江宁潜心天文算学，撰《月食解》《地圆论》并作诗集《德风亭集》。','Authored her astronomical treatises and poetry in Nanjing.',['乾隆五十七年前后 · 江宁著述','c. 1792; Nanjing writings']],
+       [1797,'镇江京口','登焦山吟咏 · 卒年二十九','Mount Jiao & early death','婚后往来宣城、江宁与镇江焦山，嘉庆二年病逝，年仅二十九岁。','Composed poems along the Yangtze including Mount Jiao before dying aged 29 in 1797.',['嘉庆初年 · 诗作合读','Late 1790s; poem context']]],
+      [1797,'诗','登焦山','Climbing Mount Jiao','清代闺阁诗多写花鸟愁怨，王贞仪登上镇江焦山却写出“峰势长江矗，涛飞天外声”“凭高一耸目，东望海云平”的雄阔江海气象，正如她抬头仰望星辰月食的科学视野。','Breaking free of domestic themes, Wang’s view from Mount Jiao over the surging Yangtze echoes the vast cosmic horizon of her astronomy.',wiki('作者:王貞儀')]);
+    life('wujianxiong','吴健雄','Chien-Shiung Wu','roc',1912,1997,'江苏太仓人 · 实验物理学家','First Lady of Physics',['吴教授'],
+      wref('吴健雄','吴健雄'),wurl('吴氏实验'),print('Chien-shiung_Wu_(1912-1997)_(cropped).jpg',35,85,355,425,630),
+      '吴健雄生于江苏太仓浏河，毕业于南京国立中央大学物理系，1936年赴美师从劳伦斯获加州大学伯克利分校博士学位。1956年底，她设计并主持极低温钴-60 β衰变实验（“吴氏实验”），首次在实验上证实杨振宁、李政道提出的弱相互作用下宇称不守恒理论，震动世界物理学界。她是首位沃尔夫物理学奖得主与美国物理学会首位女会长，1997年逝世后归葬故乡太仓浏河明德学校。',
+      'Born in Taicang and educated in Nanjing before earning her Berkeley PhD, Wu conducted the landmark 1956 cobalt-60 experiment proving parity violation in weak interactions and became the first Wolf Prize laureate in physics.',
+      '“吴氏实验”为何在20世纪物理学史上具有里程碑意义？','此前物理界普遍坚信自然界所有基本相互作用都满足左右对称（宇称守恒）；吴健雄克服接近绝对零度的极难实验条件，精准测出电子发射方向不对称，一举推翻了宇称守恒定律。','By cooling cobalt-60 near absolute zero and observing asymmetric electron emission, Wu overturned the long-held dogma of universal parity conservation.',
+      [[1934,'南京','毕业于国立中央大学','Nanjing physics degree','在南京国立中央大学物理系受施士元指导毕业，翌年赴浙江大学与中研院从事研究。','Graduated in physics from National Central University in Nanjing in 1934.'],
+       [1956,'上海','主持“吴氏实验”证实宇称不守恒','The Wu Experiment','1936年自上海启程赴美深造，1956年底在哥伦比亚大学与美标准局完成钴-60实验（以启程口岸上海标国内背景）。','Sailed from Shanghai in 1936; proved parity violation in the US in late 1956.',['1956年美国实验 · 上海启程合读','1956 US experiment; Shanghai departure context']],
+       [1997,'太仓','叶落归根归葬太仓浏河','Resting place in Taicang','1997年逝世于纽约，依遗愿归葬故乡江苏太仓浏河明德学校紫薇阁旁。','Buried at her father’s Mingde School in Taicang in 1997.']],
+      [1956,'史','吴氏实验：推翻宇称守恒定律的精准一击','The Wu Experiment and parity violation','当理论界还在怀疑“宇称不守恒”是否只是纸面猜想时，吴健雄以近乎苛刻的实验严谨性，在0.01开尔文的极低温磁场中让原子核给出了不容置疑的答案，奠定了“东方居里夫人”的传奇地位。','While theorists doubted parity could fail, Wu’s meticulous cryogenic experiment let cobalt-60 nuclei deliver an unmistakable answer.',wurl('吴氏实验')]);
+
+    path('岭南圣母与巾帼统帅 · 跨海与沙场','Frontier heroines & women commanders (522–1648)','冼夫人历梁陈隋三朝安抚岭南与海南，梁红玉在镇江黄天荡击鼓抗金，秦良玉率白杆兵万里勤王成为正史唯一单独立传的女将军。','Lady Xian’s pacification of Lingnan and Hainan, Liang Hongyu’s war drums at Huangtiandang, and Ming general Qin Liangyu.');
+    life('xifuren','冼夫人','Lady Xian','sui',522,602,'高凉冼氏 · 谯国夫人','Guardian of Lingnan & Hainan',['谯国夫人','诚敬夫人'],
+      ['《隋书》卷八十·列女传',wiki('隋書/卷80')],wiki('北史/卷91'),print('Xian_Furen,_WuShuangPu_(1694,_1996).jpg',310,130,210,728,1105),
+      '冼夫人是南北朝至隋初高凉（今广东高州、茂名一带）俚人女首领，嫁高凉太守冯宝，大力推动百越与汉人通婚融合。梁末侯景之乱后她平定叛乱保境安民，并请设崖州使海南儋耳归附中央；隋灭陈后，她审时度势率岭南数州归顺隋朝，年过七旬仍披甲巡抚各州，被隋文帝册封谯国夫人，周恩来赞其为“中国巾帼英雄第一人”。',
+      'A Li tribal leader in Guangdong who married Han prefect Feng Bao, pacified Lingnan and Hainan across the Liang, Chen and Sui dynasties, and rode in armor past seventy to uphold regional peace.',
+      '冼夫人历经梁、陈、隋三朝为何始终受岭南百姓拥戴？','她一生以“唯用一好心”为训，不恋地方割据私利，始终维护国家统一与民族和睦，晚年更率兵平定贪暴官吏，被岭南与海南民间尊为“岭南圣母”。','Guided by her motto of serving the people with a single upright heart, she promoted unity over separatism and protected civilians across three dynasties.',
+      [[540,'海南儋州','请置崖州安抚海南','Pacifying Hainan','协助朝廷招抚海南儋耳千余洞俚人归附，推动梁朝重设崖州。','Helped bring Hainan’s Li communities peacefully under imperial administration.',['梁大同间 · 海南儋耳合读','c. 540s; Hainan context']],
+       [589,'广东高州','率岭南归附隋朝','Uniting Lingnan with Sui','隋灭陈后遣孙冯魂迎隋军入广州，岭南诸州免于战火和平统一。','Guided Lingnan peacefully into the reunified Sui dynasty in 589.'],
+       [602,'广东高州','披甲巡抚岭南卒于仁寿','Final patrol & death','晚年亲披甲乘介马巡视各州，隋仁寿二年（602年）卒，谥诚敬夫人。','Patrolled the southern provinces in armor past seventy before dying in 602.']],
+      [589,'政','唯用一好心：历经三朝的岭南和平守护者','A single upright heart across three dynasties','589年隋军南下灭陈，岭南各州群龙无首、兵祸一触即发。冼夫人辨清陈后主亲笔手书与旧物信标后，果断率部迎隋使定广州，用半个世纪的威望为华南与海南换来长久安宁。','When Chen fell in 589, Lady Xian verified the imperial token and brought Lingnan peacefully into Sui, sparing South China from devastating war.'],
+      ['约522年','602年']);
+    life('lianghongyu','梁红玉','Liang Hongyu','nansong',1102,1135,'楚州人 · 抗金女杰','Southern Song heroine of Huangtiandang',['梁夫人'],
+      ['《宋史》卷三百六十四·韩世忠传',wiki('宋史/卷364')],wurl('黄天荡之战'),print('古今百美圖之梁夫人（One_hundred_beauties_Lady_Liang）.png',195,20,145,800,650),
+      '梁红玉是北宋末年楚州（今江苏淮安）人，南宋抗金名将韩世忠之妻。建炎三年（1129年）苗刘兵变中，她单骑驰出杭州城报信助韩世忠平叛，获封护国夫人；建炎四年（1130年）金兀术大军北撤至镇江，她在金山与黄天荡之战中亲登中军战舰击鼓指挥，助八千宋军死困十万金兵四十八日；绍兴五年（1135年）随夫镇守楚州，披荆斩棘修筑城防，同年病逝。',
+      'Wife of Southern Song general Han Shizhong who rode out of Hangzhou to thwart the 1129 coup, beat the war drums at the 1130 Battle of Huangtiandang, and helped rebuild frontier defences at Chuzhou.',
+      '梁红玉在《宋史》中有多真实的记载？','《宋史·韩世忠传》明确记载了她1129年单骑驰报苗刘之变、1130年黄天荡“梁夫人亲执桴鼓，金兵终不得渡”以及晚年弹劾夫婿失机、随军筑城楚州等史实，绝非戏曲虚构。','The Song History explicitly records her 1129 ride, her drumming during the 48-day Yangtze blockade of 1130, and her frontier service in Chuzhou.',
+      [[1129,'杭州城','单骑驰报平苗刘兵变','Thwarting the 1129 coup','苗傅、刘正彦劫持宋高宗，梁红玉单骑冲出临安城通知韩世忠平叛。','Rode alone from Hangzhou to alert Han Shizhong during the 1129 mutiny.'],
+       [1130,'镇江京口','黄天荡亲执桴鼓抗金','War drums at Huangtiandang','建炎四年与韩世忠以八千水师迎击金兀术，登楼船击鼓困敌四十八日。','Beat the war drums on the Yangtze near Zhenjiang, trapping Jurchen troops for 48 days.'],
+       [1135,'扬州城','随夫镇守淮东病逝','Frontier defence & death','随韩世忠经略江淮楚州，披草莱立军府，绍兴五年病逝，年三十四。','Helped fortify the Huai frontier before dying in 1135 aged thirty-three.']],
+      [1130,'史','黄天荡鼓声：八千水师阻金兵四十八日','Drums on the Yangtze at Huangtiandang','建炎四年春，金军铁骑刚踏破江南一路北撤，却在镇江江面撞上了韩世忠与梁红玉的宋军水师。江风烈烈中，梁红玉亲执桴鼓指挥海舟进退，一举打碎了金兵“渡江如履平地”的傲气。','As Jurchen armies withdrew north across the Yangtze in 1130, Liang Hongyu’s war drums from the command deck anchored a 48-day naval standoff.']);
+    life('qinliangyu','秦良玉','Qin Liangyu','ming',1574,1648,'字贞素 · 忠州人 · 石柱宣抚使','Only woman general with an individual Ming History biography',['秦贞素'],
+      ['《明史》卷二百七十·秦良玉传',wiki('明史/卷270')],wurl('秦良玉'),print('秦良玉.jpg',185,55,155,524,800),
+      '秦良玉字贞素，四川忠州（今重庆忠县）人，嫁石柱宣抚使马千乘，夫卒后代领其职，统率以白木长矛著称的“白杆兵”。明末东北告急，她遣兄邦屏、弟民屏率白杆兵血战辽东浑河，亲赴榆关防务；崇祯三年率军万里勤王解京师之围，崇祯帝亲赋四诗旌表；晚年仍固守川东石柱，1648年卒于任上，是中国二十四史中唯一载入将相列传（而非列女传）的女将军。',
+      'Ming commander of the White-Staff Army from Shizhu who sent troops to the Liaodong front, marched to relieve Beijing in 1630, and became the only female general given an individual military biography in China’s Twenty-Four Histories.',
+      '为什么说秦良玉在二十四史中绝无仅有？','历代正史多把杰出女性归入《列女传》，唯独《明史》卷二百七十将秦良玉与名将同列，单独立传记录她平播州、援辽东、救京师与守川东四十余年的军功。','Unlike earlier heroines placed in biographies of women, the Ming History placed Qin Liangyu directly among male military commanders for four decades of campaigns.',
+      [[1621,'沈阳浑河','遣白杆兵血战辽东浑河','Battle of Hun River','天启元年遣兄、弟率川中白杆兵驰援辽东，在浑河血战后金精锐。','Sent her Shizhu White-Staff troops to fight the Later Jin at the Hun River in 1621.'],
+       [1630,'北京','万里勤王解京师之围','Relieving Beijing','崇祯三年率白杆兵北上收复永平四城，崇祯帝在平台召见并赋四诗褒奖。','Marched north to relieve Beijing in 1630 and received four poems from Emperor Chongzhen.'],
+       [1648,'重庆石柱','坚守石柱卒年七十五','Defending Shizhu','晚年率部固守川东石柱，明亡后仍受南明封忠贞侯，1648年病逝。','Defended Shizhu in eastern Sichuan until her death in 1648 aged seventy-four.']],
+      [1630,'史','白杆兵万里勤王：正史唯一的女将列传','White-Staff troops and a unique biography','1630年皇太极兵临北京城下，各镇勤王兵马观望不前，五十六岁的秦良玉却变卖家产充饷，率石柱子弟千里北上连复四城。崇祯帝叹其“蜀锦征袍自剪成，桃花马上请长缨”，为晚明山河留下最铿锵的一笔。','Selling family assets to pay her troops, fifty-six-year-old Qin Liangyu marched from Sichuan to relieve Beijing, winning four imperial poems from Emperor Chongzhen.']);
+
+    path('丝路行纪与敦煌守望 · 跨洲与大漠','Silk Road envoys & Dunhuang guardianship (97–1994)','东汉甘英西出葱岭临波斯湾探大秦，明永乐陈诚五使西域抵撒马尔罕与赫拉特，现代画家常书鸿弃巴黎繁华守望敦煌莫高窟半世纪。','Gan Ying’s 97 CE mission toward Rome, Ming envoy Chen Cheng’s journeys to Samarkand and Herat, and Chang Shuhong’s lifelong guardianship of Dunhuang.');
+    life('ganying','甘英','Gan Ying','donghan',60,110,'东汉西域副使','Han envoy to the Persian Gulf',['甘副使'],
+      ['《后汉书》卷八十八·西域传',wiki('後漢書/卷88')],wurl('甘英'),ai22(0,1),
+      '甘英是东汉西域都护班超麾下掾史。汉和帝永元九年（97年），班超遣甘英出使大秦（罗马帝国）。他自龟兹、疏勒（今喀什）翻越葱岭，穿越安息（帕提亚）帝国腹地，直抵条支（今伊拉克南部）临西海（波斯湾）岸边。虽因安息船人夸大航海艰险未能渡海，但甘英成为有史可查抵达最西方的中国古代使节，其见闻写入《后汉书·西域传》，奠定了汉代对西亚与罗马世界的认知。',
+      'Subordinate of Ban Chao who in 97 CE crossed the Pamirs and Parthia to reach the Persian Gulf in search of Rome (Daqin), bringing back Han China’s earliest firsthand account of Western Asia.',
+      '甘英当年究竟走到了哪里？','学界普遍考定他穿越今新疆喀什、中亚与伊朗高原，抵达两河流域南端临波斯湾（“西海”）的条支港；这是中国古代官方使团西行最远的一次陆路探险。','Scholars identify his farthest point as the head of the Persian Gulf in southern Mesopotamia—the farthest westward official Han embassy.',
+      [[91,'龟兹','佐班超镇守西域都护府','Serving under Ban Chao','在西域都护府驻地龟兹协助班超经略丝路诸国。','Served at Ban Chao’s Western Regions headquarters in Kucha.'],
+       [97,'新疆喀什','自疏勒西出葱岭使大秦','Mission toward Rome','永元九年自疏勒（喀什）启程翻越葱岭、穿安息抵条支西海之滨（境内以喀什标出关口岸）。','Departed Kashgar across the Pamirs to reach the Persian Gulf in 97 CE.',['97年西抵条支西海 · 喀什出关合读','Reached Persian Gulf in 97 CE; Kashgar gateway context']],
+       [102,'洛阳','归报西亚与大秦实录','Reporting to Luoyang','所记安息、条支、大秦山川物产收入东汉史馆，后成《后汉书·西域传》重要史源。','His geographic reports entered Han archives and the Book of the Later Han.',['约102年前后 · 史料归档合读','c. 102; archive context']]],
+      [97,'史','永元九年望西海：汉使与罗马帝国擦肩而过','Looking across the Persian Gulf in 97 CE','公元97年波斯湾畔的海风吹过甘英衣袂，距地中海东岸的罗马行省仅一步之遥。虽然安息船人的一番危言阻断了汉罗直接通使，但甘英带回的万里风土志，已让洛阳史官第一次清晰望见了欧亚大陆西端。','Standing on the Persian Gulf in 97 CE, Gan Ying came within reach of Roman territory; though dissuaded from sailing, his report opened Western Asia to Han historiography.'],
+      ['约60年','约110年']);
+    life('chencheng','陈诚','Chen Cheng','ming',1365,1457,'字子鲁 · 吉水人 · 明代陆路使节','Ming Yongle envoy to Central Asia',['陈子鲁'],
+      ['《明史》卷三百三十二·西域传',wiki('明史/卷332')],wiki('西域番國志'),ai22(1,1),
+      '陈诚字子鲁，江西吉水人，洪武二十七年进士。明永乐年间，与郑和七下西洋相呼应，陈诚奉命五次出使西域（1413—1420），其中1413—1415年作为正使经肃州、哈密、吐鲁番、别失八里、撒马尔罕直抵帖木儿帝国都城哈烈（今阿富汗赫拉特）。归国后撰《西域番国志》《西域行程记》，详录中亚十七国山川城郭、巴扎商贸与风俗，堪称明代陆上丝路百科全书。',
+      'Ming scholar-diplomat who led five overland embassies to Central Asia under Emperor Yongle (1413–1420), reaching Samarkand and Herat and writing indispensable eyewitness accounts of the Timurid realm.',
+      '陈诚出使西域与郑和下西洋有何历史呼应？','永乐朝推行海陆并进的对外交往：郑和统宝船经略印度洋，陈诚则率陆路使团贯通河西走廊至帖木儿帝国，其《西域番国志》与马欢《瀛涯胜览》并称明代域外地理双璧。','While Zheng He sailed the Indian Ocean, Chen Cheng reopened overland diplomacy with the Timurids; his travelogues rival Ma Huan’s maritime records.',
+      [[1406,'南京','入翰林任吏部员外郎','Ming official in Nanjing','洪武进士，早年曾出使安南与西宁，以干练外交才干获永乐帝赏识。','Passed the palace exam and gained diplomatic experience under Yongle.'],
+       [1414,'新疆哈密','出使撒马尔罕与哈烈','Embassy to Timurid Herat','1413年出嘉峪关经哈密、吐鲁番西赴撒马尔罕与哈烈（今赫拉特），1415年归京献《西域番国志》（境内以哈密标丝路门户）。','Passed Hami and Turpan to reach Samarkand and Herat in 1414.',['1414年抵撒马尔罕/赫拉特 · 哈密门户合读','Reached Samarkand & Herat in 1414; Hami gateway context']],
+       [1420,'北京','五使西域毕归报京师','Five embassies completed','1413至1420年间五次奉使西域，沟通明朝与帖木儿帝国朝贡贸易，晚年归老江西。','Completed five Central Asian missions by 1420 before retiring to Jiangxi.']],
+      [1414,'政','西域番国志：永乐朝陆上丝路百科全书','Encyclopedia of the Ming overland Silk Road','与同时代郑和船队扬帆南海一样，陈诚骑马穿越塔克拉玛干北缘与帕米尔，在撒马尔罕的集市与赫拉特的学堂里逐日记录风物。这份写实冷静的《西域番国志》，为十五世纪中亚史留下了独一无二的中文实录。','Parallel to Zheng He’s voyages, Chen Cheng’s clear-eyed diary of Samarkand and Herat remains a priceless Chinese record of 15th-century Central Asia.',wiki('西域番國志')]);
+    life('changshuhong','常书鸿','Chang Shuhong','roc',1904,1994,'杭州人 · 敦煌守护神','Founding Director of Dunhuang Art Institute',['敦煌守护神'],
+      wref('常书鸿','常书鸿'),wurl('敦煌研究院'),print('敦煌之子常书鸿.jpg',250,40,560,1026,1368),
+      '常书鸿是浙江杭州人，1927年赴法国留学，油画多次入选巴黎沙龙展。1935年在塞纳河畔旧书摊偶见伯希和《敦煌图录》，震撼于祖国千年壁画惨遭劫掠，毅然放弃巴黎优渥生活回国。1943年他穿越河西走廊抵达荒凉的莫高窟，1944年出任国立敦煌艺术研究所首任所长，在无水无电的戈壁中筑沙墙、清积沙、编号临摹壁画，坚守大漠近五十年，终老后长眠莫高窟对面三危山下。',
+      'Paris-trained painter from Hangzhou who gave up a European career after seeing Paul Pelliot’s Dunhuang plates in 1935, moved to the desert in 1943, and devoted nearly fifty years to protecting the Mogao Caves.',
+      '常书鸿为什么被称为“敦煌守护神”？','1943年他到达莫高窟时，洞窟无人看管、流沙掩门、壁画剥落；他率领第一代敦煌人忍受严寒孤寂与家庭变故，修筑围墙、抢救编号并系统临摹，让莫高窟从荒废走向世界文化遗产保护典范。','Arriving at neglected, sand-buried caves in 1943, he built protective walls, cataloged the grottoes, and trained generations of Dunhuang conservationists.',
+      [[1936,'北京','弃巴黎归国任教北平艺专','Returning from Paris','1935年在巴黎见《敦煌图录》深受震动，1936年辞去海外教职归国。','Left Paris in 1936 after encountering Dunhuang photographs to serve China’s art heritage.'],
+       [1943,'敦煌莫高窟','西入大漠筹建敦煌研究所','Arriving at Mogao Caves','1943年春抵敦煌莫高窟，1944年任国立敦煌艺术研究所首任所长，开启近半世纪坚守。','Reached the Mogao Caves in 1943 and became founding director of the Dunhuang institute in 1944.'],
+       [1994,'敦煌莫高窟','逝世归葬三危山畔','Eternal rest facing Mogao','1994年病逝北京，骨灰依遗愿安葬于莫高窟对面三危山下，生生世世守望敦煌。','Died in 1994; his ashes rest on Mount Sanwei facing the Mogao Caves.']],
+      [1943,'史','大漠五十年：从塞纳河畔到莫高窟三危山','From the Seine to fifty years in the desert','1943年的敦煌没有自来水、没有电灯，只有漫天黄沙与摇摇欲坠的千年彩塑。常书鸿用一生回答了一个画家对文明的承诺——“如果来生再活一次，我还要到敦煌去。”','Trading Paris studios for freezing desert mud huts in 1943, Chang devoted his life to saving a millennium of Silk Road art.',wurl('敦煌研究院')]);
   }
 
 

@@ -1102,5 +1102,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Mao Yisheng’s Qiantang River Bridge opened in September 1937, Zhu Kezhen began Zhejiang University’s westward trek in November, and the bridge was blown up in December to halt the Japanese advance.',url:'https://zh.wikipedia.org/wiki/%E9%92%B1%E5%A1%98%E6%B1%9F%E5%A4%A7%E6%A1%A5'},
   {year:1938,who:['meiyiqi','wenyiduo','hualuogeng'],kind:'联大',title:'昆明西南联大的战时学脉',
     body:'1938年春，北大、清华、南开三校在昆明合组国立西南联合大学。梅贻琦主持校务，闻一多徒步入滇执教，华罗庚在城郊简陋农舍中完成《堆垒素数论》。',
-    en:'In Kunming from 1938, Mei Yiqi led Southwest Associated University while Wen Yiduo taught literature and Hua Luogeng completed his classic number-theory monograph by oil lamp.',url:'https://zh.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E8%A5%BF%E5%8D%97%E8%81%94%E5%90%88%E5%A4%A7%E5%AD%A6'}
+    en:'In Kunming from 1938, Mei Yiqi led Southwest Associated University while Wen Yiduo taught literature and Hua Luogeng completed his classic number-theory monograph by oil lamp.',url:'https://zh.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E8%A5%BF%E5%8D%97%E8%81%94%E5%90%88%E5%A4%A7%E5%AD%A6'},
+  {year:97,who:['banchao','ganying'],kind:'西域',title:'班超遣甘英出使大秦',
+    body:'东汉永元九年（97年），西域都护班超派副使甘英西出葱岭、经安息抵条支临西海（波斯湾），虽因安息船人言海水广大而止步，却带回了东汉对西亚与罗马世界最翔实的实录。',
+    en:'In 97 CE Protector General Ban Chao dispatched Gan Ying across Parthia to the Persian Gulf, yielding Han China’s earliest firsthand geographic report on Western Asia and Rome.',url:'https://zh.wikisource.org/wiki/後漢書/卷88'},
+  {year:1130,who:['hanshizhong','lianghongyu'],kind:'抗金',title:'镇江黄天荡击鼓阻金军',
+    body:'建炎四年（1130年），韩世忠率八千宋军扼守镇江江面阻击北撤的金兀术十万大军，夫人梁红玉亲登中军楼船击鼓助阵，困金军于黄天荡四十八日。',
+    en:'In 1130 Han Shizhong trapped Jurchen forces along the Yangtze near Zhenjiang for 48 days while his wife Liang Hongyu beat the war drums from the command vessel.',url:'https://zh.wikisource.org/wiki/宋史/卷364'},
+  {year:1310,who:['zhaomengfu','guandaosheng'],kind:'书画',title:'吴兴松雪斋与《我侬词》',
+    body:'元代书画宗师赵孟頫与夫人管道昇伉俪情深、同擅墨竹与小楷；元仁宗曾命将夫妇墨迹同装一卷藏于秘府，世称“管夫人”墨竹与《我侬词》皆为艺林佳话。',
+    en:'Yuan master Zhao Mengfu and his wife Guan Daosheng formed China’s most celebrated artistic partnership, praised by the imperial court for their calligraphy and ink bamboo.',url:'https://zh.wikisource.org/wiki/元史/卷172'}
 );
