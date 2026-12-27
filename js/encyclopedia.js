@@ -1120,5 +1120,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Just 32 months after its first atomic test, China tested its first hydrogen bomb at Lop Nur on 17 June 1967 through the breakthroughs of Yu Min, Guo Yonghuai and Cheng Kaijia.',url:'https://zh.wikipedia.org/wiki/%E4%B8%A4%E5%BC%B9%E4%B8%80%E6%98%9F'},
   {year:1965,who:['qianxuesen','zhaojiuzhang'],kind:'航天',title:'东方红一号总体方案立项',
     body:'赵九章1958年起倡议研制人造卫星并在1965年出任卫星设计院院长，与统筹火箭系统工程的钱学森共同推进东方红一号总体方案立项，为1970年4月24日成功发射奠定基石。',
-    en:'In 1965 Zhao Jiuzhang led the satellite design blueprint alongside systems engineer Qian Xuesen, launching the Dong Fang Hong 1 project that reached orbit in April 1970.',url:'https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BA%A2%E4%B8%80%E5%8F%B7'}
+    en:'In 1965 Zhao Jiuzhang led the satellite design blueprint alongside systems engineer Qian Xuesen, launching the Dong Fang Hong 1 project that reached orbit in April 1970.',url:'https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BA%A2%E4%B8%80%E5%8F%B7'},
+  {year:1045,who:['shenkuo','bisheng'],kind:'活字',title:'庆历活字与《梦溪笔谈》实录',
+    body:'北宋庆历年间（1041—1048）布衣毕昇发明胶泥活字印刷术；毕昇卒后其胶泥印版为沈括群从所得，沈括遂于《梦溪笔谈》中详录其工序，使这项划时代发明得以传世。',
+    en:'Between 1041 and 1048 commoner Bi Sheng invented ceramic movable type; Shen Kuo’s relatives preserved his type, enabling Shen to document the invention in Dream Pool Essays.',url:'https://zh.wikisource.org/wiki/夢溪筆談/卷18'},
+  {year:1350,who:['huanggongwang','nizan'],kind:'丹青',title:'元季山水双璧：富春山居与清閟阁',
+    body:'至正十年（1350年）黄公望在富春江畔题跋《富春山居图》成卷；同为“元四家”的无锡名士倪瓒亦以清旷简淡的折带皴开辟江南水墨新境，二人并领元末文人画风气。',
+    en:'Around 1350 Huang Gongwang completed Dwelling in the Fuchun Mountains while fellow Yuan master Ni Zan forged an austere ink-wash style around Lake Tai.',url:'https://zh.wikipedia.org/wiki/%E5%AF%8C%E6%98%A5%E5%B1%B1%E5%B1%85%E5%9C%96'},
+  {year:1632,who:['xuguangqi','songyingxing'],kind:'格致',title:'晚明实学双峰：《农政全书》与《天工开物》',
+    body:'崇祯年间徐光启在京师主修《崇祯历书》并留下农学巨著《农政全书》，江西奉新学者宋应星亦在任教分宜期间潜心田野工艺调查，数年后刊行百科全书《天工开物》。',
+    en:'While Xu Guangqi directed calendar reform and agricultural studies in Beijing, Song Yingxing surveyed crafts and metallurgy in Jiangxi for his encyclopedia Tiangong Kaiwu.',url:'https://zh.wikisource.org/wiki/天工開物'}
 );

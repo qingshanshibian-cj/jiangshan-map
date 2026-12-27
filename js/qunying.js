@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3461,6 +3461,162 @@
        [1957,'北京','获华罗庚赏识调入数学所','Recruited by Hua Luogeng','受华罗庚破格调入北京中科院数学研究所，开启冲击哥德巴赫猜想之路。','Joined the Chinese Academy of Sciences Institute of Mathematics in Beijing in 1957.'],
        [1973,'北京','发表“1+2”陈氏定理全文','Chen’s theorem published','在六平方米小屋用数麻袋草稿纸完成完整证明，震动世界数学界，1996年卒于北京。','Published the full proof of Chen’s theorem in 1973; died in Beijing in 1996.']],
       [1973,'史','六平方米小屋与几麻袋草稿纸：攀登哥德巴赫猜想','A six-square-meter room and Chen’s theorem','1978年徐迟报告文学《哥德巴赫猜想》发表后，埋首六平方米锅炉房小屋演算素数的陈景润成为改革开放前夕亿万青年的科学灯塔，也点燃了整代中国人向科学进军的春天。','Working by dim light with sacks of scratch paper, Chen’s 1973 theorem inspired an entire generation of young Chinese to embrace science in 1978.',wurl('陈氏定理')]);
+  }
+
+  // XXIV. Chinese medicine, agronomy/craft, and masters of painting, tea & calligraphy (452 figures).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,baigong:true,
+    title:['中华医药、农工与书画百工','Medicine, crafts & masters of painting']});
+  {
+    const ai24=(col,row)=>({sheet:24,crop:[512*col,512*row,512,1024,1024]});
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter,dates)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site],dates);
+    };
+    Object.assign(places,{
+      河北任丘:['Renqiu, Hebei',116.10,38.71],山东临淄:['Linzi, Shandong',118.30,36.82],
+      陕西咸阳:['Xianyang, Shaanxi',108.71,34.33],河南南阳:['Nanyang, Henan',112.53,32.99],
+      陕西耀州:['Yaozhou, Shaanxi',108.98,34.91],山东寿光:['Shouguang, Shandong',118.79,36.86],
+      开封汴梁:['Kaifeng (Bianliang)',114.31,34.80],江西分宜:['Fenyi, Jiangxi',114.69,27.81],
+      湖北天门:['Tianmen (Jingling), Hubei',113.17,30.66],浙江富阳:['Fuyang (Fuchun River)',119.96,30.05],
+      江苏无锡:['Wuxi, Jiangsu',120.31,31.49],江苏苏州:['Suzhou, Jiangsu',120.59,31.30]
+    });
+
+    path('悬壶济世与医圣药王 · 中医临床根基','Masters of Chinese medicine (400 BCE–682)','战国扁鹊周游列国奠定望闻问切四诊法，东汉医圣张仲景著《伤寒杂病论》确立辨证论治，唐代药王孙思邈以《千金方》与《大医精诚》垂范千古。','Bian Que’s four diagnostic methods, Zhang Zhongjing’s clinical treatise, and Sun Simiao’s medical ethics.');
+    life('bianque','扁鹊','Bian Que','zhanguo',-407,-310,'姓秦名越人 · 渤海郑人','Legendary founder of Chinese diagnostics',['秦越人'],
+      ['《史记》卷一百五·扁鹊仓公列传',wiki('史記/卷105')],wurl('扁鹊'),print('Chinese_woodcut,_Famous_medical_figures;_Portrait_of_Bian_Que_Wellcome_L0039317.jpg',175,215,155,533,800),
+      '扁鹊姓秦名越人，战国时期渤海郡郑（今河北任丘）人。他游医齐、赵、魏、秦诸国，随俗为变，兼长内科、妇科、儿科与针灸，确立望、闻、问、切“四诊法”并首重脉诊。《史记》记载其望齐桓侯之色而知病入骨髓、针灸救活虢太子尸厥等著名医案，后入秦为太医令李醯所忌被害，成为中国医学史上最早立传的名医宗师。',
+      'Warring States physician Qin Yueren, famed as Bian Que, who traveled across rival states, pioneered pulse diagnosis and the four-method clinical exam, and received the earliest medical biography in Sima Qian’s Shiji.',
+      '《史记》中扁鹊为何横跨数百年？','司马迁在《扁鹊列传》中整合了战国诸地多个神医传说，学界一般认为“扁鹊”既是战国名医秦越人之号，也是当时民间对游方名医学派的尊称。','Historians note that Sima Qian combined accounts of Qin Yueren with wider Warring States healer traditions under the honorific title Bian Que.',
+      [[-380,'河北任丘','习医渤海开启游医之路','Origins in Bohai','早年于渤海郡郑（今河北任丘）从长桑君学医，习脉诊与方药。','Trained in pulse diagnosis and herbal medicine in Hebei.',['约战国中期 · 传世年代合读','Mid-Warring States; traditional chronology']],
+       [-360,'山东临淄','过齐见桓侯望色断病','Diagnosing Lord Huan of Qi','游医齐国临淄，望齐桓侯面色预判病势由腠理入骨髓，留“讳疾忌医”典故。','Warned Qi’s ruler by complexion alone, inspiring the idiom on hiding illness.',['约战国中期 · 齐国医案','Mid-Warring States; Qi case']],
+       [-310,'陕西咸阳','入秦行医遭忌遇害','Final journey to Qin','晚年西入秦国咸阳，因医术高明遭秦太医令李醯嫉妒派人刺杀。','Assassinated in Qin after outshining the court physician.',['约前310年前后 · 传世年代合读','c. 310 BCE; traditional date']]],
+      [-360,'史','望闻问切与讳疾忌医：中国最早的名医列传','Four diagnostic methods in the Shiji','司马迁在《史记》中专辟《扁鹊仓公列传》，把民间医家与帝王将相并列。扁鹊在齐国“望而知之”的警示，不仅确立了中医四诊合参传统，更道出了防微杜渐的千古哲理。','By giving Bian Que a full Shiji biography, Sima Qian placed clinical medicine alongside statesmanship, preserving the four-method exam for two millennia.'],
+      ['约前407年','约前310年']);
+    life('zhangzhongjing','张仲景','Zhang Zhongjing','donghan',150,219,'名机 · 南阳涅阳人 · 医圣','Sage of Chinese medicine',['张机'],
+      ['张仲景《伤寒杂病论》自序',wiki('傷寒論')],wurl('张仲景'),print('Chinese_woodcut,_Famous_medical_figures;_Zhang_Zhongjing_Wellcome_L0039319.jpg',185,220,145,533,800),
+      '张仲景名机，东汉南阳涅阳（今河南邓州、南阳一带）人，曾举孝廉、传任长沙太守。建安年间大疫频发，其宗族二百余口不到十年死去三分之二，其中十分之七死于伤寒。他痛感时弊，勤求古训、博采众方，写成十六卷《伤寒杂病论》（后世分为《伤寒论》与《金匮要略》），首次系统建立六经辨证与理法方药完备体系，被后世尊为“医圣”。',
+      'Eastern Han physician from Nanyang who survived devastating late-Han epidemics that killed two-thirds of his clan and authored Treatise on Cold Damage, founding Chinese clinical medicine.',
+      '《伤寒杂病论》为什么被称作“众方之祖”？','张仲景创造性地将外感热病归为六经传变，确立“观其脉证，知犯何逆，随证治之”的辨证论治原则，所载桂枝汤、麻黄汤、小柴胡汤等百余首经方至今仍广泛用于临床。','His six-channel framework and formulas such as Guizhi and Xiaochaihu decoctions established syndrome differentiation and remain in clinical use today.',
+      [[175,'河南南阳','师从同郡张伯祖习医','Training in Nanyang','早年于故乡南阳刻苦钻研医典，渐成名医。','Studied medicine under local master Zhang Bozu in Nanyang.',['东汉灵帝间 · 南阳习医','Late 2nd c.; Nanyang training']],
+       [200,'湖南长沙','传任长沙太守坐堂行医','Serving in Changsha','相传任长沙太守期间每月初一、十五在大堂为百姓诊病，留“坐堂医”佳话。','Traditionally recalled for holding public clinics in the Changsha government hall.',['建安年间 · 长沙合读','Jian’an era; Changsha tradition']],
+       [205,'河南南阳','撰《伤寒杂病论》传世','Treatise on Cold Damage','痛惜建安大疫夺去宗族百余人性命，勤求古训写就《伤寒杂病论》。','Completed his monumental clinical treatise after devastating Jian’an epidemics.',['约建安十年 · 成书合读','c. 205; treatise composition']]],
+      [205,'政','建安大疫与《伤寒杂病论》：确立辨证论治','Epidemics and clinical syndrome differentiation','在兵燹与瘟疫交织的东汉末年，张仲景在自序里沉痛写下宗族十去其七的惨剧。他没有退向玄虚祈禳，而是以冷静的临床观察归纳出严密的辨证施治体系，为中医立下千年临床准绳。','Facing catastrophic epidemics at the end of the Han, Zhang rejected superstition for systematic clinical observation that shaped Chinese medicine for 1,800 years.',wiki('傷寒論')],
+      ['约150年','约219年']);
+    life('sunsimiao','孙思邈','Sun Simiao','tang',581,682,'京兆华原人 · 药王','King of Medicine & author of Thousand Gold Formulas',['孙真人'],
+      ['《旧唐书》卷一百九十一·方伎传',wiki('舊唐書/卷191')],wiki('備急千金要方'),print('Chinese_woodcut,_Famous_medical_figures;_Sun_Simiao_Wellcome_L0039324.jpg',210,225,140,533,800),
+      '孙思邈是唐代京兆华原（今陕西铜川耀州）人，博通经史百家与道佛典籍，曾屡辞隋文帝、唐太宗、唐高宗征召，隐居太白山与耀州五台山（今药王山）采药济世。他认为“人命至重，有贵千金”，历数十年写成《备急千金要方》《千金翼方》六十卷，收录五千余方，首创妇科、儿科专卷，其开篇《大医精诚》成为中国医德最高典范，寿逾百岁卒于永淳元年（682年）。',
+      'Centenarian Tang physician from Shaanxi who declined imperial posts to compile Essential Formulas Worth a Thousand Gold and authored China’s foundational code of medical ethics.',
+      '《大医精诚》提出了怎样的行医准则？','孙思邈主张医生须兼具“精”（医术精湛）与“诚”（品德赤诚），无论贵贱贫富、老幼妍媸，皆应一视同仁，“不得问其贵贱贫富，怨亲善友”，至今仍是医学生必诵经典。','He demanded both technical mastery (“jing”) and compassion (“cheng”), treating rich and poor, friend and foe with equal devotion.',
+      [[630,'长安','屡辞朝廷征召隐居采药','Declining court office','唐太宗、高宗先后召至京师赐官，孙思邈固辞不受，返山潜心医学。','Repeatedly declined imperial appointments in Chang’an to practice freely.',['贞观至显庆间 · 长安合读','Early Tang; Chang’an context']],
+       [652,'陕西耀州','成《备急千金要方》三十卷','Thousand Gold Formulas','于故乡耀州与终南山整理毕生医案，永徽三年写成《备急千金要方》。','Completed Essential Formulas Worth a Thousand Gold in 652.'],
+       [682,'陕西耀州','成《千金翼方》百岁辞世','Supplement & centenarian death','晚年再撰《千金翼方》三十卷补遗，永淳元年（682年）卒于故里，寿逾百岁。','Completed his 30-chapter supplement before dying aged over 100 in 682.']],
+      [652,'文','大医精诚：人命至重，有贵千金','Medical ethics worth a thousand gold','“凡大医治病，必当安神定志，无欲无求，先发大慈恻隐之心，誓愿普救含灵之苦。”孙思邈在公元652年写下的《大医精诚》，比近代医学伦理学早了一千余年，至今仍温暖着每一代医者。','Written in 652, Sun’s essay on medical ethics demanded equal compassion for every suffering soul—a timeless counterpart to the Hippocratic oath.',wiki('備急千金要方')],
+      ['约581年','682年']);
+
+    path('齐民要术与天工开物 · 农工格致百科','Agronomy, printing & technology (533–1637)','北魏贾思勰撰《齐民要术》，北宋布衣毕昇发明胶泥活字，晚明徐光启合译《几何原本》并著《农政全书》，宋应星田野调研成《天工开物》。','Jia Sixie’s agronomy, Bi Sheng’s movable type, Xu Guangqi’s geometry & agriculture, and Song Yingxing’s craft encyclopedia.');
+    life('jiasixie','贾思勰','Jia Sixie','nanbei',480,550,'北魏齐郡益都人 · 高阳太守','Northern Wei agronomist & author of Qimin Yaoshu',['贾太守'],
+      ['贾思勰《齐民要术》自序',wiki('齊民要術')],wurl('齐民要术'),print('贾思勰像.jpg',365,145,110,800,600),
+      '贾思勰是北魏齐郡益都（今山东寿光、青州一带）人，曾任高阳郡太守。面对战乱后北方农业凋敝，他遍访齐鲁、晋冀老农并亲身试种畜牧，约于533至544年间写成十卷九十二篇的《齐民要术》。全书系统总结黄河中下游耕作保墒、绿肥轮作、果树嫁接、畜牧兽医与酿造食品加工技术，是世界现存最早、最完整的农学百科全书。',
+      'Northern Wei prefect in Shandong who interviewed veteran farmers and conducted field experiments to author Qimin Yaoshu (c. 533–544), the world’s earliest surviving comprehensive agricultural manual.',
+      '《齐民要术》中的“齐民”是什么意思？','“齐民”即平民百姓；“要术”指谋生安民的实用技艺。贾思勰在序言中强调“采捃经传，爰及歌谣，询之老成，验之行事”，把田间经验提升到了科学农学高度。','“Qimin” means ordinary commoners; Jia combined classical texts with folk songs, farmer interviews and firsthand trials to serve everyday livelihoods.',
+      [[520,'洛阳','仕北魏历官考察中原农事','Northern Wei service','早年仕北魏并游历河北、山西、河南等地，留心各地耕作畜牧异同。','Observed farming and livestock practices across North China under Northern Wei.',['北魏后期 · 中原游历','Late Northern Wei; travels']],
+       [535,'山东寿光','任高阳太守撰《齐民要术》','Writing Qimin Yaoshu','任高阳郡太守（今山东寿光一带），约533—544年写成《齐民要术》十卷。','Compiled the ten-volume Qimin Yaoshu while serving in Shandong.',['约533—544年 · 东魏成书','c. 533–544; composition']],
+       [544,'山东寿光','总结旱作农学惠泽千年','Legacy in agronomy','所创耕耙耱防旱保墒体系与轮作绿肥法被后世沿用逾千年。','His dryland tillage and crop-rotation methods guided Chinese farming for a millennium.',['约6世纪中叶 · 卒年无确载','Mid-6th c.; death year unknown']]],
+      [535,'政','采之老农，验之行事：《齐民要术》的实证精神','Empirical agronomy in Qimin Yaoshu','当六朝士族沉溺清谈玄言时，高阳太守贾思勰却俯身田埂，把老农谚语、种子选育、嫁接时令与酱醋酿造一一记录验证。这部十一万字的农书，至今读来仍满是泥土与烟火的温度。','While elites debated metaphysics, Jia walked the furrows of Shandong, recording seed selection, grafting and fermentation with empirical rigor.',wiki('齊民要術')],
+      ['约480年','约550年']);
+    life('bisheng','毕昇','Bi Sheng','beisong',972,1051,'北宋布衣发明家','Inventor of ceramic movable-type printing',['毕布衣'],
+      ['沈括《梦溪笔谈》卷十八·技艺',wiki('夢溪筆談/卷18')],wurl('毕昇'),print('Beijing.Musee_imprimerie.caracteres_mobiles.Bisheng.jpg',5,180,105,530,800),
+      '毕昇是北宋庆历年间（1041—1048）的平民工匠。针对雕版印刷刻一书须费数年、一字出错整版报废的局限，他独创胶泥活字印刷术：用细黏土刻制单字反文，火烧成陶质坚硬活字，在铁板上敷松脂、蜡与纸灰混合剂，置铁范排满活字，微火烘烤压平冷却即可刷印；印毕再烘烤取下活字重复使用，并设两板交替提速。此举比欧洲古腾堡金属活字早约四百年。',
+      'Northern Song commoner artisan who invented ceramic movable-type printing during 1041–1048—baking clay characters set in reusable wax-resin iron frames four centuries before Gutenberg.',
+      '我们今天是如何知道布衣毕昇的发明细节的？','正史未给布衣工匠立传，全赖同时代科学家沈括在《梦溪笔谈》卷十八用三百余字详尽记录了毕昇胶泥活字的制字、排版、拆版与“之、也等字每字有二十余印”的实用设计。','Dynastic histories ignored commoners; we owe our exact knowledge of Bi Sheng’s craft to Shen Kuo’s 300-character technical account in Dream Pool Essays.',
+      [[1025,'开封汴梁','北宋雕版坊间习印刷技艺','Early printing craft','北宋汴梁与江南书坊繁盛，毕昇在雕版印刷实践中萌生单字活排构想。','Worked amid Northern Song woodblock workshops before conceiving reusable type.',['北宋天圣间 · 汴梁合读','c. 1020s; Kaifeng context']],
+       [1045,'开封汴梁','庆历年间发明胶泥活字','Inventing clay movable type','庆历年间创制胶泥烧陶活字与松脂蜡板排版法，实现单字反复拆装印刷。','Perfected fired-clay movable type and reusable wax-resin plates during 1041–1048.',['庆历年间（1041—1048）','Qingli era (1041–1048)']],
+       [1051,'杭州城','卒后胶泥活字为沈括族人珍藏','Preserved in Jiangnan','毕昇逝世后，其胶泥活字印版由钱塘沈括群从所得，至今宝藏并载入《梦溪笔谈》。','After his death his clay type passed to Shen Kuo’s relatives in Hangzhou.',['约皇祐间 · 沈括记载合读','c. 1051; Shen Kuo account']]],
+      [1045,'政','胶泥火烧与松脂铁范：领先世界四百年的活字术','Clay type four centuries before Gutenberg','毕昇不仅想出把整版拆成单字，更用双板交替、常用字多刻二十余枚、用纸条标韵部检字等精巧工程思维，解决了活字效率难题。一位不见于正史的布衣工匠，就此改写了人类知识传播史。','Using twin alternating plates, extra copies of common characters, and rhyme-indexed storage, an unheralded Song artisan transformed how humanity prints books.',wiki('夢溪筆談/卷18')],
+      ['约972年','约1051年']);
+    life('xuguangqi','徐光启','Xu Guangqi','ming',1562,1633,'字子先 · 号玄扈 · 上海人','Ming scientist, translator of Euclid & agronomist',['徐文定'],
+      ['《明史》卷二百五十一·徐光启传',wiki('明史/卷251')],wiki('幾何原本'),print('徐光啟.jpg',55,140,305,415,800),
+      '徐光启字子先，号玄扈，南直隶松江府上海县（今上海徐家汇）人，万历三十二年进士，官至礼部尚书兼文渊阁大学士。他是中国近代科学启蒙的伟大先驱：1607年与意大利传教士利玛窦合译欧几里得《几何原本》前六卷，创立“点、线、面、平行、三角形”等汉语数学词汇；主持修撰《崇祯历书》引进西方天文数学；并在家乡试种甘薯、编纂六十卷《农政全书》，倡导“欲求超胜，必须会通”。',
+      'Shanghai-born Ming Grand Secretary who co-translated Euclid’s Elements with Matteo Ricci in 1607, coined modern Chinese geometry terms, led calendar reform, and authored the 60-chapter Complete Treatise on Agriculture.',
+      '徐光启翻译《几何原本》留下了哪些今天仍在使用的词？','几何、点、线、直线、曲线、平行线、角、直角、钝角、锐角、三角形、四边形、圆、半径等几乎全部基础中文几何术语，皆出自1607年徐光启与利玛窦之手。','Nearly all basic Chinese geometry vocabulary—point, line, parallel, angle, triangle, circle—was coined by Xu Guangqi and Matteo Ricci in 1607.',
+      [[1607,'北京','与利玛窦合译《几何原本》','Translating Euclid’s Elements','1607年在北京刻行《几何原本》前六卷，首次系统引入公理化演绎逻辑。','Published the Chinese translation of Euclid’s Elements Books I–VI in Beijing in 1607.'],
+       [1629,'北京','主修《崇祯历书》融通中西','Chongzhen calendar reform','崇祯二年受命开历局，组织中西学者编译《崇祯历书》百三十七卷。','Directed the 137-volume Chongzhen calendar reform integrating Western astronomy.'],
+       [1633,'上海','卒于京师归葬上海徐家汇','Legacy & Nongzheng Quanshu','崇祯六年卒于北京，归葬上海徐家汇，遗著《农政全书》六十卷由陈子龙等刊行。','Died in 1633 and was buried in Xujiahui, Shanghai; his Complete Treatise on Agriculture was published posthumously.']],
+      [1607,'文','欲求超胜，必须会通：1607年《几何原本》中译','Translating Euclid to surpass through synthesis','面对晚明空疏学风，徐光启敏锐看到《几何原本》的价值不在实用算题，而在严密的逻辑推理训练，盛赞其“不必疑，不必揣，不必试，不必改”。三百年后，“会通以求超胜”依然是最具远见的科学态度。','Recognizing that Euclid offered rigorous deductive reasoning rather than mere calculation, Xu urged China to synthesize global knowledge in order to surpass it.',wiki('幾何原本')]);
+    life('songyingxing','宋应星','Song Yingxing','ming',1587,1666,'字长庚 · 江西奉新人','Late-Ming scientist & author of Tiangong Kaiwu',['宋长庚'],
+      ['宋应星《天工开物》自序',wiki('天工開物')],wurl('宋应星'),ai24(0,0),
+      '宋应星字长庚，江西奉新人，万历四十三年举人，后六次赴京会试不第。在多次往返南北旅途及出任江西分宜教谕期间，他广泛走访田野农舍、织布机坊、瓷窑、矿井与冶铁工场，于崇祯十年（1637年）刊行《天工开物》三卷十八篇。全书配百余幅精细插图，涵盖农业、纺织、陶瓷、冶金、炼锌、造纸、采煤与舟车兵器，被李约瑟誉为“中国十七世纪的工艺百科全书”。',
+      'Jiangxi scholar who failed six metropolitan exams, surveyed farms, kilns, mines and workshops, and published Tiangong Kaiwu (1637)—acclaimed by Joseph Needham as China’s 17th-century encyclopedia of technology.',
+      '《天工开物》为何在明末清初一度在中国失传？','宋应星在序言坦言此书与八股科举毫无关系，加之明清易代战火与清代书禁，原刻本在国内渐稀；反倒早在17世纪传入日本被多次翻刻，民国初年学者才从日本寻回珍本重印。','Ignored by exam-focused literati and disrupted by dynastic war, it survived via early Japanese reprints and was rediscovered by Chinese scholars in the early 20th century.',
+      [[1615,'江西分宜','中举后六赴会试考察百工','Surveying workshops','万历四十三年中举，屡次北上会试沿途细察南北农工与矿冶技术。','Observed diverse regional crafts and mines across China while traveling for imperial exams.'],
+       [1637,'江西分宜','任分宜教谕刊行《天工开物》','Publishing Tiangong Kaiwu','崇祯十年在江西分宜任上写成并刊刻《天工开物》十八卷，图文并茂记述百工技艺。','Published the illustrated 18-chapter Tiangong Kaiwu while teaching in Fenyi in 1637.'],
+       [1644,'江西分宜','明亡归隐奉新终老故乡','Retiring to Fengxin','甲申之变后辞官隐居江西奉新山中，著书终老，约1666年卒。','Retired to his native Fengxin after the Ming collapse in 1644.',['约1666年前后 · 奉新终老','c. 1666; retired in Fengxin']]],
+      [1637,'政','此书于功名进取毫不相关：《天工开物》的百工图谱','China’s 17th-century encyclopedia of craft','当晚明士子人人埋首八股时艺，宋应星却在序言中坦然写下“丐大业文人，弃掷案头！此书于功名进取毫不相关也”，转而用一百二十余幅版画，为脚踏水车、炼锌鼓风与织机上的普通工匠立传。','Dismissing exam orthodoxy in his preface, Song documented the ingenuity of unnamed farmers, metallurgists, potters and weavers in 120 woodblock plates.',wiki('天工開物')],
+      ['1587年','约1666年']);
+
+    path('吴带当风、茶经与汴京长卷 · 盛唐至北宋艺林','Tang & Song painting, tea & urban scrolls (713–1145)','画圣吴道子在洛阳长安开创“吴带当风”，茶圣陆羽在湖州苕溪写就《茶经》与《六羡歌》，张择端以五米长卷《清明上河图》定格北宋东京汴梁。','Wu Daozi’s sweeping brushwork, Lu Yu’s Classic of Tea, and Zhang Zeduan’s panoramic Qingming Scroll.');
+    life('wudaozi','吴道子','Wu Daozi','tang',680,759,'又名道玄 · 阳翟人 · 画圣','Sage of Painting in High Tang',['吴道玄'],
+      ['张彦远《历代名画记》卷九',wiki('歷代名畫記/卷09')],wurl('吴道子'),ai24(1,0),
+      '吴道子又名道玄，唐代阳翟（今河南禹州）人。早年孤贫，在洛阳师从张旭、贺知章学书，后专攻丹青，开元年间被唐玄宗召入长安宫廷任内教博士、宁王友。他以抑扬顿挫、极具运动感的“兰叶描”取代六朝平直细线，所绘佛道人物衣褶飘举如风，世称“吴带当风”；相传在长安大同殿一日挥就嘉陵江三百里山水，于两京寺观作壁画三百余堵，被尊为“画圣”。',
+      'High Tang master from Henan summoned by Emperor Xuanzong to Chang’an, renowned for his kinetic “orchid-leaf” brushwork (“Wu’s robes billowing in the wind”) and over 300 temple murals.',
+      '“吴带当风”和“曹衣出水”有什么区别？','北齐曹仲达画人物衣纹紧贴躯体如刚出水，称“曹衣出水”；唐代吴道子笔势圆转飘逸、衣带似迎风飞扬，称“吴带当风”，代表了中国古代人物画两种截然不同的线条美学。','While Cao Zhongda’s clinging folds looked freshly emerged from water, Wu Daozi’s sweeping, rhythmic robes seemed caught in a brisk breeze.',
+      [[710,'洛阳','洛阳习书画初露锋芒','Early mastery in Luoyang','早年居洛阳研习草书笔法并化入绘画，于寺观作壁画震动东都。','Translated cursive calligraphy dynamics into bold temple murals in Luoyang.',['唐中宗至开元初 · 洛阳习画','Early 8th c.; Luoyang years']],
+       [725,'长安','入长安宫廷画嘉陵江山水','Imperial court in Chang’an','受唐玄宗召入宫廷，据传于大同殿一日画成嘉陵江三百里山水，获称画圣。','Served at Emperor Xuanzong’s court in Chang’an, painting Jialing River landscapes.',['开元年间 · 长安宫廷合读','Kaiyuan era; Chang’an court']],
+       [755,'洛阳','两京壁画三百余堵影响千载','Three hundred murals','一生于长安、洛阳寺观留下三百余堵宗教与人物壁画，虽原作不存，拓本与画风泽被敦煌与宋元。','Left over 300 murals across Luoyang and Chang’an whose legacy shaped centuries of painting.',['天宝末年前后 · 卒年无确载','c. 755; death year unknown']]],
+      [725,'文','吴带当风与大同殿山水：盛唐线条的解放','The liberation of brushwork in High Tang','从六朝严谨工整的铁线描，到吴道子笔下如狂草般飞动的兰叶描，盛唐的自信与气象尽在一笔提按之间。苏轼曾叹：“画至于吴道子，而古今之变，天下之能事毕矣。”','Turning calligraphic energy into sweeping figure lines, Wu Daozi embodied High Tang vitality—leading Su Shi to declare that with Wu, the transformations of painting reached completion.',wiki('歷代名畫記/卷09')],
+      ['约680年','约759年']);
+    life('luyu','陆羽','Lu Yu','tang',733,804,'字鸿渐 · 复州竟陵人 · 茶圣','Tea Sage & author of The Classic of Tea',['陆鸿渐','桑苎翁'],
+      ['《新唐书》卷一百九十六·隐逸传',wiki('新唐書/卷196')],wiki('茶經'),{source:'Lu_Yü.png',ext:'png',crop:[110,140,185,400,632]},
+      '陆羽字鸿渐，唐代复州竟陵（今湖北天门）人。幼为弃儿，由龙盖寺智积禅师抚养长大并习煎茶，青年时曾入戏班作优伶、遍游巴蜀荆楚与东南考察茶山名泉。安史之乱后定居浙江湖州苕溪，与颜真卿、僧皎然往来唱和，历二十余年写就三卷十节的《茶经》，系统总结茶叶源流、采制、器具与煮饮美学，辞朝廷征召不就，被尊为“茶圣”。',
+      'Orphan raised in a Hubei monastery who traveled China’s tea mountains before settling in Huzhou to write The Classic of Tea—the world’s first monograph elevating tea drinking into an art.',
+      '《茶经》是如何改变中国饮茶方式的？','唐以前人们常把茶叶混入葱姜橘皮煮成“茶粥”或药汤；陆羽在《茶经》中系统规范蒸青团茶炙烤碾罗、择水候汤与二十四器，开创了清饮品茗的东方茶道传统。','Replacing earlier spiced tea broths, Lu Yu codified steaming, roasting, water selection and twenty-four utensils, founding East Asian tea aesthetics.',
+      [[745,'湖北天门','幼居竟陵龙盖寺习煎茶','Youth in Jingling','幼年被智积禅师收养于复州竟陵龙盖寺，自小精于煎茶并酷爱文史。','Raised at Longgai Monastery in Jingling, Hubei, where he first learned tea brewing.',['天宝年间 · 竟陵早年','Tianbao era; youth in Hubei']],
+       [760,'吴兴','定居湖州苕溪著《茶经》','Writing The Classic of Tea','安史之乱后寓居湖州，与颜真卿、皎然交游，写成世界首部茶学专著《茶经》。','Settled in Huzhou after 755 and authored The Classic of Tea.'],
+       [780,'吴兴','作《六羡歌》辞征召终老苕溪','Song of Six Envies','屡辞朝廷太子文学等征召，以《六羡歌》明志，贞元二十年（804年）卒于湖州。','Declined court office with his Song of Six Envies and died in Huzhou in 804.',['唐代后期 · 诗作合读','Late 8th c.; poem context']]],
+      [780,'诗','六羡歌','Song of Six Envies','“不羡黄金罍，不羡白玉杯。不羡朝入省，不羡暮入台。”短短三十四字，道尽陆羽弃绝金玉功名、独恋故乡竟陵一江清水的隐逸襟怀，也正是《茶经》清雅之魂。','In thirty-four terse words, Lu Yu renounced golden goblets and high office for the clear river flowing past his hometown—the quiet spirit at the heart of tea culture.',wiki('六羨歌')]);
+    life('zhangzeduan','张择端','Zhang Zeduan','beisong',1085,1145,'字正道 · 密州东武人','Northern Song painter of the Qingming Scroll',['张正道'],
+      ['金张著《清明上河图》题跋',wurl('清明上河图')],wurl('张择端'),ai24(0,1),
+      '张择端字正道，山东密州东武（今山东诸城）人。早年游学汴京，后习绘画，工于界画，尤擅舟车、市桥、城郭与人物风俗。北宋徽宗朝供职翰林图画院，绘成高24.8厘米、长528.7厘米的绢本设色长卷《清明上河图》。画卷从汴京郊野春景徐徐展开，经汴河虹桥船运高潮直至城门闹市，细腻绘出八百余位各色人等与百余间店铺，成为中国古代写实风俗画的巅峰。',
+      'Shandong-born painter in Emperor Huizong’s Imperial Painting Academy whose 5.28-meter scroll Along the River During the Qingming Festival captured Northern Song Kaifeng in astonishing urban detail.',
+      '我们关于张择端生平的记载为什么非常稀少？','宋代画史几乎未载其详传，后人对其籍贯、字号与供职翰林图画院的了解，主要来自金代藏家张著在1186年写于《清明上河图》卷尾的八十五字题跋。','Song biographies barely mention him; our core facts come from an 85-character colophon written by Jin collector Zhang Zhu on the scroll in 1186.',
+      [[1101,'开封汴梁','游学汴京入翰林图画院','Imperial Painting Academy','早年自山东东武游学东京汴梁，以界画绝技供职宋徽宗翰林图画院。','Joined Emperor Huizong’s Painting Academy in Kaifeng.',['北宋徽宗朝 · 汴京供职','Huizong reign; Kaifeng academy']],
+       [1115,'开封汴梁','绘五米长卷《清明上河图》','Painting the Qingming Scroll','以写实界画全景绘出汴河漕运、虹桥险渡与东京街市酒楼百业。','Created his 5.28-meter urban panorama of Kaifeng along the Bian River.',['北宋宣和前 · 创作合读','Early 12th c.; scroll creation']],
+       [1127,'北京','画卷流转历代终藏故宫','Scroll’s enduring legacy','靖康之变后画卷流落北方，经金明清数百年递藏，今珍藏于北京故宫博物院。','Passing through Jin, Ming and Qing collections, the scroll now resides in Beijing’s Palace Museum.',['宋金之际 · 传世合读','Song–Jin transition; provenance']]],
+      [1115,'史','虹桥、漕船与八百市民：《清明上河图》里的北宋','Rainbow Bridge and 800 citizens in Kaifeng','没有帝王仪仗，没有神仙鬼怪，张择端把五米长的绢素全部交给了赶脚夫、船工、说书人、茶坊伙计与修车匠。靖康烽火之后，这幅画卷成了后人遥望北宋繁华最清晰的一扇窗口。','Ignoring emperors and deities, Zhang gave five meters of silk to boatmen, cartwrights, storytellers and shopkeepers—preserving Song urban life forever.',wurl('清明上河图')],
+      ['约1085年','约1145年']);
+
+    path('富春山居与吴门风流 · 元明文人画峰','Yuan & Ming literati masters (1347–1524)','黄公望晚年隐居富春江畔绘就《富春山居图》，倪瓒泛舟太湖以简淡枯笔写“胸中逸气”，唐寅筑苏州桃花庵以诗书画三绝惊艳吴门。','Huang Gongwang’s Fuchun Mountains, Ni Zan’s austere Lake Tai ink, and Tang Yin’s Peach Blossom Studio.');
+    life('huanggongwang','黄公望','Huang Gongwang','yuan',1269,1354,'字子久 · 号大痴道人 · 常熟人','Foremost of the Four Masters of the Yuan',['黄大痴','黄子久'],
+      ['夏文彦《图绘宝鉴》与《富春山居图》题跋',wurl('富春山居图')],wurl('黄公望'),ai24(1,1),
+      '黄公望本姓陆，字子久，号一峰、大痴道人，江苏常熟人，幼年过继永嘉黄氏。早年曾任浙西宪吏，中年因张闾案牵连入狱，出狱后绝意仕进，入全真教云游松江、杭州与富春江畔，五十岁始专攻山水画，著《写山水诀》。至正七年（1347年）年近八旬开始创作水墨长卷《富春山居图》，历三四年而成，以苍润披麻皴奠定明清六百年山水画宗风，居“元四家”之首。',
+      'Foremost of the Four Yuan Masters who turned to landscape painting past fifty after a brief imprisonment and spent his late seventies creating the immortal scroll Dwelling in the Fuchun Mountains.',
+      '《富春山居图》为什么分成两半？','清顺治七年（1650年）收藏家吴洪裕临终遗命将此画焚烧殉葬，其侄吴静庵从火中抢出，画卷前段烧损裁成《剩山图》（现藏浙江省博物馆），后段为《无用师卷》（现藏台北故宫博物院）。','In 1650 a dying collector ordered it burned as a burial offering; rescued from the flames, its two surviving sections are held in Hangzhou and Taipei.',
+      [[1315,'北京','中年受张闾案牵连绝意仕途','Turning from office','早年任书吏并随赴大都，受狱案牵连获释后看破仕途，归隐江南入道。','Abandoned official life after a 1315 political case and returned south.'],
+       [1347,'浙江富阳','居富春江畔绘《富春山居图》','Painting Fuchun Mountains','七十九岁始在富春江畔随游随画，1350年题跋赠无用师，成就中国山水画第一长卷。','Began Dwelling in the Fuchun Mountains at seventy-eight and completed it by 1350.'],
+       [1354,'江苏苏州','著《写山水诀》卒年八十六','Treatise & death','晚年往来常熟、苏州与松江授徒传艺，至正十四年卒，年八十六。','Taught landscape painting across Suzhou and Songjiang until his death in 1354.']],
+      [1347,'史','画中之兰亭：七十九岁高龄绘就《富春山居图》','The Orchid Pavilion of landscape painting','五十岁才正式提笔学画，七十九岁动笔绘《富春山居图》，黄公望在富春江畔不急不躁画了三四年，“兴之所至，不觉亹亹”。这份历经世变后的松弛与苍茫，让这幅水墨长卷成为中国山水画的永恒巅峰。','Beginning serious painting only at fifty and this scroll at seventy-eight, Huang distilled a lifetime of travel into ink-wash serenity along the Fuchun River.',wurl('富春山居图')]);
+    life('nizan','倪瓒','Ni Zan','yuan',1301,1374,'字元镇 · 号云林 · 无锡人','Yuan literati painter of sparse ink landscapes',['倪云林'],
+      ['《明史》卷二百九十八·隐逸传',wiki('明史/卷298')],wurl('倪瓒'),print('Портрет_Ни_Цзаня_ок_1340_Аноним.Гугун,_Тайбэй..jpg',388,92,88,800,342),
+      '倪瓒字元镇，号云林，江苏无锡人，“元四家”之一。早年家境富庶，筑清閟阁珍藏古籍名画、以极度洁癖闻名江南。至正年间见元末战乱将起，毅然散尽家财，驾一叶扁舟浪迹太湖五湖二十余年。其山水画创“折带皴”与“一河两岸、荒寒空亭”简淡构图，喜用干笔淡墨、画中绝少人物，留下画论名言“仆之所谓画者，不过逸笔草草，不求形似，聊以自娱耳”。',
+      'Wuxi literatus of the Four Yuan Masters who gave away his fortune ahead of late-Yuan rebellions to live on a Lake Tai houseboat, pioneering minimalist dry-brush landscapes.',
+      '倪瓒的山水画里为什么几乎从来不画人？','他曾答友人“世间哪得有人”——在元末兵荒马乱与避世心境中，无人空亭、寒林疏竹与辽阔水面正是他守护精神洁净的桃花源，也把中国文人画的“简淡荒寒”推至极致。','Asked why his landscapes had no figures, he replied there were none left in a chaotic world—turning empty pavilions and sparse trees into symbols of inner purity.',
+      [[1340,'江苏无锡','筑清閟阁藏书画鉴古','Qingbi Pavilion in Wuxi','在无锡故居建清閟阁收藏法书名画，与黄公望、张雨等名士诗画雅集。','Built Qingbi Pavilion in Wuxi as a famous center of Yuan book and art collecting.',['元至正初 · 无锡清閟阁','c. 1340; Qingbi Pavilion']],
+       [1352,'江苏无锡','散尽家财泛舟太湖避乱','Life afloat on Lake Tai','预见元末兵祸，变卖田产散给亲友，驾舟漂泊太湖、吴江、松江二十余年。','Dispersed his wealth to live on a houseboat across Lake Tai for over twenty years.'],
+       [1372,'江苏苏州','绘《容膝斋图》卒于明初','Rongxi Studio & death','明洪武五年绘代表作《容膝斋图》，洪武七年（1374年）病逝江阴，年七十四。','Painted his iconic Rongxi Studio in 1372 before dying in 1374.']],
+      [1352,'文','逸笔草草，聊写胸中逸气：太湖扁舟上的倪云林','A few untrammeled strokes on Lake Tai','别人画山要雄奇险峻，倪瓒只用枯笔淡墨画几块坡石、三五株瘦树、一座空亭与大片留白江水。正是在散尽家财、漂泊五湖的二十年里，他用最少的笔墨画出了中国画史上最辽阔的寂静。','Leaving vast expanses of blank paper between sparse trees and empty pavilions, Ni Zan turned twenty years of exile afloat into China’s purest minimalist ink art.',wurl('倪瓒')]);
+    life('tangyin','唐寅','Tang Yin','ming',1470,1524,'字伯虎 · 号六如居士 · 苏州人','Ming poet-painter of the Four Masters of Wu',['唐伯虎','六如居士'],
+      ['《明史》卷二百八十六·文苑二',wiki('明史/卷286')],wiki('桃花庵歌'),print('唐寅.jpg',145,115,145,430,800),
+      '唐寅字伯虎，号六如居士，江苏苏州人，与沈周、文徵明、仇英并称“吴门四家”。弘治十一年（1498年）南京应天府乡试高中第一名解元，翌年赴京会试因牵涉徐经科场泄题案下狱革黜，从此仕途断绝。南归后他在苏州城北桃花坞筑桃花庵，以卖画赋诗为生，师承周臣而融合南宋院体与元人笔意，存世《落霞孤鹜图》《秋风纨扇图》与《桃花庵歌》皆脍炙人口。',
+      'Suzhou prodigy who placed first in the 1498 provincial exam before an exam scandal ended his official hopes; living by his brush at Peach Blossom Studio, he became one of the Four Masters of Wu.',
+      '历史上的唐伯虎真像戏曲里那样风流富贵吗？','恰恰相反。1499年科场案毁了他的仕途，归乡后又遇妻离、家贫，晚年一度靠卖画度日、穷困潦倒；他装疯拒绝宁王朱宸濠叛乱招揽，才情横溢却一生坎坷。','Far from a wealthy playboy, the 1499 scandal ruined his career; he lived modestly by selling paintings and feigned madness to escape Prince Ning’s rebellion.',
+      [[1498,'南京','应天府乡试高中第一名解元','First place in Nanjing exam','弘治十一年二十九岁中应天府解元，声动江南，次年赴京因科场案遭黜。','Placed first in the 1498 Nanjing provincial examination before the 1499 scandal.'],
+       [1505,'江苏苏州','筑苏州桃花庵作《桃花庵歌》','Peach Blossom Studio','在苏州城北桃花坞筑庵隐居，卖画赋诗自给，作名篇《桃花庵歌》。','Built Peach Blossom Studio in Suzhou around 1505 and composed his famous song.',['弘治末至正德初 · 诗作合读','c. 1505; poem context']],
+       [1524,'江苏苏州','卖画终老卒于嘉靖二年','Final years in Suzhou','晚年潜心佛理自号六如居士，嘉靖二年十二月（1524年初）病逝苏州，年五十四。','Lived as a freelance painter in Suzhou until his death in early 1524.']],
+      [1505,'诗','桃花庵歌','Song of Peach Blossom Studio','科场蒙冤归来，唐寅在苏州桃花坞用最通俗流转的歌行体写下“别人笑我太疯癫，我笑他人看不穿”。看似狂放醉语，背后却是一个被体制放逐的天才以笔墨换酒、守护尊严的沧桑自白。','After disgrace in the capital, Tang Yin’s playful verses at Peach Blossom Studio mask a poignant declaration of artistic independence.',wiki('桃花庵歌')]);
   }
 
 

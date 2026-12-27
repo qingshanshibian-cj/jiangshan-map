@@ -51,6 +51,7 @@ const STATIC_TAG_ASSETS = [
   'js/minguo.js',
   'js/silkwomen.js',
   'js/liangdan.js',
+  'js/baigong.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
