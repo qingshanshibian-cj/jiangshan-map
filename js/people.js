@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const minguoGroup=el('details','cj-poem cj-grove');
     const jindaiGroup=el('details','cj-poem cj-grove');
     const kangqianGroup=el('details','cj-poem cj-grove');
     const nanmingGroup=el('details','cj-poem cj-grove');
@@ -377,12 +378,13 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo);
+        minguoGroup.hidden=!start.minguo;
         jindaiGroup.hidden=!start.jindai;
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -417,6 +419,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.minguo){
+        topicLinks.replaceChildren(chronicleLink(a,'lianda'),chronicleLink(a,'kexue'));
+        const mgRelated=[['zhantianyou-1909'],['caiyuanpei-1917','wangguowei-1925'],['caiyuanpei-1917','hushi-1917','zhoushuren-1918'],['sunzhongshan-1911']];
+        for(const id of mgRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.jindai){
         topicLinks.replaceChildren(chronicleLink(a,'jindai'),chronicleLink(a,'qimeng'));
         const jdRelated=[['linzexu-1839','linzexu-1842'],['lihongzhang-1895','dengshichang-1894'],['qiujin-1907','sunzhongshan-1911'],['sunzhongshan-1911']];
@@ -522,6 +532,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [minguoGroup,tr('前后合读 · 近代实业与大学先声','Related lives · modern science & universities'),['zhantianyou','caiyuanpei','wangguowei','hushi','zhoushuren','sunzhongshan','jiangjieshi']],
         [jindaiGroup,tr('前后合读 · 晚清至民国','Related lives · late Qing to Republic'),['linzexu','zengguofan','zuozongtang','lihongzhang','zhangzhidong','qiujin','sunzhongshan']],
         [kangqianGroup,tr('前后合读 · 康雍乾三朝','Related lives · High Qing'),['kangxi','yongzheng','qianlong','zhengchenggong','guyanwu','huangzongxi']],
         [nanmingGroup,tr('前后合读 · 海疆与故国','Related lives · Southern Ming & early Qing'),['zhengchenggong','liurushi','hongguang','shikefa','chenzilong','xiawanchun']],
@@ -1424,6 +1435,7 @@
   const nanmingMaps=window.ATLAS_NANMING;
   const kangqianMaps=window.ATLAS_KANGQIAN;
   const jindaiMaps=window.ATLAS_JINDAI;
+  const minguoMaps=window.ATLAS_MINGUO;
   const chronicleMeta={
     liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
@@ -1432,7 +1444,9 @@
     kangqian:{data:kangqianMaps,title:['康乾万里经略图','High Qing frontier campaigns'],seal:['康乾','KQ'],peer:'qingwen',tabs:{sanfan:['平三藩','Sanfan'],penghu:['澎湖·台湾','Taiwan'],nerchinsk:['尼布楚','Nerchinsk'],junggar:['准噶尔·伊犁','Ili'],torghut:['土尔扈特','Torghuts']},intro:['1673—1771 · 按五大战区与外交阶段展开康雍乾三朝边疆定型历程，古地按今地概示。','Five phases of High Qing frontier consolidation across southwest, Taiwan, Amur, Ili and Chengde.']},
     qingwen:{data:kangqianMaps,title:['盛清文坛与四库行迹图','High Qing letters & Siku Quanshu'],seal:['文苑','LIT'],peer:'kangqian',tabs:{nalan:['饮水词','Nalan'],liaozhai:['聊斋','Liaozhai'],taohua:['桃花扇','Peach Fan'],rulin:['儒林·红楼','Fiction'],siku:['随园·四库','Siku']},intro:['1670—1798 · 串联关外行营、淄川柳泉、秦淮随园、北京西山与文渊阁，读盛世下的多元文心。','Five literary landscapes connecting Shanhai Pass, Zichuan, Nanjing, Beijing’s Western Hills and Wenyuan Hall.']},
     jindai:{data:jindaiMaps,title:['晚清变局与铁路实业图','Late Qing crisis & modernization'],seal:['变局','MOD'],peer:'qimeng',tabs:{yapian:['1839警钟','1839–43'],zhennanguan:['镇南关','1885'],wuxu:['戊戌维新','1895–98'],jingzhang:['京张铁路','1905–09'],xinhai:['辛亥改制','1911–12']},intro:['1839—1912 · 从《海国图志》、镇南关、戊戌维新到京张铁路与辛亥教育改制，读近代中国的艰难转型。','Five turning points from world geography and border defence to reform, railways and the Republic.']},
-    qimeng:{data:jindaiMaps,title:['近代启蒙与新文化行迹图','Modern enlightenment & New Culture'],seal:['启蒙','NEW'],peer:'jindai',tabs:{tianyan:['天演·时务','1896–98'],liuri:['留日自题','1900–08'],xinqingnian:['新青年','1915–17'],beida:['北大·清华','1917–27'],shanghai:['上海文坛','1927–36']},intro:['1896—1936 · 串联天津、上海、北京红楼与清华园，看白话文、现代大学与新文学如何改变一代中国。','Five intellectual hubs tracing evolution theory, New Youth, Peking University, Tsinghua and modern Shanghai letters.']}
+    qimeng:{data:jindaiMaps,title:['近代启蒙与新文化行迹图','Modern enlightenment & New Culture'],seal:['启蒙','NEW'],peer:'jindai',tabs:{tianyan:['天演·时务','1896–98'],liuri:['留日自题','1900–08'],xinqingnian:['新青年','1915–17'],beida:['北大·清华','1917–27'],shanghai:['上海文坛','1927–36']},intro:['1896—1936 · 串联天津、上海、北京红楼与清华园，看白话文、现代大学与新文学如何改变一代中国。','Five intellectual hubs tracing evolution theory, New Youth, Peking University, Tsinghua and modern Shanghai letters.']},
+    lianda:{data:minguoMaps,title:['西南联大南迁与战时学脉图','Southwest Associated Univ. & wartime trek'],seal:['联大','SWU'],peer:'kexue',tabs:{beiping:['平津南迁','1937'],changsha:['长沙徒步','1937–38'],kunming:['昆明八年','1938–45'],lizhuang:['宜宾李庄','1940–45'],fuyuan:['烽火复员','1940–46']},intro:['1937—1946 · 沿着北平、天津、长沙、昆明与四川李庄，读抗战烽火中的“文军长征”与山河防线。','Five phases tracing the wartime evacuation of China’s universities to Changsha, Kunming and Lizhuang alongside frontline defence.']},
+    kexue:{data:minguoMaps,title:['民国科学与实业兴邦图','Republican science, bridges & industry'],seal:['格致','SCI'],peer:'lianda',tabs:{nantong:['南通博物','1895–05'],tanggu:['塘沽制碱','1926–43'],qiantang:['钱塘·庐山','1934–37'],foguang:['佛光唐构','1931–44'],meitan:['浙大湄潭','1937–46']},intro:['1895—1946 · 串联南通、塘沽、杭州钱塘江、五台山佛光寺与贵州湄潭，看一代科学家与工程师的实业救国足迹。','Five landmarks of modern Chinese industry, chemical engineering, bridge-building, geology and architectural preservation.']}
   };
   function chronicleLink(a,key,at=0,stop=0){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
@@ -1984,7 +1998,7 @@
       }
       if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing','roc'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian||item.jindai):d.key==='roc'?item.jindai:item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?item.yuanRoads:d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian||item.jindai):d.key==='roc'?(item.jindai||item.minguo):item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
       const rulers=el('button','cj-feature');

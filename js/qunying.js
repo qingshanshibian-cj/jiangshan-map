@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3029,6 +3029,147 @@
        [1927,'上海','定居上海虹口','Final decade in Shanghai','1927至1936年居上海，写下大量杂文并倡导新兴木刻运动。','Spent his final nine years in Shanghai until his death in 1936.']],
       [1903,'诗','自题小像','Inscribed on My Portrait','二十二岁的青年剪去辫发留影，写下“风雨如磐暗故园”。明知寒星微弱、故园沉暗，仍决意“我以我血荐轩辕”，这二十八字预演了鲁迅此后三十余年弃医从文、横眉冷对的一生。','Written at twenty-two after cutting his queue in Tokyo, twenty-eight words foreshadowed a lifetime devoted to awakening his homeland.',wiki('自題小像')],
       [1918,'文','狂人日记：从铁屋子中发出的第一声呐喊','A Madman’s Diary and the iron house','1918年发表的《狂人日记》是第一篇彻底用白话写成的现代小说。鲁迅在《呐喊》自序中把沉睡的旧社会比作绝无窗户的铁屋子，而狂人从满页“仁义道德”缝隙中看出的两个字，成了五四新文学最震撼的开篇。','Comparing traditional society to a windowless iron house, Lu Xun’s first vernacular story opened modern Chinese fiction with unforgettable force.',wiki('吶喊/自序')]);
+  }
+
+  // XXI. Republican science, industry, Southwest Associated University, and Anti-Japanese War heroes.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,minguo:true,
+    title:['民国科学、实业与抗战烽火','Republican science, industry & wartime defence']});
+  {
+    const wref=(label,page)=>[label,'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page)];
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,...chapters)=>{
+      const make=([year,kind,title,titleEn,body,bodyEn,ref,site])=>{
+        const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+        return [year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site];
+      };
+      const [title,link]=vol;
+      person(id,zh,en,'roc',[start,end],style,english,aliases,link,title,extra,
+        biog,summary,q,answer,answerEn,portrait,events,make(chapters[0]));
+      for(const c of chapters.slice(1))addChapter(id,make(c));
+    };
+    Object.assign(places,{
+      南京:['Nanjing',118.80,32.05],南通:['Nantong',120.89,31.98],塘沽:['Tanggu, Tianjin',117.65,39.02],四川五通桥:['Wutongqiao, Sichuan',103.82,29.40],
+      杭州钱塘江:['Qiantang River, Hangzhou',120.13,30.19],武汉:['Wuhan',114.31,30.58],
+      江西庐山:['Mount Lu, Jiangxi',115.99,29.56],贵州湄潭:['Meitan, Guizhou',107.47,27.77],
+      五台山佛光寺:['Foguang Temple, Wutai',113.39,38.87],宜宾李庄:['Lizhuang, Yibin',104.80,28.81],
+      昆明西南联大:['Kunming (Southwest Associated Univ.)',102.70,25.06],
+      山东临沂:['Linyi, Shandong',118.35,35.10],湖北宜城:['Yicheng, Hubei',112.26,31.72],
+      山西左权:['Zuoquan (Liaoxian), Shanxi',113.38,37.08],广西昆仑关:['Kunlun Pass, Guangxi',108.72,22.98],
+      云南畹町:['Wanding, Yunnan (Burma Road)',98.07,24.08]
+    });
+
+    path('实业救国与大桥化工 · 现代工业奠基','Industry, bridges & chemistry (1895–1949)','张謇在南通以实业与教育营建近代模范城，侯德榜在塘沽与五通桥打破西洋制碱垄断，茅以升在杭州钱塘江筑起中国首座现代双层大桥。','Zhang Jian’s Nantong model city, Hou Debang’s soda-ash breakthrough, and Mao Yisheng’s Qiantang River Bridge.');
+    life('zhangjian','张謇','Zhang Jian',1853,1926,'字季直 · 号啬庵 · 南通人','Industrialist & educator',['张季直'],wref('张謇','张謇'),wurl('南通博物苑'),print('Zhang_Jian.jpg',220,60,520,945,1192),
+      '张謇是江苏海门（今属南通）人，光绪二十年（1894）恩科状元。甲午战败后毅然弃官返乡，提出“父教育、母实业”主张，在南通创办大生纱厂、通海垦牧公司、通州师范与我国第一座公共博物馆南通博物苑，成为近代实业救国与地方自治的典范。',
+      'Top imperial exam graduate of 1894 who left office after the Sino-Japanese War to build Dasheng Cotton Mill, modern schools, and China’s first public museum in Nantong.',
+      '南通博物苑为何在近代史上有特殊地位？','1905年张謇自费创办南通博物苑，集动植物标本、文物陈列与园林于一体，是中国人自主创办的第一座公共博物馆，比故宫博物院早二十年。','Founded by Zhang Jian in 1905, Nantong Museum was China’s first public museum established by Chinese initiative.',
+      [[1895,'南通','筹办大生纱厂','Dasheng Cotton Mill','甲午战后回乡筹设大生纱厂，1899年投产，开近代民族轻工业先河。','Launched Dasheng Cotton Mill in Nantong after 1895.'],
+       [1905,'南通','创办南通博物苑','Nantong Museum','创立中国首座公共博物馆，配套建设师范、农校与近代城建。','Founded China’s first public museum in Nantong in 1905.'],
+       [1926,'南通','病逝南通','Death in Nantong','1926年8月卒于南通，年七十四。','Died in Nantong in August 1926.']],
+      [1905,'政','南通博物苑与大生纱厂：状元办实业与近代第一城','The scholar-industrialist and China’s first museum','在晚清士大夫仍视商工为末业之时，状元张謇以“棉铁主义”扎根桑梓，把纱厂利润持续投入学校、医院、气象台与博物苑。南通由此成为二十世纪初中国最具系统性的近代城市实验。','Reinvesting cotton-mill profits into schools, hospitals and China’s first museum, Zhang turned Nantong into a model of modern civic development.',wurl('南通博物苑')]);
+    life('houdebang','侯德榜','Hou Debang',1890,1974,'字致本 · 闽侯人 · 化工先驱','Pioneer of Chinese chemical engineering',['侯致本'],wref('侯德榜','侯德榜'),wurl('侯氏制碱法'),print('侯德榜院士.jpg',120,20,240,496,684),
+      '侯德榜是福建闽侯（今福州）人，早年考入清华留美，获哥伦比亚大学化学工程博士学位。1921年受范旭东之邀回国任塘沽永利碱厂总工程师，1926年产“红三角”牌纯碱获费城世博会金奖；1933年用英文出版《纯碱制造》公开索尔维法技术秘密；抗战入川后在五通桥创立“侯氏制碱法”，享誉世界化工史。',
+      'Columbia-trained chemical engineer who built Yongli Soda Works in Tanggu, published Manufacture of Soda in 1933, and invented the revolutionary Hou Process in wartime Sichuan in 1943.',
+      '“侯氏制碱法”相比旧工艺突破在哪里？','传统索尔维法食盐利用率仅约70%且副产废液氯化钙；侯氏联合制碱法将制碱与合成氨结合，使食盐利用率提升至96%以上，并同时副产农用氮肥氯化铵。','Combining soda-ash production with synthetic ammonia raised salt utilization above 96% and replaced waste with ammonium chloride fertilizer.',
+      [[1926,'塘沽','永利产“红三角”纯碱','Red Triangle soda ash','在天津塘沽攻克索尔维制碱技术难关，获费城万国博览会金奖。','Produced award-winning Red Triangle soda ash in Tanggu in 1926.'],
+       [1943,'四川五通桥','创立“侯氏制碱法”','The Hou Process','抗战迁川后在乐山五通桥经数百次试验，建成联合制碱新工艺。','Perfected the combined alkali-ammonia Hou Process in Sichuan in 1943.'],
+       [1974,'北京','病逝北京','Death in Beijing','新中国成立后任化工部副部长，1974年卒于北京。','Served as Vice Minister of Chemical Industry and died in Beijing in 1974.']],
+      [1943,'政','侯氏制碱法：抗战后方的化工突围','Chemical breakthrough in wartime Sichuan','抗战爆发后塘沽与南京厂区相继陷落，侯德榜率技术骨干西迁四川五通桥。在缺乏进口设备与低品位井盐的艰苦条件下，他另辟蹊径发明联合制碱法，让中国化工首次站上世界技术前沿。','Driven inland by war, Hou overcame poor local brine and equipment shortages in Sichuan to invent an alkali process adopted worldwide.',wurl('侯氏制碱法')]);
+    life('maoyisheng','茅以升','Mao Yisheng',1896,1989,'字唐臣 · 镇江人 · 桥梁专家','Father of modern Chinese bridge engineering',['茅唐臣'],wref('茅以升','茅以升'),wurl('钱塘江大桥'),print('茅以昇院士.jpg',110,20,380,600,800),
+      '茅以升是江苏镇江人，卡内基理工学院首位工学博士。1933年受命主持设计建造钱塘江大桥，以射水法、沉箱法与浮运法攻克钱塘涌潮与深层流沙难题，1937年9月建成中国首座现代化双层铁路公路两用桥。同年12月为阻日军南下亲手布药炸桥，抗战胜利后主持修复，并参与武汉长江大桥建设。',
+      'Carnegie Tech’s first engineering PhD who designed and built the Qiantang River Bridge in 1937—China’s first modern double-deck road-rail bridge—before reluctantly blowing it up to slow the Japanese advance.',
+      '钱塘江大桥为何建成不到三个月就炸毁了？','1937年9月26日铁路桥先通车后，日军迅速逼近杭州；茅以升早在建桥时便依国防要求在14号桥墩预留炸药洞，12月23日掩护大量军民撤离后含泪引爆，并写下“抗战必胜，此桥必复”。','Built with demolition chambers for defence, the bridge was blown up on 23 December 1937 after evacuating refugees and troops; Mao vowed to rebuild it after victory.',
+      [[1937,'杭州钱塘江','钱塘江大桥通车与炸桥','Qiantang River Bridge','9月建成通车，12月23日为阻日军南下奉命炸毁，1948年修复。','Completed the Qiantang Bridge in Sept 1937 and demolished it in Dec to halt the invasion.'],
+       [1953,'武汉','参建武汉长江大桥','Wuhan Yangtze Bridge','任武汉长江大桥技术顾问委员会主任委员，推动万里长江第一桥建成。','Chaired the technical advisory committee for the Wuhan Yangtze River Bridge.'],
+       [1989,'北京','卒于北京','Death in Beijing','1989年11月卒于北京，享年九十三岁。','Died in Beijing in 1989 aged ninety-three.']],
+      [1937,'史','钱塘江大桥：九月通车与十二月含泪炸桥','Building and demolishing Qiantang Bridge','钱塘江潮涌流急、地质松软，外国工程师曾断言“难于架桥”。茅以升历时两年半攻克难关，却在大桥通车第八十九天亲手引爆炸药。从设计时预埋爆破点到战后复建，这座桥浓缩了近代中国工程师的家国担当。','Built in 30 months against tidal bores and shifting silt, then blown up 89 days after opening, the bridge embodied wartime sacrifice and engineering mastery.',wurl('钱塘江大桥')]);
+
+    path('格致山河与古建测绘 · 地质、气象与营造','Earth sciences & architectural heritage (1920–1955)','李四光在庐山勘定冰川并创立地质力学，竺可桢率浙大西迁贵州湄潭，梁思成与林徽因在七七事变前夜于五台山佛光寺发现唐代木构大殿。','Li Siguang’s geology, Zhu Kezhen’s wartime university trek, and Liang Sicheng & Lin Huiyin’s discovery of Tang architecture at Foguang Temple.');
+    life('lisiguang','李四光','Li Siguang',1889,1971,'原名仲揆 · 黄冈人 · 地质学家','Founder of geomechanics',['李仲揆'],wref('李四光','李四光'),wurl('李四光'),print('李四光委员长.jpg',55,15,250,363,484),
+      '李四光是湖北黄冈人，早年留日加入同盟会，后赴英国伯明翰大学专攻地质学。1920年归国执教北京大学，创立地质力学理论体系；1934年在庐山等地证实中国东部存在第四纪冰川遗迹；新中国成立后任地质部部长，以新华夏构造体系理论指导全国石油与矿产普查，打破“中国贫油论”。',
+      'Birmingham-trained geologist who founded geomechanics, identified Quaternary glacial traces at Mount Lu, and guided China’s post-1949 petroleum exploration.',
+      '李四光怎样打破了“中国贫油论”？','近代西方学者曾以中国缺少海相沉积盆地断言中国贫油；李四光结合地质力学分析新华夏构造体系的沉降带，指出松辽、华北等陆相盆地蕴藏丰富油气，为大庆等油田发现指明方向。','Countering claims that China lacked marine oil basins, his geomechanical analysis pinpointed continental subsidence basins such as Songliao and North China.',
+      [[1920,'北京大学红楼','执教北大地质系','Peking Univ. Geology','受蔡元培之邀任北大教授，创立蜓科化石鉴定标准与地质力学雏形。','Joined Peking University in 1920 to pioneer Chinese geology.'],
+       [1934,'江西庐山','确认庐山第四纪冰川','Mount Lu glaciation','系统考察庐山等地地貌，发表中国东部第四纪冰川研究。','Documented Quaternary glacial traces on Mount Lu in 1934.'],
+       [1952,'北京','出任地质部部长','Minister of Geology','领导全国地质普查与石油勘探，1971年卒于北京。','Led national geological surveys from 1952 until his death in 1971.']],
+      [1934,'史','庐山第四纪冰川与地质力学奠基','Mount Lu glaciation and geomechanics','1930年代中国地质学尚处草创，李四光背着地质锤踏遍长江中下游山岭，在庐山谷地辨认出冰碛砾石与擦痕，引发国际地质界瞩目。他把大地构造与力学分析结合，为后来寻找战略资源打下根基。','Hammer in hand across the Yangtze hills, Li Siguang challenged foreign geological orthodoxy and laid the foundations of modern Chinese earth science.']);
+    life('zhukezhen','竺可桢','Zhu Kezhen',1890,1974,'字藕舫 · 上虞人 · 气象与教育家','Founder of modern Chinese meteorology',['竺藕舫'],wref('竺可桢','竺可桢'),wurl('浙江大学西迁'),print('Zhu_Kezhen_01.jpg',20,10,260,300,394),
+      '竺可桢是浙江上虞（今绍兴）人，哈佛大学气象学博士，中国近代气象学与地理学奠基人。1928年在南京筹建中央研究院气象研究所；1936年出任浙江大学校长，抗战爆发后率师生历时两年多西迁浙江建德、江西吉安泰和、广西宜山，终抵贵州遵义、湄潭坚持办学七年，被誉为“东方剑桥”；晚年著《中国近五千年来气候变迁的初步研究》。',
+      'Harvard-trained meteorologist who built China’s weather service and led Zhejiang University on a 2,600-km wartime trek to Guizhou, earning acclaim as the “Cambridge of the East”.',
+      '竺可桢西迁办学期间为何被李约瑟称为“东方剑桥”？','浙大在战火中辗转六省、迁徙五千里，却在贵州遵义与湄潭的祠堂古庙里保持了极高的科研与教学水准，培养出大批物理、数学与农林学者，1944年英国科学史家李约瑟考察后盛赞其为“东方剑桥”。','Despite a 2,600-km evacuation across six provinces, Zhejiang University maintained world-class research in Guizhou temples, impressing visiting historian Joseph Needham in 1944.',
+      [[1928,'南京','筹建气象研究所','Institute of Meteorology','在南京北极阁建立中国现代气象观测与台风研究体系。','Established China’s modern meteorological institute in Nanjing in 1928.'],
+       [1937,'杭州城','率浙大踏上西迁路','Westward trek begins','日军逼近杭州，11月率师生携图书仪器撤离，开启“文军长征”。','Led Zhejiang University’s evacuation from Hangzhou in November 1937.'],
+       [1940,'贵州湄潭','遵义湄潭办学七年','Wartime campus in Meitan','定址遵义、湄潭，坚持“求是”校训，培养出大批现代科学栋梁。','Sustained teaching and research in Zunyi and Meitan from 1940 to 1946.']],
+      [1940,'史','文军长征：浙大西迁遵义湄潭七年','The academic Long March to Meitan','面对日机轰炸与经费断绝，竺可桢在颠沛流离中不仅保全了浙大文脉，更每天坚持记下气象与物候日记。在湄潭清贫的古庙实验室里，中国科学家完成了世界级研究，诠释了“求是”二字的分量。','Amid air raids and poverty in Guizhou, Zhu preserved scholarship and kept daily phenological logs that later anchored his five-millennium climate history.',wurl('浙江大学西迁')]);
+    life('liangsicheng','梁思成','Liang Sicheng',1901,1972,'广东新会人 · 梁启超长子','Founder of modern Chinese architecture',['梁公'],wref('梁思成','梁思成'),wurl('佛光寺'),print('步入晚年的梁思成.jpg',15,20,270,300,423),
+      '梁思成是梁启超长子，宾夕法尼亚大学建筑学硕士，中国现代建筑学与古建筑保护奠基人。1931年加入中国营造学社，十余年间与林徽因等踏遍二百余县测绘两千余处古建；1937年7月在山西五台山佛光寺发现唐代木构大殿；抗战中避居四川李庄完成《中国建筑史》与英文《图像中国建筑史》，战后创办清华大学建筑系。',
+      'Penn-trained architect and son of Liang Qichao who surveyed over 2,000 historic buildings, identified the Tang-dynasty Foguang Temple hall in 1937, and wrote A Pictorial History of Chinese Architecture in wartime Lizhuang.',
+      '佛光寺东大殿的发现为什么轰动世界建筑史？','此前日本学者曾断言中国境内已无唐代木构建筑，欲看唐风只能去日本奈良；1937年梁思成与林徽因在佛光寺大殿梁架上找到“唐大中十一年（857年）”题记，以实物改写了东亚建筑史。','Japanese scholars had claimed no Tang timber halls survived in China; discovering the 857 CE inscription at Foguang Temple overturned that claim overnight.',
+      [[1931,'北京','入中国营造学社','Society for Research in Chinese Architecture','赴河北蓟县独乐寺、山西应县木塔等地开启系统古建测绘。','Began nationwide surveys of historic Chinese timber architecture in 1931.'],
+       [1937,'五台山佛光寺','发现唐代木构大殿','Foguang Temple discovery','7月初确认佛光寺东大殿建于唐大中十一年，数日后闻七七事变南撤。','Identified the 857 CE Tang hall days before the Marco Polo Bridge Incident.'],
+       [1944,'宜宾李庄','撰《中国建筑史》','History of Chinese Architecture','在四川李庄克服病痛与物资匮乏，完成中国首部现代体例建筑通史。','Completed China’s first modern architectural history in wartime Lizhuang.']],
+      [1937,'史','五台山佛光寺：七七事变前夜的唐代大殿','Finding a Tang hall on the eve of war','1937年盛夏，梁思成与林徽因骑驴穿行晋北山路，凭敦煌壁画线索寻到五台山深处的佛光寺。当手电光在蝙蝠栖息的大梁上照出“女弟子宁公遇”与唐大中十一年墨迹时，千年木构终于在战火降临前夕被写入人类建筑史册。','Guided by a Dunhuang mural, Liang and Lin found the 857 CE Tang timber hall in Shanxi just days before full-scale war engulfed North China.',wurl('佛光寺')]);
+    life('linhuiyin','林徽因','Lin Huiyin',1904,1955,'原名徽音 · 闽侯人 · 建筑家与诗人','Architect and modernist poet',['林徽音'],wref('林徽因','林徽因'),wiki('你是人間的四月天'),print('Lin_Huiyin_portrait.jpg',140,160,520,804,1280),
+      '林徽因祖籍福建闽侯、生于杭州，毕业于宾夕法尼亚大学美术系并选修建筑课程，是兼具诗才与工程视野的建筑学家。她与丈夫梁思成同为中国营造学社核心成员，冒酷暑严寒实地测绘晋陕古建并率先辨认出佛光寺唐代题记；抗战中在四川李庄重病卧床仍协助撰写建筑史；新中国成立后参与中华人民共和国国徽与人民英雄纪念碑浮雕设计。',
+      'Penn-educated architect and poet who co-led historic building surveys with Liang Sicheng, spotted the Tang inscription at Foguang Temple, and later contributed to designing the national emblem and Monument to the People’s Heroes.',
+      '林徽因仅是民国才女诗人吗？','绝非如此。她在建筑测绘与史学研究上与梁思成并肩同行：佛光寺唐代供养人像与梁架题记正是由她率先发现；晚年身患肺病仍投身景泰蓝工艺抢救与国徽、纪念碑设计，是现代中国杰出的女建筑学家。','Far more than a salon poet, she was a field-hardened architectural historian who spotted key inscriptions at Foguang Temple and helped design national monuments.',
+      [[1934,'北京','发表《你是人间的四月天》','April Days poem','1934年4月刊于《学文》创刊号，以光影、微风与花开谱写现代抒情名篇。','Published her celebrated lyric poem in Beiping in April 1934.'],
+       [1937,'五台山佛光寺','同测佛光寺唐代木构','Surveying Foguang Temple','率先发现大殿梁下“佛殿主女弟子宁公遇”题记并与经幢互证断代。','Spotted the key Tang-dynasty donor inscription inside Foguang Temple.'],
+       [1941,'宜宾李庄','李庄病榻整理古建档案','Wartime years in Lizhuang','肺病复发仍坚持校订《中国建筑史》书稿，战后任教清华大学建筑系。','Edited architectural manuscripts through severe illness in Sichuan.']],
+      [1934,'诗','你是人间的四月天','You Are the April of This World','这首诗写于1934年北平之春，全诗以建筑师特有的空间感与光影层次，把轻灵、微风、星子、细雨、鹅黄与燕语编织成流动的春日图景。三年后战火骤起，诗人随即转入万里流亡与古建抢救的漫长岁月。','Composed in 1934 Beiping with an architect’s sense of light and rhythm, the poem captures a luminous spring only three years before war forced years of exile.',wiki('你是人間的四月天')]);
+
+    path('刚毅坚卓与西南联大 · 战时学术薪火','Southwest Associated University (1937–1946)','梅贻琦主持北大、清华、南开三校合组西南联大八年，闻一多徒步三千余里赴滇并在昆明写下书生风骨，华罗庚在油灯下完成世界级数论巨著。','How Mei Yiqi, Wen Yiduo, and Hua Luogeng sustained China’s intellectual flame in wartime Kunming.');
+    life('meiyiqi','梅贻琦','Mei Yiqi',1889,1962,'字月涵 · 天津人 · 终身校长','President of Tsinghua & Southwest Associated Univ.',['梅月涵'],wref('梅贻琦','梅贻琦'),wurl('国立西南联合大学'),print('梅貽琦校長.png',70,20,460,600,800),
+      '梅贻琦是天津人，1909年首批庚款留美学生，归国后在清华大学任教并从1931年起担任清华大学校长。就职演说中提出名言“所谓大学者，非谓有大楼之谓也，有大师之谓也”。抗战期间三校南迁，他以西南联合大学常委主席身份实际主持校务八年，坚持学术自由与教授治校，培养出杨振宁、李政道、邓稼先等一代科学巨匠，1962年卒于台北。',
+      'Longtime president of Tsinghua University who coined the maxim that a university is defined by its masters rather than its buildings, and steered Southwest Associated University through eight years of war in Kunming.',
+      '西南联大办学条件那么艰苦，为何成就如此辉煌？','战时昆明校舍多为铁皮顶土坯房，空袭频仍，但梅贻琦坚持通才教育、兼容并包与严格治学，汇聚三校最顶尖教授，使联大八年间走出了两位诺贝尔奖得主与逾百位院士。','Despite tin-roofed mud classrooms and air raids, strict academic standards and intellectual freedom produced two Nobel laureates and over a hundred academicians.',
+      [[1931,'北京清华园','就任清华校长倡“大师说”','Tsinghua presidency','1931年12月就职演说提出“大学非大楼之谓，乃大师之谓”。','Delivered his famous “masters, not buildings” inaugural address at Tsinghua in 1931.'],
+       [1938,'昆明西南联大','主持西南联大校务八年','Leading Southwest Associated Univ.','统筹北大、清华、南开三校合作，在滇池畔维系中国最高学府薪火。','Guided the merged wartime university in Kunming from 1938 to 1946.'],
+       [1946,'北京清华园','率清华复员北平','Return to Tsinghua','抗战胜利后主持清华北返复校，晚年于新竹复办清华大学。','Oversaw Tsinghua’s postwar return to Beijing in 1946.']],
+      [1938,'文','大师之谓：从清华园到西南联大','Masters over buildings: from Tsinghua to Kunming','1938年昆明城西的简陋校舍里没有宏伟红楼，只有穿长衫躲警报的教授与席地听讲的青年。梅贻琦以寡言沉毅的治理手腕平衡三校传统，让“刚毅坚卓”四字化作中国现代教育史上最难忘的传奇。','In Kunming’s humble mud-walled classrooms, Mei Yiqi’s quiet stewardship unified three rival universities into a legend of modern Chinese education.',wurl('国立西南联合大学')]);
+    life('wenyiduo','闻一多','Wen Yiduo',1899,1946,'原名家骅 · 浠水人 · 诗人与学者','Poet, classical scholar & martyr',['闻家骅'],wref('闻一多','闻一多'),wiki('死水_(聞一多)'),print('闻一多01.jpg',10,55,195,236,490),
+      '闻一多是湖北浠水人，早年赴美习美术，归国后倡新格律诗，著《红烛》《死水》与《七子之歌》，并专精《诗经》《楚辞》与甲骨金文考证。1938年随西南联大“湘黔滇旅行团”步行三千余里抵昆明执教。抗战胜利后积极反对内战、呼吁和平民主，1946年7月15日在李公朴追悼会上发表《最后一次讲演》，当晚在昆明西仓坡遇刺殉难。',
+      'Modernist poet of Dead Water and classical scholar who walked over 1,600 km to Kunming with Southwest Associated University and was assassinated hours after delivering his defiant Last Lecture in July 1946.',
+      '闻一多为什么提出新诗“三美”原则？','他在1926年《诗的格律》中主张现代新诗应兼具“音乐的美、绘画的美、建筑的美”，《死水》全诗五节、每行九字、严整押韵，正是新格律诗最具代表性的典范。','In 1926 he proposed musical, pictorial, and architectural beauty for modern verse—exemplified by Dead Water’s strict nine-character lines.',
+      [[1926,'北京','发表新诗《死水》','Dead Water published','1926年4月发表于北京《晨报副刊·诗镌》，以反讽意象痛砭旧时代沉疴。','Published Dead Water in Beijing in April 1926.'],
+       [1938,'昆明西南联大','步行入滇任教西南联大','Walk to Kunming','随湘黔滇旅行团徒步六十八日抵昆明，蓄须明志、潜心《楚辞》研究。','Walked 68 days from Changsha to Kunming to teach at Southwest Associated University.'],
+       [1946,'昆明西南联大','《最后一次讲演》后殉难','Last Lecture & assassination','1946年7月15日发表慷慨讲演，当晚遇刺殉难于昆明。','Assassinated in Kunming on 15 July 1946 hours after his Last Lecture.']],
+      [1926,'诗','死水','Dead Water','闻一多用“翡翠”“桃花”“罗绮”“云霞”等极尽华美的词藻，去反衬一沟腐败绝望的死水，在极具建筑感与音乐性的九字格律中，迸发出对旧社会彻底决裂的悲愤力量。','Contrasting glittering words like jade and peach blossoms with stagnant decay, Wen’s strict nine-character stanzas forged a fierce modernist indictment.',wiki('死水_(聞一多)')],
+      [1946,'史','最后一次讲演：西南联大的书生风骨','The Last Lecture in Kunming','1946年7月15日，好友李公朴遇害四天后，闻一多明知特务环伺仍登台痛斥暗杀行径。数小时后枪声响彻昆明西仓坡，这位曾埋首甲骨《楚辞》的学者以生命写完了中国知识分子的最后一课。','Four days after his colleague’s murder, Wen defied death threats to denounce political terror—paying with his life that same evening in Kunming.',wurl('最后一次讲演')]);
+    life('hualuogeng','华罗庚','Hua Luogeng',1910,1985,'江苏金坛人 · 现代数学大师','Self-taught master of number theory',['华老'],wref('华罗庚','华罗庚'),wurl('堆垒素数论'),print('Hua_Luogeng_1956.jpg',95,45,230,422,500),
+      '华罗庚是江苏金坛人，仅有初中文凭，因家贫辍学看守杂货铺并在左腿致残后坚持自学数学。1930年在《科学》发表论文引起熊庆来赏识，1931年破格进入清华大学，后赴英国剑桥大学深造。抗战爆发后放弃海外优渥条件回国任西南联大教授，1940年在昆明农舍油灯下完成世界名著《堆垒素数论》；1950年再度归国奠基中国现代数学体系。',
+      'Self-taught shopkeeper’s son who rose from junior-high schooling to Cambridge and completed his landmark Additive Theory of Prime Numbers by oil lamp in wartime Kunming.',
+      '华罗庚如何从杂货店学徒成长为世界级数学家？','1930年二十岁的华罗庚在《科学》杂志发表《苏家驹之代数的五次方程式解法不能成立的理由》，清华数学系主任熊庆来慧眼识珠将其调入清华，此后凭惊人天赋与勤奋在解析数论与典型群领域享誉国际。','His 1930 journal paper caught the eye of Tsinghua’s Xiong Qinglai, launching an extraordinary career in analytic number theory and algebra.',
+      [[1931,'北京清华园','破格入清华数学系','Invited to Tsinghua','受熊庆来赏识入清华任助理，数年间跃升为国际瞩目的青年数论学者。','Recruited to Tsinghua in 1931 without a university degree.'],
+       [1940,'昆明西南联大','油灯下成《堆垒素数论》','Additive Theory of Prime Numbers','抗战中住昆明城郊牛棚楼上，在微弱煤油灯下完成经典数论专著。','Completed his classic monograph in a humble Kunming farmhouse in 1940.'],
+       [1950,'北京清华园','归国筹建中科院数学所','Return to China','辞去美国伊利诺伊大学终身教职归国，培养出陈景润、王元等数学名家。','Left a tenured US chair in 1950 to build China’s modern mathematics community.']],
+      [1940,'史','堆垒素数论：昆明油灯下的数论丰碑','Writing number theory by wartime oil lamp','1940年的昆明郊外，华罗庚全家挤在楼下养牛、楼上住人的土屋里，躲避日机空袭之余趴在木箱上演算素数分布难题。这部《堆垒素数论》不仅获国民政府首届学术奖，更被译成俄、德、英、日多语种传世。','Working atop a wooden crate above a cowshed during air raids, Hua produced a number-theory classic translated into Russian, German, English and Japanese.',wurl('堆垒素数论')]);
+
+    path('血肉长城与抗战将星 · 山河誓死守','Anti-Japanese War heroes (1937–1945)','张自忠在宜城渡襄河殉国，左权在太行十字岭掩护总部突围牺牲，戴安澜率远征军200师血战同古、归途殉国——不同战线上的中国军人以生命筑起不屈防线。','Three frontline commanders—Zhang Zizhong, Zuo Quan, and Dai Anlan—who gave their lives in defence of China.');
+    life('zhangzizhong','张自忠','Zhang Zizhong',1891,1940,'字荩忱 · 临清人 · 抗日名将','Top-ranking WWII Chinese general killed in action',['张荩忱'],wref('张自忠','张自忠'),wurl('枣宜会战'),print('Tzu-Chung_Chang.jpg',140,40,460,820,1110),
+      '张自忠是山东临清人，抗战时期任第五十九军军长、第三十三集团军总司令。1938年春驰援山东临沂大破日军板垣师团，为台儿庄大捷打开局面；随后转战徐州、武汉、随枣。1940年5月枣宜会战中，他亲笔致信副将冯治安誓言“奔着我们最终之目标（死）往北迈进”，亲率精锐渡襄河截击日军主力，5月16日在湖北宜城南瓜店身中数弹壮烈殉国，是二战中同盟国牺牲军阶最高的集团军总司令。',
+      'Commander of the 33rd Group Army who won the 1938 Battle of Linyi before personally leading a crossing of the Xiang River in May 1940 and dying in action at Yicheng—the highest-ranking Allied army group commander killed in WWII.',
+      '张自忠在1940年渡襄河前写下了怎样的遗书？','5月6日他在快活铺致副总司令冯治安手启中写道：“因为战区全面战争之关系，及本身之责任，均须过河与敌一拼……无论作好作坏，一定求良心得到安慰。”十日后即以身殉国。','On 6 May 1940 he wrote to his deputy that duty compelled him to cross the river and fight to the death for peace of conscience; ten days later he fell in battle.',
+      [[1933,'北京','长城抗战喜峰口','Great Wall defence','参与长城抗战，以大刀队夜袭重创日军，初显抗日虎将本色。','Fought in the 1933 Great Wall defence against Japanese troops.'],
+       [1938,'山东临沂','临沂血战大捷','Victory at Linyi','率五十九军急行军驰援临沂，重创日军板垣师团，保障台儿庄侧翼。','Led the 59th Corps to a vital victory at Linyi in March 1938.'],
+       [1940,'湖北宜城','渡襄河殉国南瓜店','Fell at Yicheng','5月16日率部在宜城南瓜店与数倍日军血战，身中数弹壮烈殉国。','Died fighting against overwhelming odds at Nanguadian, Yicheng on 16 May 1940.']],
+      [1940,'史','渡襄河与绝笔遗书：宜城南瓜店殉国','Crossing the Xiang River to his final stand','作为集团军总司令，张自忠本可在襄河西岸坐镇指挥，却在战局危急时留下绝笔信亲率两千余精锐渡河东进。5月16日十里长山硝烟散尽，连日军也不得不脱帽致敬；十万宜昌军民冒着空袭护灵西送重庆。','Choosing to lead from the front rather than command from safety, Zhang fell at Yicheng; 100,000 civilians braved air raids to escort his coffin up the Yangtze.',wurl('枣宜会战')]);
+    life('zuoquan','左权','Zuo Quan',1905,1942,'字孳麟 · 醴陵人 · 八路军副参谋长','Deputy Chief of Staff of the Eighth Route Army',['左纪传'],wref('左权','左权'),wurl('十字岭战斗'),print('左紀傳將軍.jpg',30,30,440,510,669),
+      '左权是湖南醴陵人，黄埔军校一期生，后赴苏联伏龙芝军事学院深造。抗战爆发后任八路军副参谋长、前方总部参谋长，协助朱德、彭德怀转战华北太行山敌后战场，筹划并指挥百团大战与黄崖洞保卫战。1942年5月日军对太行根据地发动大“扫荡”，25日他在山西辽县（今左权县）麻田十字岭指挥总部机关与北方局突围时，遭炮弹击中壮烈牺牲，年仅三十七岁。',
+      'Whampoa and Frunze-trained strategist who served as Deputy Chief of Staff of the Eighth Route Army in the Taihang Mountains and died on 25 May 1942 covering headquarters’ breakout at Shiziling.',
+      '山西为何有一座以他命名的“左权县”？','1942年5月左权在山西辽县十字岭牺牲后，晋冀鲁豫边区政府应太行军民请求，于同年9月将辽县正式改名为左权县，以永久纪念这位抗战英烈。','In September 1942, four months after his death, Liaoxian in Shanxi was renamed Zuoquan County in his memory.',
+      [[1937,'五台山佛光寺','东渡黄河挺进华北','Marching into Shanxi','随八路军总部进驻山西五台山一带，开辟敌后抗日根据地。','Entered Shanxi with Eighth Route Army headquarters in autumn 1937.'],
+       [1940,'山西左权','协助指挥百团大战','Hundred Regiments Offensive','在太行八路军前方总部协助彭德怀筹划指挥百团大战与黄崖洞保卫战。','Helped direct the 1940 Hundred Regiments Offensive in the Taihang Mountains.'],
+       [1942,'山西左权','十字岭掩护突围牺牲','Fell at Shiziling','1942年5月25日在辽县麻田十字岭断后指挥突围时壮烈牺牲，年三十七。','Killed by artillery fire on 25 May 1942 while directing the breakout at Shiziling.']],
+      [1942,'史','太行十字岭：抗战牺牲的八路军副参谋长','Shiziling Ridge in the Taihang Mountains','牺牲前三天，左权在战火间隙写下最后一封家书，惦念远在延安的妻子与两岁女儿“太北”。5月25日十字岭突围的生死关头，他坚持留在最后指挥机关同志冲出封锁线，把生命永远留在了太行山脊。','Three days after writing a tender letter to his wife and two-year-old daughter in Yan’an, Zuo stayed behind on Shiziling Ridge so headquarters personnel could escape.',wurl('十字岭战斗')]);
+    life('daianlan','戴安澜','Dai Anlan',1904,1942,'字衍功 · 号海鸥 · 无为人','Commander of the 200th Division',['戴海鸥'],wref('戴安澜','戴安澜'),wurl('同古保卫战'),print('Dai_Anlan.jpg',35,20,340,413,600),
+      '戴安澜是安徽无为人，黄埔军校三期生，国民革命军第一支机械化部队第200师师长。抗战中先后参加古北口、台儿庄、武汉会战；1939年冬在广西昆仑关血战重创号称“钢军”的日军第五师团。1942年3月率200师作为中国远征军先遣师入缅作战，在同古以孤军死守十二日掩护盟军撤退，5月翻越野人山归国途中在缅北茅邦村伤重殉国，年仅三十八岁。',
+      'Commander of China’s mechanized 200th Division who fought at Kunlun Pass (1939) and held Toungoo in Burma for twelve days in 1942 before dying of wounds on the jungle march home.',
+      '戴安澜在缅甸同古保卫战中为何写下遗书？','1942年3月200师孤军守同古，面对日军重兵合围与盟军右翼撤退，他给夫人王荷馨写下遗书“余此次奉命固守同古，因上面大计未定，与后方联络过远，敌人行动又快，现在孤军奋斗，决以全部牺牲，以报国家养育”，以必死之心重创敌军。','Cut off at Toungoo in March 1942, he wrote to his wife vowing complete sacrifice to repay his country, holding the Japanese for twelve critical days.',
+      [[1938,'武汉','参加台儿庄与武汉会战','Taierzhuang & Wuhan','先后率部激战鲁南与武汉外围，翌年升任机械化第200师师长。','Fought in the Taierzhuang and Wuhan campaigns before taking command of the 200th Division.'],
+       [1939,'广西昆仑关','血战克复昆仑关','Battle of Kunlun Pass','1939年12月率200师主攻昆仑关，击毙日军少将中村正雄，身负重伤不下火线。','Led the 200th Division in recapturing Kunlun Pass in December 1939.'],
+       [1942,'云南畹町','远征入缅血战同古殉国','Toungoo & Burma Road','1942年经畹町出征缅甸，同古血战十二日后归途伤重殉国于缅北茅邦村（以出征口岸畹町标境内背景）。','Marched via Wanding into Burma, held Toungoo for 12 days, and died of wounds in northern Burma in May 1942.',['1942年缅北同古/茅邦村 · 畹町出征合读','Toungoo & Maobang, Burma (1942); Wanding border context']]],
+      [1942,'史','同古血战与远征军200师：归途殉国','Toungoo and the 200th Division’s long march','1942年春，戴安澜率200师经云南畹町踏上滇缅公路，在异国同古以不足万人顶住日军精锐十二昼夜，赢得中外盟军盛赞。归国途中在缅北丛林身中两弹，临终前犹命部下扶起向北遥望祖国方向。','Crossing Wanding into Burma, his 200th Division held Toungoo for twelve days against elite Japanese troops; mortally wounded on the jungle retreat, he asked to face north toward China before dying.',wurl('同古保卫战')]);
   }
 
 

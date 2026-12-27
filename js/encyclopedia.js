@@ -1093,5 +1093,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'The southern court was established before Fulin’s move to Beijing.',url:'https://zh.wikisource.org/wiki/清史稿/卷4'},
   {year:1647,who:['chenzilong','xiawanchun'],kind:'云间',title:'松江师生的最后一年',
     body:'陈子龙被捕后投水。夏完淳被押往南京遇害。两人的经历分别记述，不推定同日被捕。',
-    en:'Chen died after capture. Xia was taken to Nanjing and executed.',url:'https://www.songjiang.gov.cn/sjsz/sjnj/sjnj2019/files/basic-html/page346.html'}
+    en:'Chen died after capture. Xia was taken to Nanjing and executed.',url:'https://www.songjiang.gov.cn/sjsz/sjnj/sjnj2019/files/basic-html/page346.html'},
+  {year:1937,who:['liangsicheng','linhuiyin'],kind:'营造',title:'五台山佛光寺发现唐代木构',
+    body:'1937年7月初，梁思成与林徽因在山西五台山佛光寺大殿梁架下发现唐大中十一年题记，打破日本学者“中国已无唐代木构建筑”的断言；数日后七七事变爆发。',
+    en:'In July 1937 Liang Sicheng and Lin Huiyin identified the Tang-dynasty Main Hall of Foguang Temple in Shanxi days before the Marco Polo Bridge Incident.',url:'https://zh.wikipedia.org/wiki/%E4%BD%9B%E5%85%89%E5%AF%BA'},
+  {year:1937,who:['zhukezhen','maoyisheng'],kind:'钱塘',title:'钱塘江大桥与浙大西迁同年启程',
+    body:'1937年9月茅以升主持的钱塘江大桥通车，11月起竺可桢率浙江大学撤离杭州踏上西迁之路，12月大桥奉命炸毁以阻日军南下。',
+    en:'Mao Yisheng’s Qiantang River Bridge opened in September 1937, Zhu Kezhen began Zhejiang University’s westward trek in November, and the bridge was blown up in December to halt the Japanese advance.',url:'https://zh.wikipedia.org/wiki/%E9%92%B1%E5%A1%98%E6%B1%9F%E5%A4%A7%E6%A1%A5'},
+  {year:1938,who:['meiyiqi','wenyiduo','hualuogeng'],kind:'联大',title:'昆明西南联大的战时学脉',
+    body:'1938年春，北大、清华、南开三校在昆明合组国立西南联合大学。梅贻琦主持校务，闻一多徒步入滇执教，华罗庚在城郊简陋农舍中完成《堆垒素数论》。',
+    en:'In Kunming from 1938, Mei Yiqi led Southwest Associated University while Wen Yiduo taught literature and Hua Luogeng completed his classic number-theory monograph by oil lamp.',url:'https://zh.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E8%A5%BF%E5%8D%97%E8%81%94%E5%90%88%E5%A4%A7%E5%AD%A6'}
 );

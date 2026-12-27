@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,88);
-assert.equal(nine.bios.length,268);
+assert.equal(nine.paths.length,92);
+assert.equal(nine.bios.length,281);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -754,7 +754,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,400);
+assert.equal(people.size,413);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -786,3 +786,35 @@ assert(stopAt('gongzizhen',1840).period);
 assert(!datedIndex.get(1840)?.has('gongzizhen'));
 assert(stopAt('zhoushuren',1903).period);
 assert(!datedIndex.get(1903)?.has('zhoushuren'));
+
+require('../js/minguo.js');
+const mg=window.ATLAS_MINGUO;
+const mgPart=nine.parts.find(p=>p.minguo);
+assert.deepEqual([mgPart.route,mgPart.portrait],[88,268]);
+assert.deepEqual(nine.paths.slice(88,92).map(p=>p.keys.length),[3,4,4,3]);
+assert.deepEqual(mg.lianda.map(f=>f[0]),['beiping','changsha','kunming','lizhuang','fuyuan']);
+assert.deepEqual(mg.kexue.map(f=>f[0]),['nantong','tanggu','qiantang','foguang','meitan']);
+for(const frames of [mg.lianda,mg.kexue]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=mg.places[place];
+      assert(label&&english&&x>=97&&x<=122&&y>=23&&y<=41);
+      assert(z&&e);
+      link(mg.sources[ref][2]);
+    }
+  }
+}
+for(const [id,title,size,last] of [
+  ['wenyiduo-1926','死水',180,'看他造出个什么世界。'],
+  ['linhuiyin-1934','你是人间的四月天',157,'你是人间的四月天！']
+]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
+  assert(text.endsWith(last),title);
+}
+assert(stopAt('daianlan',1942).period);
+assert(!datedIndex.get(1942)?.has('daianlan'));
