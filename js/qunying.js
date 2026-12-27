@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3769,6 +3769,139 @@
        [1773,'北京','特召入京纂修《四库全书》','Editing the Siku Quanshu','乾隆三十八年以举人特诏入四库全书馆，校定《算经十书》《水经注》等要籍。','Summoned to Beijing in 1773 as a chief editor of the Siku Quanshu.'],
        [1777,'北京','成《孟子字义疏证》卒于京师','Critique of “killing with principle”','完成哲学代表作《孟子字义疏证》，痛批“以理杀人”，乾隆四十二年卒于北京，年五十四。','Completed his philosophical masterwork in Beijing shortly before his death in 1777.']],
       [1777,'文','以理杀人：乾嘉考据背后的人文哲思','“Killing with principle”: Qing humanism','人们常以为乾嘉学者只会埋首故纸堆，戴震却用最精密的汉学考据写出了最具锋芒的哲学批判。他为普通人的日常情感与生存欲求正名，把古典儒学重新拉回了体恤生民的温热人间。','Using rigorous philology to defend ordinary human feeling against dogmatic oppression, Dai Zhen brought classical philosophy back to living humanity.',wiki('孟子字義疏證')]);
+  }
+
+  // XXVI. Modern Chinese literature, painting, Peking Opera & music masters (478 figures).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,wenyi:true,
+    title:['近现代文坛与艺术巨匠','Modern literature, painting, opera & music']});
+  {
+    const wref=(label,page)=>[label,'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page)];
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,'roc',[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site]);
+    };
+    Object.assign(places,{
+      湖南凤凰:['Fenghuang, Hunan',109.60,27.95],四川成都:['Chengdu, Sichuan',104.07,30.67],
+      浙江乌镇:['Wuzhen, Zhejiang',120.49,30.75],湖南湘潭:['Xiangtan, Hunan',112.94,27.83],
+      四川内江:['Neijiang, Sichuan',105.06,29.59],台北:['Taipei',121.56,25.09],
+      陕西延安:['Yan’an, Shaanxi',109.49,36.59]
+    });
+
+    path('京味茶馆与湘西边城 · 现当代小说双璧','Beijing alleys, Xiangxi & Chengdu novels (1931–1986)','老舍以地道京味写就《骆驼祥子》与《茶馆》，沈从文在《边城》中定格湘西山水，巴金从成都《家》写到晚年《随想录》。','Lao She’s Beijing, Shen Congwen’s Border Town, and Ba Jin’s Family and Random Thoughts.');
+    life('laoshe','老舍','Lao She',1899,1966,'原名舒庆春 · 字舍予 · 人民艺术家','Master of Beijing fiction & Teahouse',['舒庆春','舒舍予'],wref('老舍','老舍'),wurl('茶馆_(话剧)'),print('Standard_compressed_lao-she.jpg',40,10,480,557,800),
+      '老舍原名舒庆春，字舍予，北京满族正红旗人。早年旅居伦敦任教并开始小说创作，归国后执教齐鲁大学与山东大学，1936年写就《骆驼祥子》；抗战爆发后在武汉、重庆主持中华全国文艺界抗敌协会并创作长篇《四世同堂》；新中国成立后创作《龙须沟》与巅峰话剧《茶馆》，1951年获“人民艺术家”称号，1966年8月24日于北京太平湖投水辞世。',
+      'Beijing-born novelist and playwright whose Rickshaw Boy, Four Generations Under One Roof, and Teahouse captured half a century of ordinary Beijing life with unmatched humor and compassion.',
+      '话剧《茶馆》为何被公认为中国现代戏剧巅峰？','全剧三幕仅设在北京裕泰茶馆一个空间里，却以七十余位三教九流人物串起戊戌变法后、民国初年与抗战胜利后半个世纪的社会沧桑，以小茶馆照见大时代。','Across three acts inside one Beijing teahouse, over seventy vivid characters mirror fifty years of modern Chinese history.',
+      [[1936,'北京','创作《骆驼祥子》','Writing Rickshaw Boy','写就人力车夫祥子在北平底层挣扎沉沦的现实主义名作《骆驼祥子》。','Published his classic realist novel Rickshaw Boy set in old Beijing.'],
+       [1938,'重庆府城','重庆主持文协写《四世同堂》','Wartime years in Chongqing','主持中华全国文艺界抗敌协会七年，在北碚动笔创作沦陷北平史诗《四世同堂》。','Led the wartime writers’ association in Chongqing and wrote Four Generations Under One Roof.'],
+       [1957,'北京','发表巅峰话剧《茶馆》','Teahouse premiered','发表三幕话剧《茶馆》并由北京人艺首演，1966年辞世于北京太平湖。','Premiered his theatrical masterpiece Teahouse in Beijing before his tragic death in 1966.']],
+      [1957,'文','裕泰茶馆三幕戏：老舍笔下的半世纪京城','Three acts in Yutai Teahouse','老舍一生最懂北京胡同里的普通人：祥子的车、小羊圈的院落、王利发的茶馆。他用最幽默地道的京白写尽市井小民的辛酸与体面，使《茶馆》成为中国话剧史上一座难以逾越的高峰。','With idiomatic Beijing speech and deep empathy for ordinary citizens, Lao She turned one teahouse into a timeless mirror of modern China.',wurl('茶馆_(话剧)')]);
+    life('shencongwen','沈从文','Shen Congwen',1902,1988,'原名岳焕 · 湖南凤凰人','Lyrical novelist of Border Town & costume historian',['沈岳焕'],wref('沈从文','沈从文'),wurl('边城_(小说)'),print('Shencongwen001.jpg',100,20,175,400,599),
+      '沈从文原名岳焕，湖南凤凰人。十四岁从军漂泊湘川黔边地，二十岁仅凭小学学历北漂京城自学写作，很快以清新隽永的乡土抒情小说震动文坛。1934年发表代表作《边城》；抗战期间执教昆明西南联大，培养汪曾祺等作家；1949年后转入中国历史博物馆潜心文物研究，历时数十年完成《中国古代服饰研究》填补学术空白，1988年卒于北京。',
+      'Self-taught writer from Fenghuang in western Hunan who moved to Beijing at twenty to write the lyrical novella Border Town (1934), taught at Southwest Associated University, and later authored China’s landmark history of ancient costume.',
+      '沈从文后半生为什么从文学转向文物与服饰研究？','1949年后他离开文坛进入历史博物馆，从铜镜、漆器、丝绸残片中重新发现中华民间之美，历尽艰辛著成《中国古代服饰研究》，展现了同样深情的文化守望。','Turning from fiction to museum curation after 1949, he devoted decades to silk, bronze and lacquerware, authoring China’s foundational costume history.',
+      [[1922,'湖南凤凰','辞行伍北漂开启文学路','Leaving Fenghuang','成长于湘西凤凰沱江畔，早年行伍见闻成为其一生写作的灵泉。','Grew up along the Tuo River in Fenghuang before setting off for Beijing in 1922.'],
+       [1934,'北京','在北平完成代表作《边城》','Writing Border Town','以湘西茶峒渡口、翠翠与老船夫写就中国现代文学最清澈的抒情诗篇。','Completed his lyrical novella Border Town in Beiping in 1934.'],
+       [1981,'北京','出版《中国古代服饰研究》','Ancient Chinese Costume','历数十年田野与馆藏考证出版服饰史巨著，1988年卒于北京，骨灰归葬凤凰。','Published his monumental costume study in 1981; buried back in Fenghuang in 1988.']],
+      [1934,'文','湘西茶峒的渡船与翠翠：《边城》里的乡土诗意','Ferryboat and lyricism in Border Town','“这个人也许永远不回来了，也许明天回来！”沈从文在《边城》里用淡淡水墨般的文字，在急剧动荡的近代中国保留了一座温厚、朴素而令人心碎的湘西桃源。','In gentle, watercolor prose, Shen preserved an unhurried, tender portrait of rural western Hunan amid a turbulent century.',wurl('边城_(小说)')]);
+    life('bajin','巴金','Ba Jin',1904,2005,'原名李尧棠 · 字芾甘 · 成都人','Author of Family & Random Thoughts',['李尧棠','李芾甘'],wref('巴金','巴金'),wurl('随想录'),print('Ba_Jin,_Berlin_1956.jpg',20,25,530,571,800),
+      '巴金原名李尧棠，字芾甘，四川成都人。早年留学法国开始创作，1931年在上海发表长篇小说《家》，继成《春》《秋》（合称“激流三部曲”），猛烈控诉封建大家庭对青年的吞噬，影响几代中国读者。同时长期主持文化生活出版社扶持新人。晚年历时八年写成五卷本《随想录》，呼吁“讲真话”、倡建文革博物馆，被誉为“中国文学的良心”，2005年卒于上海，享年百岁。',
+      'Chengdu-born novelist whose anti-feudal trilogy Family, Spring and Autumn stirred generations of Chinese youth, and whose late-life essays Random Thoughts earned him acclaim as the conscience of modern Chinese literature.',
+      '巴金晚年的《随想录》为何在当代思想史上地位极高？','1978至1986年间，年逾七旬的巴金以一字一句剖析自身与时代的惨痛记忆，大声疾呼“讲真话”“把心交给读者”，成为中国当代最具道德勇气的忏悔录。','Written between ages 74 and 82, Random Thoughts offered unflinching self-examination and a plea for honesty that resonated across modern China.',
+      [[1923,'四川成都','离成都旧家求学沪法','Leaving Chengdu','走出成都封建大家庭，后赴上海与巴黎研习文学并开始小说创作。','Left his traditional Chengdu family compound in 1923 for Shanghai and Paris.'],
+       [1931,'上海','发表《家》与主持文化生活社','Publishing Family','在上海刊行《家》震动青年界，并主持文化生活出版社出版大量现代名著。','Published Family in Shanghai in 1931 while running Cultural Life Press.'],
+       [1986,'上海','完成五卷本《随想录》','Completing Random Thoughts','历时八年完成《随想录》全五卷，2005年逝世于上海，享年一百零一岁。','Completed Random Thoughts in 1986 and died in Shanghai in 2005 aged 100.']],
+      [1986,'文','把心交给读者：从《家》到晚年《随想录》','From Family to Random Thoughts','二十七岁写《家》，巴金用炽热的青春火焰冲破旧礼教的高墙；八十二岁写完《随想录》，他又用颤抖而坚定的笔触守住了中国知识分子讲真话的底线。','Burning with youthful rebellion in Family at 27, Ba Jin spent his eighties defending truth and historical memory in Random Thoughts.',wurl('随想录')]);
+
+    path('荷塘月色、围城与海上繁华 · 散文与世情','Prose, satire & urban tales (1927–1995)','茅盾以《子夜》解剖近代都市，朱自清以《荷塘月色》铸就白话散文典范，钱锺书写就《围城》与《管锥编》，张爱玲在沪港留下苍凉华美的现代传奇。','Mao Dun’s Midnight, Zhu Ziqing’s essays, Qian Zhongshu’s Fortress Besieged, and Eileen Chang’s Shanghai and Hong Kong tales.');
+    life('maodun','茅盾','Mao Dun',1896,1981,'原名沈德鸿 · 字雁冰 · 乌镇人','Realist novelist of Midnight & literary editor',['沈雁冰','沈德鸿'],wref('茅盾','茅盾'),wurl('子夜'),print('茅盾沈雁冰.jpg',185,35,270,571,800),
+      '茅盾原名沈德鸿，字雁冰，浙江桐乡乌镇人。早年革新《小说月报》推动“文学研究会”现实主义浪潮，1933年在上海出版长篇巨著《子夜》，以民族资本家吴荪甫在公债市场与工潮中的浮沉全景式剖析1930年代中国社会；另著《春蚕》《林家铺子》等农村乡镇名篇。新中国成立后任首任文化部部长与中国作协主席，临终捐出全部稿费设立“茅盾文学奖”。',
+      'Wuzhen-born novelist and editor whose 1933 novel Midnight offered a panoramic realist portrait of 1930s Shanghai capitalism; he later served as China’s first Minister of Culture and endowed the Mao Dun Literature Prize.',
+      '“茅盾文学奖”的奖金最初是从哪里来的？','1981年3月茅盾病重弥留之际，将毕生积蓄的二十五万元稿费全部捐给中国作家协会，嘱托设立奖励优秀长篇小说的基金，这就是延续至今的中国最高长篇小说奖“茅盾文学奖”。','On his deathbed in 1981, Mao Dun donated his entire life savings of 250,000 yuan in royalties to establish China’s premier award for novels.',
+      [[1921,'浙江乌镇','出身乌镇革新《小说月报》','Wuzhen roots & editing','出身浙江桐乡乌镇书香世家，在上海商务印书馆接编《小说月报》引领新文学。','Born in Wuzhen, he transformed Short Story Magazine in Shanghai into a realist flagship.'],
+       [1933,'上海','出版长篇巨著《子夜》','Publishing Midnight','以1930年上海金融与实业交锋为经纬，奠定中国现代长篇现实主义小说范式。','Published his landmark Shanghai novel Midnight in 1933.'],
+       [1981,'北京','捐稿费设茅盾文学奖','Mao Dun Literature Prize','长期主持全国文联与作协工作，1981年临终捐资设立茅盾文学奖并卒于北京。','Endowed the Mao Dun Literature Prize shortly before his death in Beijing in 1981.']],
+      [1933,'文','《子夜》与1930年代上海：全景社会剖析小说','Midnight and 1930s Shanghai','在短篇与抒情小品盛行的1930年代初，茅盾以惊人的经济史洞察力写就《子夜》，把证券交易所、丝厂车间、军阀混战与乡村破产织进同一张巨网，开创了中国现代长篇社会剖析小说的里程碑。','Weaving stock exchanges, silk mills, warlords and rural collapse into one canvas, Midnight established the modern Chinese realist novel.',wurl('子夜')]);
+    life('zhuziqing','朱自清','Zhu Ziqing',1898,1948,'原名自华 · 字佩弦 · 散文家','Master of modern Chinese prose essays',['朱佩弦'],wref('朱自清','朱自清'),wurl('荷塘月色'),print('朱自清肖像.jpg',15,35,345,374,553),
+      '朱自清原名自华，字佩弦，生于江苏东海、成长于扬州，毕业于北京大学哲学系。1925年应邀任教清华大学并长期主持中文系；抗战期间随校南迁昆明任教西南联大，1946年随清华复员北平。他以《背影》《荷塘月色》《匆匆》《桨声灯影里的秦淮河》奠定中国现代白话美文典范，1948年夏在贫病交加中签字拒绝领取美国救济面粉，同年8月卒于北平，年仅五十岁。',
+      'Peking University graduate and longtime chair of Tsinghua’s Chinese department whose essays Back View and Moonlight Over the Lotus Pond defined modern Chinese lyric prose.',
+      '《背影》和《荷塘月色》为什么入选中文课本近百年？','在白话文刚刚取代文言文的1920年代，朱自清证明了日常口语同样可以写出如古典诗词般清雅、克制而深情的文学质感，成为一代又一代人学习现代汉语的启蒙范本。','Written only a decade after the vernacular movement began, his essays proved everyday modern Chinese could rival classical poetry in beauty and restraint.',
+      [[1925,'北京清华园','执教清华作《背影》','Joining Tsinghua & Back View','赴清华任教并发表怀父名篇《背影》，随后任清华大学中文系主任。','Joined Tsinghua University in 1925 and published his beloved essay Back View.'],
+       [1927,'北京清华园','清华园作《荷塘月色》','Moonlight Over the Lotus Pond','1927年7月夜步清华荷塘写下传世散文《荷塘月色》。','Composed Moonlight Over the Lotus Pond beside Tsinghua’s lotus pond in July 1927.'],
+       [1948,'昆明西南联大','西南联大八载与北平辞世','Kunming years & final stand','1938—1946年任教昆明西南联大，返京后于1948年8月贫病辞世，年五十。','Taught eight years at Southwest Associated University in Kunming before dying in Beijing in 1948.',['1938—1946年昆明 · 1948年北平卒','Kunming 1938–46; died in Beiping 1948']]],
+      [1927,'文','荷塘月色：白话美文的清雅典范','Moonlight Over the Lotus Pond','“曲曲折折的荷塘上面，弥望的是田田的叶子。”1927年夏夜，时局动荡、内心颇不宁静的朱自清在清华荷塘边寻得片刻月色清凉，也用最精炼的通感与节奏，为现代汉语留下了永不褪色的散文名篇。','Seeking quiet solace during the turbulent summer of 1927, Zhu crafted a luminous nocturnal essay that remains the touchstone of modern Chinese prose.',wurl('荷塘月色')]);
+    life('qianzhongshu','钱锺书','Qian Zhongshu',1910,1998,'字默存 · 号槐聚 · 江苏无锡人','Scholar-novelist of Fortress Besieged & Guanzhuibian',['钱默存'],wref('钱锺书','钱锺书'),wurl('围城'),print('钱钟书.jpg',40,15,430,500,719),
+      '钱锺书字默存，江苏无锡人，清华大学外文系毕业，1935年考取庚款赴牛津大学与巴黎大学深造。抗战归国后历任西南联大、国立师范学院教授，抗战胜利后寓居上海，1947年出版长篇讽刺小说《围城》，以犀利幽默的比喻剖析知识分子精神困境。新中国成立后任教清华并入中科院文学所，与夫人杨绛相濡以沫，潜心写就《谈艺录》《宋诗选注》及融贯中西古今的百万言学术巨著《管锥编》。',
+      'Oxford-educated polymath from Wuxi whose razor-sharp 1947 novel Fortress Besieged coined the famous metaphor of marriage and life, and whose Guanzhuibian stands as a monument of comparative scholarship.',
+      '《围城》里最著名的一句话是什么？','“城外的人想冲进去，城里的人想逃出来。”钱锺书借法国谚语，不仅讽喻方鸿渐的婚姻与职场选择，更道破了现代人永远在围城内外徘徊的精神宿命。','“Those outside want to get in, and those inside want to get out”—a witty metaphor for marriage, ambition and the human condition.',
+      [[1933,'北京清华园','清华外文系毕业赴英深造','Tsinghua & Oxford','以国文英文特优考入清华，与杨绛相识相恋，1935年同赴牛津留学。','Graduated from Tsinghua and sailed to Oxford with his wife Yang Jiang in 1935.'],
+       [1947,'上海','在上海出版长篇小说《围城》','Fortress Besieged published','在孤岛上海历时两年写就《围城》，1947年由晨光出版公司初版风行全国。','Published his celebrated satirical novel Fortress Besieged in Shanghai in 1947.'],
+       [1979,'北京','出版百万言巨著《管锥编》','Publishing Guanzhuibian','融会英法德意拉丁等多语典籍与中文经史子集，1998年卒于北京。','Published his monumental comparative work Guanzhuibian in 1979; died in Beijing in 1998.']],
+      [1947,'文','围城内外与《管锥编》：学人之笔的机锋与深邃','Fortress Besieged and comparative erudition','在《围城》里，钱锺书几乎每页都闪耀着出人意表的绝妙比喻；而在《管锥编》里，他又以惊人的记忆打通《周易》《史记》与柏拉图、莎士比亚，成为二十世纪中国罕见的跨文化百科全书式学者。','Sparkling with wit in Fortress Besieged and spanning Chinese classics to European philosophy in Guanzhuibian, Qian exemplified 20th-century erudition.',wurl('围城')]);
+    life('zhangailing','张爱玲','Eileen Chang',1920,1995,'原名张瑛 · 上海现代作家','Chronicler of modern Shanghai & Hong Kong',['张瑛'],wref('张爱玲','张爱玲'),wurl('倾城之恋'),print('1944年的张爱玲.jpg',50,120,500,600,800),
+      '张爱玲原名张瑛，生于上海没落名门，早年入香港大学文学院读书，1941年底亲历太平洋战争香港战火后返回上海。1943至1945年间，年仅二十三四岁的她接连发表《沉香屑·第一炉香》《倾城之恋》《金锁记》《红玫瑰与白玫瑰》并结集《传奇》《流言》，以冷峻华丽、融合《红楼梦》意象与现代心理分析的笔法惊艳文坛；1952年离沪赴港，1955年移居美国潜心写作与《红楼梦》考据，1995年卒于洛杉矶。',
+      'Shanghai-born prodigy who rose to fame at twenty-three with Love in a Fallen City and The Golden Cangue, blending Dream of the Red Chamber aesthetics with sharp modern urban psychology.',
+      '张爱玲的小说为何在华语文学中独树一帜？','她绕开宏大口号，以冷眼旁观的“参差对照”写尽旧家族瓦解与现代都市男女的精明算计与苍凉孤寂；夏志清在《中国现代小说史》中盛赞《金锁记》是“中国从古以来最伟大的中篇小说”。','Bypassing ideological slogans, she dissected urban romance and decaying gentry families with piercing psychological acuity and dazzling imagery.',
+      [[1941,'香港','香港大学求学亲历战火','Hong Kong University','1939年入港大读文学，1941年冬亲历香港陷落，成为《倾城之恋》灵感来源。','Studied at the University of Hong Kong and witnessed the December 1941 battle.'],
+       [1944,'上海','沪上出版《传奇》与《流言》','Romances & Written on Water','二十四岁在上海接连推出《金锁记》《倾城之恋》与散文集《流言》，风靡一时。','Published her dazzling collections Romances and Written on Water in 1944 Shanghai.'],
+       [1952,'香港','离沪赴港再移居海外著述','Leaving for Hong Kong & US','1952年赴港创作，1955年移居美国并著《红楼梦魇》，1995年辞世于洛杉矶。','Moved to Hong Kong in 1952 and later the US, dying in Los Angeles in 1995.',['1952年赴港 · 1955年后旅美','Hong Kong 1952; US from 1955']]],
+      [1944,'文','倾城之恋与《传奇》：乱世都市里的苍凉华美','Love in a Fallen City in 1944 Shanghai','1944年沦陷上海的霓虹灯下，二十四岁的张爱玲用犀利如手术刀的笔触写下“生命是一袭华美的袍，爬满了蚤子”。从白流苏到曹七巧，她把现代都市男女的心事写进了华语文学最独特的一页。','At twenty-four in wartime Shanghai, Chang penned unforgettable portraits of urban longing and illusion that still captivate readers worldwide.',wurl('倾城之恋')]);
+
+    path('虾趣奔马与泼彩万里 · 近现代丹青三绝','Modern masters of Chinese painting (1919–1983)','齐白石从湘潭木匠到京华“衰年变法”画出满纸生机，徐悲鸿以奔马与素描革新中国画坛，张大千面壁敦煌并开创晚年泼墨泼彩。','Qi Baishi’s ink shrimp, Xu Beihong’s galloping horses, and Zhang Daqian’s Dunhuang studies and splashed color.');
+    life('qibaishi','齐白石','Qi Baishi',1864,1957,'原名纯芝 · 字萍生 · 湘潭人','Master of modern Chinese ink-and-wash painting',['齐璜','白石老人'],wref('齐白石','齐白石'),wurl('齐白石'),print('Qi_Baishi_(1956),_by_Zheng_Jingkang.jpg',45,45,455,543,800),
+      '齐白石原名纯芝，后改名璜，字萍生，号白石，湖南湘潭人。早年为农家牧童与雕花木匠，二十七岁始拜胡沁园学诗画篆刻，四十岁起“五出五归”远游西安、北京、桂林、广州等地开阔眼界。五十七岁定居北京后毅然“衰年变法”，打破清代冷逸八大画风，创浓艳明快的“红花墨叶”大写意花鸟，笔下虾、蟹、蛙、雏鸡鲜活灵动，诗书画印四绝，1953年获“人民艺术家”称号，1957年卒于北京，享年九十三岁。',
+      'Hunan carpenter who took up painting at twenty-seven, transformed his style in Beijing past age fifty-seven, and became China’s most beloved modern master of vivid ink shrimp, flowers and seals.',
+      '齐白石的“衰年变法”变出了什么新境界？','此前他师法八大山人偏冷逸简淡，在京城一度画作滞销；在陈师曾劝说下他耗时十年自创“红花墨叶”大写意，把农家丝瓜、白菜、虾蟹与鲜红牡丹引入文人画，雅俗共赏、生机盎然。','Abandoning austere late-Ming idioms, he spent a decade crafting bold red-blossom, ink-leaf compositions that brought everyday rural life into literati painting.',
+      [[1902,'湖南湘潭','湘潭木匠起步“五出五归”','Five journeys from Xiangtan','自雕花木匠转入诗画篆刻，四十岁起五次远游南北饱览真山真水。','Rose from Xiangtan carpenter to artist, making five extensive journeys across China.'],
+       [1922,'北京','定居京华推进“衰年变法”','Late-life transformation','五十七岁定居北京，历经十年变法创红花墨叶派，画虾绝技炉火纯青。','Settled in Beijing and spent a decade forging his vibrant late-life brushwork.'],
+       [1953,'北京','获人民艺术家称号终老京城','People’s Artist in Beijing','任中国美术家协会主席，1957年卒于北京，年九十四岁。','Chaired the China Artists Association before dying in Beijing in 1957 aged 93.']],
+      [1922,'文','衰年变法与水墨生趣：从木匠斧凿到白石虾蟹','Late-life reinvention in Beijing','齐白石说过：“妙在似与不似之间，太似为媚俗，不似为欺世。”从湘潭农家的雕花刻刀到北京画室的一管羊毫，他用半透明的几笔浓淡墨色，让中国画里的小虾、蟋蟀与白菜拥有了永不枯萎的生命力。','“The wonder lies between likeness and unlikeness.” With a few translucent ink strokes, Qi gave humble shrimp and cabbages enduring vitality.',wurl('齐白石')]);
+    life('xubeihong','徐悲鸿','Xu Beihong',1895,1953,'江苏宜兴人 · 现代美术教育奠基人','Pioneer of modern Chinese realist painting & art education',['徐寿康'],wref('徐悲鸿','徐悲鸿'),wurl('徐悲鸿'),print('XuBeihong.jpg',115,20,460,646,800),
+      '徐悲鸿是江苏宜兴人，早年赴法国巴黎国立高等美术学院留学八年，精研西洋素描与油画。归国后历任南京中央大学艺术系教授、北平艺专校长与新中国首任中央美术学院院长。他主张“古法之佳者守之，垂绝者继之，不佳者改之，未足者增之，西方画之可采入者融之”，以《田横五百士》《徯我后》《愚公移山》与无数昂扬奔马鼓舞抗战民气，奠定中国现代美术教育体系。',
+      'Paris-trained painter from Yixing who fused Western realism with Chinese ink wash, rallied wartime morale with his iconic galloping horses, and founded the Central Academy of Fine Arts.',
+      '徐悲鸿画的奔马为什么总能让人感到力量？','他以精准的解剖透视把握马匹肌肉与飞奔瞬间的动态张力，再用中国写意毛笔的疾扫浓墨表现鬃尾飞扬，在抗战烽火中化作中华民族百折不挠的象征。','Combining anatomical mastery with sweeping ink brushwork, his wartime galloping horses became an unmistakable emblem of national resilience.',
+      [[1928,'南京','执教中央大学作《田横五百士》','Teaching in Nanjing','留法归国任南京中央大学艺术系教授，倡导素描造型与写实革新。','Returned from Paris to teach at National Central University in Nanjing.'],
+       [1940,'重庆府城','抗战绘《愚公移山》与奔马','Wartime Chongqing & horses','抗战期间赴南洋义卖画作筹款赈灾，在重庆磐溪创作大量奔马与《愚公移山》。','Painted galloping horses and raised wartime relief funds from Chongqing and Southeast Asia.'],
+       [1950,'北京','出任中央美术学院首任院长','Central Academy of Fine Arts','1950年任中央美院首任院长并当选中国美协主席，1953年积劳病逝北京。','Served as founding president of the Central Academy of Fine Arts until his death in 1953.']],
+      [1940,'史','奔马与《愚公移山》：画笔下的抗战脊梁','Galloping horses and wartime resolve','1940年抗战最艰难之时，徐悲鸿远赴南洋办展义卖，将所得尽数捐给前线伤兵与难民，笔下一匹匹昂首长嘶的瘦骨奔马，把西洋造型精度与中国笔墨气韵融成了时代的呐喊。','Donating exhibition proceeds to war refugees, Xu fused Western realism with Chinese ink into galloping horses that voiced an embattled nation’s courage.',wurl('徐悲鸿')]);
+    life('zhangdaqian','张大千','Zhang Daqian',1899,1983,'原名正权 · 号大千 · 四川内江人','Master of Dunhuang murals & splashed-color landscapes',['张爰','大千居士'],wref('张大千','张大千'),wurl('张大千'),print('196710張大千.jpg',220,130,195,510,640),
+      '张大千原名正权，后改名爰，号大千，四川内江人。早年东渡日本学染织并师从曾熙、李瑞清研习诗书画，遍临石涛、八大与唐宋名迹，与齐白石并称“南张北齐”。1941至1943年他自筹资金率弟子西赴敦煌莫高窟面壁临摹近三年，完成二百七十六幅精细摹本，推动敦煌艺术走向全国；后半生旅居海外并定居台北摩耶精舍，晚年目疾之下突破传统开创大气磅礴的“泼墨泼彩”山水，绝笔《庐山图》震撼画坛。',
+      'Sichuan-born prodigy who spent nearly three years copying 276 murals at Dunhuang (1941–1943) before revolutionizing 20th-century Chinese landscape painting with his bold splashed-ink-and-color style.',
+      '敦煌三年面壁对张大千画风产生了怎样的剧变？','此前他偏重明清文人水墨清雅一路；在莫高窟深入临摹北魏与盛唐重彩壁画后，其人物线条骤然高古雄浑、设色富丽堂皇，并为晚年泼墨泼彩的大胆用色埋下伏笔。','Copying Tang mineral-pigment murals at Dunhuang transformed his brushwork from delicate literati ink into monumental, richly colored grandeur.',
+      [[1925,'四川内江','出身内江名震江南画坛','Origins in Neijiang','生于四川内江书画世家，青年时遍临明清唐宋名迹，与齐白石并称“南张北齐”。','Born in Neijiang, he rose to nationwide fame for his command of classical masters.'],
+       [1941,'敦煌莫高窟','面壁敦煌临摹壁画近三载','Copying Dunhuang murals','1941—1943年举债赴莫高窟编号临摹壁画二百七十六幅，轰动渝蓉京沪。','Spent 1941–1943 copying 276 murals at Dunhuang, sparking nationwide appreciation.'],
+       [1978,'台北','定居摩耶精舍创泼彩《庐山图》','Splashed color in Taipei','晚年开创泼墨泼彩山水新境，1983年卒于台北摩耶精舍，年八十五。','Pioneered splashed-color landscapes in Taipei before his death in 1983 aged 83.']],
+      [1941,'史','敦煌面壁与泼墨泼彩：打通盛唐与现代的一支笔','From Dunhuang’s caves to modern splashed color','1941年战火漫天，张大千却抵押画作、借债雇佣藏族画工直奔荒凉敦煌，在昏暗洞窟里点起油灯临摹盛唐飞天与菩萨。正是这次向千年传统的深潜，赋予了他晚年泼墨泼彩惊艳世界的胆魄。','Borne on borrowed funds into wartime Dunhuang, Zhang’s deep immersion in Tang murals gave him the boldness to reinvent Chinese landscape painting in his seventies.',wurl('张大千')]);
+
+    path('梅派梨园与抗战强音 · 戏曲与音乐丰碑','Peking Opera & anthems of resistance (1913–1961)','梅兰芳创立梅派京剧并在抗战中蓄须明志，二十三岁天才聂耳在上海谱写《义勇军进行曲》，冼星海在延安窑洞六天写成《黄河大合唱》。','Mei Lanfang’s Peking Opera, Nie Er’s national anthem, and Xian Xinghai’s Yellow River Cantata.');
+    life('meilanfang','梅兰芳','Mei Lanfang',1894,1961,'名澜 · 字畹华 · 京剧大师','Supreme master of Peking Opera & Mei School',['梅畹华'],wref('梅兰芳','梅兰芳'),wurl('梅兰芳'),print('梅兰芳.png',80,15,450,555,800),
+      '梅兰芳名澜，字畹华，祖籍江苏泰州、生于北京梨园世家。八岁学戏，十一岁登台，融青衣、花旦、刀马旦于一炉，创立雍容华贵、中正平和的“梅派”京剧艺术，居“四大名旦”之首，代表作《贵妃醉酒》《霸王别姬》《宇宙锋》《穆桂英挂帅》。1919至1935年率团出访日本、美国与苏联，使中国戏曲与斯坦尼斯拉夫斯基、布莱希特并列世界三大表演体系；抗战期间避居香港、上海蓄须明志，宁可变卖家产也绝不为日伪演出，1961年卒于北京。',
+      'Beijing-born supreme master of Peking Opera who created the Mei School, toured Japan, the US and USSR to global acclaim, and grew a mustache during WWII to refuse performing for Japanese occupiers.',
+      '梅兰芳在抗战中为什么“蓄须明志”？','京剧旦角必须面容光洁；日军占领香港与上海后屡次胁迫梅兰芳登台粉饰太平，他断然蓄起胡须、自注伤寒疫苗发烧拒演，长达八年告别舞台，以梨园风骨赢得举国敬仰。','Because female roles required a clean-shaven face, growing a mustache was an unmistakable public refusal to perform under occupation for eight long years.',
+      [[1913,'上海','首赴上海演红《霸王别姬》','Breakthrough in Shanghai','首次南下上海演出一举轰动，此后排演《霸王别姬》《贵妃醉酒》确立梅派宗风。','Won national acclaim in Shanghai and premiered Farewell My Concubine.'],
+       [1941,'香港','沦陷期间蓄须明志拒演','Wartime refusal in Hong Kong','日军攻占香港后断然蓄须罢演，后返上海深居简出，宁售书画绝不附逆。','Grew a mustache in occupied Hong Kong and Shanghai to refuse collaboration.'],
+       [1955,'北京','出任中国京剧院首任院长','National Peking Opera Theater','抗战胜利后剃须复出，1955年任中国京剧院院长并排演《穆桂英挂帅》，1961年卒于北京。','Led the National Peking Opera Theater in Beijing until his death in 1961.']],
+      [1941,'史','八年蓄须明志：舞台之上的家国气节','Eight years offstage in quiet defiance','1941年冬香港沦陷，四十七岁的京剧大师在人生艺术最鼎盛的年华亲手按下暂停键，蓄须闭门八载，直至1945年抗战胜利才重新抹粉登台。那一抹胡须，比任何唱词都更响亮地唱出了中国艺人的骨气。','At the peak of his artistry in 1941, Mei chose eight years of silence and poverty over performing for occupiers—returning only when victory arrived.',wurl('梅兰芳')]);
+    life('nieer','聂耳','Nie Er',1912,1935,'原名守信 · 云南玉溪人 · 作曲家','Composer of China’s national anthem',['聂守信'],wref('聂耳','聂耳'),wurl('义勇军进行曲'),print('聂耳遗像_1935-7.jpg',30,25,280,336,524),
+      '聂耳原名守信，祖籍云南玉溪、生于昆明。自幼极具音乐天赋，精通二胡、笛子与小提琴。1930年赴上海加入明月歌舞社，后投身左翼戏剧与电影音乐创作，短短数年写出《卖报歌》《大路歌》《毕业歌》《金蛇狂舞》等三十余首经典。1935年春为电影《风云儿女》主题曲（田汉作词）谱写《义勇军进行曲》，以铿锵号角般的旋律唤醒亿万国人；同年7月在日本藤泽鹄沼海滨游泳不幸溺水身亡，年仅二十三岁。1949年《义勇军进行曲》被定为中华人民共和国代国歌（后正式国歌）。',
+      'Kunming-born musical prodigy who moved to Shanghai in 1930 and composed March of the Volunteers (lyrics by Tian Han) in spring 1935—now China’s national anthem—months before drowning in Japan at twenty-three.',
+      '《义勇军进行曲》最初是为哪部作品创作的？','它是1935年上海电通影片公司抗日题材电影《风云儿女》的主题曲，由田汉作词、聂耳谱曲，一经放映即传唱大江南北，成为全民族抗战的集结号。','Composed as the theme song for the 1935 Shanghai film Children of Troubled Times (lyrics by Tian Han), it instantly became the rallying cry of wartime China.',
+      [[1927,'昆明','昆明求学研习中西乐器','Musical youth in Kunming','在云南省立第一师范读书期间热衷民间音乐与小提琴演奏，立志以音乐救国。','Mastered both Chinese folk instruments and violin during his school years in Kunming.'],
+       [1934,'上海','创作《卖报歌》《金蛇狂舞》','Prolific years in Shanghai','在上海电通公司与百代唱片创作三十余首脍炙人口的民众歌曲与民族器乐。','Composed over thirty beloved songs and folk-orchestra works in Shanghai.'],
+       [1935,'上海','谱写《义勇军进行曲》 · 英年早逝','March of the Volunteers','1935年春在上海谱成《义勇军进行曲》，同年7月旅日溺逝，年仅二十三岁。','Composed China’s future national anthem in 1935 before drowning in Japan aged 23.']],
+      [1935,'史','二十三岁的绝响：《义勇军进行曲》诞生于上海','A 23-year-old’s immortal anthem','1935年春天，年轻的聂耳拿到田汉在牢房外传出的两页歌词，几乎一夜未眠谱出那段如战鼓号角般的进行曲。三个月后他定格在二十三岁，但那句“起来！不愿做奴隶的人们”已永远回荡在中华大地。','Setting Tian Han’s urgent lyrics to a bugle-like march in spring 1935, Nie Er died three months later at 23—yet his melody became the voice of a nation.',wurl('义勇军进行曲')]);
+    life('xianxinghai','冼星海','Xian Xinghai',1905,1945,'广东番禺人 · 人民音乐家','Composer of the Yellow River Cantata',['黄训'],wref('冼星海','冼星海'),wurl('黄河大合唱'),print('Xianxinghai.jpg',40,20,320,400,530),
+      '冼星海祖籍广东番禺、生于澳门贫苦渔民家庭。早年考入岭南大学、北京大学音乐传习所与上海国立音专，1929年赴法国巴黎勤工俭学，成为首位考入巴黎音乐学院高级作曲班的中国学生。1935年归国投身上海与武汉抗日救亡歌咏运动；1938年奔赴延安任鲁迅艺术学院音乐系主任，1939年3月在延安窑洞中用六天六夜写成八乐章《黄河大合唱》（光未然词），以澎湃交响与民族音调谱写出抗战史诗；1945年病逝于莫斯科，年仅四十岁。',
+      'Born to a Macau fishing family and trained at the Paris Conservatory, Xian Xinghai returned in 1935 and composed the eight-movement Yellow River Cantata in six days inside a Yan’an cave in 1939.',
+      '《黄河大合唱》是在怎样的条件下创作出来的？','1939年春诗人光未然在延安病榻上朗诵完《黄河吟》长诗，冼星海激情澎湃，在窑洞微弱油灯下仅用六天六夜便写成全部八个乐章总谱，没有钢琴、全凭心中交响声部一气呵成。','Inspired by Guang Weiran’s recitation in Yan’an, Xian wrote all eight movements by oil lamp in six days without a piano, scoring the entire orchestra from memory.',
+      [[1935,'上海','留法归国投身上海救亡歌咏','Returning from Paris','巴黎音乐学院深造归来，在上海与武汉组织工人学生歌咏队并创作《救国军歌》。','Returned from the Paris Conservatory in 1935 to lead wartime choirs in Shanghai and Wuhan.'],
+       [1939,'陕西延安','延安窑洞六天谱成《黄河大合唱》','Yellow River Cantata in Yan’an','1939年3月在延安鲁艺窑洞中六天写成八乐章《黄河大合唱》，4月首演轰动全城。','Composed the eight-movement Yellow River Cantata in six days in Yan’an in March 1939.'],
+       [1945,'陕西延安','远赴苏联配乐积劳病逝','Final years abroad','1940年奉派赴苏联为《延安与八路军》配乐，1945年病逝莫斯科（以延安鲁艺为国内背景）。','Sent to the USSR in 1940 for film scoring; died in Moscow in October 1945.',['1945年卒于莫斯科 · 延安鲁艺合读','Died in Moscow 1945; Yan’an context']]],
+      [1939,'史','风在吼，马在叫：延安窑洞六昼夜的《黄河大合唱》','Six days in Yan’an: the Yellow River Cantata','没有交响乐团的华丽音乐厅，只有延安窑洞的土墙油灯与木桶、铁勺凑出的打击乐。1939年《黄河大合唱》首演之夜，从《黄河船夫曲》到《保卫黄河》，中华儿女的苦难与怒吼第一次以如此恢弘的现代交响响彻山河。','Without a concert hall or even a piano, Xian turned Yan’an’s cave walls into the birthplace of China’s greatest modern choral epic.',wurl('黄河大合唱')]);
   }
 
 

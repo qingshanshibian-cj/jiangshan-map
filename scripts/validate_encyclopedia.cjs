@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,108);
-assert.equal(nine.bios.length,333);
+assert.equal(nine.paths.length,112);
+assert.equal(nine.bios.length,346);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -754,7 +754,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,465);
+assert.equal(people.size,478);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -933,4 +933,24 @@ for(const [id,title,size,last] of [
   const text=works[title].lines.join('');
   assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
   assert(text.endsWith(last),title);
+}
+
+require('../js/wenyi.js');
+const wy=window.ATLAS_WENYI;
+const wyPart=nine.parts.find(p=>p.wenyi);
+assert.deepEqual([wyPart.route,wyPart.portrait],[108,333]);
+assert.deepEqual(nine.paths.slice(108,112).map(p=>p.keys.length),[3,4,3,3]);
+assert.deepEqual(wy.wentan.map(f=>f[0]),['beiping','shanghai','xiangxi','kunming','xianggang']);
+assert.deepEqual(wy.yishu.map(f=>f[0]),['baishi','beihong','daqian','meipai','huanghe']);
+for(const frames of [wy.wentan,wy.yishu]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=wy.places[place];
+      assert(label&&english&&x>=94&&x<=122&&y>=22&&y<=41);
+      assert(z&&e);
+      link(wy.sources[ref][2]);
+    }
+  }
 }

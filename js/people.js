@@ -347,6 +347,7 @@
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
     const grove=el('details','cj-poem cj-grove');
+    const wenyiGroup=el('details','cj-poem cj-grove');
     const sijiaGroup=el('details','cj-poem cj-grove');
     const baigongGroup=el('details','cj-poem cj-grove');
     const liangdanGroup=el('details','cj-poem cj-grove');
@@ -382,7 +383,8 @@
         const n=v.parts.findLastIndex(part=>part.route<=i);
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi);
+        wenyiGroup.hidden=!start.wenyi;
         sijiaGroup.hidden=!start.sijia;
         baigongGroup.hidden=!start.baigong;
         liangdanGroup.hidden=!start.liangdan;
@@ -392,7 +394,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -427,6 +429,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.wenyi){
+        topicLinks.replaceChildren(chronicleLink(a,'wentan'),chronicleLink(a,'yishu'));
+        const wyRelated=[['zhoushuren-1918','hushi-1917'],['linhuiyin-1934','wenyiduo-1926'],['changshuhong-1943','zhuda-1690'],['meiyiqi-1938','wenyiduo-1946']];
+        for(const id of wyRelated[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.sijia){
         topicLinks.replaceChildren(chronicleLink(a,'rujia'),chronicleLink(a,'daoshi'));
         const sjRelated=[['mengzi--320','zhuangzi--310'],['huiyuan-402','xuanzang-645'],['wangyangming-1508'],['huangzongxi-1663','guyanwu-1670','wangfuzhi-1675']];
@@ -572,6 +582,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [wenyiGroup,tr('前后合读 · 新文学与艺术同道','Related lives · modern letters & arts'),['zhoushuren','hushi','wangguowei','wenyiduo','linhuiyin','liangsicheng','changshuhong','zhuda']],
         [sijiaGroup,tr('前后合读 · 历代诸子与思想大家','Related lives · philosophers & thinkers'),['mozi','mengzi','zhuangzi','gehong','huiyuan','xuanzang','wangyangming','huangzongxi','guyanwu','wangfuzhi']],
         [baigongGroup,tr('前后合读 · 历代科技与丹青宗师','Related lives · science & art masters'),['zhangheng','zuchongzhi','lidaoyuan','shenkuo','guoshoujing','lishizhen','wangxizhi','gukaizhi','yanzhenqing','zhaomengfu','zhuda']],
         [liangdanGroup,tr('前后合读 · 现代科学先驱与共和国奠基','Related lives · modern science & PRC founders'),['maozedong','dengxiaoping','lisiguang','zhukezhen','houdebang','maoyisheng','hualuogeng','wujianxiong']],
@@ -1484,6 +1495,7 @@
   const liangdanMaps=window.ATLAS_LIANGDAN;
   const baigongMaps=window.ATLAS_BAIGONG;
   const sijiaMaps=window.ATLAS_SIJIA;
+  const wenyiMaps=window.ATLAS_WENYI;
   const chronicleMeta={
     liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
@@ -1502,7 +1514,9 @@
     yigong:{data:baigongMaps,title:['中华医药与农工格致图','Medicine, agronomy & crafts'],seal:['百工','TECH'],peer:'danqing',tabs:{yisheng:['医圣·药王','400 BCE–682'],qimin:['齐民要术','533–544'],huozi:['庆历活字','1041–1088'],jihe:['几何·农政','1607–1633'],tiangong:['天工开物','1637']},intro:['前400—1637 · 沿着临淄、南阳、耀州、寿光、汴梁与分宜，读扁鹊、张仲景、孙思邈、贾思勰、毕昇、徐光启与宋应星的实学坐标。','Five milestones of ancient Chinese medicine, agronomy, ceramic movable type and late-Ming science.']},
     danqing:{data:baigongMaps,title:['历代丹青与书法百工图','Masters of painting & tea culture'],seal:['丹青','ART'],peer:'yigong',tabs:{wudaozi:['吴带当风','713–755'],chajing:['茶圣陆羽','758–780'],qingming:['清明上河','1101–1125'],fuchun:['富春·太湖','1347–1374'],wumen:['吴门唐寅','1498–1524']},intro:['713—1524 · 串联洛阳、长安、湖州苕溪、开封汴梁、富春江与苏州桃花坞，看吴道子、陆羽、张择端、黄公望、倪瓒与唐寅的艺林风骨。','Five artistic landscapes from Tang murals and tea aesthetics to the Qingming Scroll, Fuchun Mountains and Suzhou literati painting.']},
     rujia:{data:sijiaMaps,title:['儒家道统与书院讲学图','Confucian lineage & academies'],seal:['书院','RU'],peer:'daoshi',tabs:{qufu:['曲阜杏坛','518–479 BCE'],jixia:['稷下·太学','265–134 BCE'],bailudong:['白鹿洞','1060–1179'],ehu:['鹅湖之会','1175'],xinxue:['心学·启蒙','1508–1777']},intro:['前518—1777 · 从曲阜杏坛、临淄稷下、庐山白鹿洞与鹅湖书院，到阳明龙场与明清启蒙，在地图上读两千五百年儒学脉络。','Five epochs of Confucian education and philosophy from Qufu and Jixia to White Deer Grotto, Goose Lake and Ming–Qing thought.']},
-    daoshi:{data:sijiaMaps,title:['道家名山与禅宗祖庭图','Daoist peaks & Buddhist patriarchs'],seal:['道释','ZEN'],peer:'rujia',tabs:{hangu:['函谷·漆园','518–300 BCE'],xiyu:['罗浮·长安','320–413'],tiantai:['天台祖庭','575–597'],caoxi:['曹溪六祖','661–713'],lunheng:['疾虚妄','27–1602']},intro:['前518—1602 · 沿着函谷关、罗浮山、天台山国清寺、黄梅与韶关曹溪南华寺，读道家哲思、佛学中国化与独立批判精神。','Five spiritual and critical landmarks across Hangu Pass, Mount Luofu, Mount Tiantai, Nanhua Temple and independent rationalism.']}
+    daoshi:{data:sijiaMaps,title:['道家名山与禅宗祖庭图','Daoist peaks & Buddhist patriarchs'],seal:['道释','ZEN'],peer:'rujia',tabs:{hangu:['函谷·漆园','518–300 BCE'],xiyu:['罗浮·长安','320–413'],tiantai:['天台祖庭','575–597'],caoxi:['曹溪六祖','661–713'],lunheng:['疾虚妄','27–1602']},intro:['前518—1602 · 沿着函谷关、罗浮山、天台山国清寺、黄梅与韶关曹溪南华寺，读道家哲思、佛学中国化与独立批判精神。','Five spiritual and critical landmarks across Hangu Pass, Mount Luofu, Mount Tiantai, Nanhua Temple and independent rationalism.']},
+    wentan:{data:wenyiMaps,title:['近现代文坛与书城行迹图','Modern Chinese literary geography'],seal:['文坛','LIT'],peer:'yishu',tabs:{beiping:['北平胡同','1927–57'],shanghai:['上海书城','1931–47'],xiangxi:['湘西·成都','1896–34'],kunming:['昆明·重庆','1938–45'],xianggang:['香港·晚年','1941–98']},intro:['1896—1998 · 串联北平胡同、上海书城、湘西凤凰、重庆北碚与香港浅水湾，读老舍、沈从文、巴金、茅盾、朱自清、钱锺书与张爱玲的文学地图。','Five literary hubs tracing Lao She, Shen Congwen, Ba Jin, Mao Dun, Zhu Ziqing, Qian Zhongshu and Eileen Chang.']},
+    yishu:{data:wenyiMaps,title:['近现代丹青、梨园与音乐巨匠图','Modern painting, Peking Opera & music'],seal:['艺坛','ART'],peer:'wentan',tabs:{baishi:['白石变法','1864–57'],beihong:['徐悲鸿马','1927–53'],daqian:['大千敦煌','1941–83'],meipai:['梅派京剧','1913–61'],huanghe:['国歌·黄河','1935–39']},intro:['1864—1983 · 沿着湘潭、北京、敦煌莫高窟、上海、香港与延安窑洞，看齐白石、徐悲鸿、张大千、梅兰芳、聂耳与冼星海的艺术丰碑。','Five artistic peaks across Qi Baishi, Xu Beihong, Zhang Daqian, Mei Lanfang, Nie Er and Xian Xinghai.']}
   };
   function chronicleLink(a,key,at=0,stop=0){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));

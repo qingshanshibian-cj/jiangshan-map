@@ -1138,5 +1138,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'In mid-Northern Song, Zhou Dunyi’s Taijitu Shuo and Zhang Zai’s Guanzhong school laid the philosophical cornerstones of Neo-Confucianism.',url:'https://zh.wikisource.org/wiki/宋史/卷427'},
   {year:1175,who:['zhuxi','lujiuyuan'],kind:'书院',title:'江西鹅湖之会：朱陆理学与心学之辩',
     body:'南宋淳熙二年（1175年），吕祖谦邀朱熹与陆九渊兄弟会于江西铅山鹅湖寺，围绕“道问学”与“尊德性”展开数日激辩，成为中国哲学史上最著名的书院论战。',
-    en:'In 1175 Zhu Xi and Lu Jiuyuan met at Goose Lake Temple in Jiangxi for a celebrated multi-day debate contrasting empirical study with intuitive moral awareness.',url:'https://zh.wikisource.org/wiki/宋史/卷434'}
+    en:'In 1175 Zhu Xi and Lu Jiuyuan met at Goose Lake Temple in Jiangxi for a celebrated multi-day debate contrasting empirical study with intuitive moral awareness.',url:'https://zh.wikisource.org/wiki/宋史/卷434'},
+  {year:1929,who:['qibaishi','xubeihong'],kind:'画坛',title:'徐悲鸿三顾聘齐白石执教北平艺专',
+    body:'1929年徐悲鸿出任北平大学艺术学院院长，不顾旧派排挤，亲自登门力聘木匠出身的六十六岁画翁齐白石任教授并编印其画集，成就现代画坛知音佳话。',
+    en:'In 1929 Xu Beihong defied conservative critics to recruit 66-year-old carpenter-turned-painter Qi Baishi as a professor in Beiping and publish his works.',url:'https://zh.wikipedia.org/wiki/%E9%BD%90%E7%99%BD%E7%9F%B3'},
+  {year:1935,who:['nieer','xianxinghai'],kind:'乐坛',title:'上海抗战救亡乐坛双星',
+    body:'1935年春聂耳在上海谱成《义勇军进行曲》；同年秋冼星海自巴黎归国抵沪投身抗日救亡歌咏运动，两代天才音乐家先后奏响中华民族不屈强音。',
+    en:'In spring 1935 Nie Er composed March of the Volunteers in Shanghai, where Xian Xinghai returned from Paris that autumn to carry forward China’s wartime choral movement.',url:'https://zh.wikipedia.org/wiki/%E4%B9%89%E5%8B%87%E5%86%9B%E8%BF%9B%E8%A1%8C%E6%9B%B2'},
+  {year:1938,who:['laoshe','bajin'],kind:'文坛',title:'战火中的中华全国文艺界抗敌协会',
+    body:'1938年中华全国文艺界抗敌协会在武汉成立并随后迁渝，老舍出任常务理事主持会务，巴金、茅盾、沈从文等作家以笔为枪共赴国难。',
+    en:'Founded in Wuhan in 1938 and moved to Chongqing, the All-China Resistance Association of Writers united Lao She, Ba Jin, Mao Dun and Shen Congwen in wartime literature.',url:'https://zh.wikipedia.org/wiki/%E8%80%81%E8%88%8D'}
 );
