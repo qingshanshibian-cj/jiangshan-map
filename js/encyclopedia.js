@@ -1156,5 +1156,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'At the Yuan–Ming transition, Shi Nai’an’s Water Margin and Luo Guanzhong’s Romance of the Three Kingdoms inaugurated China’s classic chapter-novel tradition.',url:'https://zh.wikipedia.org/wiki/%E6%B0%B4%E6%B5%92%E4%BC%A0'},
   {year:1699,who:['hongsheng','kongshangren'],kind:'传奇',title:'南洪北孔：《长生殿》与《桃花扇》',
     body:'康熙年间，杭州洪昇《长生殿》与曲阜孔尚任《桃花扇》先后轰动京师与江南戏坛，一写唐宫盛衰之爱，一写南明兴亡之叹，世称“南洪北孔”。',
-    en:'Hong Sheng’s Palace of Eternal Life and Kong Shangren’s Peach Blossom Fan became the twin peaks of Qing chuanqi drama.',url:'https://zh.wikisource.org/wiki/長生殿'}
+    en:'Hong Sheng’s Palace of Eternal Life and Kong Shangren’s Peach Blossom Fan became the twin peaks of Qing chuanqi drama.',url:'https://zh.wikisource.org/wiki/長生殿'},
+  {year:1915,who:['luozhenyu','wangguowei'],kind:'甲骨',title:'罗王之学：甲骨考释与《流沙坠简》',
+    body:'罗振玉探明安阳殷墟并大规模搜购刊印《殷虚书契》，与挚友王国维切磋共撰《流沙坠简》，随后王国维据甲骨卜辞证实《史记》商王世系，史称“罗王之学”。',
+    en:'Luo Zhenyu’s oracle-bone publications and joint studies with Wang Guowei—including Flowing-Sands Bamboo Slips—verified the Shang dynasty genealogy recorded in the Shiji.',url:'https://zh.wikipedia.org/wiki/%E7%BD%97%E6%8C%AF%E7%8E%89'},
+  {year:1927,who:['xiaoyoumei','caiyuanpei'],kind:'乐教',title:'上海共创国立音乐院',
+    body:'继1920年合作创办北大音乐传习所后，蔡元培与萧友梅于1927年11月在上海创办中国第一所独立高等音乐学府——国立音乐院（今上海音乐学院），奠基中国现代专业音乐教育。',
+    en:'Following their 1920 Peking University Music Institute, Cai Yuanpei and Xiao Youmei co-founded China’s first independent conservatory in Shanghai in November 1927.',url:'https://zh.wikipedia.org/wiki/%E8%90%A7%E5%8F%8B%E6%A2%85'},
+  {year:1940,who:['zhangyuanji','zhengzhenduo'],kind:'护籍',title:'上海孤岛“文献保存同志会”抢救善本',
+    body:'1940年上海孤岛时期，郑振铎与张元济、张寿镛等秘密组建“文献保存同志会”，在敌伪搜购之前抢救江南藏书家散出善本古籍四千余部，使大批国宝典籍得以完整归藏国家图书馆。',
+    en:'In occupied Shanghai in 1940, Zheng Zhenduo and Zhang Yuanji secretly organized the Society for Preserving Rare Texts, rescuing over 4,000 priceless classical editions.',url:'https://zh.wikipedia.org/wiki/%E9%83%91%E6%8C%AF%E9%93%8E'}
 );

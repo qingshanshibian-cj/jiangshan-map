@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,116);
-assert.equal(nine.bios.length,357);
+assert.equal(nine.paths.length,120);
+assert.equal(nine.bios.length,368);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -754,7 +754,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,489);
+assert.equal(people.size,500);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -983,4 +983,25 @@ for(const [id,title,size,last] of [
   const text=works[title].lines.join('');
   assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
   assert(text.endsWith(last),title);
+}
+
+require('../js/yuelv.js');
+const yl=window.ATLAS_YUELV;
+const ylPart=nine.parts.find(p=>p.yuelv);
+assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
+assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
+assert.equal(people.size,500);
+assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
+assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
+for(const frames of [yl.yuelv,yl.diancang]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=yl.places[place];
+      assert(label&&english&&x>=104&&x<=122&&y>=22&&y<=41);
+      assert(z&&e);
+      link(yl.sources[ref][2]);
+    }
+  }
 }

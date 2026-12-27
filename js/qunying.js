@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4038,6 +4038,137 @@
        [1671,'南京','南京芥子园刊行《闲情偶寄》','Casual Expressions in Nanjing','寓居南京营建精巧芥子园，1671年刊《闲情偶寄》并推动《芥子园画传》问世。','Published Casual Expressions at his Mustard Seed Garden in Nanjing in 1671.'],
        [1680,'杭州城','晚年迁居西湖层园终老','Final years by West Lake','康熙十六年移居杭州西湖层园，1680年病逝杭州，年七十。','Moved to West Lake in Hangzhou, where he died in 1680 aged 68.']],
       [1671,'文','南京芥子园与《闲情偶寄》：把戏台与起居过成艺术','Mustard Seed Garden and the art of living','在清初文人或避世隐逸、或埋首考据之时，李渔却大大方方靠卖书、演戏与造园谋生。他提出“立主脑”的剧作理论领先时代，更用一双发现美的眼睛告诉世人：即使只有芥子般大的小园，也能装下整个江南的春风。','Unapologetically living by his pen and theater troupe, Li Yu proved that even a garden the size of a mustard seed can hold the whole spirit of Jiangnan.',wiki('閒情偶寄')]);
+  }
+
+  // XXVIII. 中华乐律、金石与藏书典籍 (11 figures -> 500-figure grand milestone; 100% verified historical portraits/photos).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,yuelv:true,
+    title:['中华乐律、金石与藏书典籍','Music, epigraphy & classical libraries']});
+  Object.assign(places,{
+    江苏徐州:['Xuzhou, Jiangsu',117.18,34.26],河南漯河:['Luohe (Shaoling), Henan',114.08,33.58],
+    浙江宁波:['Ningbo (Tianyi Pavilion), Zhejiang',121.54,29.87],江苏仪征:['Yizheng, Jiangsu',119.18,32.27],
+    山东烟台:['Yantai (Fushan), Shandong',121.27,37.50],河南安阳:['Anyang (Yinxu), Henan',114.32,36.12],
+    浙江海盐:['Haiyan, Zhejiang',120.95,30.53],浙江温州:['Wenzhou, Zhejiang',120.70,28.00],
+    广东中山:['Zhongshan, Guangdong',113.38,22.52],江苏无锡:['Wuxi, Jiangsu',120.27,31.58],
+    四川李庄:['Lizhuang, Yibin, Sichuan',104.80,28.80]
+  });
+  {
+    const wurl=t=>'https://zh.wikipedia.org/wiki/'+encodeURI(t);
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('汉代目录与说文 · 典籍与汉字体系奠基','Han bibliography & character etymology (26 BCE–121 CE)','刘向在长安天禄阁校理天下遗书成《别录》开创目录学，许慎在洛阳与召陵撰《说文解字》以540部首奠定两千年汉字形音义体系。','Liu Xiang’s imperial bibliography at Chang’an and Xu Shen’s foundational character dictionary Shuowen Jiezi.');
+    life('liuxiang','刘向','Liu Xiang','xihan',-77,-6,'子政 · 沛人 · 西汉目录学宗师','Western Han bibliographer & compiler of Bielu',['刘更生','刘子政'],
+      ['《汉书·楚元王传附刘向》',wiki('漢書/卷036')],wiki('漢書/卷036'),print('Liu_Xiang_(Han_scholar).PNG',85,220,360,531,800),
+      '刘向字子政，原名更生，汉高祖弟楚元王刘交四世孙，西汉经学家、目录学家与文学家。宣帝、元帝间因直言弹劾外戚宦官屡遭下狱罢免。汉成帝河平三年（前26年）奉诏在长安天禄阁领校国家中秘藏书，历时十九年逐部校勘、叙录源流，撰成中国历史上第一部图书分类目录《别录》，并整理编定《战国策》《楚辞》《说苑》《新序》《列女传》，其子刘歆继成《七略》，开启中华目录学两千年传统。',
+      'Imperial kinsman and Western Han scholar who spent nineteen years collating the palace library at Chang’an’s Tianlu Pavilion, founding Chinese bibliography with Bielu and editing Stratagems of the Warring States.',
+      '刘向的《别录》和“天禄阁校书”为什么对中华典籍至关重要？','秦火之后先秦古籍竹简散乱重出，刘向领衔广罗天下藏本，剔除伪篇、定名成书，每校完一部必写提要（叙录），我们今天读到的《战国策》《管子》《晏子春秋》皆经刘向之手定型。','After the Qin book burnings, Liu Xiang collated scattered bamboo manuscripts into coherent editions with critical abstracts, shaping the form of pre-Qin classics read today.',
+      [[-77,'江苏徐州','楚元王后裔出身宗室','Imperial clan origins','生于西汉宗室楚元王一脉，少以通达经术与辞赋闻名长安。','Born into the Western Han imperial lineage descended from Prince Yuan of Chu.',['西汉元凤四年 · 出身合读','77 BCE; imperial lineage']],
+       [-26,'长安','诏领天禄阁校理天下遗书','Collating at Tianlu Pavilion','河平三年奉成帝诏校勘中秘藏书，撰《别录》开创中国目录学，编定《战国策》《说苑》。','Commissioned in 26 BCE to collate the imperial library, producing Bielu and definitive editions of ancient texts.'],
+       [-6,'长安','校书十九载卒于长安','Passing in Chang’an','建平元年（前6年）卒，年七十二；其子刘歆续成《七略》，载入《汉书·艺文志》。','Died in 6 BCE aged 71; his son Liu Xin completed the Seven Epitomes preserved in the Book of Han.']],
+      [-26,'文','天禄阁灯火：《别录》如何为中华典籍立目录','Tianlu Pavilion: founding Chinese bibliography','没有目录与校勘，再浩瀚的竹简也只是散乱的木片。刘向在天禄阁一盏青藜灯下坐了十九年，把先秦诸子百家与史传整理出清晰脉络，让后世第一次有了按类索书的“中华书目总地图”。','For nineteen years in the Tianlu Pavilion, Liu Xiang transformed scattered bamboo strips into China’s first systematic map of knowledge.',wiki('漢書/卷036')],
+      ['前77年','前6年']);
+    life('xushen','许慎','Xu Shen','donghan',58,147,'叔重 · 汝南召陵人 · 字圣','Eastern Han philologist & author of Shuowen Jiezi',['许叔重','字圣'],
+      ['《后汉书·儒林传·许慎》',wiki('後漢書/卷79下')],wiki('說文解字'),print('Xu_shen.jpg',60,40,440,561,800),
+      '许慎字叔重，东汉汝南召陵（今河南漯河召陵）人，师从古文经学大师贾逵，博通五经，时人誉为“五经无双许叔重”。他深感当时隶书通行、俗儒穿凿字义之弊，自永元十二年（100年）起在洛阳与故里广采篆籀、壁中经与郡国鼎彝铭文，历时二十一载撰成中国第一部系统分析汉字字形与本义的字典《说文解字》，收字9353个，首创540部首编排法与“六书”系统解说，被尊为“字圣”。',
+      'Eastern Han scholar praised as “Peerless in the Five Classics” who spent over twenty years compiling Shuowen Jiezi (121 CE)—China’s first systematic etymological dictionary organized under 540 radicals.',
+      '为什么今天破译三千年前的甲骨文还要靠许慎《说文解字》？','《说文解字》完整保留了秦代小篆字形及部分战国古文、籀文，并逐字剖析象形、指事、会意、形声本义；近代罗振玉、王国维正是以《说文》为桥梁，才一步步识读出殷墟甲骨文字。','By preserving Qin seal script and analyzing character origins, Shuowen Jiezi provided the indispensable bridge allowing modern scholars to decipher Shang oracle bones.',
+      [[80,'洛阳','师从贾逵博通五经','Studying in Luoyang','早年入洛阳师从古文经学大师贾逵，著《五经异义》，名震东汉太学。','Studied Old Text classics under Jia Kui in Luoyang, earning renown across the Imperial Academy.',['东汉建初间 · 洛阳求学','c. 80 CE; Luoyang']],
+       [100,'洛阳','发愿撰作《说文解字》','Beginning Shuowen Jiezi','永元十二年作《说文解字叙》，以“盖文字者，经艺之本，王政之始”明志，收字九千余。','Wrote the preface to Shuowen Jiezi in 100 CE, systematizing over 9,300 characters under 540 radicals.'],
+       [121,'河南漯河','召陵病中遣子许冲献书朝廷','Presenting the completed dictionary','建光元年卧病召陵故里，命子许冲诣洛阳阙下呈献《说文解字》十五卷，终成汉字学不朽丰碑。','From his sickbed in Shaoling in 121 CE, he sent his son to present the 15-chapter dictionary to the court.']],
+      [121,'文','540部首的汉字密码：《说文解字》如何连通甲骨与今天','540 radicals: the key linking oracle bones to today','在汉字从篆书剧变为隶书的关口，许慎凭一己之力为九千多个汉字画下“基因图谱”。一千八百年后，当安阳甲骨重见天日，学者们翻开的第一部工具书依然是《说文解字》。','At the transition from seal to clerical script, Xu Shen mapped the structural DNA of over 9,300 characters—still the first reference opened when oracle bones were unearthed 1,800 years later.',wiki('說文解字')],
+      ['约58年','约147年']);
+
+    path('天一藏书与乾嘉金石 · 江南书香与南北经学','Tianyi Pavilion & High Qing epigraphy (1561–1849)','范钦在宁波筑天一阁守护古籍四百余年，阮元在杭州诂经精舍、广州学海堂校刻《十三经注疏》并著录钟鼎金石，树起明清藏书与学术双碑。','Fan Qin’s Tianyi Pavilion in Ningbo and Ruan Yuan’s academies, classics and bronze catalogues.');
+    life('fanqin','范钦','Fan Qin','ming',1506,1585,'尧卿 · 号东明 · 宁波天一阁主人','Ming minister & founder of Tianyi Pavilion',['范尧卿','范东明'],
+      ['《明史》与全祖望《天一阁藏书记》',wurl('范钦')],wurl('天一阁'),print('范欽.jpg',125,10,210,460,800),
+      '范钦字尧卿，号东明，明代浙江鄞县（今宁波）人，嘉靖十一年进士。历任随州知州、袁州知府、福建巡抚及兵部右侍郎，所至以清直闻，每到一地必广搜地方志、登科录与名家诗文刻本。嘉靖四十年（1561年）致仕归里后，在宁波月湖之西营建“天一阁”，取《易经》“天一生水，地六成之”以水克火之意，藏书七万余卷，并立“代不分书，书不出阁”铁律，使天一阁成为中国现存最古老的私家藏书楼，乾隆修《四库全书》七阁均仿其建筑规制。',
+      'Ming vice-minister of war from Ningbo who founded Tianyi Pavilion in 1561 to preserve over 70,000 juan—China’s oldest surviving private library and the architectural blueprint for Emperor Qianlong’s seven Siku Quanshu halls.',
+      '宁波天一阁为什么能历经四百余年兵火水患而巍然独存？','一靠范钦的防火建筑智慧（砖木隔火、阁前挖天一池、通风防蠹），二靠“代不分书，书不出阁”及各房分掌钥匙的家族共管制度，使藏书免于分家散佚。','Its survival owed to fireproof brick-and-pond architecture combined with an ironclad family rule forbidding the division or removal of books, with keys split among lineage branches.',
+      [[1532,'北京','嘉靖十一年登进士历仕南北','Ming jinshi & official career','登进士后历官湖广、江西、陕西、福建，每任一地皆精心访购方志与珍本古籍。','Earned the jinshi degree in 1532 and collected rare local gazetteers across every province he governed.'],
+       [1561,'浙江宁波','宁波月湖西筑成天一阁','Building Tianyi Pavilion','致仕归里营建天一阁，藏书七万余卷，立“代不分书、书不出阁”家规，四百余年书香不绝。','Built Tianyi Pavilion in Ningbo in 1561, establishing China’s oldest surviving private library.'],
+       [1585,'浙江宁波','晚年定分钥藏书之法卒于宁波','Legacy of book preservation','万历十三年卒于宁波，年八十；百余年后黄宗羲、全祖望登阁阅书，乾隆亦仿其制建四库七阁。','Died in Ningbo in 1585; Emperor Qianlong later modeled the imperial Siku Quanshu pavilions on his design.']],
+      [1561,'文','天一生水：宁波天一阁如何以制度守住四百年书香','Tianyi Pavilion: four centuries of guarding books','中国历代私家藏书楼大多三代而散，唯独范钦在宁波建起的天一阁跨越明清直至今天。他用“各房分执钥匙、非齐集不得启门”的制度设计，给中华古籍筑起了一座比城墙更坚固的港湾。','While most private libraries dispersed within three generations, Fan Qin’s shared-key governance preserved Ningbo’s Tianyi Pavilion for over four hundred years.',wurl('天一阁')]);
+    life('ruanyuan','阮元','Ruan Yuan','qing',1764,1849,'伯元 · 号芸台 · 江苏仪征人','High Qing scholar-statesman, epigrapher & educator',['阮伯元','阮芸台'],
+      ['《清史稿·阮元传》',wiki('清史稿/卷364')],wurl('阮元'),print('Ruan_Yuan_Portrait.jpg',185,130,430,800,768),
+      '阮元字伯元，号芸台，清代江苏仪征人，乾隆五十四年进士。历任浙江巡抚、湖广与两广总督、云贵总督及体仁阁大学士，被誉为清代“三朝阁老、九省疆臣、一代文宗”。他一生以兴学、刻书与金石考据为己任：在杭州孤山创办诂经精舍、在广州越秀山建学海堂，主持校刻《十三经注疏》（今称阮刻本）、《皇清经解》，撰金石巨著《积古斋钟鼎彝器款识》与算学传记《畴人传》，开启晚清实学与现代金石研究风气。',
+      'Eminent Qing governor-general and “Grand Master of Letters” from Yizheng who founded Hangzhou’s Gujing Academy and Guangzhou’s Xuehaitang, published the authoritative Thirteen Classics, and catalogued ancient bronze inscriptions.',
+      '今天古籍界常说的“阮刻本《十三经注疏》”为何如此权威？','阮元任江西巡抚时集结一流校勘学家，以宋代十行本为底本逐字校勘并附《校勘记》，精刻《十三经注疏》，至今仍是海内外研读儒家经典最通行的标准底本。','Collated by top Qing philologists from Song editions with exhaustive textual notes, Ruan’s edition remains the standard critical text of the Confucian Thirteen Classics.',
+      [[1801,'杭州城','抚浙于西湖孤山创办诂经精舍','Founding Gujing Academy','任浙江巡抚时在西湖孤山建诂经精舍，不课八股而专研经史、金石、天文算学，并著《积古斋钟鼎彝器款识》。','Founded Gujing Academy by West Lake in 1801, emphasizing philology, epigraphy and astronomy over exam essays.'],
+       [1820,'广州','督粤创学海堂刊《皇清经解》','Xuehaitang in Guangzhou','任两广总督期间于广州越秀山创办学海堂，汇刻乾嘉学术总集《皇清经解》一千四百余卷。','Established Guangzhou’s famed Xuehaitang Academy in 1820 and compiled the monumental Qing Classical Commentaries.'],
+       [1849,'江苏仪征','归老仪征扬州卒谥文达','Final years in Yangzhou','道光十八年以体仁阁大学士致仕归扬州仪征，二十九年卒，年八十六，门生遍天下。','Retired as Grand Secretary to Yangzhou–Yizheng, where he died in 1849 aged 85.']],
+      [1820,'文','从西湖诂经精舍到广州学海堂：一代文宗的刻书与金石','Gujing Academy and Xuehaitang: scholarship in print','阮元把做官的足迹变成了一条绵延南北的学术与出版长廊：在杭州建书院、在南昌刻《十三经注疏》、在广州印《皇清经解》，又以《积古斋》拓录三代钟鼎，为中国学术从传统考据迈向近代金石铺平道路。','Turning every provincial post into a center of publishing and learning, Ruan Yuan left a north–south corridor of academies, critical editions and bronze epigraphy.',wiki('清史稿/卷364')]);
+
+    path('甲骨惊世与安阳殷墟 · 三千年商史重见天日','Oracle bones & Yinxu: recovering Shang history (1899–1945)','王懿荣在北京中药龙骨上首识殷商文字，罗振玉探明安阳小屯殷墟并刊行拓本，董作宾主持科学发掘与甲骨断代，让三千年商王朝从传说成为信史。','Wang Yirong’s 1899 discovery, Luo Zhenyu’s identification of Anyang, and Dong Zuobin’s scientific excavation at Yinxu.');
+    life('wangyirong','王懿荣','Wang Yirong','qing',1845,1900,'正孺 · 号廉生 · 山东福山人','Discoverer of Shang oracle-bone script',['王廉生','甲骨文之父'],
+      ['《清史稿·王懿荣传》',wiki('清史稿/卷468')],wurl('王懿荣'),print('Wang_Yirong2.jpg',160,75,190,502,800),
+      '王懿荣字正孺，号廉生，山东福山（今烟台福山）人，光绪六年进士，三任国子监祭酒，精研金石文字与目录版本之学。光绪二十五年（1899年）秋，他在北京因疟疾购中药“龙骨”，敏锐辨认出龟甲兽骨上的刀刻符号实为失传三千年的殷商文字，当即高价收购千余片，被公认为“甲骨文之父”。翌年八国联军攻陷北京，临危受命任京师团练大臣的王懿荣写下“主忧臣辱，主辱臣死”绝命词，投锡拉胡同宅院古井殉国。',
+      'Qing Imperial Academy chancellor and epigrapher from Fushan, Shandong who in 1899 identified Shang dynasty script on medicinal “dragon bones” in Beijing, launching oracle-bone studies before dying as a martyr in 1900.',
+      '王懿荣识出甲骨文后，这批珍贵甲骨流向了何处？','王懿荣殉国后，其长子为清偿债务将千余片甲骨转让给金石挚友刘鹗；刘鹗于1903年拓印中国第一部甲骨文著录《铁云藏龟》，使甲骨学迅速走向世界。','After Wang’s death in 1900, his family transferred over a thousand pieces to friend Liu E, who published the first oracle-bone catalogue in 1903.',
+      [[1880,'山东烟台','出身福山金石世家登进士','Shandong roots & jinshi','出身山东福山书香世家，精研钟鼎碑版，光绪六年成进士入翰林。','Born into a scholarly Shandong family; became a jinshi and Hanlin scholar in 1880.'],
+       [1899,'北京','北京首识“龙骨”上的殷商甲骨文','Discovering oracle bones in Beijing','光绪二十五年秋于中药龙骨中首识三代契刻文字，购藏千余片，开创世界瞩目的甲骨学。','Recognized Shang dynasty inscriptions on medicinal “dragon bones” in Beijing in autumn 1899.'],
+       [1900,'北京','庚子国变投井殉国','Martyrdom in 1900','1900年8月八国联军破京师，以京师团练大臣拒降，书绝命词投宅中井殉节，年五十六。','When Eight-Nation forces entered Beijing in August 1900, he refused surrender and died in his courtyard well.']],
+      [1899,'史','一剂中药里的三千年商朝：王懿荣首识甲骨文','Three thousand years in a packet of medicine','无数古董商与药铺把河南安阳出土的龟甲兽骨碾成药粉，唯独深通《说文》与金石的王懿荣在药包里一眼认出了商王卜辞。那一瞬的惊鸿一瞥，把中国有文字可考的信史一下向前推进了一千年。','Where apothecaries saw powdered medicine, epigrapher Wang Yirong saw the lost script of the Shang kings—extending China’s verified written history by a millennium.',wiki('清史稿/卷468')]);
+    life('luozhenyu','罗振玉','Luo Zhenyu','roc',1866,1940,'叔蕴 · 号雪堂 · 江苏淮安人','Oracle-bone pioneer & archivist ("Xuetang")',['罗叔蕴','罗雪堂'],
+      ['罗振玉《殷虚书契考释》',wurl('罗振玉')],wurl('甲骨四堂'),print('Luo_Zhenyu.jpg',40,95,430,512,800),
+      '罗振玉字叔蕴，号雪堂，生于江苏淮安（祖籍浙江上虞），与王国维、董作宾、郭沫若并称“甲骨四堂”。1908年他多方访查，终于探明甲骨真正出土地为河南安阳小屯村（殷墟），旋即大规模搜购并刊行《殷虚书契》《殷虚书契考释》，考定甲骨文字五百余字。他还抢救清内阁大库八千麻袋明清档案、整理居延敦煌汉晋木简（与王国维合撰《流沙坠简》）并刊布敦煌遗书，对中国近代四大学术新发现均有拓荒之功。',
+      'Pioneering philologist (“Xuetang” of the Four Oracle-Bone Masters) who traced oracle bones to Anyang’s Xiaotun village, deciphered over 500 graphs, and rescued Ming–Qing cabinet archives, Han slips and Dunhuang manuscripts.',
+      '除了甲骨文，罗振玉在近代史料抢救上还做过哪些大事？','1909年他从造纸厂“八千麻袋”中抢救出清代内阁大库明清红本档案，又远赴巴黎抄录伯希和劫走的敦煌卷子刊行《鸣沙石室佚书》，使四大新史料得以公诸学界。','In 1909 he rescued 8,000 sacks of Ming–Qing palace archives from being pulped and copied Dunhuang manuscripts in Paris for Chinese scholars.',
+      [[1908,'河南安阳','探明甲骨出土地河南安阳小屯','Tracing bones to Anyang','多方访求古董商，终查明甲骨出自河南安阳小屯村殷商王都遗址，并亲赴访古。','Traced the secret provenance of oracle bones to Xiaotun village in Anyang, capital of the late Shang.'],
+       [1913,'上海','刊行《殷虚书契》与《流沙坠简》','Publishing Yinxu Shuqi','1913至1914年陆续刊印《殷虚书契》《考释》，并与王国维合著《流沙坠简》，奠定甲骨与简牍学基石。','Published Yinxu Shuqi and co-authored Flowing-Sands Bamboo Slips with Wang Guowei (1913–1914).'],
+       [1928,'北京','抢救内阁大库档案与敦煌遗书','Archival rescue legacy','早年抢救八千麻袋清内阁大库档案并在京津整理金石善本，晚年因政治抉择失节，学术功过为史家分评。','His early archival rescues remain foundational, though historians sharply separate his scholarly work from his later political collaboration.',['民国时期 · 学术与晚节分评','Republican era; archival legacy']]],
+      [1913,'史','探明殷墟小屯与《殷虚书契》：打开上古史的四把钥匙','Tracing Xiaotun and unlocking four great archives','甲骨文、敦煌遗书、汉晋木简、明清内阁大库档案——二十世纪中国史学四大新发现，几乎每一项背后都有罗振玉奔走抢救与刊布的身影。史家虽严评其晚节，却无法绕开他为近代金石文献打下的地基。','Across oracle bones, Dunhuang scrolls, Han slips and imperial archives, Luo Zhenyu’s tireless publication work laid the empirical bedrock of modern Chinese historiography.',wurl('罗振玉')]);
+    life('dongzuobin','董作宾','Dong Zuobin','roc',1895,1963,'彦堂 · 河南南阳人 · 殷墟科学发掘主持者','Archaeologist who led Yinxu excavations & oracle-bone dating',['董彦堂'],
+      ['董作宾《甲骨文断代研究例》与《殷历谱》',wurl('董作宾')],wurl('殷墟'),print('董作賓.jpg',45,70,470,566,800),
+      '董作宾字彦堂，河南南阳人，“甲骨四堂”之一，现代甲骨学与殷墟考古奠基人。1928年受中央研究院历史语言研究所委派，赴河南安阳小屯主持殷墟第一次科学考古发掘，随后亲历九次殷墟发掘，出土著名YH127甲骨坑（一万七千余片）。1933年发表《甲骨文断代研究例》，首创以“贞人”为核心的十项标准“五期断代法”；抗战期间在四川宜宾李庄板栗坳油灯下著成巨著《殷历谱》，重建三千年前商代历法体系。',
+      'Archaeologist (“Yantang” of the Four Masters) who directed the 1928 inaugural scientific excavation at Anyang’s Yinxu, devised the five-period oracle-bone dating method, and reconstructed the Shang calendar in wartime Lizhuang.',
+      '董作宾提出的“甲骨五期断代法”为什么具有革命性意义？','此前十余万片甲骨混作一团无法分清早晚；董作宾通过发掘中发现的“贞人”（占卜官）名字，结合世系、称谓、字形把二百七十余年晚商甲骨划分为五期，使甲骨文真正变成可编年的历史文献。','By identifying the names of royal diviners across strata, Dong sorted 270 years of late-Shang inscriptions into five chronological periods, turning fragments into dated history.',
+      [[1928,'河南安阳','主持安阳殷墟第一次科学考古发掘','First scientific Yinxu dig','1928年10月率队赴安阳小屯展开中国首次现代田野考古发掘，揭开殷墟科学发掘序幕。','Directed China’s inaugural modern archaeological excavation at Anyang’s Yinxu in October 1928.'],
+       [1933,'北京','发表《甲骨文断代研究例》立五期说','Five-period dating method','提出世系、称谓、贞人、坑位等十项断代标准，创立甲骨五期断代法，震动国际汉学界。','Published his landmark ten-criterion dating methodology dividing Shang oracle bones into five periods.'],
+       [1945,'四川李庄','抗战李庄油灯下成《殷历谱》','Shang calendar in Lizhuang','抗战随史语所迁居四川宜宾李庄，在清苦油灯下历时数载写成《殷历谱》，1945年石印面世。','Completed his monumental reconstruction of the Shang calendar by oil lamp in wartime Lizhuang, Sichuan.']],
+      [1928,'史','1928安阳小屯第一铲：从盗掘古董到现代田野考古','The first spade at Xiaotun: birth of Chinese field archaeology','1928年秋，董作宾带着皮尺与发掘日志走进安阳小屯农田。那一铲不仅挖出了中国现代考古学的起点，更用“贞人”断代法让沉睡三千年的十万片龟甲重新按朝代排好了队。','Walking into Xiaotun’s fields with measuring tape and field logs in 1928, Dong turned treasure hunting into modern Chinese archaeology and gave 100,000 oracle bones a timeline.',wurl('董作宾')]);
+
+    path('涵芬护籍与现代国乐 · 孤岛抢救与丝竹新声','Wartime book rescue & modern Chinese music (1902–1958)','张元济与郑振铎在上海孤岛抢救善本古籍、影印《四部丛刊》与《百衲本二十四史》；萧友梅创办国立音乐院、阿炳在无锡留下《二泉映月》绝响。','Zhang Yuanji and Zheng Zhenduo rescuing rare books in Shanghai alongside Xiao Youmei’s conservatory and Abing’s immortal erhu.');
+    life('zhangyuanji','张元济','Zhang Yuanji','roc',1867,1959,'筱斋 · 号菊生 · 浙江海盐人','Publisher of Commercial Press, Hanfenlou & Sibu Congkan',['张菊生'],
+      ['张元济《涵芬楼烬余书录》与《百衲本二十四史》',wurl('张元济')],wurl('商务印书馆'),print('Zhang_Yuanji.jpg',45,40,460,557,800),
+      '张元济字筱斋，号菊生，浙江海盐人，光绪十八年进士，戊戌变法期间任总理衙门章京，变法失败后毅然南下上海，1902年主持商务印书馆编译所，后任董事长。他以“昌明教育、保存古籍”为志，创办涵芬楼与东方图书馆，不惜重金向海内外访购宋元孤本，主持影印《四部丛刊》与耗时二十余年配齐宋元旧本的《百衲本二十四史》，以现代影印技术让昔日深锁密室的中华典籍化身千百、永传后世。',
+      'Qing jinshi turned visionary leader of Shanghai’s Commercial Press who founded Hanfenlou and the Oriental Library, using modern photolithography to preserve classics in Sibu Congkan and the Twenty-Four Histories.',
+      '1932年“一·二八”淞沪抗战中东方图书馆被炸毁后，张元济如何保住善本？','日军轰炸焚毁东方图书馆四十六万册藏书，张元济痛呼“我辈数年心血付之一炬”；幸而他在战前已将涵芬楼最珍贵的五千余册宋元善本抢先移存租界银行保险库，并咬牙在废墟上坚持完成了《百衲本二十四史》印行。','Though Japanese bombing destroyed 460,000 volumes of the Oriental Library in 1932, Zhang had locked 5,000 priceless Song–Yuan editions in bank vaults and pressed on to finish the Twenty-Four Histories.',
+      [[1898,'北京','戊戌维新受贬南下投身出版','From reform to publishing','光绪十八年进士，戊戌变法期间建言维新并办通艺学堂，变法失败后决意以出版开启民智。','After the 1898 Hundred Days’ Reform failed, this Qing jinshi moved south to enlighten China through publishing.'],
+       [1922,'上海','上海涵芬楼影印《四部丛刊》','Sibu Congkan in Shanghai','主持商务印书馆创办涵芬楼与东方图书馆，1919—1922年影印初编《四部丛刊》，又耗二十载成《百衲本二十四史》。','Built Hanfenlou and published the monumental Sibu Congkan (1919–1922) and the patchwork Twenty-Four Histories.'],
+       [1959,'上海','晚年任商务印书馆董事长卒于上海','Passing in Shanghai','建国后任全国政协委员、上海文史馆馆长，1959年病逝上海，年九十三，被尊为“中国现代出版第一人”。','Died in Shanghai in 1959 aged 91, honored as the foremost pioneer of modern Chinese publishing.']],
+      [1922,'文','化身千百：张元济如何用影印术续接中华古籍文脉','Multiplying rare books for the ages','古代藏书楼以“密藏”护书，却难防兵火一炬；张元济开创了以现代照相影印“化身千百”的护籍之道。纵使1932年战火烧毁了东方图书馆，他影印流布天下的《四部丛刊》与《百衲本二十四史》却再也烧不尽了。','Where ancient libraries guarded single copies behind locked doors, Zhang Yuanji used modern printing to multiply rare Song–Yuan editions so no fire could ever erase them.',wurl('张元济')]);
+    life('zhengzhenduo','郑振铎','Zheng Zhenduo','roc',1898,1958,'西谛 · 浙江温州生 · 文献抢救功臣','Literary historian & wartime rare-book rescuer',['西谛'],
+      ['郑振铎《劫中得书记》与《中国俗文学史》',wurl('郑振铎')],wurl('文献保存同志会'),print('Zheng_Zhenduo.jpg',75,55,390,537,800),
+      '郑振铎字西谛，祖籍福建长乐，生于浙江温州，现代著名文学史家、文物考古学家与藏书家。早年参与创办文学研究会、主编《小说月报》，撰《中国俗文学史》《插图本中国文学史》发掘戏曲小说宝库。1940至1941年上海“孤岛”时期，面对日伪与外商大肆掠购江南散落古籍，郑振铎联合张元济、张寿镛等秘密组建“文献保存同志会”，在敌伪眼皮下冒死抢购善本古籍四千余部（含《脉望馆抄校本古今杂剧》等国宝）。新中国成立后任首任国家文物局局长。',
+      'Literary historian and first Director of China’s State Administration of Cultural Heritage who risked his life in occupied Shanghai (1940–41) to rescue over 4,000 rare books from looting and authored History of Chinese Vernacular Literature.',
+      '郑振铎抢救出的《脉望馆抄校本古今杂剧》有多珍贵？','这部明代赵琦美抄校的二百四十余种元明杂剧孤本在苏州发现时险些流落海外，郑振铎焦急筹款截留，使中国现存元杂剧剧目一下扩增近半，堪称戏曲文献史上的奇迹。','Rescuing the Ming Maiwangguan manuscript of 242 Yuan–Ming plays nearly doubled the known corpus of surviving Yuan drama.',
+      [[1921,'上海','创办文学研究会主编《小说月报》','Literary pioneer in Shanghai','1921年与茅盾、叶圣陶等发起文学研究会，1923年主编《小说月报》，后撰《中国俗文学史》。','Co-founded the Literary Research Association in 1921 and authored the groundbreaking History of Chinese Vernacular Literature.'],
+       [1940,'上海','上海孤岛组建“文献保存同志会”抢救善本','Wartime rare-book rescue','1940—1941年在日伪包围的上海孤岛秘密筹款抢购江南善本四千余部，著《劫中得书记》详述惊险历程。','Secretly led the Society for Preserving Rare Texts in occupied Shanghai, rescuing over 4,000 precious titles.'],
+       [1958,'北京','任首任国家文物局局长护脉殉职','First Cultural Heritage Director','1949年后出任国家文物局局长兼文化部副部长，推动全国文物保护，1958年率文化代表团出访因空难殉职。','Directed national heritage preservation in Beijing until his death in a 1958 plane crash on a diplomatic mission.']],
+      [1940,'史','《劫中得书记》：上海孤岛上的一场无声文献保卫战','Diary of books rescued in calamity','1940年的上海滩，枪声与书页翻动声交织。郑振铎化名奔走于旧书肆与典当行之间，与日伪收购者竞拍江南百年藏书家的家底。那些抢回来的孤本杂剧与宋元善本，最终完整归入国家图书馆。','Moving under aliases through occupied Shanghai bookshops in 1940, Zheng Zhenduo outbid looters to save centuries-old family libraries for the nation.',wurl('郑振铎')]);
+    life('xiaoyoumei','萧友梅','Xiao Youmei','roc',1884,1940,'思鹤 · 广东香山人 · 中国现代音乐教育之父','Founder of China’s first modern music conservatory',['萧思鹤'],
+      ['萧友梅《古今中西音阶概说》与国立音乐院史料',wurl('萧友梅')],wurl('上海音乐学院'),print('Xiao_Youmei.jpg',105,50,320,568,800),
+      '萧友梅字思鹤，广东香山（今中山）人，中国现代专业音乐教育奠基人、乐律学家与作曲家。早年留学日本东京帝国大学，后赴德国莱比锡音乐学院与莱比锡大学深造，1916年以《十七世纪以前中国管弦乐队的历史研究》获博士学位，成为中国第一位音乐博士。1920年归国主持北大音乐传习所，1927年与蔡元培在上海创办中国第一所独立高等音乐学府——国立音乐院（今上海音乐学院），系统编写和声、乐理教材，培养出冼星海、贺绿汀等一代大师。',
+      'China’s first PhD in music (Leipzig, 1916) who returned to lead Peking University’s Music Institute and co-founded China’s first independent conservatory in Shanghai with Cai Yuanpei in 1927.',
+      '萧友梅为什么被称为“中国现代专业音乐教育之父”？','在他之前中国没有系统的现代高等音乐教育；萧友梅从招生、琴房、乐队到和声作曲教材白手起家，在经费匮乏与战火动荡中苦撑上海国立音专十三年，奠定了中国现代音乐学院体系。','Building faculty, orchestras and harmony textbooks from scratch amid chronic funding shortages and war, he sustained the Shanghai Conservatory for thirteen years.',
+      [[1901,'广东中山','香山启蒙赴日德攻读音乐博士','From Zhongshan to Leipzig','早年在广东、澳门接触中西音乐，后留学日本与德国莱比锡，以中国古代乐队史论文获博士学位。','Trained in Tokyo and Leipzig, earning China’s first musicology doctorate in 1916 on ancient Chinese orchestras.',['清末民初 · 粤澳启蒙与留学','1901–1919; Zhongshan & study abroad']],
+       [1920,'北京','主持北大音乐传习所建首个管弦乐队','PKU Music Institute','1920年应蔡元培之邀执教北京，创办北大音乐传习所并组建中国第一个现代交响乐队。','Invited by Cai Yuanpei to Beijing in 1920, where he established China’s first modern symphony orchestra.'],
+       [1927,'上海','在上海创办国立音乐院','Founding Shanghai Conservatory','1927年11月与蔡元培在上海创办国立音乐院（后改国立音专），苦心经营十三载，1940年病逝上海。','Co-founded the National Conservatory of Music in Shanghai in 1927, leading it until his death in 1940.']],
+      [1927,'文','从莱比锡博士到上海国立音专：为中华乐脉建起现代学院','From Leipzig to Shanghai: building China’s modern conservatory','清末民初，萧友梅在德国用一篇中国古乐队史论文赢得西方学界敬重；归国后，他在上海弄堂洋房里一架架添置钢琴、编写《普通乐学》，让中国音乐在古律与世界和声之间架起了第一座现代桥梁。','Having defended ancient Chinese orchestras in Leipzig, Xiao Youmei built Shanghai’s conservatory room by room, bridging classical Chinese tuning with modern harmony.',wurl('萧友梅')]);
+    life('abing','阿炳','Abing (Hua Yanjun)','prc',1893,1950,'原名华彦钧 · 江苏无锡人 · 民间音乐大师','Blind erhu & pipa master of Erquan Yingyue',['华彦钧','瞎子阿炳'],
+      ['杨荫浏《阿炳曲集》序与1950年无锡录音档案',wurl('阿炳')],wurl('二泉映月'),print('Abing.jpg',40,60,540,618,800),
+      '阿炳原名华彦钧，江苏无锡人，中国近现代最负盛名的民间音乐家。少年随父在无锡崇安寺雷尊殿习道教吹打、鼓乐与琵琶、二胡，二十岁已名震锡城；中年家道中落并因眼疾双目失明，流落无锡街头拉琴卖艺二十余载，饱尝世态炎凉却风骨不屈。1950年9月，中央音乐学院教授杨荫浏、曹安和专程赴无锡，以钢丝录音机为重病的阿炳抢救录存《二泉映月》《听松》《寒春风曲》《大浪淘沙》《昭君出塞》《龙船》六首绝响；三个月后阿炳病逝，琴声从此传遍世界。',
+      'Legendary blind street musician from Wuxi trained in Daoist temple ensembles whose six erhu and pipa masterpieces—above all Moon Reflected on Second Spring—were rescued on wire tape just three months before his death in 1950.',
+      '《二泉映月》这个传世曲名是怎么定下来的？','阿炳拉了一辈子这首曲子原本没有固定曲名，只称“自来腔”；1950年录音完毕，杨荫浏请他起名，阿炳说常在无锡惠山“天下第二泉”边拉奏，二人遂共同定名为《二泉映月》。','Abing had never fixed a title for his signature melody; after the 1950 recording, he and musicologist Yang Yinliu named it after Wuxi’s famed Second Spring on Mount Hui.',
+      [[1908,'江苏无锡','崇安寺雷尊殿尽得道乐丝竹真传','Temple music training in Wuxi','少年在无锡崇安寺雷尊殿随父华清和习琵琶、二胡、三弦与道教法事音乐，技艺冠绝江南。','Mastered erhu, pipa and Daoist ensemble music at Wuxi’s Leizun Hall under his father.'],
+       [1928,'江苏无锡','双目失明后街头卖艺二十余载','Street musician in Wuxi','双目失明后沦为街头艺人，仍拒绝为日伪献艺，以二胡与琵琶倾吐乱世苍凉与坚韧。','After losing his sight, he played on Wuxi’s streets for over two decades, refusing to perform for Japanese occupiers.',['民国时期 · 无锡街头卖艺','1928–1949; Wuxi']],
+       [1950,'江苏无锡','1950年抢救录存《二泉映月》等六曲绝响','1950 rescue recordings','1950年9月杨荫浏携钢丝录音机抢救录下《二泉映月》等六首器乐杰作，同年12月病逝无锡。','In September 1950 Yang Yinliu recorded six immortal pieces on wire tape; Abing passed away three months later.']],
+      [1950,'文','1950年9月的钢丝录音带：惠山二泉边留住的千年丝竹绝响','September 1950 wire tape: saving Erquan Yingyue','假如杨荫浏晚来三个月，阿炳胸中三百多首古曲便将随他永远消逝。那盘在无锡旧屋里录下的《二泉映月》，弓弦低回处既有江南水乡的清冷月色，更有亿万普通中国人在苦难中挺直的脊梁。','Had the recording team arrived three months later, Abing’s art would have vanished forever; instead, that fragile wire tape preserved China’s most haunting erhu voice.',wurl('二泉映月')]);
   }
 
 
