@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -3617,6 +3617,158 @@
        [1505,'江苏苏州','筑苏州桃花庵作《桃花庵歌》','Peach Blossom Studio','在苏州城北桃花坞筑庵隐居，卖画赋诗自给，作名篇《桃花庵歌》。','Built Peach Blossom Studio in Suzhou around 1505 and composed his famous song.',['弘治末至正德初 · 诗作合读','c. 1505; poem context']],
        [1524,'江苏苏州','卖画终老卒于嘉靖二年','Final years in Suzhou','晚年潜心佛理自号六如居士，嘉靖二年十二月（1524年初）病逝苏州，年五十四。','Lived as a freelance painter in Suzhou until his death in early 1524.']],
       [1505,'诗','桃花庵歌','Song of Peach Blossom Studio','科场蒙冤归来，唐寅在苏州桃花坞用最通俗流转的歌行体写下“别人笑我太疯癫，我笑他人看不穿”。看似狂放醉语，背后却是一个被体制放逐的天才以笔墨换酒、守护尊严的沧桑自白。','After disgrace in the capital, Tang Yin’s playful verses at Peach Blossom Studio mask a poignant declaration of artistic independence.',wiki('桃花庵歌')]);
+  }
+
+  // XXV. Pre-Qin to Ming-Qing Confucian, Daoist & Buddhist thinkers (465 figures).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,sijia:true,
+    title:['先秦至明清儒道释思想家','Confucian, Daoist & Buddhist thinkers']});
+  {
+    const ai25=col=>({sheet:25,crop:[20+510*col,175,470,1536,864]});
+    const wurl=page=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(page);
+    const life=(id,zh,en,dyn,start,end,style,english,aliases,vol,extra,portrait,biog,summary,q,answer,answerEn,events,chapter,dates)=>{
+      const [year,kind,title,titleEn,body,bodyEn,ref,site]=chapter;
+      const stop=events.find(e=>year===e[0]&&(!site||site===e[1]));
+      const [label,link]=vol;
+      person(id,zh,en,dyn,[start,end],style,english,aliases,link,label,extra,
+        biog,summary,q,answer,answerEn,portrait,events,[year,kind,title,titleEn,stop[2],stop[3],body,bodyEn,ref,site],dates);
+    };
+    Object.assign(places,{
+      河南鹿邑:['Luyi, Henan',115.49,33.86],河南函谷关:['Hangu Pass, Henan',110.92,34.64],
+      山东曲阜:['Qufu, Shandong',116.99,35.60],山东兰陵:['Lanling, Shandong',118.07,34.86],
+      浙江天台山:['Mount Tiantai, Zhejiang',121.04,29.18],湖北黄梅:['Huangmei, Hubei',115.94,30.08],
+      广东韶关:['Shaoguan (Nanhua Temple)',113.64,24.66],陕西眉县:['Meixian, Shaanxi',107.75,34.27],
+      江西铅山鹅湖:['Goose Lake, Jiangxi',117.83,28.25],福建武夷山:['Mount Wuyi, Fujian',117.95,27.64],
+      浙江上虞:['Shangyu, Zhejiang',120.87,30.03],福建泉州:['Quanzhou, Fujian',118.67,24.87],
+      湖北麻城:['Macheng, Hubei',115.01,31.17],安徽休宁:['Xiuning, Anhui',118.19,29.79]
+    });
+
+    path('洙泗杏坛与函谷紫气 · 先秦儒道源流','Pre-Qin Confucian & Daoist origins (518–238 BCE)','老子西出函谷关留五千言《道德经》，孔子曲阜杏坛设教、周游列国整理六经，荀子三为稷下祭酒倡“制天命而用之”。','Laozi’s Daodejing at Hangu Pass, Confucius’s private academy in Qufu, and Xunzi at Qi’s Jixia Academy.');
+    life('laozi','老子','Laozi','chunqiu',-571,-471,'姓李名耳 · 字聃 · 楚苦县人','Founder of Daoism & author of Daodejing',['李耳','老聃'],
+      ['《史记》卷六十三·老子韩非列传',wiki('史記/卷063')],wiki('道德經'),print('Zhang_Lu-Laozi_Riding_an_Ox.jpg',135,245,155,439,800),
+      '老子姓李名耳，字聃，春秋楚国苦县（今河南鹿邑）人，曾任周室守藏室之史（国家典籍档案官）。孔子曾自鲁适周向其问礼。见周室衰微，老子辞官西行，至函谷关应关令尹喜之请写就五千言《道德经》（《老子》），提出“道法自然”“无为而治”“柔弱胜刚强”与朴素辩证法，开道家学派千古源头，后世亦尊其为道教太上老君。',
+      'Royal Zhou archivist from Luyi who met Confucius in Luoyang and composed the 5,000-character Daodejing at Hangu Pass, founding Daoist philosophy.',
+      '老子所说的“无为”是消极什么都不做吗？','并非消极不作为，而是反对统治者违背规律的妄为与苛政。《道德经》言“为无为，则无不治”，主张顺应自然与民心规律，让万物自化。','“Wuwei” means refraining from coercive, unnatural meddling rather than passive idleness—governing in harmony with natural patterns.',
+      [[-571,'河南鹿邑','生于楚国苦县厉乡','Born in Ku County','春秋楚国苦县（今河南鹿邑）人，后入周室任守藏室史掌管王室典籍。','Born in Luyi, Henan, before becoming royal archivist in Luoyang.',['约春秋晚期 · 生卒年无确载','Late Spring & Autumn; traditional dates']],
+       [-518,'洛阳','周室藏书室答孔子问礼','Meeting Confucius in Luoyang','孔子自鲁适周问礼，老子以“去子之骄气与多欲”相赠，孔子叹其犹龙。','Consulted on ritual by Confucius at the Zhou archives in Luoyang.',['约前518年 · 史记合读','c. 518 BCE; Shiji account']],
+       [-485,'河南函谷关','西出函谷关著《道德经》','Daodejing at Hangu Pass','见周室日衰遂辞官西行，应关令尹喜之请著上下篇五千余言《道德经》。','Composed the Daodejing for gatekeeper Yin Xi before vanishing west.',['约前5世纪初 · 函谷关合读','Early 5th c. BCE; Hangu Pass']]],
+      [-485,'文','道法自然与函谷五千言：中华辩证思维的源头','Five thousand characters at Hangu Pass','《道德经》短短五千言，不谈繁复礼仪，只以水、谷、婴儿与器皿作喻，直指宇宙运行与治国修身的底层法则。两千五百年来，它既是东方哲学的最高经典，也是被译介到世界各地最广的中文典籍之一。','In five thousand poetic words using water, valleys and empty vessels as metaphors, the Daodejing became one of the most translated philosophical classics on earth.',wiki('道德經')],
+      ['约前571年','约前471年']);
+    life('kongzi','孔子','Confucius','chunqiu',-551,-479,'名丘 · 字仲尼 · 鲁国陬邑人','Founder of Confucianism & First Teacher',['孔丘','孔仲尼'],
+      ['《史记》卷四十七·孔子世家',wiki('史記/卷047')],wiki('論語'),print('孔子燕居像.png',140,160,340,648,800),
+      '孔子名丘，字仲尼，春秋鲁国陬邑（今山东曲阜）人，儒家学派创始人。他打破西周以来“学在官府”的贵族垄断，首创私学、倡“有教无类”“因材施教”，弟子三千、贤者七十二。中年任鲁国大司寇行摄相事，后率弟子周游卫、宋、陈、蔡、楚诸国十四年推行仁政礼治；晚年归鲁整理《诗》《书》《礼》《乐》《易》《春秋》，其言行由弟子辑为《论语》，深刻塑造东亚文明两千五百年。',
+      'Philosopher and educator from Qufu who opened learning to all classes, traveled across rival states for fourteen years advocating humane governance, and shaped East Asian civilization through the Analects.',
+      '孔子周游列国十四年屡屡碰壁，为何仍坚持奔走？','这正是《论语》中“知其不可而为之”的儒家担当。虽然列国君主在兼并乱世中未采纳其仁政，但孔子在困厄陈蔡之间锤炼出的仁、义、礼、智、信价值体系，却成为中华文明跨越王朝兴替的精神纽带。','Though rulers ignored his humane politics amid warfare, his perseverance forged the enduring ethical core of Chinese civilization.',
+      [[-551,'山东曲阜','生于鲁国曲阜创私学','Born in Qufu','开创私人讲学风气，倡“有教无类”，杏坛设教培育颜回、子路、子贡等贤才。','Born in Qufu and founded China’s first inclusive private academy.'],
+       [-497,'洛阳','周游列国十四年弘仁政','Fourteen years of travel','离鲁先后奔走卫、郑、宋、陈、蔡、楚诸国宣扬仁政，虽困厄陈蔡而弦歌不辍。','Traveled fourteen years across the Central Plains advocating humane rule.',['前497—前484年 · 中原周游合读','497–484 BCE; travels across states']],
+       [-479,'山东曲阜','归鲁删定六经卒于曲阜','Editing the Six Classics','前484年返鲁专心著述教学，整理六经，前479年卒于曲阜，年七十三。','Returned to Qufu to edit the Six Classics and died in 479 BCE aged 72.']],
+      [-479,'文','有教无类与知其不可而为之：曲阜杏坛的千年回响','Teaching without class distinction in Qufu','在礼崩乐坏的春秋末年，孔子没有遁入山林，而是把原本只属于贵族的礼乐文献带给平民子弟。当他在曲阜杏坛说出“己所不欲，勿施于人”时，一种以人为本的伦理文明就此照亮东亚。','Bringing aristocratic classics to commoners in Qufu, Confucius anchored East Asian ethics in empathy, learning and civic duty.',wiki('論語')]);
+    life('xunzi','荀子','Xunzi','zhanguo',-313,-238,'名况 · 赵人 · 稷下祭酒','Warring States Confucian rationalist',['荀况','荀卿'],
+      ['《史记》卷七十四·孟子荀卿列传',wiki('史記/卷074')],wiki('荀子/勸學篇'),print('战国时楚兰陵令荀况.jpg',10,160,520,580,800),
+      '荀子名况，尊称荀卿，战国赵国人。他曾游学齐国临淄，三任稷下学宫祭酒，后赴楚国任兰陵（今山东兰陵）令并终老于此。荀子集先秦诸子之大成，既坚持儒家礼义教化，又吸收道家自然观与法家制度意识，提出“明于天人之分”“制天命而用之”的唯物自然观与“性恶论”（主张“化性起伪”，以礼法与学习塑造人格），门下走出韩非、李斯，著《荀子》三十二篇。',
+      'Three-time head of Qi’s Jixia Academy and late-Warring States Confucian rationalist who argued that nature obeys its own laws and that learning and ritual transform human character.',
+      '荀子“性恶论”与孟子“性善论”真的水火不容吗？','两者出发点不同但目标一致：孟子强调扩充人的天然恻隐善端，荀子指出人的原始本能趋利好欲，故更强调后天“劝学”与礼法制度的塑造力量——“青，取之于蓝，而青于蓝”。','While Mencius nurtured innate empathy, Xunzi stressed that raw appetites require education and ritual—famously noting that indigo dye is bluer than the plant it comes from.',
+      [[-265,'山东临淄','三为齐国稷下学宫祭酒','Head of Jixia Academy','游学齐国临淄，三次出任稷下学宫学术领袖，集先秦百家思想之大成。','Served three times as head scholar of Qi’s famed Jixia Academy.',['约前265年前后 · 齐国稷下','c. 265 BCE; Jixia Academy']],
+       [-255,'山东兰陵','任楚兰陵令著《劝学》','Magistrate of Lanling','受楚春申君任为兰陵令，在山东兰陵授徒著述，教出韩非、李斯。','Appointed magistrate of Lanling in Chu, mentoring Han Fei and Li Si.',['约前255年 · 兰陵任官','c. 255 BCE; Lanling']],
+       [-238,'山东兰陵','著《荀子》三十二篇终老','Completing the Xunzi','春申君遇害后家居兰陵潜心整理《荀子》三十二篇，卒葬兰陵。','Retired in Lanling to compile the 32-chapter Xunzi.',['约前238年前后 · 卒年合读','c. 238 BCE; death in Lanling']]],
+      [-255,'文','制天命而用之与《劝学》：先秦理性精神的高峰','Harnessing nature and Exhortation to Learning','当世人还在畏惧星象灾异时，荀子在《天论》中掷地有声地指出“天行有常，不为尧存，不为桀亡”。他把目光从神秘天命拉回人间制度与终身学习，为大一统帝国准备了最务实的思想工具。','Declaring that Heaven moves by constant laws indifferent to sage kings or tyrants, Xunzi crowned pre-Qin rationalism with lifelong learning.',wiki('荀子/勸學篇')],
+      ['约前313年','约前238年']);
+
+    path('两汉经学与隋唐佛宗 · 经世与圆融','Han Confucianism & Tang Buddhist schools (134 BCE–713)','董仲舒在长安对《天人三策》确立太学经学，隋代智顗入天台山开创中国首个本土佛宗，唐代六祖慧能在曹溪以《六祖坛经》革新浪潮。','Dong Zhongshu’s Imperial Academy, Master Zhiyi’s Tiantai school, and Sixth Patriarch Huineng’s Chan revolution.');
+    life('dongzhongshu','董仲舒','Dong Zhongshu','xihan',-179,-104,'西汉广川人 · 春秋公羊大师','Han Confucian architect of the Imperial Academy',['董子'],
+      ['《汉书》卷五十六·董仲舒传',wiki('漢書/卷056')],wiki('春秋繁露'),print('歷代聖賢半身像_冊_董仲舒_(Dong_Zhongshu).png',105,345,195,700,800),
+      '董仲舒是西汉广川（今河北景县、枣强一带）人，专治《春秋公羊传》，景帝时任博士，下帷讲学“三年不窥园”。汉武帝元光元年（前134年）举贤良对策，他呈上著名的《天人三策》，提出“诸不在六艺之科孔子之术者，皆绝其道，勿使并进”（罢黜百家，独尊儒术），并建议设立太学、推行察举制以选拔人才，后出任江都相、胶西相，晚年退居长安著《春秋繁露》。',
+      'Han scholar of the Gongyang Commentary who advised Emperor Wu in 134 BCE to elevate the Confucian classics, establish the Imperial Academy, and build the civil recommendation system.',
+      '董仲舒的“罢黜百家”是把其他学派全烧毁了吗？','并非焚书禁绝，而是指在国家官学与选官体系中不再设立诸子博士，独尊儒家五经博士；同时董仲舒本人已把阴阳五行、法家大一统与黄老治术融进了新汉儒体系中。','Rather than burning rival books, it reserved official Imperial Academy chairs for the Confucian Five Classics while absorbing Yin-Yang and Legalist statecraft.',
+      [[-150,'长安','景帝朝任博士三年不窥园','Han erudite in Chang’an','任《春秋》博士，闭门潜修经学，传“三年不窥园”治学典故。','Served as an imperial erudite in Chang’an famed for relentless study.',['汉景帝间 · 长安治学','Mid-2nd c. BCE; Chang’an']],
+       [-134,'长安','献《天人三策》倡立太学','Three Memorials to Emperor Wu','汉武帝元光元年对策，建议兴太学、置明师、表章六经，奠定汉代文教体制。','Presented his landmark memorials to Emperor Wu in 134 BCE.'],
+       [-104,'长安','退居著《春秋繁露》终老','Luxuriant Dew of Spring & Autumn','曾任江都相、胶西相，晚年退居长安闭门著述，朝廷每有大议仍遣使就问。','Retired to Chang’an to write Chunqiu Fanlu, consulted by the court until his death.']],
+      [-134,'政','天人三策与太学制度：重塑帝国的文教秩序','The 134 BCE memorials and Imperial Academy','面对汉武帝“大道之要，至论之极”的策问，董仲舒没有只谈法网刑名，而是提出以太学育才、以经学凝聚大一统帝国的精神共识，并借“天人感应”微妙地为至高皇权套上一道道德约束。','Answering Emperor Wu in 134 BCE, Dong proposed an Imperial Academy to train officials and used Heaven-human resonance to place moral limits on imperial power.',wiki('漢書/卷056')]);
+    life('zhiyi','智顗','Master Zhiyi','sui',538,597,'俗姓陈 · 智者大师 · 天台宗祖','Founder of Tiantai Buddhism',['智者大师'],
+      ['道宣《续高僧传》卷十七·智顗传',wurl('智顗')],wurl('天台宗'),ai25(0),
+      '智顗俗姓陈，字德安，荆州华容（今湖北潜江一带）人，隋代高僧，中国佛教天台宗实际创始人。早年师从慧思修习法华三昧，在陈朝建康瓦官寺弘法八年名震江南。太建七年（575年）入浙江天台山结庐修禅，晚年返荆州建玉泉寺并再归天台，受隋晋王杨广（隋炀帝）礼敬尊为“智者大师”。他创立“五时八教”判教体系与“一念三千”圆融哲理，开创中国化佛教首个独立宗派。',
+      'Sui-dynasty master honored as Zhizhe who retired to Mount Tiantai in 575, harmonized Indian Buddhist scriptures into the “Five Periods and Eight Teachings”, and founded China’s first indigenous Buddhist school.',
+      '智顗在佛教中国化历史上为何具有里程碑意义？','魏晋南北朝时大量印度佛经纷繁传入、彼此抵牾；智顗以《法华经》为归宿，把全部佛典梳理为严密的“五时八教”体系，并强调止（禅定）观（智慧）并重，彻底开启了中国本土佛教宗派时代。','He organized conflicting translated sutras into one coherent philosophical hierarchy centered on the Lotus Sutra, launching indigenous Chinese Buddhist schools.',
+      [[567,'南京','建康瓦官寺讲《法华经》','Lecturing in Jiankang','在陈朝都城建康瓦官寺弘法八年，僧俗听者云集，声震江南。','Lectured on the Lotus Sutra for eight years in Nanjing.'],
+       [575,'浙江天台山','入天台山开创天台宗','Founding Tiantai school','太建七年率弟子隐入浙江天台山华顶峰修禅著述，奠基天台宗与国清寺祖庭。','Entered Mount Tiantai in 575 to establish China’s first native Buddhist school.'],
+       [597,'浙江天台山','圆寂天台山遗建国清寺','Passing at Mount Tiantai','开皇十七年（597年）在天台山石城寺弥勒像前圆寂，年六十；隋廷依其遗愿建成国清寺。','Passed away on Mount Tiantai in 597; Guoqing Temple was built by imperial decree.']],
+      [575,'文','一念三千与天台祖庭：中国化佛学的奠基','Mount Tiantai and China’s first native Buddhist school','公元575年智顗告别繁华建康步入浙江天台山云海，用二十余年将印度传入的浩瀚佛典熔铸为圆融清澈的中华哲思。此后天台宗不仅盛极隋唐，更东渡海东成为日本与朝鲜半岛佛教重要源头。','Leaving Nanjing for the misty peaks of Mount Tiantai in 575, Zhiyi forged a distinctly Chinese Buddhist philosophy that later spread across Korea and Japan.',wurl('天台宗')]);
+    life('huineng','慧能','Huineng','tang',638,713,'俗姓卢 · 岭南新州人 · 禅宗六祖','Sixth Patriarch of Chan Buddhism',['惠能','六祖'],
+      ['《六祖坛经》与王维《能禅师碑》',wiki('六祖壇經')],wiki('六祖壇經'),print('Huineng.jpg',60,5,120,233,321),
+      '慧能（亦作惠能）俗姓卢，唐代岭南新州（今广东新兴）人，禅宗六祖。幼年丧父靠砍柴养母，因闻人诵《金刚经》心开意解，北上湖北黄梅东山寺拜谒五祖弘忍，在碓房舂米八个月，以“菩提本无树，明镜亦非台。本来无一物，何处惹尘埃”一偈获传衣钵。南归后在广州光孝寺开山，驻锡韶关曹溪宝林寺（今南华寺）弘法三十七年，倡“顿悟成佛”，弟子法海辑其语录为《六祖坛经》，为唯一被尊为“经”的中国僧人著作。',
+      'Illiterate woodcutter from Guangdong who won the Fifth Patriarch’s Dharma transmission at Huangmei with his verse on emptiness and taught for 37 years at Nanhua Temple, revolutionizing Chan Buddhism.',
+      '为什么说慧能彻底改变了中国佛教的面貌？','此前佛学重繁琐注疏与坐禅苦修；慧能主张“佛法在世间，不离世间觉”，扫除阶级与识字门槛，提出顿悟本心、担水砍柴皆是修行，使禅宗成为影响唐宋以来中国文学、书画与哲学的核心力量。','By teaching that awakening happens in everyday life—carrying water and chopping wood—Huineng democratized Buddhism and reshaped Tang–Song art and poetry.',
+      [[661,'湖北黄梅','黄梅东山寺作《菩提偈》','Verse at Huangmei','在湖北黄梅五祖寺碓房舂米八月，请人代书《菩提偈》获弘忍深夜传法。','Composed his famous Bodhi verse at Huangmei and received the Sixth Patriarch’s lineage.',['唐龙朔间 · 黄梅得法','c. 661; Huangmei transmission']],
+       [676,'广州','广州光孝寺“风幡之辩”','Wind and banner in Guangzhou','于广州法性寺（今光孝寺）道出“不是风动，不是幡动，仁者心动”，正式落发弘法。','Revealed his identity at Guangzhou’s Guangxiao Temple in 676.'],
+       [713,'广东韶关','曹溪南华寺弘法三十七载','Thirty-seven years at Caoxi','在韶关曹溪宝林寺说《坛经》弘顿悟禅法，先天二年（713年）圆寂，真身至今供奉南华寺。','Taught at Nanhua Temple in Shaoguan for 37 years until his passing in 713.']],
+      [661,'诗','菩提偈','The Bodhi Verse','面对神秀“时时勤拂拭，勿使惹尘埃”的渐修偈，未曾读书的岭南樵夫以二十字直破执着：“本来无一物，何处惹尘埃。”这一记清越的顿悟之声，开启了唐宋禅宗“一花开五叶”的灿烂时代。','Answering gradualist effort with twenty luminous characters on fundamental emptiness, an unlettered woodcutter launched the golden age of Chan Buddhism.',wiki('六祖壇經')]);
+
+    path('两宋理学与鹅湖之会 · 道学与心学双峰','Song Neo-Confucianism & Goose Lake (1060–1200)','周敦颐作《爱莲说》开宋代理学先河，张载立“横渠四句”挺起士人脊梁，朱熹与陆九渊在江西鹅湖寺展开中国哲学史上最著名的书院大辩论。','Zhou Dunyi’s On Loving the Lotus, Zhang Zai’s Four Sentences, and the 1175 Goose Lake debate between Zhu Xi and Lu Jiuyuan.');
+    life('zhoudunyi','周敦颐','Zhou Dunyi','beisong',1017,1073,'字茂叔 · 号濂溪 · 道州营道人','Pioneer of Song Neo-Confucianism',['周濂溪'],
+      ['《宋史》卷四百二十七·道学一',wiki('宋史/卷427')],wiki('愛蓮說'),print('宋提刑周敦颐.jpg',45,100,500,589,800),
+      '周敦颐原名敦实，字茂叔，号濂溪，北宋道州营道（今湖南道县）人。历任分宁主簿、南安司理参军、虔州通判、广东转运判官，为官清正明决，曾拒上司枉杀囚犯而甘弃官印。他援道入儒、融通《易传》与《中庸》，著《太极图说》《通书》奠定理学宇宙论根基，程颢、程颐皆出其门下；在南康军（今江西九江庐山南麓）所作《爱莲说》以“出淤泥而不染”成千古君子写照。',
+      'Upright Northern Song magistrate and founder of Neo-Confucian cosmology through Taijitu Shuo, mentor to the Cheng brothers, and author of the immortal prose essay On Loving the Lotus.',
+      '周敦颐为什么被称为宋明理学的“开山鼻祖”？','黄庭坚赞其“人品甚高，胸怀洒落，如光风霁月”。他以《太极图说》为儒家伦理补上了宇宙生成论的哲学基石，并亲授二程，后经朱熹推尊而成为宋明道学第一人。','He gave Confucian ethics a cosmic metaphysical foundation in Taijitu Shuo and directly mentored Cheng Hao and Cheng Yi.',
+      [[1046,'江西庐山','任南安司理参军授业二程','Mentoring the Cheng brothers','为官平反冤狱，程珦命二子程颢、程颐拜其为师，开启宋代理学师承。','Mentored young Cheng Hao and Cheng Yi while serving in Jiangxi.',['庆历至熙宁间 · 赣南与庐山','Mid-11th c.; Jiangxi postings']],
+       [1063,'江西庐山','作《爱莲说》咏君子之志','On Loving the Lotus','在赣州与庐山南麓任上写下百余字名篇《爱莲说》，以莲花喻高洁独立人格。','Composed his celebrated essay On Loving the Lotus in Jiangxi.',['北宋嘉祐至熙宁间 · 名篇合读','c. 1063; essay composition']],
+       [1073,'江西庐山','结庐庐山濂溪书堂终老','Retiring to Mount Lu','晚年筑濂溪书堂于庐山莲花峰下讲学著述，熙宁六年（1073年）卒，年五十七。','Retired to Lianxi Studio beneath Mount Lu, where he died in 1073.']],
+      [1063,'文','爱莲说','On Loving the Lotus','全文仅一百一十九字，借陶渊明爱菊、唐人爱牡丹作衬，把莲花“出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝”的姿态化作中国士人最清澈的精神自画像。','In 119 crystalline characters contrasting chrysanthemum and peony, Zhou turned the unstained lotus into the defining portrait of Confucian integrity.',wiki('愛蓮說')]);
+    life('zhangzai','张载','Zhang Zai','beisong',1020,1077,'字子厚 · 号横渠 · 凤翔郿县人','Founder of the Guanzhong school & author of the Four Sentences',['张横渠'],
+      ['《宋史》卷四百二十七·张载传',wiki('宋史/卷427')],wiki('正蒙'),ai25(1),
+      '张载字子厚，号横渠，北宋凤翔郿县（今陕西眉县）横渠镇人。少喜谈兵，年二十一上书范仲淹，得范公劝读《中庸》而折节治学。嘉祐二年与苏轼同榜进士，后辞官归隐横渠讲学，创立“关学”一派。他以“气一元论”著《正蒙》《西铭》，提出“民吾同胞，物吾与也”的宏阔仁爱观，并写下震撼千古的“横渠四句”——为天地立心，为生民立命，为往圣继绝学，为万世开太平。',
+      'Northern Song philosopher from Meixian, Shaanxi, encouraged by Fan Zhongyan to study the Classics, who founded the Guanzhong school and penned the immortal Four Sentences of scholarly purpose.',
+      '著名的“横渠四句”出自哪里？','出自张载《横渠语录》（亦收《近思录》）：“为天地立心，为生民立命，为往圣继绝学，为万世开太平。”这二十二字高度凝练了中国知识分子的终极精神抱负。','Recorded in his philosophical sayings, those twenty-two characters became the supreme motto of Chinese intellectual responsibility.',
+      [[1057,'开封汴梁','嘉祐二年与苏轼同榜进士','Palace exam in Kaifeng','欧阳修主考嘉祐二年科举，张载与苏轼、程颢等群英同榜及第，曾在汴京坐虎皮讲《易》。','Passed the landmark 1057 imperial exam alongside Su Shi and Cheng Hao.'],
+       [1070,'陕西眉县','归隐横渠书院著《正蒙》','Guanzhong school at Meixian','因与王安石政见不合辞官归乡，于眉县横渠镇专心讲学著《正蒙》《西铭》，立“横渠四句”。','Retired to Meixian to teach, write Zhengmeng, and articulate his Four Sentences.'],
+       [1077,'洛阳','病逝临潼旅次归葬眉县','Final journey & death','熙宁十年辞太常礼院西归途中病逝于临潼，门人徒步护灵归葬横渠大振谷。','Died on his journey home from the capital in 1077.']],
+      [1070,'文','横渠四句与《西铭》：中国士人的终极抱负','The Four Sentences and Western Inscription','从二十一岁欲建边功的关中热血青年，到眉县书院中写下“民吾同胞，物吾与也”的哲人，张载用“为天地立心，为生民立命，为往圣继绝学，为万世开太平”二十二字，为中华士人树立了永恒的精神标高。','From an ambitious young border strategist to a quiet teacher in Shaanxi, Zhang Zai’s Four Sentences set an enduring moral horizon for Chinese scholars.',wiki('正蒙')]);
+    life('zhuxi','朱熹','Zhu Xi','nansong',1130,1200,'字元晦 · 号晦庵 · 徽州婺源人','Synthesizer of Neo-Confucianism',['朱子','朱文公'],
+      ['《宋史》卷四百二十九·朱熹传',wiki('宋史/卷429')],wiki('觀書有感'),print('至聖先賢半身像_冊-117-朱熹.jpg',115,310,340,570,800),
+      '朱熹祖籍徽州婺源、生于福建尤溪，十九岁中进士，一生为官仅九年，却讲学著述逾半世纪。他集周敦颐、张载、二程理学之大成，重构“理气论”与“格物致知”工夫，将《大学》《中庸》《论语》《孟子》合编作《四书章句集注》，成为元明清六百年科举定本与东亚共同经典。他重修江西庐山白鹿洞书院、营建武夷精舍与考亭书院，并作《观书有感》传诵至今。',
+      'Southern Song philosopher who synthesized Neo-Confucianism, compiled the Four Books commentaries that shaped East Asian education for 600 years, and restored White Deer Grotto Academy.',
+      '朱熹为什么在《观书有感》里把读书比作“方塘”？','他借半亩澄澈方塘映照天光云影，比喻人心唯有不断汲取新知、持续思辨（“源头活水”），才不会僵化浑浊——这也正是其“格物致知”治学精神的诗意写照。','The clear square pond mirrors sky and clouds only because fresh spring water flows into it—a vivid metaphor for continuous inquiry and self-renewal.',
+      [[1175,'江西铅山鹅湖','与陆九渊展开“鹅湖之会”','Goose Lake Debate','与陆九渊兄弟在鹅湖寺围绕“道问学”与“尊德性”辩论数日，留思想史佳话。','Debated Lu Jiuyuan at Goose Lake Temple on textual study versus moral intuition.'],
+       [1179,'江西庐山','重兴白鹿洞书院立教规','White Deer Grotto Academy','知南康军时修复白鹿洞书院，手订《白鹿洞书院揭示》，成中国书院制度典范。','Restored White Deer Grotto Academy at Mount Lu and authored its famed charter.'],
+       [1190,'福建武夷山','居武夷考亭成《四书集注》','Four Books in Fujian','在福建武夷精舍与考亭书院讲学终老，完成《四书章句集注》，庆元六年（1200年）卒。','Completed his monumental Four Books commentaries in Fujian before dying in 1200.',['南宋淳熙至庆元间 · 诗文合读','Late 12th c.; Fujian scholarship']]],
+      [1190,'诗','观书有感·其一','Reflections While Reading (I)','历代哲理诗常失之枯燥，朱熹这首二十八字绝句却全无说教气：以方塘、天光、云影与活水入画，在清澈意象里道出“问渠那得清如许？为有源头活水来”的永恒求知之道。','Free of dry didacticism, twenty-eight luminous words turn a sunlit pond and fresh spring water into China’s most beloved metaphor for lifelong learning.',wiki('觀書有感')]);
+    life('lujiuyuan','陆九渊','Lu Jiuyuan','nansong',1139,1193,'字子静 · 号象山 · 抚州金溪人','Founder of the Neo-Confucian Mind School',['陆象山'],
+      ['《宋史》卷四百三十四·陆九渊传',wiki('宋史/卷434')],wurl('陆九渊'),print('陸九淵.jpg',95,125,290,500,645),
+      '陆九渊字子静，号象山，南宋抚州金溪（今江西金溪）人，心学奠基人，与明代王阳明并称“陆王心学”。少年读古书至“宇宙”二字豁然大悟，写下“宇宙便是吾心，吾心即是宇宙”“东海有圣人出焉，此心同也，此理同也”。淳熙二年（1175年）在江西鹅湖寺与朱熹展开著名的“鹅湖之会”辩论，后在贵溪应天山（象山）建精舍讲学，听者常逾数千人，晚年知荆门军政绩卓著。',
+      'Southern Song thinker from Jiangxi who founded the Mind School (“the universe is my mind”), debated Zhu Xi at Goose Lake in 1175, and inspired Wang Yangming’s Ming-dynasty philosophy.',
+      '陆九渊说“六经注我，我注六经”是什么意思？','他反对把读书变成死背章句的奴隶，主张先确立自身光明本心（“尊德性”），一旦内心明澈，古圣先贤的《六经》便自然成为印证吾心的注脚。','He urged scholars to awaken their own moral clarity first, so the Classics illuminate living conscience rather than turning readers into pedants.',
+      [[1172,'杭州城','乾道八年中进士初显锋芒','Palace exam in Lin’an','乾道八年登进士第，主考官吕祖谦一眼认出其雄浑文章。','Passed the 1172 imperial examination in Hangzhou under examiner Lü Zuqian.'],
+       [1175,'江西铅山鹅湖','鹅湖之会与朱熹论道','Goose Lake Debate','与兄陆九龄赴鹅湖寺与朱熹激辩，倡“易简工夫”与“先立乎其大者”。','Debated Zhu Xi at Goose Lake Temple in 1175 on direct moral intuition.'],
+       [1187,'江西铅山鹅湖','象山精舍讲学与知荆门军','Xiangshan Academy & Jingmen','在江西象山讲学五载听者数千，晚年知湖北荆门军修城惠民，绍熙三年卒于任上。','Taught thousands at Xiangshan Academy before serving ably in Jingmen until 1193.',['淳熙末至绍熙初 · 象山讲学','Late 1180s; Xiangshan Academy']]],
+      [1175,'文','宇宙便是吾心：1175年鹅湖之会的思想交锋','“The universe is my mind” at Goose Lake','1175年鹅湖寺的数日争鸣没有分出胜负，却撑开了中国哲学最壮阔的张力：朱熹向外格物穷理，陆九渊向内发明本心。两派彼此激荡八百年，滋养了宋明清无数读书人的独立思考。','Neither Zhu Xi nor Lu Jiuyuan yielded at Goose Lake in 1175, yet their debate created the fruitful tension between empirical inquiry and inner conscience that enriched Chinese thought for 800 years.',wiki('宋史/卷434')]);
+
+    path('疾虚妄与明清批判哲思 · 独立之魂','Critical rationalists from Han to Qing (27–1777)','东汉王充闭门著《论衡》以“疾虚妄”痛斥迷信，晚明李贽倡“童心说”震撼世俗，清代戴震著《孟子字义疏证》批判“以理杀人”。','Wang Chong’s Eastern Han skepticism, Li Zhi’s late-Ming iconoclasm, and Dai Zhen’s Qing critique of dogmatic orthodoxy.');
+    life('wangchong','王充','Wang Chong','donghan',27,97,'字仲任 · 会稽上虞人','Eastern Han rationalist & author of Lunheng',['王仲任'],
+      ['《后汉书》卷四十九·王充传',wiki('後漢書/卷49')],wiki('論衡'),ai25(2),
+      '王充字仲任，东汉会稽上虞（今浙江上虞）人。早年家贫无钱买书，常游洛阳市肆站在书摊前默诵百家典籍，过目不忘。归乡后仕途坎坷，遂闭门绝庆吊，在壁柱门窗间皆置笔砚，历时三十年写成八十五篇二十余万字的《论衡》。面对东汉盛行的谶纬神学、天人感应与厚葬鬼神之说，他以“疾虚妄”为宗旨，强调“事莫明于有效，论莫定于有证”，成为中国古代唯物实证精神的伟大旗手。',
+      'Self-taught Eastern Han scholar who read at Luoyang bookstalls and spent thirty years writing Lunheng (Balanced Inquiries), systematically refuting superstition, omens and dogma through evidence.',
+      '王充《论衡》在当时为何鲜为人知，后来如何传世？','因批判当时官方盛行的谶纬迷信，《论衡》初成时仅在江东流传；东汉末年蔡邕入吴得见此书惊为异宝、秘藏枕中，后王朗携归中原，才令这部批判哲思巨著得以广传天下。','Too radical for Han court orthodoxy, it remained obscure in Jiangnan until scholar Cai Yong discovered and treasured it, bringing it north.',
+      [[50,'洛阳','游洛阳市肆默诵百家书','Reading in Luoyang stalls','早年赴京师洛阳受业太学，家贫买不起书，常在书市站读竟能博通众流。','Studied in Luoyang by reading books standing at market stalls.',['东汉建武末 · 洛阳求学','c. 50 CE; Luoyang youth']],
+       [80,'浙江上虞','闭门三十载著《论衡》','Writing Lunheng in Shangyu','归隐会稽上虞，以“疾虚妄”批判天人感应与鬼神迷信，著《论衡》八十五篇。','Completed the 85-chapter Lunheng in Shangyu, challenging superstition with evidence.',['东汉章帝间 · 成书合读','c. 80 CE; Lunheng']],
+       [97,'浙江上虞','穷困终老而哲思传千古','Legacy of rationalism','晚年屏居故里著《养性书》，约永元九年（97年）病卒于家，年七十余。','Died in poverty around 97 CE, leaving a lasting monument to Chinese skepticism.',['约永元九年 · 卒年合读','c. 97 CE; death']]],
+      [80,'文','疾虚妄与效验实证：东汉《论衡》的科学勇气','“Hating falsehood” in Eastern Han Lunheng','在举国上下笃信灾异符瑞的东汉，王充独自在《论衡》中指出雷电是太阳热气与阴气相激、并非上天震怒，人死如火灭、并无鬼魂害人。这份“订其真伪，辨其实虚”的独立勇气，穿越近两千年依然令人肃然起敬。','In an age obsessed with omens, Wang Chong explained thunder naturally and insisted every claim be tested by observable proof.',wiki('論衡')],
+      ['27年','约97年']);
+    life('lizhi','李贽','Li Zhi','ming',1527,1602,'号卓吾 · 福建泉州人','Late-Ming iconoclastic thinker',['李卓吾'],
+      ['李贽《焚书》与袁中道《李温陵传》',wurl('李贽')],wiki('焚書'),print('Li_Zhi.jpg',60,30,260,373,553),
+      '李贽原名载贽，号卓吾，福建泉州晋江人。早年历任共城教谕、南京礼部司务与云南姚安知府，五十余岁毅然辞官落发，隐居湖北麻城龙湖芝佛院著书讲学。他著《焚书》《藏书》，提出“童心说”，反对假道学虚伪礼教，直言“咸以孔子之是非为是非，故未尝有是非耳”，公开肯定正当私欲、肯定《水浒传》《西厢记》文学价值并主张男女平等。万历三十年（1602年）以“敢倡乱道，惑世诬民”罪下北京诏狱，七十六岁以剃刀自刎明志。',
+      'Quanzhou-born magistrate who resigned office in his fifties to write A Book to Burn in Hubei, challenging Neo-Confucian hypocrisy, defending vernacular novels and gender equality, and dying in a Beijing prison in 1602.',
+      '李贽为什么把自己的文集取名为《焚书》？','他在自序中预言自己的言论触怒世俗礼教与伪道学，“逆人之耳，必将焚之”，干脆自题《焚书》。明清两朝果然屡次下令销毁其著作，却反而令《焚书》风行江南、深远影响了明末解放思潮。','Predicting orthodox scholars would want his fearless essays burned, he named the collection A Book to Burn himself—and despite repeated bans, it electrified late-Ming readers.',
+      [[1552,'福建泉州','中举后历官南北与姚安','Early career from Quanzhou','生于泉州商贾之家，后历官河南、南京与云南姚安知府，深感官场虚伪。','Born to a Quanzhou merchant family before serving as magistrate in Yunnan.'],
+       [1590,'湖北麻城','麻城刊行《焚书》倡童心说','Publishing A Book to Burn','辞官隐居湖北麻城芝佛院，刊《焚书》抨击假道学，提出“童心即真心”。','Published A Book to Burn in Macheng, championing authentic “childlike mind.”'],
+       [1602,'北京','下诏狱自刎明志年七十六','Martyrdom in Beijing','万历三十年因遭弹劾被捕押入北京镇抚司狱，以剃刀自刎殉道，年七十六。','Arrested in 1602 for heresy, he took his own life in a Beijing prison aged 75.']],
+      [1590,'文','童心说与《焚书》：晚明敢说真话的孤勇者','“Childlike Mind” and A Book to Burn','当八股程朱沦为升官敲门砖时，李贽在麻城山寺里大声疾呼“穿衣吃饭，即是人伦物理”。他宁可自题《焚书》、宁可七十六岁血溅诏狱，也不肯向虚伪低头，点亮了中国明清之际最早的人文启蒙星火。','Declaring that everyday life—“wearing clothes and eating food”—is the true moral law, Li Zhi’s fearless honesty sparked late-Ming humanist awakening.',wiki('焚書')]);
+    life('daizhen','戴震','Dai Zhen','qing',1724,1777,'字东原 · 安徽休宁人 · 乾嘉哲人','Qing philosopher & evidential scholar',['戴东原'],
+      ['《清史稿》卷四百八十一·戴震传',wiki('清史稿/卷481')],wiki('孟子字義疏證'),print('Dai_Zhen.png',225,30,175,545,800),
+      '戴震字东原，安徽徽州休宁人，乾嘉皖派考据学宗师与清代最杰出的哲学家。他出身布衣，博通文字音韵、天文历算、水地考证与义理哲学；乾隆三十八年以举人特召入北京任《四库全书》纂修官，校勘《水经注》《九章算术》等古籍。晚年写就哲学名著《孟子字义疏证》，以严密语文学考证重构“理”与“欲”的关系，痛批宋明理学末流“酷吏以法杀人，后儒以理杀人”，被梁启超、胡适誉为中国近代启蒙先声。',
+      'Anhui philologist and mathematician summoned to edit the Siku Quanshu in Beijing, whose Evidential Commentary on the Meanings of Terms in Mencius delivered a devastating critique of dogmatic Neo-Confucianism.',
+      '戴震“以理杀人”的批判震动了什么？','他指出真正的“理”存于人之常情与正当欲求之中（“理也者，情之不爽失也”），而当权贵与长辈把僵化教条冒充“天理”压迫弱者时，被冤杀者连呼冤的余地都没有，比酷吏严刑更为残酷。','He argued that true principle lives inside human empathy and legitimate needs; when elites weaponized abstract “Heavenly Principle” to crush the powerless, victims could not even cry injustice.',
+      [[1745,'安徽休宁','徽州潜心音韵算学考据','Scholarship in Huizhou','早年受学江永，于故乡休宁精研声韵、天文算学与经史考证，名重江南。','Mastered phonology, mathematics and textual criticism in his native Huizhou.',['乾隆初年 · 休宁治学','Mid-18th c.; Huizhou studies']],
+       [1773,'北京','特召入京纂修《四库全书》','Editing the Siku Quanshu','乾隆三十八年以举人特诏入四库全书馆，校定《算经十书》《水经注》等要籍。','Summoned to Beijing in 1773 as a chief editor of the Siku Quanshu.'],
+       [1777,'北京','成《孟子字义疏证》卒于京师','Critique of “killing with principle”','完成哲学代表作《孟子字义疏证》，痛批“以理杀人”，乾隆四十二年卒于北京，年五十四。','Completed his philosophical masterwork in Beijing shortly before his death in 1777.']],
+      [1777,'文','以理杀人：乾嘉考据背后的人文哲思','“Killing with principle”: Qing humanism','人们常以为乾嘉学者只会埋首故纸堆，戴震却用最精密的汉学考据写出了最具锋芒的哲学批判。他为普通人的日常情感与生存欲求正名，把古典儒学重新拉回了体恤生民的温热人间。','Using rigorous philology to defend ordinary human feeling against dogmatic oppression, Dai Zhen brought classical philosophy back to living humanity.',wiki('孟子字義疏證')]);
   }
 
 

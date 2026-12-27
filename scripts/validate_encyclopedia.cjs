@@ -312,7 +312,7 @@ const sampleStats=moment.coverage([{key:'a',fromYear:-3,toYear:2},{key:'b',fromY
 assert.deepEqual(sampleStats.map(s=>[s.count,s.total,s.peak,s.longest]),[[1,4,1,3],[1,2,2,1]]);
 const fullStats=moment.coverage(window.DYNASTY_DATA,[...people.values()],new Map());
 const early=[...people.values()].filter(p=>p.dynastyKey==='chunqiu');
-assert.equal(early.length,5);
+assert.equal(early.length,7);
 assert(early.every(p=>p.siteMap&&p.stops.every(e=>e.year < -403)));
 assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
@@ -320,8 +320,8 @@ console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,104);
-assert.equal(nine.bios.length,320);
+assert.equal(nine.paths.length,108);
+assert.equal(nine.bios.length,333);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -362,7 +362,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,105);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,108);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -754,7 +754,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,452);
+assert.equal(people.size,465);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -896,6 +896,37 @@ for(const frames of [bg.yigong,bg.danqing]){
 for(const [id,title,size,last] of [
   ['luyu-780','六羡歌',34,'曾向竟陵城下来。'],
   ['tangyin-1505','桃花庵歌',140,'无花无酒锄作田。']
+]){
+  const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
+  assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);
+  const text=works[title].lines.join('');
+  assert.equal(text.match(/\p{Script=Han}/gu).length,size,title);
+  assert(text.endsWith(last),title);
+}
+
+require('../js/sijia.js');
+const sj=window.ATLAS_SIJIA;
+const sjPart=nine.parts.find(p=>p.sijia);
+assert.deepEqual([sjPart.route,sjPart.portrait],[104,320]);
+assert.deepEqual(nine.paths.slice(104,108).map(p=>p.keys.length),[3,3,4,3]);
+assert.deepEqual(sj.rujia.map(f=>f[0]),['qufu','jixia','bailudong','ehu','xinxue']);
+assert.deepEqual(sj.daoshi.map(f=>f[0]),['hangu','xiyu','tiantai','caoxi','lunheng']);
+for(const frames of [sj.rujia,sj.daoshi]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=sj.places[place];
+      assert(label&&english&&x>=106&&x<=122&&y>=23&&y<=41);
+      assert(z&&e);
+      link(sj.sources[ref][2]);
+    }
+  }
+}
+for(const [id,title,size,last] of [
+  ['huineng-661','菩提偈',20,'何处惹尘埃。'],
+  ['zhoudunyi-1063','爱莲说',119,'宜乎众矣。'],
+  ['zhuxi-1190','观书有感·其一',28,'为有源头活水来。']
 ]){
   const r=window.ATLAS_READINGS.find(r=>r.person+'-'+r.year===id);
   assert(r&&window.ATLAS_TEXTS.forReading(r).includes(title),id);

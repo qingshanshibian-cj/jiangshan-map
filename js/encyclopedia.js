@@ -1129,5 +1129,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Around 1350 Huang Gongwang completed Dwelling in the Fuchun Mountains while fellow Yuan master Ni Zan forged an austere ink-wash style around Lake Tai.',url:'https://zh.wikipedia.org/wiki/%E5%AF%8C%E6%98%A5%E5%B1%B1%E5%B1%85%E5%9C%96'},
   {year:1632,who:['xuguangqi','songyingxing'],kind:'格致',title:'晚明实学双峰：《农政全书》与《天工开物》',
     body:'崇祯年间徐光启在京师主修《崇祯历书》并留下农学巨著《农政全书》，江西奉新学者宋应星亦在任教分宜期间潜心田野工艺调查，数年后刊行百科全书《天工开物》。',
-    en:'While Xu Guangqi directed calendar reform and agricultural studies in Beijing, Song Yingxing surveyed crafts and metallurgy in Jiangxi for his encyclopedia Tiangong Kaiwu.',url:'https://zh.wikisource.org/wiki/天工開物'}
+    en:'While Xu Guangqi directed calendar reform and agricultural studies in Beijing, Song Yingxing surveyed crafts and metallurgy in Jiangxi for his encyclopedia Tiangong Kaiwu.',url:'https://zh.wikisource.org/wiki/天工開物'},
+  {year:-518,who:['kongzi','laozi'],kind:'问礼',title:'孔子适周问礼于老子',
+    body:'《史记》载孔子自鲁适周京洛阳，向周守藏室史老子问礼；儒道两大中华思想源头在春秋东周交汇，留下“去子之骄气与多欲”与“犹龙”的千古对话。',
+    en:'According to the Shiji, Confucius traveled to the Zhou capital Luoyang to consult archivist Laozi on ritual—an iconic meeting of China’s Confucian and Daoist foundations.',url:'https://zh.wikisource.org/wiki/史記/卷063'},
+  {year:1060,who:['zhoudunyi','zhangzai'],kind:'理学',title:'北宋理学草创：濂溪与关学',
+    body:'北宋中叶，周敦颐以《太极图说》《爱莲说》开理学先河，关中张载以《西铭》与“横渠四句”挺立士人担当，共同为宋明儒学复兴奠基。',
+    en:'In mid-Northern Song, Zhou Dunyi’s Taijitu Shuo and Zhang Zai’s Guanzhong school laid the philosophical cornerstones of Neo-Confucianism.',url:'https://zh.wikisource.org/wiki/宋史/卷427'},
+  {year:1175,who:['zhuxi','lujiuyuan'],kind:'书院',title:'江西鹅湖之会：朱陆理学与心学之辩',
+    body:'南宋淳熙二年（1175年），吕祖谦邀朱熹与陆九渊兄弟会于江西铅山鹅湖寺，围绕“道问学”与“尊德性”展开数日激辩，成为中国哲学史上最著名的书院论战。',
+    en:'In 1175 Zhu Xi and Lu Jiuyuan met at Goose Lake Temple in Jiangxi for a celebrated multi-day debate contrasting empirical study with intuitive moral awareness.',url:'https://zh.wikisource.org/wiki/宋史/卷434'}
 );
