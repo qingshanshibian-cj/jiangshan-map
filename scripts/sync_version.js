@@ -69,6 +69,7 @@ const LAZY_ATTR_ASSETS = [
   { attr: 'data-v-wenyi', datasetKey: 'vWenyi', relPath: 'js/wenyi.js' },
   { attr: 'data-v-xiqu', datasetKey: 'vXiqu', relPath: 'js/xiqu.js' },
   { attr: 'data-v-yuelv', datasetKey: 'vYuelv', relPath: 'js/yuelv.js' },
+  { attr: 'data-v-xianqin', datasetKey: 'vXianqin', relPath: 'js/xianqin.js' },
 ];
 
 function shortSha256(filePath) {

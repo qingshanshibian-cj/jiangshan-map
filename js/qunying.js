@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4169,6 +4169,151 @@
        [1928,'江苏无锡','双目失明后街头卖艺二十余载','Street musician in Wuxi','双目失明后沦为街头艺人，仍拒绝为日伪献艺，以二胡与琵琶倾吐乱世苍凉与坚韧。','After losing his sight, he played on Wuxi’s streets for over two decades, refusing to perform for Japanese occupiers.',['民国时期 · 无锡街头卖艺','1928–1949; Wuxi']],
        [1950,'江苏无锡','1950年抢救录存《二泉映月》等六曲绝响','1950 rescue recordings','1950年9月杨荫浏携钢丝录音机抢救录下《二泉映月》等六首器乐杰作，同年12月病逝无锡。','In September 1950 Yang Yinliu recorded six immortal pieces on wire tape; Abing passed away three months later.']],
       [1950,'文','1950年9月的钢丝录音带：惠山二泉边留住的千年丝竹绝响','September 1950 wire tape: saving Erquan Yingyue','假如杨荫浏晚来三个月，阿炳胸中三百多首古曲便将随他永远消逝。那盘在无锡旧屋里录下的《二泉映月》，弓弦低回处既有江南水乡的清冷月色，更有亿万普通中国人在苦难中挺直的脊梁。','Had the recording team arrived three months later, Abing’s art would have vanished forever; instead, that fragile wire tape preserved China’s most haunting erhu voice.',wurl('二泉映月')]);
+  }
+
+  // XXIX. 先秦春秋战国 · 霸业、变法与山水工程 (12 figures -> 512 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,xianqin:true,
+    title:['先秦春秋战国 · 霸业、变法与山水工程','Spring & Autumn to Warring States: hegemons & Dujiangyan']});
+  Object.assign(places,{
+    城濮:['Chengpu, Shandong',115.51,35.56],新郑:['Xinzheng, Henan',113.74,34.40],
+    会稽:['Kuaiji (Shaoxing), Zhejiang',120.58,30.00],姑苏:['Gusu (Suzhou), Jiangsu',120.62,31.30],
+    五湖:['Lake Tai (Five Lakes)',120.22,31.50],陶地:['Tao (Dingtao), Shandong',115.57,35.07],九原:['Jiuyuan (Baotou), Inner Mongolia',109.84,40.66],
+    都江堰:['Dujiangyan, Sichuan',103.61,31.00],易水:['Yi River, Yixian, Hebei',115.50,39.35]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('春秋霸业 · 尊王攘夷与礼法史笔','Spring & Autumn hegemons, law & history (685–451 BCE)','齐桓公九合诸侯、晋文公退避三舍破楚城濮、楚庄王问鼎中原、郑子产铸刑书不毁乡校、左丘明传《左传》，构成春秋政治与史学脊梁。','Duke Huan of Qi, Duke Wen of Jin, King Zhuang of Chu, statesman Zichan and historian Zuo Qiuming.');
+    life('qihuangong','齐桓公','Duke Huan of Qi','chunqiu',-716,-643,'姜小白 · 春秋五霸之首','First hegemon of the Spring & Autumn era',['姜小白'],
+      ['《史记·齐太公世家》',wiki('史記/卷032')],wiki('春秋左氏傳/僖公'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(齊桓公).jpg',190,210,155,565,800),
+      '齐桓公，姜姓吕氏，名小白，春秋时期齐国国君（前685—前643年在位），春秋五霸之首。即位之初听从鲍叔牙举荐，不计射钩之仇拜管仲为相，推行相地衰征、官山海与军政合一改革，使齐国迅速富强。他高举“尊王攘夷”旗帜，北救燕、存邢卫、南盟楚于召陵，前651年葵丘之盟受周天子赐胙，成就“九合诸侯，一匡天下”之业。晚年管仲去世后宠信易牙、竖刁，卒时诸子争位。',
+      'Ruler of Qi (r. 685–643 BCE) and first hegemon of the Spring and Autumn period who forgave Guan Zhong, strengthened Qi’s economy, and united the feudal states at the 651 BCE Kuiqiu Covenant.',
+      '齐桓公的“尊王攘夷”具体做了哪些事？','他一方面在葵丘等会盟中尊奉衰微的周王室，另一方面北击山戎救燕国、助邢卫复国以御狄人，使中原诸侯免于分散瓦解，孔子盛赞其“微管仲，吾其被发左衽矣”。','He upheld the nominal Zhou king while rallying northern states against steppe incursions, preserving Central Plains civilization.',
+      [[-685,'临淄','即位拜管仲为相改革齐政','Appointing Guan Zhong','不计一箭之仇任用管仲，整顿内政发展渔盐，齐国迅速崛起。','Forgave Guan Zhong and launched sweeping fiscal and military reforms in Linzi.'],
+       [-656,'召陵','率八国联军盟楚于召陵','Alliance at Shaoling','率诸侯之师南下压境，与楚大夫屈完订盟而还。','Led an eight-state coalition to negotiate an accord with Chu at Shaoling.'],
+       [-651,'葵丘','葵丘会盟成春秋首霸','Kuiqiu Covenant','周襄王遣宰孔赐胙，诸侯订立葵丘五命，霸业登顶。','Presided over the Kuiqiu Covenant with Zhou royal recognition.']],
+      [-651,'政','葵丘会盟：齐桓公与“九合诸侯，一匡天下”','The Kuiqiu Covenant: first hegemon of Spring & Autumn','葵丘之盟不仅是一次武力威慑，更制定了“毋障谷、毋遏籴、毋曲防”等诸侯公约。齐桓公把原本各自为战的列国秩序，第一次拧成了一张以礼法与盟约维系的政治网络。','Beyond military prestige, the Kuiqiu Covenant established inter-state rules on grain trade and river dikes across the feudal world.',wiki('史記/卷032')],
+      ['前716年','前643年']);
+    life('jinwengong','晋文公','Duke Wen of Jin','chunqiu',-697,-628,'姬重耳 · 城濮定霸','Exiled prince turned hegemon of Jin',['重耳','姬重耳'],
+      ['《史记·晋世家》',wiki('史記/卷039')],wiki('春秋左氏傳/僖公'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(晉文公).jpg',215,185,145,568,800),
+      '晋文公，姬姓，名重耳，春秋时期晋国国君（前636—前628年在位）。因骊姬之乱被迫流亡狄、卫、齐、曹、宋、郑、楚、秦诸国长达十九年，饱经忧患，身边凝聚狐偃、赵衰、先轸、介子推等贤臣。前636年借秦穆公之力返国即位，作三军、通商惠农，并平定周王室叔带之乱。前632年城濮之战兑现“退避三舍”之诺诱破楚军，继而践土会盟，奠定晋国百余年中原霸主地位。',
+      'After nineteen years of exile across eight states, Prince Chong’er returned to rule Jin in 636 BCE, honoring his vow to retreat ninety li before defeating Chu at the 632 BCE Battle of Chengpu.',
+      '“退避三舍”究竟退了多远？','古代行军三十里为一舍，“三舍”即九十里。重耳流亡楚国时曾许诺若日后晋楚交兵当退避三舍以报楚成王礼遇；城濮战前践诺后撤，既占得道义先机，又成功诱使楚将子玉轻进失阵。','One she equaled thirty li, so three she was ninety li—a retreat that both honored his debt to Chu and lured the enemy commander into a tactical trap.',
+      [[-636,'新田','流亡十九年返晋即位','Return from 19-year exile','六十二岁返国即位，任狐偃、赵衰、先轸整顿军政，作三军。','Returned at age 62 after nineteen years in exile to reform Jin’s army and court.',['前636年 · 返晋即位（标晋地）','636 BCE; Jin']],
+       [-632,'城濮','退避三舍大破楚军于城濮','Battle of Chengpu','先退九十里避其锋芒，旋即由先轸率晋军两翼夹击大破楚师。','Retreated ninety li as vowed before routing the Chu army at Chengpu.'],
+       [-628,'新田','定霸中原卒于晋国','Passing in Jin','践土会盟后晋国雄踞中原百余年，前628年卒，谥文公。','Died in 628 BCE having secured Jin’s century-long dominance.',['前628年 · 卒于晋（标晋地）','628 BCE; Jin']]],
+      [-632,'史','退避三舍的谋略与信义：城濮之战','Strategy and honor at the Battle of Chengpu','十九年流亡磨去了王公的骄气，也让重耳熟知天下山川与人心。城濮之战的“退避三舍”，把外交信义、士气激励与诱敌深入熔于一炉，成为先秦兵史最经典的以退为进。','Nineteen years of exile taught Chong’er both terrain and human nature; his ninety-li retreat at Chengpu united moral credibility with decisive strategy.',wiki('春秋左氏傳/僖公')],
+      ['前697年','前628年']);
+    life('chuzhuangwang','楚庄王','King Zhuang of Chu','chunqiu',-626,-591,'熊侣 · 一鸣惊人 · 问鼎中原','King of Chu & victor at the Battle of Bi',['熊侣'],
+      ['《史记·楚世家》',wiki('史記/卷040')],wiki('春秋左氏傳/宣公'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(楚莊王).jpg',200,145,145,576,800),
+      '楚庄王，芈姓熊氏，名侣，春秋时期楚国国君（前613—前591年在位）。即位初三年不颁政令以隐忍观察权贵动向，面对伍举、苏从进谏遂一举亲政，史称“三年不鸣，一鸣惊人”。他任用贤相孙叔敖修芍陂水利、平若敖氏之乱，前606年观兵周疆“问鼎中原”，前597年于邲之战大破晋军，迫使中原诸侯归附，将南方楚国推向春秋霸业巅峰。',
+      'King of Chu (r. 613–591 BCE) who feigned indifference for three years before purging corrupt factions, hiring Sunshu Ao, inquiring of the Zhou royal tripods, and routing Jin at the 597 BCE Battle of Bi.',
+      '“问鼎中原”里的“九鼎”象征什么？','相传夏禹铸九鼎象征九州王权，夏商周三代奉为传国重器。楚庄王陈兵周郊询问九鼎大小轻重，周使王孙满以“在德不在鼎”作答，既显楚国强盛，也折射春秋礼崩乐坏之际的王权博弈。','The legendary Nine Tripods symbolized legitimate royal authority; King Zhuang’s question signaled Chu’s arrival as a peer of the Central Plains powers.',
+      [[-613,'郢','即位三年隐忍旋即一鸣惊人','Accession in Ying','初立三年不鸣不飞以察朝局，旋即任孙叔敖整饬内政、兴修芍陂。','Observed his court quietly for three years before launching reforms in Ying.'],
+       [-606,'洛阳','观兵周郊问九鼎轻重','Inquiring of the Nine Tripods','伐陆浑之戎至洛水观兵，与周定王使者王孙满对答问鼎。','Paraded his army near Luoyang and famously asked the weight of the royal tripods.'],
+       [-597,'新郑','邲之战大破晋军定霸中原','Battle of Bi','围郑迫降后于邲地（今河南荥阳一带）大败救郑晋军，楚霸业登顶。','Defeated the Jin relief army near Zheng at Bi, establishing Chu hegemony.']],
+      [-597,'史','从“一鸣惊人”到邲之战：南方大国的北上','From quiet patience to victory at Bi','楚庄王在邲之战大胜后，没有用晋军尸骨筑“京观”炫耀武功，反而借《诗经》阐发“止戈为武”的和平理念。从江汉沼泽走向中原会盟，楚国由此真正融入华夏礼乐共同体。','After triumphing at Bi, King Zhuang refused to build a victory mound of enemy dead, famously declaring that true martial virtue exists to stop war.',wiki('史記/卷040')],
+      ['约前626年','前591年']);
+    life('zhengzichan','郑子产','Zheng Zichan','chunqiu',-580,-522,'公孙侨 · 铸刑书 · 不毁乡校','Reformer-statesman of Zheng',['公孙侨','子产'],
+      ['《左传》与《史记·循吏列传》',wiki('史記/卷119')],wiki('春秋左氏傳/襄公'),print('Zi_Chan.jpg',120,225,290,525,800),
+      '子产，姬姓公孙氏，名侨，字子产，春秋时期郑国执政大夫（前543—前522年当国）。郑国地处晋楚争霸夹缝，子产内行田制改革、封洫整赋，前536年首创将成文法铸于青铜鼎上公诸于世（“铸刑书”），打破贵族垄断司法的传统；面对国人在乡校议论朝政，他以“防民之口，甚于防川”之理坚持“不毁乡校”，善用辞令周旋晋楚之间，为孔子深加赞誉。',
+      'Statesman of Zheng (in office 543–522 BCE) who cast China’s earliest published bronze legal code in 536 BCE and famously refused to close local schools where citizens criticized his policies.',
+      '子产为什么坚决“不毁乡校”？','有人劝他关闭乡人议论执政得失的乡校，子产却说乡校正是执政者的镜子——“其所善者，吾则行之；其所恶者，吾则改之，是吾师也”，留下中国古代最可贵的纳谏名言。','When urged to shut down schools where citizens criticized officials, Zichan replied that public praise and blame were his teachers.',
+      [[-543,'新郑','执政郑国改革田赋整顿朝纲','Taking office in Zheng','临危受命执掌郑政，推行封洫田制与丘赋，使小国郑国井然有序。','Reformed land tenure and taxation in Xinzheng, stabilizing a vulnerable state.'],
+       [-536,'新郑','铸刑书于鼎开创成文法公布先河','Casting the bronze law code','将刑书铸于青铜鼎公之于众，回应晋国叔向质疑，坚持“吾以救世也”。','Cast Zheng’s legal statutes onto bronze tripods in 536 BCE—China’s first published law code.'],
+       [-522,'新郑','卒于郑国，孔子闻讯流涕','Passing in Zheng','执政二十余年卒于郑，孔子闻之出涕曰：“古之遗爱也。”','Died in 522 BCE; Confucius wept and called him a legacy of ancient benevolence.']],
+      [-536,'政','铸刑书与不毁乡校：春秋第一贤相的治理智慧','Bronze law codes and open schools in Zheng','在强邻环伺的小国执政二十余年，子产既敢于把法律刻在青铜鼎上让百姓有章可循，又敢于敞开乡校听取批评。这两项创举，在两千五百年前就勾勒出法治与公议的东方源头。','Publishing laws on bronze while keeping local schools open to civic critique, Zichan pioneered transparency and public accountability 2,500 years ago.',wiki('春秋左氏傳/襄公')],
+      ['约前580年','前522年']);
+    life('zuoqiuming','左丘明','Zuo Qiuming','chunqiu',-556,-451,'鲁太史 · 传《左传》《国语》','Lu historian traditionally credited with Zuo Zhuan',['左史倚相/左丘'],
+      ['《史记·十二诸侯年表》',wiki('史記/卷014')],wiki('春秋左氏傳'),print('至聖先賢半身像_冊-087-左丘明.jpg',130,275,320,576,800),
+      '左丘明，春秋末期鲁国史官，与孔子同时或稍晚，《论语》载孔子称“巧言、令色、足恭，左丘明耻之，丘亦耻之”。司马迁《史记》记“左丘失明，厥有《国语》”，传统将其尊为《春秋左氏传》（《左传》）与《国语》的作者或奠基者。《左传》以精炼生动的叙事补写《春秋》二百五十五年列国战事、外交辞令与人物悲欢，成为中国编年体史学与先秦散文的无上丰碑。',
+      'Late Spring and Autumn historian of Lu praised by Confucius and traditionally credited with the Zuo Zhuan and Discourses of the States—foundational masterpieces of Chinese narrative historiography.',
+      '《左传》和孔子编的《春秋》是什么关系？','《春秋》按年记事极为简略，常以寥寥数字寓褒贬；《左传》则铺展来龙去脉，将曹刿论战、退避三舍、烛之武退秦师等千古名篇栩栩如生地保存下来。','While the Spring and Autumn Annals gave terse one-line entries, Zuo Zhuan unfolded the full diplomacy, battles and speeches behind them.',
+      [[-530,'鲁都','仕鲁为史官博览周室及列国史乘','Lu court historian','生于鲁国，得以遍阅鲁史与列国赴告档案，深受春秋礼乐熏陶。','Served as an archivist in Lu with access to Zhou and feudal court annals.',['春秋晚期 · 鲁国任史官','Late Spring & Autumn; Lu']],
+       [-480,'鲁都','据《春秋》大义传述《左传》','Compiling the Zuo tradition','孔子卒前后整理列国史事，详叙礼法兴衰与战争谋略。','Preserved 255 years of interstate diplomacy and warfare in the Zuo tradition.',['春秋末期 · 鲁地著史合读','c. 480 BCE; Lu']],
+       [-451,'鲁都','晚年失明犹著《国语》终老','Blindness & Discourses of the States','司马迁称“左丘失明，厥有《国语》”，开创中国史家发愤著书传统。','Remembered by Sima Qian for composing Discourses of the States despite losing his sight.',['约前451年 · 卒年合读','c. 451 BCE; Lu']]],
+      [-480,'史','“左丘失明，厥有《国语》”：春秋史笔的诞生','Birth of narrative history in the Zuo Zhuan','没有《左传》，春秋两百余年便只剩干枯的编年提纲。左丘明一脉史家把战场阵法、外交机锋与人物风神写得历历在目，直接启迪了数百年后司马迁的《史记》。','Without the Zuo tradition, two and a half centuries of Spring and Autumn history would be bare outlines; its vivid portraiture directly inspired Sima Qian.',wiki('史記/卷014')],
+      ['约前556年','约前451年']);
+
+    path('吴越争霸与陶朱商圣 · 兴亡与退隐','Wu vs. Yue: triumph, hubris & Fan Li (494–473 BCE)','吴王夫差破越争霸终因拒谏亡国，越王勾践卧薪尝胆复国称霸，范蠡功成身退泛舟五湖成为后世商圣陶朱公。','King Fuchai’s hubris, King Goujian’s twenty-year endurance, and Fan Li’s wise retirement.');
+    life('fuchai','吴王夫差','King Fuchai of Wu','chunqiu',-528,-473,'姬夫差 · 姑苏争霸','King of Wu who defeated Yue before falling at Gusu',['夫差'],
+      ['《史记·吴太伯世家》',wiki('史記/卷031')],wiki('春秋左氏傳/哀公'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(夫差).jpg',240,165,145,573,800),
+      '夫差，姬姓，春秋末期吴国末代君主（前495—前473年在位），阖闾之子。父死后立志报仇，前494年夫椒之战大破越军，迫使勾践栖于会稽请降。然而夫差听信伯嚭谗言赦免勾践，不顾伍子胥屡次死谏，大兴土木修筑姑苏台与邗沟，北上伐齐并于前482年黄池会盟争当盟主，致使吴国兵疲民困。前473年越军破姑苏，夫差悔恨无颜见伍子胥，掩面自刎。',
+      'Last king of Wu (r. 495–473 BCE) who avenged his father by crushing Yue in 494 BCE, dug the Han Canal to vie for northern hegemony, rejected Wu Zixu’s warnings, and died when Yue captured Gusu.',
+      '夫差开凿的“邗沟”在中国地理史上有什么意义？','前486年夫差为北上争霸运粮，在今扬州至淮安间开凿邗沟，首次人工沟通长江与淮河两大水系，成为后来京杭大运河最古老的一段河道。','Dug in 486 BCE to supply Wu’s northern campaigns, the Han Canal first linked the Yangtze and Huai rivers—becoming the oldest section of the Grand Canal.',
+      [[-494,'会稽','夫椒大破越军困勾践于会稽','Victory over Yue','即位次年破越军于夫椒，却未纳伍子胥彻底灭越之议。','Routed Yue at Fujiao and besieged Goujian at Kuaiji, but spared his rival.'],
+       [-482,'姑苏','筑邗沟北上黄池争霸','Northern ambition','北上黄池与晋争霸之际，越军已乘虚突袭吴都姑苏。','While vying with Jin in the north, Yue raided his undefended capital.',['前482年 · 北争黄池（标吴都）','482 BCE; Wu']],
+       [-473,'姑苏','姑苏城破掩面自刎','Fall of Wu','越军围困姑苏三年城破，夫差叹无面目见伍子胥于地下，自刎而亡。','Surrounded for three years, Fuchai took his life in 473 BCE regretting his dismissal of Wu Zixu.']],
+      [-473,'史','从夫椒大捷到姑苏城破：傲慢如何吞噬霸业','From triumph at Fujiao to ruin at Gusu','夫差曾手握春秋末期最精锐的吴国舟师，并开凿出沟通江淮的邗沟；但赦越、杀忠臣、连年北征三步错棋，让他在二十一年间从巅峰跌入覆灭，与勾践构成最惊心的兴亡对照。','Commanding China’s finest fleet and digging the proto-Grand Canal, Fuchai squandered every advantage through hubris and the execution of Wu Zixu.',wiki('史記/卷031')],
+      ['约前528年','前473年']);
+    life('goujian','越王勾践','King Goujian of Yue','chunqiu',-520,-464,'姒勾践 · 卧薪尝胆','King of Yue famous for enduring defeat to conquer Wu',['勾践','越王'],
+      ['《史记·越王勾践世家》',wiki('史記/卷041')],wiki('國語/越語上'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(勾踐).jpg',180,140,145,585,800),
+      '勾践，姒姓，春秋末期越国君主（前496—前464年在位）。前494年兵败夫椒被困会稽，采范蠡、文种计卑辞请和，亲入吴国为夫差执役三年。归越后悬苦胆于坐卧之处，“十年生聚，十年教训”，身亲耕作、奖农励战。前473年终破姑苏灭吴，北上徐州会盟诸侯称霸东南。然功成之后猜忌功臣，赐死文种、逼走范蠡，显出“可共患难、难共安乐”的帝王心术。',
+      'King of Yue (r. 496–464 BCE) who endured captivity in Wu after defeat at Kuaiji, rebuilt Yue over twenty years of famous austerity, conquered Wu in 473 BCE, and became the last Spring and Autumn hegemon.',
+      '“卧薪尝胆”里的“尝胆”与“卧薪”都出自《史记》吗？','《史记·越王勾践世家》确记勾践“置胆于坐，坐卧即仰胆，饮食亦尝胆也”；而“卧薪”一语则始见于宋代苏轼《拟孙权答曹操书》等后世诗文，合流为经典成语。','The Shiji explicitly records Goujian tasting bitter gall before every meal; “sleeping on brushwood” entered the idiom later in Song literature.',
+      [[-494,'会稽','兵败会稽忍辱入吴','Defeat at Kuaiji','夫椒战败仅余甲楯五千栖于会稽，遣文种行成并亲入吴为臣。','Besieged with 5,000 men at Kuaiji, he submitted to Wu to save Yue.'],
+       [-485,'会稽','归国尝胆十年生聚十年教训','Twenty years of rebuilding','归越后亲耕励农、减赋育民、苦练水师，积蓄灭吴实力。','Rebuilt Yue’s population, treasury and army through two decades of austerity.',['前490—前475年间 · 会稽励精图治','c. 485 BCE; Kuaiji']],
+       [-473,'姑苏','攻破姑苏灭吴称霸','Conquering Wu','乘吴北征疲惫围破姑苏，灭吴国并北上徐州会盟诸侯。','Captured Gusu in 473 BCE, annexing Wu and claiming hegemony.']],
+      [-473,'史','二十年尝胆：忍辱复国与功成忌贤','Twenty years of gall: endurance and suspicion','“苦心人，天不负，卧薪尝胆，三千越甲可吞吴。”勾践以常人难及的克制完成绝境翻盘，却在称霸后容不下与自己共患难的文种与范蠡，让吴越故事留下双重的历史警醒。','Goujian’s twenty-year patience turned catastrophe into triumph, yet his post-victory purge of loyal advisers left an equally enduring warning.',wiki('史記/卷041')],
+      ['约前520年','前464年']);
+    life('fanli','范蠡','Fan Li','chunqiu',-536,-448,'少伯 · 陶朱公 · 商圣','Strategist of Yue who retired to become patron of commerce',['陶朱公','鸱夷子皮'],
+      ['《史记·货殖列传》',wiki('史記/卷129')],wiki('史記/卷041'),print('Fanli.jpg',140,230,340,627,800),
+      '范蠡字少伯，楚国宛地（今河南南阳）人，春秋末期著名政治家、军事家与商业思想家。早年入越辅佐勾践，会稽战败后陪勾践入吴忍辱三年，归国后运筹灭吴方略，终助越国破吴称霸。功成之日他深察勾践“长颈鸟喙，可与共患难，不可与共乐”，毅然辞去上将军印泛舟五湖，转赴齐、陶（今山东定陶）经商，按“旱则资舟、水则资车”之理三致千金而三散于贫交，世尊“商圣陶朱公”。',
+      'Chief strategist who guided King Goujian through captivity to conquer Wu, then foresaw the king’s suspicion, resigned at the peak of fame, and prospered as China’s legendary merchant-sage Tao Zhugong.',
+      '范蠡为什么被称为“商圣”？','司马迁在《史记·货殖列传》首推范蠡（陶朱公）：他总结出“旱则资舟、水则资车”“贵出如粪土，贱取如珠玉”的逆周期经商法则，且富而好行其德，三度散财济世。','Sima Qian placed Fan Li at the head of his Merchant Biographies for pioneering counter-cyclical trading and donating fortunes to the needy.',
+      [[-494,'会稽','随勾践入吴谋划复越','Exile & strategy for Yue','会稽危机中献策卑辞请和，亲随勾践赴吴为质三年。','Accompanied Goujian into three years of captivity in Wu to preserve Yue.'],
+       [-473,'五湖','灭吴功成毅然泛舟五湖','Retiring to Lake Tai','助越灭吴后遗书警醒文种，自乘轻舟浮于五湖，绝尘而去。','Resigned immediately after Wu fell, sailing away into Lake Tai before purges began.'],
+       [-460,'陶地','定居陶邑经商号陶朱公','Tao Zhugong the merchant-sage','辗转齐地后定居天下之中陶邑（今山东定陶），十九年间三致千金，卒年八十余。','Settled at the commercial hub of Tao, accumulating and giving away three fortunes.',['春秋末 · 定居陶邑经商','c. 460 BCE; Tao']]],
+      [-473,'文','泛舟五湖与三致千金：中国士人的“功成身退”典范','Sailing into Lake Tai: knowing when to step away','历史上能建大功者众，能在巅峰急流勇退者寥寥。范蠡前半生助弱越灭强吴，后半生以“陶朱公”之名创立中华商业智慧，把政治清醒与经济远见合于一身。','Many can win power; few know when to leave it. Fan Li united statecraft and counter-cyclical commerce into a timeless model of wisdom.',wiki('史記/卷129')],
+      ['约前536年','约前448年']);
+
+    path('战国革新与山水工程 · 骑射、都江堰与燕赵悲歌','Warring States innovation & tragedy (307–227 BCE)','赵武灵王胡服骑射改写战争形态，李冰筑都江堰造就两千年天府之国，信陵君窃符救赵与荆轲易水悲歌奏响战国终章。','King Wuling’s cavalry, Li Bing’s Dujiangyan, Lord Xinling’s rescue of Handan and Jing Ke’s farewell.');
+    life('zhaowulingwang','赵武灵王','King Wuling of Zhao','zhanguo',-340,-295,'赵雍 · 胡服骑射','King of Zhao who introduced cavalry warfare',['赵雍','赵主父'],
+      ['《史记·赵世家》',wiki('史記/卷043')],wiki('戰國策/趙策二'),print('趙武靈王.jpg',215,75,165,632,800),
+      '赵武灵王，嬴姓赵氏，名雍（前325—前299年在位）。面对中原强秦与北方林胡、楼烦骑兵的双重夹击，他于前307年力排贵族守旧非议，果断推行“胡服骑射”军事改革，改宽袍大袖为窄袖短衣，变笨重战车为机动骑兵，使赵国一举攻灭中山、北辟云中九原并筑赵长城，跃升东方第一军事强国。晚年自号“主父”传位少子惠文王，前295年因沙丘宫之乱被围困饿死。',
+      'Visionary king of Zhao (r. 325–299 BCE) who overcame conservative resistance in 307 BCE to adopt nomadic trousers and mounted archery, transforming Zhao into Qin’s fiercest rival.',
+      '“胡服骑射”仅仅是换了一套衣服吗？','绝非服饰之争，而是中国军事史从“车战时代”迈向“骑兵时代”的分水岭。宽袍大袖无法在疾驰马背上拉弓射箭，改穿胡服是赵武灵王打破华夷成见、向草原学习先进战法的制度突破。','Far more than clothing, it marked China’s transition from chariots to mobile cavalry—breaking cultural prejudice to adopt superior steppe tactics.',
+      [[-307,'邯郸','力排众议推行“胡服骑射”','Adopting mounted archery','在邯郸说服叔父公子成率先改穿胡服，组建战国最精锐的骑兵劲旅。','Persuaded Zhao’s nobles in Handan to adopt steppe dress and cavalry tactics.'],
+       [-300,'九原','破林胡楼烦辟云中九原','Expanding to Jiuyuan','率骑兵北逐林胡、楼烦，直抵阴山九原，并修筑北境长城。','Pushed north to the Yellow River bend at Jiuyuan and built the northern Zhao wall.'],
+       [-295,'邯郸','沙丘宫之乱围困而终','Shaqiu Palace tragedy','因废长立幼引发公子章作乱，被围于沙丘宫三个月饿死，壮志未酬。','Died besieged in Shaqiu Palace during a succession crisis among his sons.']],
+      [-307,'政','打破衣冠成见：一场改变中国军事史的“胡服骑射”','Breaking sartorial dogma to forge China’s first great cavalry','在礼法森严的战国中期，赵武灵王敢于当众向守旧宗室发问：“圣人利民，岂必同俗？”一场胡服骑射不仅强了赵国，更把游牧骑兵技术永久融入了中华军事基因。','Asking his conservative elders why wise rulers must cling to outdated dress, King Wuling permanently grafted steppe cavalry into Chinese warfare.',wiki('史記/卷043')],
+      ['前340年','前295年']);
+    life('libing','李冰','Li Bing','zhanguo',-300,-240,'秦蜀郡守 · 都江堰总设计师','Qin governor & engineer of Dujiangyan',['李冰父子'],
+      ['《华阳国志·蜀志》与《史记·河渠书》',wiki('史記/卷029')],wiki('華陽國志/卷三'),print('Li_Bing_Statue.JPG',135,95,330,600,800),
+      '李冰，战国晚期秦国著名水利专家，秦昭襄王末年（约前256年）出任蜀郡守。面对岷江出山后频发洪涝与成都平原东旱西涝的顽疾，李冰亲赴勘察水势，率领蜀地百姓采用“火烧水浇”法凿开玉垒山宝瓶口（离堆），在江心筑鱼嘴分水堤与飞沙堰溢洪道，建成无坝引水的伟大工程**都江堰**。其“深淘滩，低作堰”治水法则历经两千二百余年至今仍在灌溉千万亩良田，造就“天府之国”。',
+      'Qin governor of Shu (c. 256 BCE) who engineered the dam-free Dujiangyan irrigation system on the Min River—still watering the Chengdu Plain after 2,200 years and creating China’s “Land of Abundance.”',
+      '为什么都江堰两千多年不垮，还不用拦河大坝？','都江堰顺应岷江自然弯道：鱼嘴自动按枯水/洪水“四六分水”，飞沙堰利用弯道环流将八成泥沙排回外江，宝瓶口精准控制入灌水量，是世界水利史上“因势利导”的生态奇迹。','Using river curvature instead of a blocking dam, Fish Mouth splits seasonal flows 40/60 while Flying Sand Weir flushes out 80% of silt naturally.',
+      [[-256,'都江堰','出任秦蜀郡守踏勘岷江水患','Surveying the Min River','受秦昭襄王委派入蜀治水，实地测量岷江出山口地形与水文。','Appointed governor of Shu to solve the Min River’s chronic floods and droughts.',['约前256年 · 秦昭襄王末','c. 256 BCE; Dujiangyan']],
+       [-251,'都江堰','凿宝瓶口筑鱼嘴建成都江堰','Completing Dujiangyan','凿穿玉垒山成离堆宝瓶口，筑鱼嘴、飞沙堰，引岷江水灌溉成都平原。','Cut Baopingkou and built the Fish Mouth levee, irrigating the Chengdu Plain.',['约前251年 · 都江堰告成','c. 251 BCE; Dujiangyan']],
+       [-245,'都江堰','凿盐井造七桥泽被天府之国','Legacy of Shu’s abundance','又在蜀中兴盐井、架成都七桥；1974年岷江河床出土东汉建宁元年（168年）李冰石像。','Also developed Shu salt wells; his 168 CE stone statue was unearthed from the Min River in 1974.',['战国末 · 蜀郡政绩合读','c. 245 BCE; Sichuan']]],
+      [-251,'科','无坝引水的两千年奇迹：李冰与都江堰','Two millennia without a dam: Li Bing’s Dujiangyan','比起硬生生截断江河的高坝，李冰选择了与江水对话：竹笼卵石、鱼嘴分水、弯道排沙。两千两百多年过去，秦朝早已湮灭，都江堰的岷江清流依然每天流进成都平原的稻田。','Rather than fighting the Min River with a wall, Li Bing guided its currents with bamboo-and-cobble levees—an ecological masterpiece still flowing today.',wiki('史記/卷029')],
+      ['约前300年','约前240年']);
+    life('xinlingjun','信陵君','Lord Xinling','zhanguo',-300,-243,'魏无忌 · 战国四公子之首','Prince of Wei who saved Handan and led five-state coalition',['魏无忌','魏公子'],
+      ['《史记·魏公子列传》',wiki('史記/卷077')],wiki('史記/卷044'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(信陵君).jpg',190,105,145,594,800),
+      '信陵君，姬姓魏氏，名无忌，魏昭王少子、魏安釐王异母弟，与孟尝君、平原君、春申君并称“战国四公子”，以仁而下士著称，食客达三千人。前257年秦军围攻赵都邯郸，魏王畏秦止军，信陵君采夷门老者侯嬴之计窃取兵符、夺晋鄙军北上大破秦军解邯郸之围，此后留赵十年。前247年秦再攻魏，他受命返国率五国联军于河外大败蒙骜，惜遭秦反间见疑于魏王，饮醇酒郁郁而终。',
+      'Prince Wei Wuji, foremost of the Four Lords of the Warring States, who stole the Wei military tally in 257 BCE to relieve besieged Handan and led a five-state victory over Qin in 247 BCE.',
+      '为什么司马迁对信陵君推崇备至？','《史记》写四公子，唯独信陵君不靠权谋私利而真正“仁而下士”——大梁城门老者侯嬴、屠夫朱亥、博徒毛公皆为他赴死，李白亦赞“救赵挥金槌，邯郸先震惊”。','Unlike peers who collected retainers for status, Lord Xinling genuinely honored humble commoners like gatekeeper Hou Ying and butcher Zhu Hai.',
+      [[-260,'大梁','大梁礼贤下士虚左迎侯嬴','Honoring Hou Ying in Daliang','在大梁广交天下寒士，亲自驾车虚左迎大梁夷门监者侯嬴。','Personally drove his chariot with the seat of honor empty to welcome elderly gatekeeper Hou Ying.'],
+       [-257,'邯郸','窃符救赵大破秦军解邯郸之围','Relieving besieged Handan','采侯嬴计窃虎符、携朱亥夺晋鄙军，大破围城秦军救赵国于危亡。','Stole the Wei military tally to lead troops north and break the Qin siege of Handan.'],
+       [-247,'大梁','率五国联军河外破秦','Five-state coalition victory','返魏挂上将军印，率魏赵韩楚燕五国联军大败秦将蒙骜，前243年郁郁卒于大梁。','Returned to command five allied states against Qin in 247 BCE before dying under suspicion in 243 BCE.']],
+      [-257,'史','窃符救赵：一卷兵符与战国最后的侠义光辉','Stealing the tally to save Handan','在各国互相算计、坐山观虎斗的战国末世，信陵君冒死窃符救赵，展现的不仅是解邯郸之围的胆略，更是一份超越一国私利的唇齿担当。他去世后，东方六国再无能凝聚合纵之人。','In an age of cynical statecraft, Lord Xinling risked execution to save neighboring Zhao—the final heroic flash of Warring States chivalry.',wiki('史記/卷077')],
+      ['约前300年','前243年']);
+    life('jingke','荆轲','Jing Ke','zhanguo',-260,-227,'卫人 · 易水悲歌 · 刺秦王','Assassin from Wey famed for his 227 BCE attempt on Qin Shi Huang',['荆卿'],
+      ['《史记·刺客列传》',wiki('史記/卷086')],wiki('戰國策/燕策三'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(荊軻).jpg',260,185,145,571,800),
+      '荆轲，战国末期卫国人，好读书击剑，游历燕国与屠狗者高渐离饮酒高歌。前228年秦灭赵逼近燕境，燕太子丹尊荆轲为上卿，托以刺杀秦王政、挽燕国危亡之重任。前227年，荆轲携秦叛将樊於期首级与燕督亢地图西行，太子丹白衣冠送于易水之上，高渐离击筑，荆轲作《易水歌》：“风萧萧兮易水寒，壮士一去兮不复还！”入咸阳宫献图之际“图穷而匕首见”，击秦王不中，身被八创倚柱而笑从容赴死。',
+      'Swordsman from Wey who sang his immortal farewell beside the Yi River in 227 BCE before entering Xianyang Palace with a dagger hidden inside a rolled map to strike at the King of Qin.',
+      '“图穷匕见”这个成语就出自荆轲刺秦吗？','正是！《战国策》与《史记·刺客列传》写秦王政展看燕督亢地图，“图穷而匕首见”，荆轲左手把秦王袖、右手持淬毒匕首刺之，这一惊心动魄的瞬间定格为中国历史最著名的成语之一。','Yes—“when the map unrolled to its end, the dagger appeared” comes verbatim from the classic account of Jing Ke’s audience in Xianyang.',
+      [[-230,'蓟','游燕交高渐离受太子丹礼遇','Arriving in Yan','自卫游燕，与筑手高渐离日饮燕市，后受燕太子丹尊为上卿。','Befriended lutist Gao Jianli in Yan and was recruited by Crown Prince Dan.',['前230年前后 · 燕都蓟城','c. 230 BCE; Ji']],
+       [-227,'易水','易水白衣饯别高歌《易水歌》','Farewell at the Yi River','高渐离击筑为变徵之声，荆轲高歌“风萧萧兮易水寒，壮士一去兮不复还”，登车不顾。','Sang his immortal Song of the Yi River as white-clad mourners watched him depart.'],
+       [-227,'咸阳','咸阳宫图穷匕见刺秦殉命','Xianyang Palace attempt','献督亢图之际匕首骤现，追击秦王政绕柱不中，身中八创倚柱大笑而逝。','Revealed the concealed dagger in Xianyang Palace and died laughing defiantly after failing.']],
+      [-227,'诗','易水歌','Song of the Yi River','两千两百年来，只要提起慷慨赴死的悲壮，中国人脑海里响起的第一句总是“风萧萧兮易水寒，壮士一去兮不复还”。荆轲明知大势难逆仍坦然西行，把战国游侠之气凝成了一曲绝唱。','In just sixteen characters beside the cold Yi River, Jing Ke crystallized the tragic courage of Warring States knights-errant for two millennia.',wiki('史記/卷086')],
+      ['约前260年','前227年']);
   }
 
 

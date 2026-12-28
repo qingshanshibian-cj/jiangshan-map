@@ -1165,5 +1165,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Following their 1920 Peking University Music Institute, Cai Yuanpei and Xiao Youmei co-founded China’s first independent conservatory in Shanghai in November 1927.',url:'https://zh.wikipedia.org/wiki/%E8%90%A7%E5%8F%8B%E6%A2%85'},
   {year:1940,who:['zhangyuanji','zhengzhenduo'],kind:'护籍',title:'上海孤岛“文献保存同志会”抢救善本',
     body:'1940年上海孤岛时期，郑振铎与张元济、张寿镛等秘密组建“文献保存同志会”，在敌伪搜购之前抢救江南藏书家散出善本古籍四千余部，使大批国宝典籍得以完整归藏国家图书馆。',
-    en:'In occupied Shanghai in 1940, Zheng Zhenduo and Zhang Yuanji secretly organized the Society for Preserving Rare Texts, rescuing over 4,000 priceless classical editions.',url:'https://zh.wikipedia.org/wiki/%E9%83%91%E6%8C%AF%E9%93%8E'}
+    en:'In occupied Shanghai in 1940, Zheng Zhenduo and Zhang Yuanji secretly organized the Society for Preserving Rare Texts, rescuing over 4,000 priceless classical editions.',url:'https://zh.wikipedia.org/wiki/%E9%83%91%E6%8C%AF%E9%93%8E'},
+  {year:-651,who:['qihuangong','guanzhong'],kind:'会盟',title:'葵丘之盟：齐桓公与管仲的春秋霸业巅峰',
+    body:'前651年齐桓公与管仲主持葵丘之盟，周襄王遣使赐胙，确立齐国“九合诸侯、一匡天下”的春秋首霸地位，也是春秋君臣相得四十余年的典范。',
+    en:'In 651 BCE Duke Huan of Qi and chancellor Guan Zhong presided over the Kuiqiu Covenant with Zhou royal recognition—the pinnacle of Qi’s hegemony.',url:'https://zh.wikisource.org/wiki/史記/卷032'},
+  {year:-473,who:['goujian','fanli'],kind:'吴越',title:'姑苏灭吴与泛舟五湖',
+    body:'前473年越王勾践与谋臣范蠡历经二十年生聚教训终破姑苏灭吴；功成之际范蠡深察君臣之变，毅然辞印泛舟五湖，开启“陶朱公”经商传奇。',
+    en:'After twenty years of rebuilding, King Goujian and strategist Fan Li conquered Wu in 473 BCE—whereupon Fan Li wisely resigned and sailed into Lake Tai.',url:'https://zh.wikisource.org/wiki/史記/卷041'},
+  {year:-227,who:['jingke','qinshihuang'],kind:'刺秦',title:'咸阳宫图穷匕见：荆轲刺秦王',
+    body:'前227年荆轲高歌《易水歌》告别燕太子丹，携督亢地图入咸阳宫献秦王政，图穷匕见刺秦未中殉命，秦国随即全力破燕加速统一六国进程。',
+    en:'In 227 BCE Jing Ke unrolled the Yan map in Xianyang Palace to reveal a hidden dagger; his failed strike on Qin Shi Huang triggered Qin’s decisive invasion of Yan.',url:'https://zh.wikisource.org/wiki/史記/卷086'}
 );
