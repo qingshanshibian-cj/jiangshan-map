@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,126);
-assert.equal(nine.bios.length,392);
+assert.equal(nine.paths.length,129);
+assert.equal(nine.bios.length,404);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,524);
+assert.equal(people.size,536);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,524);
+assert.equal(people.size,536);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1044,6 +1044,26 @@ for(const frames of [lh30.hanfu,lh30.jianan]){
       assert(label&&english&&x>=103&&x<=122&&y>=28&&y<=38);
       assert(z&&e);
       link(lh30.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/liuchaosui.js');
+const lc31=window.ATLAS_LIUCHAOSUI;
+const lc31Part=nine.parts.find(p=>p.liuchaosui);
+assert.deepEqual([lc31Part.route,lc31Part.portrait],[126,392]);
+assert.deepEqual(nine.paths.slice(126,129).map(p=>p.keys.length),[4,4,4]);
+assert.deepEqual(lc31.wenxin.map(f=>f[0]),['taikang','erlu','dongshan','dianjing','lingyan']);
+assert.deepEqual(lc31.feishui.map(f=>f[0]),['wenji','feishui','beifa','dujiang','yitong']);
+for(const frames of [lc31.wenxin,lc31.feishui]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=lc31.places[place];
+      assert(label&&english&&x>=108&&x<=122&&y>=28&&y<=38);
+      assert(z&&e);
+      link(lc31.sources[ref][2]);
     }
   }
 }

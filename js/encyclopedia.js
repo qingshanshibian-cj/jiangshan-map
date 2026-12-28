@@ -1183,5 +1183,17 @@ window.ATLAS_CONNECTIONS.push(
     en:'Master calligrapher Cai Yong trained his daughter Cai Yan in classics and music; after his death and her exile, she reconstructed over 400 books of his library from memory.',url:'https://zh.wikisource.org/wiki/後漢書/卷84'},
   {year:208,who:['kongrong','caocao'],kind:'建安',title:'许都交锋：孔融与曹操',
     body:'孔融以“建安七子”之首名重海内，归许都后屡以犀利书信讽刺曹操禁酒与专权，终在建安十三年（208年）遭曹操罗织罪名处死，折射汉末清流与霸府的激烈冲突。',
-    en:'Kong Rong, leader of the Seven Masters of Jian’an, repeatedly lampooned Cao Cao’s growing autocracy in Xuchang until his execution in 208 CE.',url:'https://zh.wikisource.org/wiki/後漢書/卷70'}
+    en:'Kong Rong, leader of the Seven Masters of Jian’an, repeatedly lampooned Cao Cao’s growing autocracy in Xuchang until his execution in 208 CE.',url:'https://zh.wikisource.org/wiki/後漢書/卷70'},
+  {year:289,who:['luji','luyun'],kind:'二陆',title:'二陆入洛与“华亭鹤唳”',
+    body:'西晋太康末陆机、陆云兄弟自松江华亭共赴洛阳，获张华盛赞为“伐吴之役，利获二俊”；兄撰《文赋》、弟作《与兄平原书》切磋文论，终在303年同罹八王之乱。',
+    en:'Brothers Lu Ji and Lu Yun traveled together from Huating to Luoyang, shaping Western Jin literary theory before perishing together in 303 CE.',url:'https://zh.wikisource.org/wiki/晉書/卷054'},
+  {year:300,who:['zuti','liukun'],kind:'闻鸡',title:'闻鸡起舞：祖逖与刘琨的北伐同心',
+    body:'青年时祖逖与刘琨在洛阳同寝，半夜闻荒鸡鸣即起舞剑励志；永嘉乱后，刘琨孤守晋阳十年，祖逖中流击楫北伐黄河，二人以一生践行报国誓言。',
+    en:'Friends Zu Ti and Liu Kun rose at midnight cockcrow to practice swordsmanship together; after the fall of Luoyang, one held Jinyang while the other marched back to the Yellow River.',url:'https://zh.wikisource.org/wiki/晉書/卷062'},
+  {year:383,who:['xiean','xiexuan'],kind:'淝水',title:'淝水大捷：谢安与谢玄叔侄同心',
+    body:'383年前秦大军压境，宰相谢安在建康镇定围棋以稳人心，侄儿谢玄率八万北府兵在淝水一举击溃苻坚，叔侄默契配合保全东晋半壁江山。',
+    en:'In 383 CE Chancellor Xie An steadied Jiankang while his nephew Xie Xuan led 80,000 Beifu troops to shatter Former Qin at the Battle of Feishui.',url:'https://zh.wikisource.org/wiki/晉書/卷079'},
+  {year:621,who:['qinqiong','yuchigong'],kind:'凌烟',title:'虎牢关并肩与中华双门神：秦琼、尉迟恭',
+    body:'秦琼与尉迟恭皆随李世民转战洛阳、虎牢关建唐立业，同列凌烟阁二十四功臣，后世民间更将二人戎装英姿奉为守卫万家门户的中华门神。',
+    en:'Comrades-in-arms Qin Qiong and Yuchi Gong helped Li Shimin found the Tang, entered Lingyan Pavilion, and became China’s iconic twin Door Gods.',url:'https://zh.wikisource.org/wiki/舊唐書/卷68'}
 );

@@ -388,7 +388,7 @@
       ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
       ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
       ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries'],
-      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an']
+      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui']
     ];
     const partBands=[
       ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
@@ -405,6 +405,7 @@
       [...parts.children].forEach((b,j)=>{b.hidden=j<lo||j>hi;});
     }
     const grove=el('details','cj-poem cj-grove');
+    const liuchaosuiGroup=el('details','cj-poem cj-grove');
     const lianghanGroup=el('details','cj-poem cj-grove');
     const xianqinGroup=el('details','cj-poem cj-grove');
     const yuelvGroup=el('details','cj-poem cj-grove');
@@ -459,7 +460,8 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui);
+        liuchaosuiGroup.hidden=!start.liuchaosui;
         lianghanGroup.hidden=!start.lianghan;
         xianqinGroup.hidden=!start.xianqin;
         yuelvGroup.hidden=!start.yuelv;
@@ -474,7 +476,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -509,6 +511,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.liuchaosui){
+        topicLinks.replaceChildren(chronicleLink(a,'wenxin'),chronicleLink(a,'feishui'));
+        const lc31=[['wangxizhi-353','gukaizhi-390'],['wangdao-318','xielingyun-423'],['shenyue-488','lishimin-626']];
+        for(const id of lc31[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.lianghan){
         topicLinks.replaceChildren(chronicleLink(a,'hanfu'),chronicleLink(a,'jianan'));
         const lh30=[['simaqian--104','bangu-92'],['dongzhongshu--134','xushen-100'],['zhangzhongjing-200','caocao-207','caopi-217']];
@@ -698,6 +708,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [liuchaosuiGroup,tr('前后合读 · 两晋南朝风流与隋唐初兴','Related lives · Jin–Southern Dynasties & early Tang'),['simayan','simarui','wangdao','wangxizhi','gukaizhi','taoyuanming','xielingyun','fanye','shenyue','baozhao','lishimin']],
         [lianghanGroup,tr('前后合读 · 两汉史学、科技与建安曹氏','Related lives · Han historians, scientists & Cao family'),['simaqian','dongzhongshu','bangu','banzhao','xushen','liuxiang','zhangheng','zhangzhongjing','caiyan','caocao','caopi','caozhi']],
         [xianqinGroup,tr('前后合读 · 先秦诸子、列国将相与秦一统','Related lives · Pre-Qin thinkers, states & Qin'),['kongzi','laozi','guanzhong','yanying','sunwuqi','wuzixu','mozi','shangyang','lianpo','linxiangru','qinshihuang']],
         [yuelvGroup,tr('前后合读 · 乐律金石与藏书同道','Related lives · music, epigraphy & libraries'),['caiyan','jikang','ruanji','ouyangxiu','shenkuo','jiyun','wangguowei','caiyuanpei','nieer','xianxinghai']],
@@ -1452,9 +1463,9 @@
   const femaleSet=new Set([...window.ATLAS_WOMEN.bios.map(b=>b.person),'wuzetian','fenghou','liuxijun','jieyou','fengliao','wangzhaojun','xiedaoyun','wencheng','huangdaopo','guandaosheng','wangzhenyi','wujianxiong','xifuren','lianghongyu','qinliangyu','linhuiyin','linqiaozhi','zhangailing','zhuowenjun']);
   const frontierSet=new Set([...window.ATLAS_HAN.bios.map(b=>b.person),...qyPartKeys('han').slice(0,9),'faxian','xuanzang','wencheng','wangzhaojun','ganying','chencheng','changshuhong','yeluchucai','marcopolo','yiheimishi','batu','zhenghe','wangjinghong','mahuan','feixin','qijiguang','yudayou','huzongxian','tanlun','xuxiake','zhengchenggong','shilang','linzexu','zuozongtang','fengzicai','kumarajiva']);
   const sciSet=new Set([...qyPartKeys('liangdan'),...qyPartKeys('baigong').slice(0,7),'libing','huatuo','zhangheng','cailun','zuchongzhi','lidaoyuan','shenkuo','guoshoujing','lishizhen','huangdaopo','wangzhenyi','wujianxiong','zhantianyou','zhangjian','houdebang','maoyisheng','lisiguang','zhukezhen','liangsicheng','linhuiyin','hualuogeng','jicheng']);
-  const artSet=new Set([...qyPartKeys('baigong').slice(7),...qyPartKeys('wenyi').slice(7),...qyPartKeys('xiqu').filter(k=>!['shinaian','luoguanzhong','wuchengen','fengmenglong'].includes(k)),'xiaoyoumei','abing','caiyong','wangxizhi','wangxianzhi','gukaizhi','zongbing','yanzhenqing','zhaomengfu','guandaosheng','zhuda','zhengbanqiao','jikang','ruanji','ruanxian','caiyan','guanhanqing','mazhiyuan','baipu','kongshangren']);
-  const thoughtSet=new Set([...qyPartKeys('sijia'),...qyPartKeys('yuelv').filter(k=>!['xiaoyoumei','abing'].includes(k)),'zuoqiuming','fusheng','konganguo','yanguang','marong','yangxiong','caiyong','mozi','mengzi','zhuangzi','lvbuwei','dongzhongshu','simaqian','bangu','banzhao','zhengxuan','chenshou','gehong','kumarajiva','huiyuan','fanye','liuxie','xiaotong','shenyue','xuanzang','hanyu','liuzongyuan','simaguang','songlian','wangyangming','huangzongxi','guyanwu','wangfuzhi','jiyun','weiyuan','yanfu','kangyouwei','liangqichao','caiyuanpei','wangguowei','chenduxiu','hushi','lidazhao','meiyiqi','zhangboling','wenyiduo','qianzhongshu']);
-  const litSet=new Set([...window.ATLAS_TANG.bios.map(b=>b.person),...window.ATLAS_NANSONG.bios.map(b=>b.person),...window.ATLAS_WOMEN.bios.map(b=>b.person),...qyPartKeys('wenyi').slice(0,7),'jiayi','dongfangshuo','zhuowenjun','yangxiong','caiyong','kongrong','shinaian','luoguanzhong','wuchengen','fengmenglong','wangshifu','tangxianzu','hongsheng','liyu_qing','quyuan','simaqian','caocao','caopi','caozhi','jikang','ruanji','taoyuanming','ouyangxiu','sushi','simaguang','wanganshi','fanzhongyan','guanhanqing','mazhiyuan','baipu','nalanxingde','pusongling','kongshangren','wujingzi','caoxueqin','yuanmei','zhoushuren','hushi']);
+  const artSet=new Set([...qyPartKeys('baigong').slice(7),...qyPartKeys('wenyi').slice(7),...qyPartKeys('xiqu').filter(k=>!['shinaian','luoguanzhong','wuchengen','fengmenglong'].includes(k)),'xiaoyoumei','abing','caiyong','zhangsengyou','yushinan','luji','wangxizhi','wangxianzhi','gukaizhi','zongbing','yanzhenqing','zhaomengfu','guandaosheng','zhuda','zhengbanqiao','jikang','ruanji','ruanxian','caiyan','guanhanqing','mazhiyuan','baipu','kongshangren']);
+  const thoughtSet=new Set([...qyPartKeys('sijia'),...qyPartKeys('yuelv').filter(k=>!['xiaoyoumei','abing'].includes(k)),'zuoqiuming','fusheng','konganguo','yanguang','marong','yangxiong','caiyong','zhanghua','luji','luyun','ludeming','kongyingda','mozi','mengzi','zhuangzi','lvbuwei','dongzhongshu','simaqian','bangu','banzhao','zhengxuan','chenshou','gehong','kumarajiva','huiyuan','fanye','liuxie','xiaotong','shenyue','xuanzang','hanyu','liuzongyuan','simaguang','songlian','wangyangming','huangzongxi','guyanwu','wangfuzhi','jiyun','weiyuan','yanfu','kangyouwei','liangqichao','caiyuanpei','wangguowei','chenduxiu','hushi','lidazhao','meiyiqi','zhangboling','wenyiduo','qianzhongshu']);
+  const litSet=new Set([...window.ATLAS_TANG.bios.map(b=>b.person),...window.ATLAS_NANSONG.bios.map(b=>b.person),...window.ATLAS_WOMEN.bios.map(b=>b.person),...qyPartKeys('wenyi').slice(0,7),'jiayi','dongfangshuo','zhuowenjun','yangxiong','caiyong','kongrong','zhanghua','panyue','luji','luyun','liukun','yushinan','shinaian','luoguanzhong','wuchengen','fengmenglong','wangshifu','tangxianzu','hongsheng','liyu_qing','quyuan','simaqian','caocao','caopi','caozhi','jikang','ruanji','taoyuanming','ouyangxiu','sushi','simaguang','wanganshi','fanzhongyan','guanhanqing','mazhiyuan','baipu','nalanxingde','pusongling','kongshangren','wujingzi','caoxueqin','yuanmei','zhoushuren','hushi']);
   function domainsFor(p){
     const ds=new Set();
     if(femaleSet.has(p.key))ds.add('women');
@@ -1714,7 +1725,9 @@
     chunqiu:{script:['js/xianqin.js','vXianqin','ATLAS_XIANQIN'],people:['qihuangong','guanzhong','jinwengong','chuzhuangwang','zhengzichan','zuoqiuming','kongzi','goujian','fuchai','fanli'],title:['春秋五霸与吴越风云图','Spring & Autumn hegemons & Wu–Yue'],seal:['春秋','CQ'],peer:'zhanguo',tabs:{qihuan:['齐桓葵丘','685–643 BCE'],jinwen:['晋文城濮','636–628 BCE'],chuzhuang:['楚庄问鼎','613–591 BCE'],zichan:['子产·左传','543–451 BCE'],wuyue:['吴越争霸','494–473 BCE']},intro:['前685—前451 · 沿着临淄、葵丘、城濮、郢都、新郑、曲阜与姑苏会稽，读齐桓、晋文、楚庄、子产、左丘明与吴越风云。','Five epochs of the Spring and Autumn era from Qi, Jin and Chu hegemony to Zichan’s bronze code and Wu–Yue.']},
     zhanguo:{script:['js/xianqin.js','vXianqin','ATLAS_XIANQIN'],people:['zhaowulingwang','lianpo','libing','xinlingjun','jingke','qinshihuang'],title:['战国水利、变法与燕赵悲歌图','Warring States reforms, Dujiangyan & Jing Ke'],seal:['战国','WS'],peer:'chunqiu',tabs:{hufu:['胡服骑射','307–295 BCE'],dujiangyan:['李冰都江堰','256–251 BCE'],qiefu:['窃符救赵','257–247 BCE'],yishui:['易水悲歌','227 BCE'],yitong:['山河归秦','256–221 BCE']},intro:['前307—前221 · 串联邯郸、九原、四川都江堰、大梁、易水与咸阳，看胡服骑射、天府之源、窃符救赵与易水刺秦。','Five Warring States milestones from Zhao’s cavalry and Dujiangyan irrigation to Lord Xinling and Jing Ke.']},
     hanfu:{script:['js/lianghan.js','vLianghan','ATLAS_LIANGHAN'],people:['fusheng','jiayi','zhuowenjun','dongfangshuo','konganguo','yangxiong','yanguang','bangu','marong','zhengxuan','caiyong','xunyu'],title:['两汉辞赋与经学传承图','Han fu poetry & classical learning'],seal:['两汉','HAN'],peer:'jianan',tabs:{fushang:['伏生·贾谊','178–176 BCE'],linqiong:['临邛·鲁壁','140–130 BCE'],taixuan:['太玄·富春','11 BCE–29'],jiangzhang:['扶风绛帐','135–158'],xiping:['熹平石经','175']},intro:['前178—175 · 串联济南、长安、长沙、临邛、曲阜、富春江、扶风与洛阳太学，读两汉辞赋与今古文经学薪火。','Five chapters tracing Han fu poetry, dialect studies and classical scholarship across Chang’an, Qufu, Fufeng and Luoyang.']},
-    jianan:{script:['js/lianghan.js','vLianghan','ATLAS_LIANGHAN'],people:['kongrong','zhengxuan','caiyong','caocao','xunyu','huatuo','zhangzhongjing','caopi','caozhi','caiyan','zhugeliang'],title:['东汉医圣与建安风骨图','Late Han medicine & Jian’an spirit'],seal:['建安','JA'],peer:'hanfu',tabs:{beihai:['北海清流','190'],xudu:['许都聚贤','196'],mafeisan:['麻沸·伤寒','200'],yexia:['邺下风流','208'],hujia:['蔡琰归汉','208']},intro:['190—208 · 沿着北海、洛阳、许昌、亳州谯县、彭城与邺城，读华佗、张仲景与孔融、三曹的汉末风骨。','Five snapshots of late Han medicine and Jian’an literature across Beihai, Xuchang, Qiao and Ye.']}
+    jianan:{script:['js/lianghan.js','vLianghan','ATLAS_LIANGHAN'],people:['kongrong','zhengxuan','caiyong','caocao','xunyu','huatuo','zhangzhongjing','caopi','caozhi','caiyan','zhugeliang'],title:['东汉医圣与建安风骨图','Late Han medicine & Jian’an spirit'],seal:['建安','JA'],peer:'hanfu',tabs:{beihai:['北海清流','190'],xudu:['许都聚贤','196'],mafeisan:['麻沸·伤寒','200'],yexia:['邺下风流','208'],hujia:['蔡琰归汉','208']},intro:['190—208 · 沿着北海、洛阳、许昌、亳州谯县、彭城与邺城，读华佗、张仲景与孔融、三曹的汉末风骨。','Five snapshots of late Han medicine and Jian’an literature across Beihai, Xuchang, Qiao and Ye.']},
+    wenxin:{script:['js/liuchaosui.js','vLiuchaosui','ATLAS_LIUCHAOSUI'],people:['zhanghua','luji','luyun','panyue','xiean','wangxizhi','gukaizhi','zhangsengyou','shenyue','xielingyun','ludeming','kongyingda','yushinan','lishimin'],title:['两晋南朝文论与丹青图','Jin–Southern Dynasties letters & art'],seal:['六朝','ART'],peer:'feishui',tabs:{taikang:['太康文坛','290'],erlu:['二陆华亭','300'],dongshan:['东山兰亭','360'],dianjing:['画龙点睛','520'],lingyan:['五绝入唐','630']},intro:['290—630 · 串联洛阳、华亭、会稽东山、建康安乐寺与长安，读《博物志》《文赋》《画龙点睛》与虞世南的六朝文脉。','Five chapters tracing Western Jin theory, Dongshan gatherings, Liang painting and Yu Shinan’s transition to Tang.']},
+    feishui:{script:['js/liuchaosui.js','vLiuchaosui','ATLAS_LIUCHAOSUI'],people:['liukun','zuti','xiean','xiexuan','liuyu','hanqinhu','qinqiong','yuchigong','liji','yushinan','lishimin'],title:['闻鸡起舞、淝水与隋灭陈图','Feishui, Northern Expeditions & Sui unification'],seal:['淝水','WAR'],peer:'wenxin',tabs:{wenji:['闻鸡·击楫','313'],feishui:['淝水大捷','383'],beifa:['刘裕北伐','417'],dujiang:['平陈一统','589'],yitong:['汇入盛唐','589–638']},intro:['313—638 · 沿着晋阳、京口、谯城、淝水、建康与长安，读祖逖、刘琨、谢安谢玄、刘裕与韩擒虎的三百年分合之路。','Five turning points from Zu Ti’s oath and the Battle of Feishui to Liu Yu’s northern recovery and Sui reunification.']}
   };
   function chronicleLink(a,key,at=0,stop=0,focusPerson=null,focusYear=null){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop,focusPerson,focusYear));
@@ -2201,6 +2214,7 @@
     {id:'taiwan',cat:'sea'},
     {id:'chunqiu',cat:'war'},
     {id:'zhanguo',cat:'war'},
+    {id:'feishui',cat:'war'},
     {id:'liaodong',cat:'war'},
     {id:'jiashen',cat:'war'},
     {id:'nanming',cat:'war'},
@@ -2214,6 +2228,7 @@
     {id:'diancang',cat:'thought'},
     {id:'hongzhuang',cat:'arts'},
     {id:'jianan',cat:'arts'},
+    {id:'wenxin',cat:'arts'},
     {id:'danqing',cat:'arts'},
     {id:'xiqu',cat:'arts'},
     {id:'mingzhu',cat:'arts'},

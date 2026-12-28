@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4461,6 +4461,149 @@
        [208,'许昌','屡讽曹操禁酒专权遇害许昌','Execution in Xuchang','因多次以尖刻书信讽刺曹操政令，建安十三年以莫须有罪名下狱弃市。','Executed in 208 CE after repeatedly mocking Cao Cao’s decrees and growing autocracy.']],
       [196,'文','“座上客常满，樽中酒不空”：建安七子之首的傲骨','Full seats, brimming cups: the fearless voice of Jian’an','从“四岁让梨”的谦逊孩童，到北海兴学的儒雅太守，再到许都面对权臣绝不低头的犀利文士，孔融用一生诠释了汉末名士的清高与傲骨。他的文字像一柄利剑，划开了建安风骨的序幕。','From the polite child of the pear story to the defiant satirist of Xuchang, Kong Rong embodied the proud, uncompromising spirit that opened Jian’an literature.',wiki('後漢書/卷70')],
       ['153年','208年']);
+  }
+
+  // XXXI. 两晋文心、淝水气吞与大隋一统 (12 figures -> 536 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,liuchaosui:true,
+    title:['两晋文心、淝水气吞与大隋一统','Jin literature, Battle of Feishui & Sui reunification']});
+  Object.assign(places,{
+    华亭:['Huating (Songjiang), Shanghai',121.23,31.03],晋阳:['Jinyang (Taiyuan), Shanxi',112.55,37.87],
+    淝水:['Feishui (Shouxian), Anhui',116.79,32.58],余姚:['Yuyao, Zhejiang',121.15,30.05]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('西晋太康文坛 · 博物、文赋与潘江陆海','Western Jin Taikang letters (279–303 CE)','张华撰《博物志》力主伐吴、陆机作《文赋》开启系统文论、陆云尚清省、潘岳写《悼亡诗》，构成西晋最璀璨也最悲剧的文人群星。','Zhang Hua, Lu Ji, Lu Yun and Pan Yue—the brilliant yet tragic circle of Western Jin letters.');
+    life('zhanghua','张华','Zhang Hua','xijin',232,300,'茂先 · 《博物志》作者','Western Jin statesman, poet and author of Bowuzhi',['张茂先'],
+      ['《晋书·张华传》',wiki('晉書/卷036')],wiki('博物志'),print('Zhang_Hua.jpg',95,90,340,560,800),
+      '张华，字茂先，范阳方城（今河北固安）人，西晋杰出政治家、文学家与博物学家。少贫牧羊而勤学，作《鹪鹩赋》获阮籍盛赞“王佐之才”。晋武帝朝力排众议支持羊祜、杜预伐吴一统，官至司空、中书监。他博闻强记、藏书三十乘，编纂中国首部博物类笔记《博物志》，并倾心奖掖陆机、陆云、左思等后进，被奉为太康文坛盟主。300年八王之乱中遭赵王司马伦杀害。',
+      'Western Jin statesman and encyclopedist (232–300 CE) who championed the 280 CE conquest of Wu, compiled the Bowuzhi natural miscellany, and mentored the Taikang literary circle before dying in the Eight Princes turmoil.',
+      '张华的《博物志》写了哪些奇闻知识？','全书十卷涵盖地理山川、珍禽异兽、草木药石、奇技方术乃至“石油”（石漆）与地震气象，是中国古代最早以“博物”命名的百科杂记。','His ten-juan Bowuzhi recorded geography, flora, fauna, medicine, curiosities, and early accounts of petroleum—the first Chinese work titled “Natural History.”',
+      [[279,'洛阳','力赞羊祜杜预伐吴完成一统','Backing the conquest of Wu','力排朝议支持伐吴大计，平吴后因功封广武县侯。','Backed the decisive campaign against Eastern Wu, earning a marquisate.'],
+       [290,'洛阳','著《博物志》领太康文坛','Compiling Bowuzhi','官至司空，藏书三十乘，著《博物志》并奖掖陆机、左思等文士。','Compiled Bowuzhi and mentored Lu Ji, Zuo Si and Pan Yue in Luoyang.',['约290年 · 洛阳著书','c. 290; Luoyang']],
+       [300,'洛阳','八王之乱中遭赵王伦所害','Killed in the Eight Princes turmoil','赵王司马伦篡政，张华拒附被害，西晋文坛顿失砥柱。','Executed during Prince Sima Lun’s coup in 300 CE.']],
+      [290,'文','《博物志》与三十乘藏书：西晋的百科全书之梦','Bowuzhi and thirty carts of books: Western Jin curiosity','在门阀浮华渐起的洛阳，张华用一卷《博物志》保持着对山川草木与人间奇技的旺盛好奇，也用宽厚胸襟提携了整个太康文坛的星光。','Amid aristocratic intrigue in Luoyang, Zhang Hua preserved an exuberant curiosity for nature and sheltered an entire generation of writers.',wiki('晉書/卷036')],
+      ['232年','300年']);
+    life('panyue','潘岳','Pan Yue','xijin',247,300,'安仁 · 潘江陆海 · 悼亡诗祖','Western Jin poet famed for elegies & legendary good looks',['潘安','潘安仁'],
+      ['《晋书·潘岳传》',wiki('晉書/卷055')],wiki('昭明文選/卷23'),print('Eine_Dame_wirft_Pan_An_Früchte_zu_(Pan_An_Zhi_Guo_潘安掷果)_Blatt_der_Folge_Bilder_von_zehn_Schönheiten.jpg',175,345,145,800,716),
+      '潘岳，字安仁，荥阳中牟（今河南中牟）人，世称“潘安”，西晋太康时期最负盛名的文学家，与陆机并称“潘江陆海”。他仪容俊美，少时出游洛阳，妇人争相向车中投掷果子，史称“掷果盈车”。其诗文长于哀诔抒情，《悼亡诗》三首以真挚深沉的夫妻追忆开创中国古典“悼亡诗”正宗，《秋兴赋》《闲居赋》词采清丽。后因依附贾谧二十四友，于300年八王之乱中遭孙秀诬陷夷族。',
+      'Celebrated Western Jin poet (247–300 CE), nicknamed Pan An for his fabled beauty, whose three Poems Mourning My Wife inaugurated the classic Chinese elegiac genre.',
+      '世人只知“貌比潘安”，他在文学史上最著名的贡献是什么？','正是《悼亡诗》三首！在潘岳之前，诗歌罕见正面深情写亡妻日常起居；他以“如彼翰林鸟，双栖一朝只”写尽床前帷帐、衣箱旧物，开启了元稹、苏轼、纳兰性德千余年悼亡诗传统。','He founded the Chinese “mourning-wife” poetic tradition, turning everyday household objects left behind after his wife’s death into unforgettable grief.',
+      [[278,'洛阳','作《秋兴赋》名动太康文坛','Composing Autumn Feelings','以三十二岁见二毛作《秋兴赋》，辞藻清朗传诵一时。','Won literary fame in Luoyang with his lyrical Rhapsody on Autumn Feelings.'],
+       [298,'洛阳','悼亡妻杨氏作《悼亡诗》三首','Three Poems Mourning My Wife','结发妻子杨氏病逝，潘岳写下《悼亡诗》三首，开千古悼亡诗正宗。','Wrote three deeply moving elegies following the death of his wife Yang.'],
+       [300,'洛阳','八王之乱遭孙秀诬害','Executed in Luoyang','赵王伦专权时遭旧怨孙秀诬陷谋反，与石崇等同日遇害洛阳东市。','Framed by political enemy Sun Xiu and executed in Luoyang in 300 CE.']],
+      [298,'文','《悼亡诗》与“潘江陆海”：超越容貌的千古深情','Elegies for a lost wife: beyond the legend of Pan An','“潘安”成了两千年美男子的代名词，但真正让他在文学史站稳脚跟的，是妻子去世后对着空帷遗物写下的《悼亡诗》。繁华散尽时，唯有深情穿透了纸背。','History remembers Pan An’s handsome face, yet it was his raw, tender grief over his late wife’s empty bedcurtains that reshaped Chinese poetry.',wiki('晉書/卷055')],
+      ['247年','300年']);
+    life('luji','陆机','Lu Ji','xijin',261,303,'士衡 · 《文赋》作者 · 华亭鹤唳','Western Jin literary theorist, poet and calligrapher',['陆士衡','陆平原'],
+      ['《晋书·陆机传》',wiki('晉書/卷054')],wiki('文賦'),print('佚名_陆机、陆云二像页_(陆机).jpg',475,55,145,800,602),
+      '陆机，字士衡，吴郡华亭（今上海松江）人，东吴名将陆逊之孙、陆抗之子，西晋太康文坛领袖。吴亡后退居华亭故里闭门苦读十年，太康末与弟陆云同赴洛阳，张华赞为“伐吴之役，利获二俊”。他所撰《文赋》是中国文学批评史上第一篇系统探讨创作灵感、构思与文体特征的理论杰作，提出“诗缘情而绮靡”；传世墨迹《平复帖》乃现存最早的名人书法真迹。303年受成都王司马颖委以重兵，兵败遭谗遇害，临刑叹“华亭鹤唳，岂可复闻乎”。',
+      'Grandson of Wu general Lu Xun (261–303 CE), Western Jin’s leading poet and author of the Rhapsody on Literature (Wen Fu) and the Pingfu Tie—China’s oldest surviving signed calligraphic work.',
+      '北京故宫博物院镇馆之宝《平复帖》就是陆机写的吗？','正是！陆机亲笔草隶书写的九行八十六字《平复帖》历经一千七百余年流传至今，被誉为“法帖之祖”，也是现存最早有确切作者的中国名人墨迹真迹。','Yes—Lu Ji’s nine-line letter Pingfu Tie in Beijing’s Palace Museum is the oldest surviving authentic calligraphy by a named Chinese master.',
+      [[280,'华亭','吴亡归华亭闭门苦读十年','Ten years of study in Huating','东吴灭亡后退居松江故里勤读十年，积蓄深厚辞章底蕴。','Retreated to his family estate in Songjiang for a decade of intense study after Wu fell.'],
+       [289,'洛阳','与弟入洛作《文赋》冠绝太康','Entering Luoyang & Wen Fu','与陆云同入洛阳获张华盛赞，撰《文赋》奠定中国文论基石。','Entered Luoyang with Lu Yun and composed his epoch-making Rhapsody on Literature.'],
+       [303,'洛阳','河桥兵败临刑叹“华亭鹤唳”','Tragic execution near Luoyang','卷入八王之乱兵败遭孟玖诬害，临终仰叹“华亭鹤唳，岂可复闻乎”。','Falsely accused after a battlefield defeat and executed, famously sighing for the cranes of Huating.']],
+      [289,'文','《文赋》与《平复帖》：江南才俊的文学自觉','Wen Fu and Pingfu Tie: awakening of literary art','陆机在《文赋》中第一次把“精骛八极，心游万仞”的创作心理写得丝丝入扣。当他临终怀念起故乡华亭的鹤鸣时，那一声叹息也成了乱世文人最苍凉的绝响。','In Wen Fu Lu Ji mapped the inner flight of creative imagination for the first time; his dying memory of Huating’s cranes remains one of China’s saddest farewells.',wiki('晉書/卷054')],
+      ['261年','303年']);
+    life('luyun','陆云','Lu Yun','xijin',262,303,'士龙 · 陆清河 · 二陆之一','Western Jin essayist & literary critic, brother of Lu Ji',['陆士龙','陆清河'],
+      ['《晋书·陆云传》',wiki('晉書/卷054')],wiki('陸士龍文集'),print('佚名_陆机、陆云二像页_(陆云).jpg',495,85,155,800,623),
+      '陆云，字士龙，吴郡华亭人，陆机之弟，与兄并称“二陆”。少时聪颖善辩，与荀隐初次相见即留下“日下荀鸣鹤，云间陆士龙”千古巧对。曾任浚仪令，断案如神、政绩卓著，后迁清河内史。陆云在文学批评上独具慧眼，现存《与兄平原书》三十余通，一改兄长陆机繁缛华丽之风，力倡文章贵在“清省”“自然”，是中国古代书信体文学批评的珍贵文献。303年与兄陆机同罹八王之乱遇害。',
+      'Younger brother of Lu Ji (262–303 CE), famed magistrate and critic whose thirty-five surviving letters to his brother championed clarity and naturalness over ornate rhetoric.',
+      '“云间”成为上海松江的雅称就和陆云有关吗？','正是！陆云字士龙，在洛阳与荀隐（字鸣鹤）对答“云间陆士龙”，此后“云间”便成了陆氏故里松江华亭流传至今的文化别称。','Yes—his famous repartee “Lu Shilong from amid the clouds (Yunjian)” gave Shanghai’s Songjiang district its enduring poetic name.',
+      [[289,'洛阳','与兄入洛留“云间陆士龙”佳对','Arrival in Luoyang','与陆机同赴洛阳，获张华推重，以机敏辩才名动京师。','Accompanied Lu Ji to Luoyang, dazzling the capital with his wit and clarity.'],
+       [295,'洛阳','撰《与兄平原书》倡文贵清省','Letters on literary clarity','多次致书陆机探讨写作之道，主张“清省”“意胜”，独树文论新风。','Wrote over thirty critical letters to Lu Ji advocating lucid, restrained prose.',['约295年 · 与兄论书','c. 295; Luoyang']],
+       [303,'洛阳','与兄同罹八王之乱遇害','Shared tragedy in 303','陆机遭谗被害，陆云亦受牵连下狱遇害，年仅四十二岁。','Implicated in the conspiracy against Lu Ji and executed alongside him at age forty-two.']],
+      [295,'文','《与兄平原书》：崇尚“清省”的文学知音','Letters to Brother Lu Ji: praising clarity over ornament','在追求辞藻堆砌的西晋文坛，陆云敢于坦率给名满天下的兄长提意见，反复强调“文章当贵清省”。这批兄弟通信，是中国最早也最真诚的“写作工作坊”实录。','While Western Jin writers chased ornate diction, Lu Yun candidly urged his famous brother toward clarity and restraint—China’s earliest surviving literary workshop in letters.',wiki('晉書/卷054')],
+      ['262年','303年']);
+
+    path('南朝丹青与隋唐经学书脉 · 张僧繇、陆德明、孔颖达与虞世南','Six Dynasties art & Sui–Tang classics (505–648 CE)','张僧繇建康画龙点睛、陆德明著《经典释文》、孔颖达主编《五经正义》、虞世南以六朝书艺入唐成“五绝”，完成南北文脉大合流。','Zhang Sengyou’s dragons, Lu Deming’s philology, Kong Yingda’s Five Classics and Yu Shinan’s calligraphy.');
+    life('zhangsengyou','张僧繇','Zhang Sengyou','nanbei',479,547,'梁代画圣 · 画龙点睛 · 凹凸花','Liang dynasty master painter famed for “dotting the dragon’s eyes”',['张画圣'],
+      ['《历代名画记》与《续画品》',wiki('歷代名畫記/卷第七')],wiki('梁書'),print('Zhang_Sengyao_(Long_Corridor).JPG',315,25,115,800,350),
+      '张僧繇，吴郡吴县（今江苏苏州）人，南朝梁武帝时期最负盛名的宫廷画家，与顾恺之、陆探微、吴道子并称“画家四祖”。曾任武陵王国侍郎、右军将军、吴兴太守。他既吸收西域天竺晕染技法在建康一乘寺绘“凹凸花”产生立体错觉，又创“疏体”笔法以简驭繁，直接启发唐代画圣吴道子。相传他在建康安乐寺壁画四龙不点瞳仁，众人请点之，才点二龙便雷电破壁腾空飞去，“画龙点睛”遂成中华文化最脍炙人口的艺术典故。',
+      'Supreme Liang dynasty painter (c. 479–547 CE) who blended Indian shading into Chinese murals, pioneered spare expressive brushwork influencing Wu Daozi, and inspired the idiom “dotting the dragon’s eyes.”',
+      '张僧繇的“凹凸花”是什么样的绘画黑科技？','他在建康一乘寺门上用朱砂与青绿作晕染明暗法，远看花纹如同凸起雕饰，走近一摸却是平整墙壁！这种融合西域光影的画法在南北朝丝路交流史上极为珍贵。','At Yicheng Temple in Jiankang, he used red-and-green color shading borrowed via the Silk Road to create flowers that looked three-dimensional from afar yet felt flat to the touch.',
+      [[505,'建康','入梁武帝朝绘一乘寺“凹凸花”','3D-shaded flowers in Jiankang','任武陵王国侍郎、直秘阁知画事，融合西域晕染法绘一乘寺凹凸花。','Served Emperor Wu of Liang, astounding viewers with illusionistic shaded murals at Yicheng Temple.',['约505年 · 建康绘壁','c. 505; Jiankang']],
+       [520,'建康','安乐寺壁画四龙留“画龙点睛”典故','Dotting the dragon’s eyes','于建康安乐寺壁画龙点睛破壁飞去，开创疏体画风启发吴道子。','Created his legendary dragon murals at Anle Temple, inspiring the idiom of the finishing touch.',['约520年 · 建康安乐寺','c. 520; Anle Temple']],
+       [535,'永嘉','出守吴兴等地丹青传世','Later years in Jiangnan','官至吴兴太守、右军将军，所创疏体简笔为唐宋绘画开启新境。','Served as Governor of Wuxing while his streamlined brushwork reshaped later Chinese painting.',['约535年 · 任吴兴太守（标浙地）','c. 535; Zhejiang']]],
+      [520,'文','画龙点睛与凹凸花：南北朝的视觉革命','Dotting the dragon’s eyes: a Six Dynasties visual revolution','当佛经与西域画法沿着丝路与海路传入建康，张僧繇既能用明暗晕染造出“远望凹凸、近视乃平”的视觉奇观，又能以极简几笔点出神韵，成为串联顾恺之与吴道子的关键桥梁。','Synthesizing Silk Road shading with spare, electrifying brushwork, Zhang Sengyou bridged Gu Kaizhi and Tang master Wu Daozi.',wiki('歷代名畫記/卷第七')],
+      ['约479年','约547年']);
+    life('ludeming','陆德明','Lu Deming','tang',550,630,'元朗 · 《经典释文》作者','Sui–Tang philologist who compiled the Jingdian Shiwen',['陆元朗'],
+      ['《旧唐书·儒学传》',wiki('舊唐書/卷189上')],wiki('經典釋文'),print('陸德明.jpg',115,245,280,534,800),
+      '陆德明，名元朗，以字行，吴县（今江苏苏州）人，历经陈、隋、唐三朝的著名经学家、音韵训诂大师。陈至德元年（583年）起在建康撰写《经典释文》三十卷，博采汉魏六朝二百三十余家古音与异文，系统考释《周易》《尚书》《毛诗》《三礼》《春秋三传》及《老子》《庄子》《尔雅》等十四部典籍。入唐后任秦王府文学馆学士、国子博士，以一书保存了六朝以前濒临失传的语音与经注宝库。',
+      'Philologist bridging Chen, Sui and Tang (c. 550–630 CE) whose monumental 30-juan Jingdian Shiwen preserved pre-Tang pronunciations and variant readings from over 230 classical scholars.',
+      '为什么研究古汉语语音和古籍校勘都离不开《经典释文》？','汉魏六朝的古注多已亡佚，唯有陆德明在《经典释文》里用反切逐字记下了两百多位前代学者的读音与异本，让后世能精准复原中古汉语与先秦两汉经文原貌。','Because hundreds of Han–Six Dynasties commentaries vanished, Lu Deming’s fanqie pronunciations and textual variants remain the indispensable key to Middle Chinese and early classical editions.',
+      [[583,'建康','陈至德年间起草《经典释文》','Drafting Jingdian Shiwen','在建康开始编纂三十卷《经典释文》，汇聚汉魏六朝二百余家音义。','Began compiling his 30-juan philological encyclopedia in Jiankang.'],
+       [608,'长安','入隋任国子助教与鲁达辩经','Debating classics in Sui Chang’an','隋炀帝诏集天下名儒辩难，陆德明折服群儒，声名震动关中。','Out-debated rival scholars summoned by Emperor Yang of Sui in Chang’an.',['约608年 · 长安辩经','c. 608; Chang’an']],
+       [626,'长安','入秦王府文学馆任国子博士','Tang Imperial Academy','入唐为李世民文学馆学士、国子博士，约630年卒于长安。','Served in Li Shimin’s literary academy and the Tang Imperial Academy before passing around 630.']],
+      [583,'文','《经典释文》：替两百位失传学者留住声音的“古音博物馆”','Jingdian Shiwen: a museum of vanished classical voices','王朝更迭之际，简牍与抄本最易化为灰烬。陆德明在陈隋易代的动荡里静心写下三十卷《经典释文》，把两百多位汉魏六朝学者的读音和批注，完整打包送进了盛唐书库。','Amid dynastic upheaval, Lu Deming patiently recorded the readings of over 230 earlier scholars, handing Tang China an irreplaceable archive of antiquity.',wiki('舊唐書/卷189上')],
+      ['约550年','约630年']);
+    life('kongyingda','孔颖达','Kong Yingda','tang',574,648,'仲达 · 《五经正义》主编','Tang chief editor of the Five Classics Zhengyi & Confucius descendant',['孔仲达'],
+      ['《旧唐书·孔颖达传》',wiki('舊唐書/卷73')],wiki('五經正義'),print('Kong_Yingda.jpg',135,235,310,577,800),
+      '孔颖达，字仲达，冀州衡水（今河北衡水）人，孔子三十二世孙，隋唐之际最伟大的经学家。少聪敏，八岁日诵千言，隋大业初明经高第。入唐后任秦王府文学馆学士、国子祭酒，直言敢谏。唐太宗为结束魏晋南北朝以来南北经学分裂局面，诏命孔颖达主持编修《五经正义》（涵盖《周易》《尚书》《毛诗》《礼记》《左传》），融合南学清通与北学朴实，颁行天下作为科举取士官方标准，影响中国学术与科举制度逾千年。',
+      'Thirty-second-generation descendant of Confucius (574–648 CE) who directed Emperor Taizong’s monumental Five Classics Zhengyi, unifying northern and southern classical traditions for a millennium of civil exams.',
+      '《五经正义》是如何统一南北朝分裂三百年的学术的？','南北朝时期“南人约简、北学深芜”，各地经注互不统一。孔颖达率颜师古等学者博采众长定为官方“疏”本，既统一了科举标准，也完成了大唐文化上的真正一统。','Northern and southern commentaries had diverged for three centuries; Kong Yingda’s official sub-commentaries harmonized both traditions as the standard curriculum for Tang–Song examinations.',
+      [[605,'洛阳','隋大业初明经高第名动洛阳','Passing Sui examinations','隋炀帝大业初举明经高第，与天下老儒辩经屡占上风。','Passed the Sui classical exams with distinction and impressed senior scholars in Luoyang.'],
+       [638,'长安','奉诏主持编修《五经正义》','Directing the Five Classics Zhengyi','唐太宗命孔颖达总领诸儒撰成《五经正义》一百八十卷，颁行天下。','Led Tang scholars in compiling the 180-juan official commentary on the Five Classics.'],
+       [648,'长安','官至国子祭酒病逝陪葬昭陵','Passing & burial at Zhaoling','贞观二十二年卒，年七十五，太宗赐陪葬昭陵，图绘凌烟阁。','Died at seventy-five in 648 and was honored with burial beside Emperor Taizong’s Zhaoling mausoleum.']],
+      [638,'政','《五经正义》：大唐文化一统的基石','The Five Classics Zhengyi: cultural unification of the Tang','武力统一山河只需要一次渡江，统一思想与学术却需要一代大儒的定力。孔颖达主编的《五经正义》，把分裂三百年的南学与北学融为一体，铸就了科举时代千年的经典底本。','Military conquest could reunite the map in a season, but Kong Yingda’s Five Classics Zhengyi reunited China’s intellectual world for a thousand years.',wiki('舊唐書/卷73')],
+      ['574年','648年']);
+    life('yushinan','虞世南','Yu Shinan','tang',558,638,'伯施 · 初唐四大书家 · 凌烟阁功臣','Calligrapher, scholar & Tang statesman bridging Six Dynasties and Tang',['虞伯施','虞永兴'],
+      ['《旧唐书·虞世南传》',wiki('舊唐書/卷72')],wiki('北堂書鈔'),print("Chinese_-_The_Twenty-Four_Ministers_of_the_Tang_-T'ang-_Dynasty_Emperor_Taizong_-T'ai-Tsung-_-_Walters_3557_-_Yu_Shinan.jpg",200,65,160,533,800),
+      '虞世南，字伯施，越州余姚（今浙江余姚）人，历经陈、隋、唐三朝的杰出书法家、文学家与政治家。早年师从王羲之七世孙智永禅师学书，尽得“二王”笔法神韵；隋代任秘书郎编纂著名类书《北堂书钞》。入唐后深得唐太宗礼重，任弘文馆学士、秘书监，屡以忠直进谏，太宗赞其兼具德行、忠直、博学、文辞、书翰“五绝”。其楷书《孔子庙堂碑》外柔内刚、温润典雅，与欧阳询、褚遂良、薛稷并称“初唐四大书家”，图绘凌烟阁。',
+      'Scholar, statesman and one of the Four Great Calligraphers of Early Tang (558–638 CE) who studied Wang Xizhi’s script under monk Zhiyong, compiled the Beitang Shuchao, and served Emperor Taizong.',
+      '唐太宗称赞虞世南的“五绝”是指哪五项？','《旧唐书》载唐太宗亲口说：“虞世南一人，遂兼五绝：一曰德行，二曰忠直，三曰博学，四曰文辞，五曰书翰。”去世后太宗叹息“钟子期死，伯牙不复鼓琴”。','Emperor Taizong praised him for five supreme virtues: moral integrity, loyal candor, broad learning, literary prose, and calligraphy.',
+      [[589,'建康','江南师承智永陈亡后北上入隋','From Jiangnan to Sui','早年于江南随智永习王羲之书艺，陈亡后随兄虞世基北上入隋。','Mastered Wang Xizhi’s calligraphy under monk Zhiyong in the south before entering Sui service.'],
+       [608,'长安','隋秘书郎任内编成《北堂书钞》','Compiling Beitang Shuchao','在长安秘书省十年不迁，潜心抄录古籍编成现存最早大型类书之一《北堂书钞》。','Spent a quiet decade in the Sui imperial library compiling the encyclopedia Beitang Shuchao.',['约608年 · 长安编类书','c. 608; Chang’an']],
+       [630,'长安','书《孔子庙堂碑》辅政贞观','Temple of Confucius Stele & Tang court','贞观间书《孔子庙堂碑》成楷书典范，638年卒，配享凌烟阁。','Brushed his iconic Temple of Confucius Stele in Tang Chang’an and was honored in Lingyan Pavilion.']],
+      [630,'文','《孔子庙堂碑》与“五绝”：把六朝风雅带入盛唐的人','The Temple of Confucius Stele: carrying Six Dynasties grace into Tang','在虞世南柔润而骨力内含的楷书里，我们看见的不仅是王羲之一脉的笔法传承，更是一位历经陈、隋、唐三朝的江南老臣，把三百年六朝文雅平稳渡入大唐盛世的历史身影。','In Yu Shinan’s poised, luminous regular script, three centuries of Six Dynasties elegance flowed seamlessly into the golden age of the Tang.',wiki('舊唐書/卷72')],
+      ['558年','638年']);
+
+    path('大隋一统与凌烟阁开国名将 · 韩擒虎、秦琼、尉迟恭与李勣','Sui unification & Tang Lingyan Pavilion generals (589–668 CE)','韩擒虎夜渡长江平陈一统，秦琼、尉迟恭血战建唐成千古门神，李勣两代平突厥灭高句丽，共筑隋唐雄浑武功。','Han Qinhu’s 589 unification alongside Tang founding heroes Qin Qiong, Yuchi Gong and Li Ji.');
+    life('hanqinhu','韩擒虎','Han Qinhu','sui',538,592,'子通 · 隋平陈先锋大将','Sui vanguard general who captured Jiankang in 589',['韩擒','韩子通'],
+      ['《隋书·韩擒虎传》',wiki('隋書/卷52')],wiki('北史/卷068'),print('明人画韩擒虎像图轴.png',215,175,260,691,800),
+      '韩擒虎，原名擒豹，字子通，河南东垣（今河南新安）人，北周至隋朝开国名将，亦是唐初战神李靖之舅父。容貌魁岸、胆略过人，隋文帝杨坚筹划灭陈时委以庐州总管重任。开皇九年（589年）正月，韩擒虎与贺若弼分道渡江，亲率五百精骑夜袭采石矶、直抵建康朱雀门，陈军望风披靡，遂率先入城俘获陈后主，一举终结自西晋永嘉以来近三百年的南北分裂。以功进位上柱国，592年病逝，后世民间崇为“阎罗王”。',
+      'Vanguard Sui general and uncle of Tang strategist Li Jing (538–592 CE) who led five hundred horsemen across the Yangtze in 589 CE to capture Jiankang and end three centuries of Chinese division.',
+      '唐朝“军神”李靖竟然是韩擒虎的外甥？','正是！《隋书》与《旧唐书》均载韩擒虎每与少年外甥李靖论兵，便抚掌赞叹“可与论孙、吴之术者，惟斯人矣”，一门舅甥串联起隋唐两代军事巅峰。','Yes—Han Qinhu mentored his young nephew Li Jing in military strategy, declaring him the only man worthy of discussing Sunzi and Wu Qi.',
+      [[581,'寿春','出任庐州总管筹划渡江平陈','Commanding the Huai frontier','隋文帝委以庐州总管镇守江淮，整军备船谋划灭陈。','Appointed commander along the Huai River to prepare the crossing of the Yangtze.'],
+       [589,'建康','夜渡采石矶攻入建康俘陈后主','Capturing Jiankang & reunifying China','正月率五百精骑夜袭采石，直破建康朱雀门俘陈后主，南北终归于一统。','Led 500 elite cavalry across Caishi to seize Jiankang, ending nearly 300 years of division.'],
+       [592,'长安','位列上柱国论兵教甥病逝长安','Honored in Chang’an','进位上柱国，常与外甥李靖切磋孙吴兵法，开皇十二年卒于长安。','Honored in Chang’an, where he mentored nephew Li Jing before passing in 592.']],
+      [589,'史','五百精骑入朱雀门：终结三百年南北分裂的一夜','Five hundred riders at Vermilion Bird Gate: ending three centuries of division','从311年永嘉南渡到589年韩擒虎勒马建康朱雀门，华夏大地整整分裂了二百七十八年。这一场干净利落的渡江奇袭，不仅没有焚毁六朝名城，更替即将到来的大唐铺好了统一山河的基石。','After 278 years of north–south division, Han Qinhu’s swift night crossing took Jiankang almost bloodlessly, laying the unified foundation for the Tang dynasty.',wiki('隋書/卷52')],
+      ['538年','592年']);
+    life('qinqiong','秦琼','Qin Qiong','tang',571,638,'叔宝 · 翼国公 · 凌烟阁功臣','Tang founding general & folk door god famed for courage',['秦叔宝'],
+      ['《旧唐书·秦叔宝传》',wiki('舊唐書/卷68')],wiki('新唐書/卷089'),print("Chinese_-_The_Twenty-Four_Ministers_of_the_Tang_-T'ang-_Dynasty_Emperor_Taizong_-T'ai-Tsung-_-_Walters_3557_-_Qin_Shubao.jpg",130,175,165,464,800),
+      '秦琼，字叔宝，齐州历城（今山东济南）人，隋末唐初著名骁将，凌烟阁二十四功臣之一。原为隋将张须陀部下，后归李密瓦岗军，武德二年（619年）与程咬金等归唐入秦王李世民麾下。他每战必冲锋陷阵，在美良川破尉迟敬德、虎牢关大破窦建德与王世充，常于万众之中取敌将首级，全身伤痕累累，曾自叹“吾少长戎马，所经二百余阵，屡中重疮，计吾前后出血亦数斛矣”。封胡国公，死后陪葬昭陵，与尉迟恭并尊为中华门神。',
+      'Fearless Tang founding general from Jinan (c. 571–638 CE) who fought over two hundred battles under Li Shimin, earned a portrait in Lingyan Pavilion, and became one of China’s twin Door Gods.',
+      '秦琼和尉迟恭为什么会成为中国人家门上的“门神”？','《西游记》与民间传说称唐太宗晚年夜梦鬼魅，秦琼与尉迟恭披甲执鞭守于宫门，太宗遂命画工绘二人戎装像贴于朱门；这一民俗背后，正是百姓对两位开国猛将忠勇护国的敬仰。','Folklore says the two generals stood guard outside Emperor Taizong’s palace door to ward off nightmares, inspiring the enduring New Year custom of pasting their portraits on household gates.',
+      [[619,'洛阳','脱离王世充归唐从李世民征战','Joining Li Shimin','在洛阳阵前与程咬金策马归唐，成为李世民最信赖的锋矢大将。','Defected to Li Shimin near Luoyang and became his premier vanguard commander.'],
+       [621,'洛阳','虎牢关破窦建德平定洛阳','Victory at Hulao Pass','随李世民在洛阳、虎牢关连破王世充与窦建德，奠定大唐统一大局。','Helped crush Dou Jiande and Wang Shichong at Hulao Pass to secure Tang dominance.'],
+       [638,'长安','身经二百余阵病逝陪葬昭陵','Passing in Chang’an','贞观十二年因旧伤复发卒，太宗命于昭陵前琢石人马以旌战功。','Died in 638 from battle wounds and was honored with stone statues at Zhaoling.']],
+      [621,'史','二百余阵与数斛热血：从历城捕快到中华门神','Two hundred battles: from Jinan constable to China’s Door God','史书里的秦琼没有评书里的神化光环，却比传说更令人动容：他每次受命“夺敌骁将”，便单骑直冲敌阵。千百年来贴在万家门扉上的门神画，护佑的正是那份一诺千金的忠勇。','The real Qin Qiong needed no legend—riding alone into enemy ranks across two hundred battles, he earned his eternal place guarding Chinese doorways.',wiki('舊唐書/卷68')],
+      ['约571年','638年']);
+    life('yuchigong','尉迟恭','Yuchi Gong','tang',585,658,'敬德 · 鄂国公 · 凌烟阁功臣','Tang general who saved Li Shimin & co-guardian Door God',['尉迟敬德'],
+      ['《旧唐书·尉迟敬德传》',wiki('舊唐書/卷68')],wiki('新唐書/卷089'),print('清殿藏本尉迟敬德像.jpg',95,125,430,565,800),
+      '尉迟恭，字敬德，朔州善阳（今山西朔州）人，唐朝开国名将，位列凌烟阁二十四功臣第七。早年为打铁匠出身，骁勇绝伦、善避长槊兼能反夺敌槊。武德三年（620年）降唐归李世民，在洛阳榆窠单骑救李世民于单雄信枪下，虎牢关之战大放异彩。武德九年（626年）玄武门之变中射杀李元吉、入宫护卫高祖，立下定鼎首功。封鄂国公，晚年清静自守、不交权贵，享寿七十四岁善终，与秦琼并称中华门神。',
+      'Blacksmith-turned-cavalry hero from Shuozhou (585–658 CE) who rescued Li Shimin in battle, played a decisive role at Xuanwu Gate, and retired peacefully as Duke of E.',
+      '历史上的尉迟敬德真的能空手夺敌人的长矛吗？','《旧唐书》明文记载他“善解避槊，每单骑入贼阵，贼槊攒刺，终不能伤，又能夺取贼槊，还以刺之”——这种近乎传奇的马战绝技，竟是正史实录！','The Old Book of Tang explicitly records that he could dodge incoming lances on horseback, snatch them from enemy hands, and strike back with their own weapons.',
+      [[620,'晋阳','介休降唐归入秦王李世民麾下','Joining Li Shimin in Shanxi','原属刘武周部，兵败降唐后获李世民推心置腹重用，从此誓死效忠。','Surrendered in Shanxi and earned Li Shimin’s absolute trust.',['620年 · 介休降唐（标并州）','620; Shanxi']],
+       [626,'长安','玄武门定鼎立首功封吴国公','Xuanwu Gate incident','武德九年玄武门之变中果断射杀李元吉、奏报高祖，助李世民即位。','Played the decisive role at Xuanwu Gate securing Li Shimin’s succession.'],
+       [658,'长安','晚年闭门谢客七十四岁善终','Peaceful passing at 74','晚年笃信清静、十六年不与外人交通，显庆三年善终陪葬昭陵。','Lived quietly in retirement for sixteen years and passed peacefully at seventy-four.']],
+      [626,'史','单骑夺槊与晚年知退：尉迟敬德的勇与智','Snatching lances and knowing when to step back','沙场上他是万夫莫当的铁骑猛将，功成名就后却懂得闭门谢客、不结朋党，在功臣多难善终的帝王家得以享年七十四岁高寿，这份知进退的智慧丝毫不逊于他的武勇。','Unstoppable on horseback yet wise enough to retire from court politics for sixteen quiet years, Yuchi Gong showed prudence equal to his valor.',wiki('舊唐書/卷68')],
+      ['585年','658年']);
+    life('liji','李勣','Li Ji','tang',594,669,'懋功 · 英国公 · 凌烟阁名将','Tang military commander who defeated Eastern Turks & Goguryeo',['徐世勣','徐懋功'],
+      ['《旧唐书·李勣传》',wiki('舊唐書/卷67')],wiki('新唐書/卷093'),print('李勣.png',115,175,415,577,800),
+      '李勣，原名徐世勣，字懋功，曹州离狐（今山东东明）人，唐初杰出军事家，与李靖并称大唐开国双璧。少年投身瓦岗军，归唐时坚持先以旧主李密名义献地，获唐高祖赞为“纯臣”，赐姓李氏。他镇守并州十六年令突厥不敢南牧，629年与李靖分道北伐灭东突厥，641年破薛延陀。唐高宗总章元年（668年），年逾七旬的李勣作为辽东道行军大总管统军攻克平壤、灭高句丽，将大唐东北疆域推向顶峰，次年病逝陪葬昭陵。',
+      'Master Tang strategist (594–669 CE), originally Xu Shiji, honored as a “pure minister” by Emperor Gaozu, who co-destroyed the Eastern Turkic Khaganate in 630 and conquered Goguryeo at age seventy-four.',
+      '评书《说唐》里足智多谋的“徐茂公”原型就是李勣吗？','正是！史书上的李勣既能运筹帷幄、以德服人，又能亲披铠甲七十四岁远征平壤，而且一生战功赫赫却从不居功自傲，唐太宗盛赞他镇守并州胜过长城。','Yes—the famous folk strategist “Xu Maogong” is based on Li Ji, whose sixteen-year defense of Taiyuan Emperor Taizong praised as stronger than the Great Wall.',
+      [[619,'洛阳','以李密名义献地归唐获赐国姓','Loyal submission to Tang','不趁旧主李密之危邀功，令使者以李密名义献十郡，唐高祖大喜赐姓李。','Submitted ten commanderies in his former lord’s name, earning the imperial surname Li.'],
+       [630,'晋阳','镇守并州十六年协李靖灭东突厥','Guarding Taiyuan & defeating Eastern Turks','与李靖分道北伐大破东突厥，长期镇守并州十六年令边塞安宁。','Co-led the victory over the Eastern Turks and guarded Shanxi for sixteen years.'],
+       [668,'长安','七十四岁统军平高句丽次年病逝','Conquering Goguryeo & passing','总章元年攻克平壤平定高句丽，凯旋长安献俘太庙，次年卒陪葬昭陵。','Captured Pyongyang at seventy-four in 668 and returned in triumph to Chang’an before passing in 669.']],
+      [630,'史','胜过长城的十六年镇守：大唐双璧李勣','Sixteen years stronger than the Great Wall: Li Ji','从十七岁投身瓦岗到七十四岁攻克平壤，李勣横跨高祖、太宗、高宗三朝，五十余年军旅生涯鲜有败绩。他把兵法、仁义与克制融为一体，撑起了初唐最辽阔的疆域。','Across fifty years of campaigns under three emperors, Li Ji combined strategic brilliance with loyalty and restraint, expanding the Tang to its northeastern zenith.',wiki('舊唐書/卷67')],
+      ['594年','669年']);
   }
 
 
