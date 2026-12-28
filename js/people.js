@@ -70,6 +70,7 @@
   const ordered = [...featured, ...people.filter(p => !art.includes(p.key))];
   const dialog = document.getElementById('people');
   const trigger = document.getElementById('people-open');
+  const mapsTrigger = document.getElementById('maps-open');
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     n.className = cls;
@@ -343,9 +344,35 @@
     }
     const tabs=el('div','cj-routes');
     const panel=el('section','cj-itinerary');
+    const partGroups=el('div','cj-part-groups');
     const parts=el('div','cj-parts');
     const partTitle=el('strong','cj-part-title');
     const topicLinks=el('div','chron-links');
+    const partShort=[
+      ['魏晋竹林','Wei–Jin & Grove'],['两晋南北','Jin & North–South'],['乱世风骨','Age of Division'],
+      ['两汉丝路','Han & Silk Road'],['春秋战国','Rival States'],['大秦楚汉','Qin & Chu–Han'],
+      ['盛唐气象','High Tang'],['中晚唐诗心','Later Tang'],['五代词话','Five Dynasties'],
+      ['北宋文治','Northern Song'],['靖康南渡','Jingkang Crisis'],['崖山落日','Fall of Song'],['大元四海','Yuan Empire'],
+      ['大明开国','Ming Founding'],['永乐远航','Yongle & Voyages'],['万历海防','Ming Renewal'],
+      ['辽东甲申','1644 Transition'],['南明孤帆','Southern Ming'],['康乾盛世','High Qing'],
+      ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
+      ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
+      ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries']
+    ];
+    const partBands=[
+      ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
+      ['唐宋元 · 7–13','Tang–Yuan · 7–13',6,12],
+      ['明清风云 · 14–19','Ming–Qing · 14–19',13,18],
+      ['近现代与专史 · 20–28','Modern & Themes · 20–28',19,99],
+      ['全部28批','All 28',0,99]
+    ];
+    let activeBand=-1;
+    function syncPartBand(bandIdx){
+      activeBand=bandIdx;
+      const [,,lo,hi]=partBands[bandIdx]||[0,0,0,99];
+      [...partGroups.children].forEach((b,g)=>b.setAttribute('aria-pressed',String(g===bandIdx)));
+      [...parts.children].forEach((b,j)=>{b.hidden=j<lo||j>hi;});
+    }
     const grove=el('details','cj-poem cj-grove');
     const yuelvGroup=el('details','cj-poem cj-grove');
     const xiquGroup=el('details','cj-poem cj-grove');
@@ -373,16 +400,30 @@
     const statesGroup=el('details','cj-poem cj-grove');
     const hanGroup=el('details','cj-poem cj-grove');
     if(v.parts) {
+      if(v.parts.length>12){
+        partBands.forEach(([zh,en],g)=>{
+          partGroups.append(button(tr(zh,en),'cj-link',()=>syncPartBand(g)));
+        });
+      }
       v.parts.forEach(({route,portrait},n)=>{
         const count=(v.parts[n+1]?.portrait??v.bios.length)-portrait;
         const label=tr('第'+(n+1)+'批 · '+count+' 人','Part '+(n+1)+' · '+count);
-        parts.append(button(label,'cj-link',()=>choose(v.paths[route])));
+        const btn=button('','cj-link cj-part-btn',()=>choose(v.paths[route]));
+        const sub=partShort[n];
+        if(sub&&v.parts.length>12){
+          btn.append(el('b','',label),el('small','',tr(...sub)));
+        }else btn.textContent=label;
+        parts.append(btn);
       });
     }
     function choose(current){
       const i=v.paths.indexOf(current);
       if(v.parts){
         const n=v.parts.findLastIndex(part=>part.route<=i);
+        if(v.parts.length>12 && activeBand!==4){
+          const autoBand=partBands.findIndex(([,,lo,hi],g)=>g<4&&n>=lo&&n<=hi);
+          if(autoBand>=0)syncPartBand(autoBand);
+        }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
         grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv);
@@ -599,6 +640,10 @@
     choose(path);
     page.append(el('small','',tr('人物深读  /  '+v.number+'     ·     点头像读小传，选主题读年谱','Volume '+v.number+' · Choose a portrait or a theme')),cast,tabs,panel);
     if(v.parts){
+      if(v.parts.length>12){
+        const allMapsBtn=button(tr('专题舆图总览馆 · 全部 26 幅交互专题 ›','Interactive Special Maps Hub · All 26 ›'),'cj-feature cj-era-maps',()=>{volume.close();showMapsHub(a);});
+        cast.before(allMapsBtn,partGroups);
+      }
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
@@ -689,8 +734,19 @@
     }
     article.append(panel);
   }
+  const mapsDialog=el('dialog','cj-reader cj-book cj-maps-hub');
+  mapsDialog.onkeydown=e=>e.stopPropagation();
+  mapsDialog.setAttribute('aria-labelledby','cj-maps-title');
+  document.body.append(mapsDialog);
+  mapsDialog.onclose=()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.has('maps')){
+      url.searchParams.delete('maps');
+      history.replaceState(history.state,'',url);
+    }
+  };
   function dismiss(){
-    for(const modal of [reader,book,volume,dialog,momentDialog]) if(modal.open) modal.close();
+    for(const modal of [reader,book,volume,dialog,momentDialog,mapsDialog]) if(modal.open) modal.close();
   }
   function locate(a,p,idx){
     dismiss();
@@ -1334,7 +1390,35 @@
     else tabs.querySelector('[aria-pressed=true]').focus();
     reader.scrollTop=0;
   }
-  function gallery(a, era='', first=null, initial='', around=null) {
+  const qy=window.ATLAS_QUNYING;
+  const qyPartKeys=flag=>{
+    const idx=qy.parts.findIndex(pt=>pt[flag]);
+    if(idx<0)return[];
+    return qy.bios.slice(qy.parts[idx].portrait,qy.parts[idx+1]?.portrait??qy.bios.length).map(b=>b.person);
+  };
+  const femaleSet=new Set([...window.ATLAS_WOMEN.bios.map(b=>b.person),'wuzetian','fenghou','liuxijun','jieyou','fengliao','wangzhaojun','xiedaoyun','wencheng','huangdaopo','guandaosheng','wangzhenyi','wujianxiong','xifuren','lianghongyu','qinliangyu','linhuiyin','linqiaozhi','zhangailing']);
+  const frontierSet=new Set([...window.ATLAS_HAN.bios.map(b=>b.person),...qyPartKeys('han').slice(0,9),'faxian','xuanzang','wencheng','wangzhaojun','ganying','chencheng','changshuhong','yeluchucai','marcopolo','yiheimishi','batu','zhenghe','wangjinghong','mahuan','feixin','qijiguang','yudayou','huzongxian','tanlun','xuxiake','zhengchenggong','shilang','linzexu','zuozongtang','fengzicai','kumarajiva']);
+  const sciSet=new Set([...qyPartKeys('liangdan'),...qyPartKeys('baigong').slice(0,7),'zhangheng','cailun','zuchongzhi','lidaoyuan','shenkuo','guoshoujing','lishizhen','huangdaopo','wangzhenyi','wujianxiong','zhantianyou','zhangjian','houdebang','maoyisheng','lisiguang','zhukezhen','liangsicheng','linhuiyin','hualuogeng','jicheng']);
+  const artSet=new Set([...qyPartKeys('baigong').slice(7),...qyPartKeys('wenyi').slice(7),...qyPartKeys('xiqu').filter(k=>!['shinaian','luoguanzhong','wuchengen','fengmenglong'].includes(k)),'xiaoyoumei','abing','wangxizhi','wangxianzhi','gukaizhi','zongbing','yanzhenqing','zhaomengfu','guandaosheng','zhuda','zhengbanqiao','jikang','ruanji','ruanxian','caiyan','guanhanqing','mazhiyuan','baipu','kongshangren']);
+  const thoughtSet=new Set([...qyPartKeys('sijia'),...qyPartKeys('yuelv').filter(k=>!['xiaoyoumei','abing'].includes(k)),'mozi','mengzi','zhuangzi','lvbuwei','dongzhongshu','simaqian','bangu','banzhao','zhengxuan','chenshou','gehong','kumarajiva','huiyuan','fanye','liuxie','xiaotong','shenyue','xuanzang','hanyu','liuzongyuan','simaguang','songlian','wangyangming','huangzongxi','guyanwu','wangfuzhi','jiyun','weiyuan','yanfu','kangyouwei','liangqichao','caiyuanpei','wangguowei','chenduxiu','hushi','lidazhao','meiyiqi','zhangboling','wenyiduo','qianzhongshu']);
+  const litSet=new Set([...window.ATLAS_TANG.bios.map(b=>b.person),...window.ATLAS_NANSONG.bios.map(b=>b.person),...window.ATLAS_WOMEN.bios.map(b=>b.person),...qyPartKeys('wenyi').slice(0,7),'shinaian','luoguanzhong','wuchengen','fengmenglong','wangshifu','tangxianzu','hongsheng','liyu_qing','quyuan','simaqian','caocao','caopi','caozhi','jikang','ruanji','taoyuanming','ouyangxiu','sushi','simaguang','wanganshi','fanzhongyan','guanhanqing','mazhiyuan','baipu','nalanxingde','pusongling','kongshangren','wujingzi','caoxueqin','yuanmei','zhoushuren','hushi']);
+  function domainsFor(p){
+    const ds=new Set();
+    if(femaleSet.has(p.key))ds.add('women');
+    if(frontierSet.has(p.key))ds.add('frontier');
+    if(sciSet.has(p.key))ds.add('sci');
+    if(artSet.has(p.key))ds.add('art');
+    if(thoughtSet.has(p.key))ds.add('thought');
+    const rs=forPerson(p);
+    if(litSet.has(p.key)||rs.some(r=>r.kind==='诗'))ds.add('lit');
+    if(rs.some(r=>r.kind==='科'))ds.add('sci');
+    if(rs.some(r=>r.kind==='旅'))ds.add('frontier');
+    if(!ds.size||(/帝|王|侯|将|相|帅|督|抚|臣|公|太后|可汗|总统|主席|元帅|都护|刺史|太守/.test(p.courtesyZh)&&rs.some(r=>r.kind==='政'||r.kind==='史')))ds.add('state');
+    if(!ds.size)ds.add('state');
+    return ds;
+  }
+
+  function gallery(a, era='', first=null, initial='', around=null, initialDomain='') {
     a.stopAutoplay();
     const tr = (z,e) => t(a,z,e);
     const head = el('div','cj-head');
@@ -1362,6 +1446,29 @@
       const y=parseYear(input.value.trim().toLowerCase().replace(/\s+/g,''));
       dismiss();moment(a,y&&y>=a.minYear&&y<=a.maxYear?y:a.year);
     });
+    const domainBar=el('div','cj-domains');
+    domainBar.setAttribute('role','group');
+    domainBar.setAttribute('aria-label',tr('人物领域筛选','Filter by field'));
+    let domain=initialDomain||'';
+    const domainDefs=[
+      ['','全部领域','All fields'],
+      ['state','帝王将相','Rulers & Statesmen'],
+      ['lit','诗词文豪','Poets & Writers'],
+      ['thought','思想学人','Thinkers & Scholars'],
+      ['sci','格致百工','Science & Crafts'],
+      ['art','艺林戏曲','Arts, Opera & Music'],
+      ['frontier','丝路海疆','Silk Road & Seas'],
+      ['women','巾帼群芳','Notable Women']
+    ];
+    for(const [dk,dz,de] of domainDefs){
+      const b=button(tr(dz,de),'cj-link',()=>{
+        domain=dk;
+        for(const f of domainBar.children)f.setAttribute('aria-pressed',String(f===b));
+        render();
+      });
+      b.setAttribute('aria-pressed',String(dk===domain));
+      domainBar.append(b);
+    }
     const filters=el('div','cj-years');
     let category='';
     for(const k of ['','史','诗','文','政','科','旅','交']){
@@ -1383,7 +1490,7 @@
       const match=s=>s && s.toLowerCase().replace(/\s/g,'').includes(q);
       const y=parseYear(q);
       const index=catalog(a);
-      const matches = ordered.filter(p => !select.value || p.dynastyKey===select.value).map(p=>{
+      const matches = ordered.filter(p => (!select.value || p.dynastyKey===select.value) && (!domain || domainsFor(p).has(domain))).map(p=>{
         const named=[p.key,p.zh,p.en,p.courtesyZh,p.courtesyEn,...(p.aliases||[])].some(match);
         const events=index.get(p.key);
         const pins=events.map((e,i)=>({e,i,km:around&&e.coord?a.projector.greatCircleKm(around,e.coord):Infinity}))
@@ -1418,9 +1525,10 @@
           button(tr('随机探索','Surprise me'),'cj-link',()=>biography(a,(matches.length?matches[Math.floor(Math.random()*matches.length)].p:people[0]))));
 
       }
-      if(!first&&!around&&!q&&!select.value&&!category){
+      if(!first&&!around&&!q&&!select.value&&!category&&!domain){
         status.append(button(tr('诗文原典','Original texts')+' ›','cj-link cj-library',()=>showText(a)));
         for(const v of volumes)status.prepend(button(tr(v.title,v.en)+' ›','cj-link cj-open-'+v.id,()=>showVolume(a,v.paths[v.parts?.at(-1).route??0])));
+        status.prepend(button(tr('专题舆图馆 · 26 幅 ›','Special Maps · 26 ›'),'cj-link cj-open-maps',()=>showMapsHub(a)));
       }
       worldBox.replaceChildren();
       if(y!==null&&!first&&!around){
@@ -1477,7 +1585,7 @@
         go.append(face(a,p),info);
         const compare = button(first ? (p===first?tr('已选','Selected'):tr('同图查看','View both')):tr('同图对照','Compare'),'cj-link',()=>{
           if (first) return visit(a,[first,p]);
-          first=p; input.value=''; select.value=''; around=null; filters.firstChild.click(); input.focus();
+          first=p; input.value=''; select.value=''; around=null; domainBar.firstChild.click(); filters.firstChild.click(); input.focus();
         });
         compare.disabled = p===first;
         card.append(go,button(tr('读百科','Profile'),'cj-link',()=>biography(a,p)),button(tr('保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),compare);
@@ -1500,7 +1608,7 @@
     }
     input.oninput=()=>{living=false;render()};
     select.onchange=render;
-    results.append(same,filters,status,worldBox,grid,el('small','cj-note',note(a)));
+    results.append(same,domainBar,filters,status,worldBox,grid,el('small','cj-note',note(a)));
     dialog.replaceChildren(head,tools,results);
     render();
     dialog.showModal();
@@ -1665,9 +1773,10 @@
     foot.append(prior,share,next);side.append(detail,foot);
     const left=el('div','chron-left');left.append(map,list);stage.append(left,side);
     const intro=tr(...meta.intro);
+    const allHubBtn=button(tr('‹ 专题舆图总览馆（全部 26 幅）','‹ Special Maps Hub (All 26)'),'cj-link',()=>{modal.close();showMapsHub(a);});
     page.append(el('small','cj-volume-note',intro),tabs,caption,stage,
       el('small','cj-volume-note',tr('编号为阅读顺序，引线指向地点，头像指关联人物。古地按今地概示，底图为现代中国省界，不表示当时疆域。','Numbers show reading order, portraits related people. Approximate sites on modern provincial outlines.')),
-      chronicleLink(a,meta.peer));
+      chronicleLink(a,meta.peer),allHubBtn);
     modal.append(head,page);modal.onclose=()=>modal.remove();
     modal.onkeydown=e=>{
       e.stopPropagation();
@@ -1785,7 +1894,8 @@
       const tab=button(defence?(i?dates:'1556–58'):tr('第'+(i+1)+'航','#'+(i+1)),'cj-link',()=>select(i+1));
       tab.title=dates;tabs.append(tab);
     });
-    page.append(tabs,caption,chart,detail,list,el('small','cj-volume-note',defence?tr('青色标军务，赭色标相关战事，紫色标同地另一篇列传。编号为阅读顺序。底图采用现代省界，古地名按所在区域概示。','Teal marks command, ochre related events, purple a parallel account. Numbers show reading order. Modern boundaries and approximate sites.'):tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link);
+    const allSeaHub=button(tr('‹ 专题舆图总览馆（全部 26 幅）','‹ Special Maps Hub (All 26)'),'cj-link',()=>{modal.close();showMapsHub(a);});
+    page.append(tabs,caption,chart,detail,list,el('small','cj-volume-note',defence?tr('青色标军务，赭色标相关战事，紫色标同地另一篇列传。编号为阅读顺序。底图采用现代省界，古地名按所在区域概示。','Teal marks command, ochre related events, purple a parallel account. Numbers show reading order. Modern boundaries and approximate sites.'):tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link,allSeaHub);
     select(number);
     modal.append(head,page);modal.onclose=()=>modal.remove();
     document.body.append(modal);modal.showModal();
@@ -2005,6 +2115,7 @@
     if (url.searchParams.get('people') === '1') {
       url.searchParams.delete('people');
       url.searchParams.delete('find');
+      url.searchParams.delete('domain');
       history.replaceState(history.state,'',url);
     }
   };
@@ -2014,6 +2125,98 @@
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
   };
+  const specialMapsCatalog=[
+    {id:'silu',cat:'sea'},
+    {id:'voyage',cat:'sea',title:['郑和七下西洋航海图','Zheng He’s Seven Voyages'],seal:['远航','SEA'],intro:['1405—1433 · 七次远航自刘家港、长乐五虎门扬帆，经满剌加、古里直抵忽鲁谟斯与东非海岸。','Seven imperial voyages (1405–1433) from Taicang and Changle across the Indian Ocean to Hormuz and East Africa.'],cast:['zhenghe','wangjinghong','mahuan','feixin'],open:a=>voyageMap(a,1,false)},
+    {id:'defence',cat:'sea',title:['戚继光与东南海防图','Qi Jiguang & Coastal Defence'],seal:['海防','DEF'],intro:['1556—1563 · 串联台州、横屿、平海卫与浙闽海疆，看戚家军与俞大猷、胡宗宪平倭防线。','Four campaign phases tracing Qi Jiguang, Hu Zongxian, Yu Dayou and Tan Lun along the Zhejiang–Fujian coast.'],cast:['qijiguang','huzongxian','yudayou','tanlun'],open:a=>voyageMap(a,1,true)},
+    {id:'taiwan',cat:'sea'},
+    {id:'liaodong',cat:'war'},
+    {id:'jiashen',cat:'war'},
+    {id:'nanming',cat:'war'},
+    {id:'kangqian',cat:'war'},
+    {id:'jindai',cat:'war'},
+    {id:'lianda',cat:'war'},
+    {id:'rujia',cat:'thought'},
+    {id:'daoshi',cat:'thought'},
+    {id:'qimeng',cat:'thought'},
+    {id:'diancang',cat:'thought'},
+    {id:'hongzhuang',cat:'arts'},
+    {id:'danqing',cat:'arts'},
+    {id:'xiqu',cat:'arts'},
+    {id:'mingzhu',cat:'arts'},
+    {id:'qingwen',cat:'arts'},
+    {id:'yuelv',cat:'arts'},
+    {id:'wentan',cat:'arts'},
+    {id:'yishu',cat:'arts'},
+    {id:'yigong',cat:'science'},
+    {id:'kexue',cat:'science'},
+    {id:'liangdan',cat:'science'},
+    {id:'zhongqi',cat:'science'}
+  ];
+  function showMapsHub(a,initialCat=''){
+    a.stopAutoplay();
+    dismiss();
+    const tr=(zh,en)=>t(a,zh,en);
+    const head=el('div','cj-head');
+    const title=el('h2','',tr('专题舆图总览馆','Interactive Special Maps'));
+    title.id='cj-maps-title';
+    const count=el('span','cj-count',tr('共 '+specialMapsCatalog.length+' 幅','All '+specialMapsCatalog.length));
+    const close=button('×','cj-close',()=>mapsDialog.close());
+    close.setAttribute('aria-label',tr('关闭','Close'));
+    head.append(title,count,close);
+    const page=el('div','cj-page');
+    const cats=[
+      ['','全部专题 · 26','All Specials · 26'],
+      ['war','山河战局 · 6','Campaigns & Courts · 6'],
+      ['sea','丝路海疆 · 4','Seas & Silk Road · 4'],
+      ['thought','思想典籍 · 4','Thought & Classics · 4'],
+      ['arts','文学艺术 · 8','Literature & Arts · 8'],
+      ['science','格致重器 · 4','Science & Crafts · 4']
+    ];
+    let curCat=cats.some(c=>c[0]===initialCat)?initialCat:'';
+    const catBar=el('div','cj-maps-cats');
+    const grid=el('div','cj-maps-grid');
+    function renderHub(){
+      const url=new URL(location.href);
+      url.searchParams.set('maps',curCat||'1');
+      history.replaceState(history.state,'',url);
+      [...catBar.children].forEach((b,idx)=>b.setAttribute('aria-pressed',String(cats[idx][0]===curCat)));
+      grid.replaceChildren();
+      const items=specialMapsCatalog.filter(m=>!curCat||m.cat===curCat);
+      count.textContent=tr(items.length+' / '+specialMapsCatalog.length+' 幅',items.length+' / '+specialMapsCatalog.length);
+      for(const item of items){
+        const meta=chronicleMeta[item.id];
+        const cardTitle=tr(...(item.title||meta.title));
+        const sealText=tr(...(item.seal||meta.seal));
+        const introText=tr(...(item.intro||meta.intro));
+        const castKeys=item.cast||[...new Set(meta.data[item.id].flatMap(([,,,rows])=>rows.map(([,who])=>who)))].slice(0,4);
+        const card=button('','cj-map-card',()=>{
+          mapsDialog.close();
+          if(item.open)item.open(a);
+          else chronicle(a,item.id,0,0);
+        });
+        const top=el('div','cj-map-card-top');
+        top.append(el('span','cj-map-seal',sealText),el('strong','',cardTitle));
+        const foot=el('div','cj-map-card-foot');
+        const faces=el('span','cj-map-faces');
+        for(const fk of castKeys){
+          const fp=byKey.get(fk);
+          if(fp)faces.append(face(a,fp));
+        }
+        foot.append(faces,el('span','cj-map-go',tr('打开地图 ›','Open map ›')));
+        card.append(top,el('p','',introText),foot);
+        grid.append(card);
+      }
+    }
+    for(const [ck,cz,ce] of cats){
+      catBar.append(button(tr(cz,ce),'cj-link',()=>{curCat=ck;renderHub();}));
+    }
+    page.append(el('small','cj-volume-note',tr('汇集全站 26 幅跨时代交互专题地图：点击任一卡片即可进入分幕舆图、点读历史现场与关联人物小传。','Browse all 26 interactive thematic maps across military campaigns, maritime routes, philosophy, literature, arts and science.')),catBar,grid);
+    mapsDialog.replaceChildren(head,page);
+    renderHub();
+    mapsDialog.showModal();
+  }
+
   window.atlasPeople = {
     lifeSpan,moment,earlyMap,
     addPortrait(a,host,key){
@@ -2049,6 +2252,12 @@
       label.append(el('b','',t(a,'人物百科','People')),el('small','',t(a,'已收录 '+people.length+' 位 · 持续更新',people.length+' lives · Updating')));
       trigger.replaceChildren(...[0,3,9].map(i=>face(a,featured[i])),label);
       trigger.onclick=()=>gallery(a);
+      if(mapsTrigger){
+        const mLabel=el('span','cj-people-count');
+        mLabel.append(el('b','',t(a,'专题舆图','Special Maps')),el('small','',t(a,'26 幅交互专题','26 thematic maps')));
+        mapsTrigger.replaceChildren(mLabel);
+        mapsTrigger.onclick=()=>showMapsHub(a);
+      }
     },
     near(a,lore,point) {
       const keys=[...catalog(a).values()].filter(events=>events.some(e=>e.coord&&a.projector.greatCircleKm(point,e.coord)<=30));
@@ -2094,11 +2303,12 @@
       } else {
         panel.replaceChildren(h,row,when);
       }
-      if(['zhanguo','qin','xihan','tang','wudai','beisong','nansong','yuan','ming','qing','roc','prc'].includes(d.key)){
+      if(['zhanguo','qin','xihan','donghan','tang','wudai','beisong','nansong','yuan','ming','qing','roc','prc'].includes(d.key)){
         const heroes=volumes.find(book=>book.id==='qunying');
-        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?item.states:d.key==='tang'?(item.tang||item.lateTang||item.silkWomen):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang):d.key==='nansong'?(item.jingkang||item.yashan):d.key==='yuan'?(item.yuanRoads||item.silkWomen):d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.nanming):d.key==='qing'?(item.jiashen||item.nanming||item.kangqian||item.jindai):d.key==='roc'?(item.jindai||item.minguo||item.silkWomen):d.key==='prc'?item.liangdan:item.qinHan);
+        const parts=heroes.parts.filter(item=>d.key==='zhanguo'?(item.states||item.sijia):d.key==='xihan'?item.qinHan:d.key==='donghan'?item.yuelv:d.key==='tang'?(item.tang||item.lateTang||item.silkWomen):d.key==='wudai'?item.five:d.key==='beisong'?(item.songEra||item.jingkang||item.baigong):d.key==='nansong'?(item.jingkang||item.yashan||item.sijia):d.key==='yuan'?(item.yuanRoads||item.xiqu):d.key==='ming'?(item.mingRise||item.yongle||item.wanli||item.jiashen||item.xiqu):d.key==='qing'?(item.nanming||item.kangqian||item.jindai):d.key==='roc'?(item.minguo||item.wenyi||item.yuelv):d.key==='prc'?item.liangdan:item.qinHan);
         for(const part of parts)panel.insertBefore(button(t(a,...part.title)+' ›','cj-feature',()=>showVolume(a,heroes.paths[part.route])),when);
       }
+      panel.insertBefore(button(t(a,'专题舆图总览馆 · 26 幅 ›','Special Maps Hub · 26 ›'),'cj-feature cj-era-maps',()=>showMapsHub(a)),when);
       const rulers=el('button','cj-feature');
       rulers.type='button';
       rulers.id='crown-side';
@@ -2174,7 +2384,8 @@
     const work=params.get('poem');
     const defence=defenceYears.indexOf(Number(params.get('defence')));
     const topic=Object.keys(chronicleMeta).find(key=>chronicleMeta[key].data[key].some(row=>String(row[0])===params.get(key)));
-    if(topic)chronicle(a,topic,chronicleMeta[topic].data[topic].findIndex(row=>String(row[0])===params.get(topic)),Number(params.get('stop'))-1);
+    if(params.has('maps'))showMapsHub(a,params.get('maps')==='1'?'':params.get('maps'));
+    else if(topic)chronicle(a,topic,chronicleMeta[topic].data[topic].findIndex(row=>String(row[0])===params.get(topic)),Number(params.get('stop'))-1);
     else if(defence>=0)voyageMap(a,defence+1,true);
     else if(/^[1-7]$/.test(params.get('voyage')))voyageMap(a,Number(params.get('voyage')));
     else if(['1','coverage'].includes(params.get('moment')))moment(a,a.year,params.get('moment')==='coverage');
@@ -2182,6 +2393,6 @@
     else if(v)showVolume(a,v.paths[Number(params.get('route'))-1]||v.paths[0],params.get('world'));
     else if(selected) read(a,byKey.get(selected.person),selected);
     else if(entry) biography(a,entry);
-    else if (params.get('people') === '1') gallery(a,'',null,params.get('find')||'');
+    else if (params.get('people') === '1') gallery(a,'',null,params.get('find')||'',null,params.get('domain')||'');
   });
 })();

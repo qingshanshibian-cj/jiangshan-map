@@ -693,3 +693,66 @@ body,#scrubber-dock {background:#f7fafc}
   .cj-chronicle .cj-head h2 {font-size:16px}
   .chron-seal,.chron-links .cj-chronicle-open {font-size:12px}
 }
+
+/* Phase 1 UX Polish: 26 Special Maps Hub, Volume IX batch groups & 500-figure domain filters */
+#maps-open {display:flex;align-items:center;gap:7px;border:1px solid #166064;background:#176364;color:white;border-radius:7px;padding:5px 12px;white-space:nowrap;font-weight:700;font-size:14px;cursor:pointer}
+#maps-open:hover {background:#0e494b}
+#maps-open .cj-people-count {display:grid;justify-items:start;gap:2px;line-height:1.15}
+#maps-open .cj-people-count small {font-size:11px;color:#d6f7f5;font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:1020px){
+  #maps-open {padding:6px 10px;font-size:13px}
+  #maps-open .cj-people-count small {display:none}
+}
+@media(max-width:760px){
+  #maps-open {display:none}
+}
+#people .cj-open-maps,.cj-era-maps {background:#135e63;color:white;border-radius:6px;padding:7px 12px;font-weight:700}
+#people .cj-open-maps:hover,.cj-era-maps:hover {background:#0c4549}
+.cj-era-maps {margin:8px 0 0;text-align:left}
+@media(max-width:600px){
+  #people .cj-status .cj-open-maps {grid-column:1/-1;text-align:center;padding:8px 10px}
+}
+.cj-domains {display:flex;gap:5px;flex-wrap:wrap;padding:2px 24px 4px}
+.cj-domains .cj-link {padding:5px 10px;font-size:12.5px;background:#eaf2f8;color:#184a70;border-radius:15px}
+.cj-domains .cj-link:hover {background:#d6e8f6}
+.cj-domains [aria-pressed=true] {background:#176364;color:white}
+@media(max-width:900px){
+  .cj-domains {padding-inline:12px;gap:4px}
+  .cj-domains .cj-link {font-size:12px;padding:4px 8px}
+}
+.cj-part-groups {display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.cj-part-groups .cj-link {flex:1 1 auto;text-align:center;background:#f0f6f7;border:1px solid #cbe0e2;color:#165459;padding:7px 8px;font-size:13px;border-radius:7px}
+.cj-part-groups [aria-pressed=true] {background:#0e4f55;color:white;border-color:#0e4f55}
+.cj-parts .cj-part-btn {display:grid;gap:2px;justify-items:center;line-height:1.25;padding:7px 4px;white-space:normal}
+.cj-parts .cj-part-btn b {font-size:13px;font-weight:700}
+.cj-parts .cj-part-btn small {font-size:11.5px;color:inherit;opacity:.86;font-weight:500}
+.cj-parts .cj-part-btn[hidden] {display:none}
+@media(max-width:500px){
+  .cj-part-groups .cj-link {font-size:12px;padding:6px 5px}
+  .cj-parts .cj-part-btn b {font-size:12px}
+  .cj-parts .cj-part-btn small {font-size:10.5px}
+}
+.cj-reader.cj-maps-hub {width:min(960px,96vw);max-height:92dvh}
+.cj-maps-hub[open] {display:flex;flex-direction:column}
+.cj-maps-hub .cj-page {overflow:auto;overscroll-behavior:contain;flex:1;padding:14px 22px 22px}
+.cj-maps-cats {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cj-maps-cats .cj-link {background:#ebf3f5;color:#13555a;padding:7px 12px;border-radius:18px;font-size:13.5px}
+.cj-maps-cats [aria-pressed=true] {background:#135e63;color:white}
+.cj-maps-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
+.cj-map-card {display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;background:white;border:1px solid #cfe0ea;border-radius:11px;padding:13px 14px;cursor:pointer;color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.cj-map-card:hover,.cj-map-card:focus-visible {border-color:#176364;box-shadow:0 5px 16px #07365f14}
+.cj-map-card-top {display:flex;align-items:center;gap:8px}
+.cj-map-seal {flex:none;background:#135e63;color:#fff7dc;font:700 12px/1 var(--serif-stack);padding:5px 7px;border-radius:5px;letter-spacing:.05em}
+.cj-map-card-top strong {font-size:16px;line-height:1.3;color:var(--navy)}
+.cj-map-card p {margin:0;font-size:13px;line-height:1.55;color:#455f75}
+.cj-map-card-foot {display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed #e1ecf3}
+.cj-map-faces {display:flex;align-items:center}
+.cj-map-faces .cj-face {width:28px;border:1.5px solid white;margin-right:-6px;font-size:13px}
+.cj-map-go {font-size:12.5px;font-weight:700;color:#135e63;white-space:nowrap;margin-left:auto}
+@media(max-width:600px){
+  .cj-maps-hub .cj-page {padding:12px}
+  .cj-maps-cats {gap:4px}
+  .cj-maps-cats .cj-link {font-size:12px;padding:6px 9px}
+  .cj-map-card {padding:11px 12px}
+  .cj-map-card-top strong {font-size:15px}
+}
