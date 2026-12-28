@@ -1213,5 +1213,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'In 1175 Lü Zuqian brought Zhu Xi and Lu Jiuyuan together at Goose Lake Temple for China’s most famous philosophical debate.',url:'https://zh.wikisource.org/wiki/宋史/卷434'},
   {year:1188,who:['chenliang','xinqiji'],kind:'鹅湖',title:'鹅湖夜话十日：陈亮与辛弃疾把酒论北伐',
     body:'淳熙十五年冬陈亮远赴铅山鹅湖拜访辛弃疾，二人同游鹅湖、抵足夜谈十日，慷慨纵论抗金恢复，分别后互赠《破阵子》《贺新郎》，留下南宋词坛最豪迈的知音唱和。',
-    en:'In the winter of 1188 Chen Liang spent ten intense days with Xin Qiji at Goose Lake debating northern recovery and exchanging heroic ci lyrics.',url:'https://zh.wikisource.org/wiki/宋史/卷436'}
+    en:'In the winter of 1188 Chen Liang spent ten intense days with Xin Qiji at Goose Lake debating northern recovery and exchanging heroic ci lyrics.',url:'https://zh.wikisource.org/wiki/宋史/卷436'},
+  {year:1500,who:['shenzhou','wenzhengming','tangyin'],kind:'吴门',title:'吴门画派薪火：沈周、文徵明与唐寅',
+    body:'明代中叶苏州沈周开创吴门画派，悉心提携后进文徵明与唐寅，师徒友朋诗酒画笔往还数十年，共同铸就“明四家”与江南文人艺坛黄金时代。',
+    en:'In mid-Ming Suzhou, Shen Zhou mentored Wen Zhengming and Tang Yin, forging the Wumen school and the Four Masters of Ming painting.',url:'https://zh.wikisource.org/wiki/明史/卷287'},
+  {year:1935,who:['chenyuan','chenyinke'],kind:'二陈',title:'北平“史学二陈”：陈垣与陈寅恪',
+    body:'陈垣执掌辅仁大学精研宗教史与校勘学，陈寅恪执教清华深耕隋唐史与中西交通，二人通信商榷学术数十载，彼此推重，世称现代中国“史学二陈”。',
+    en:'Chen Yuan at Fu Jen University and Chen Yinke at Tsinghua corresponded for decades, celebrated together as the “Two Chens” of modern Chinese historiography.',url:'https://zh.wikipedia.org/wiki/%E9%99%88%E5%9E%A3'},
+  {year:1934,who:['gujiegang','tanqixiang'],kind:'禹贡',title:'北平《禹贡》学会：顾颉刚与谭其骧奠基历史地理学',
+    body:'1934年顾颉刚与青年弟子谭其骧在北平共同创立《禹贡》学会并创办《禹贡》半月刊，将传统沿革地理推升为现代历史地理学，开启后来编绘《中国历史地图集》的宏伟事业。',
+    en:'In 1934 Gu Jiegang and his brilliant pupil Tan Qixiang founded the Yugong Society in Beijing, launching modern Chinese historical geography.',url:'https://zh.wikipedia.org/wiki/%E8%B0%AD%E5%85%B6%E9%AA%A7'}
 );

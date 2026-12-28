@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,135);
-assert.equal(nine.bios.length,430);
+assert.equal(nine.paths.length,138);
+assert.equal(nine.bios.length,443);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,562);
+assert.equal(people.size,575);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,562);
+assert.equal(people.size,575);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1104,6 +1104,26 @@ for(const frames of [sc33.badajia,sc33.songhua]){
       assert(label&&english&&x>=103&&x<=122&&y>=22&&y<=38);
       assert(z&&e);
       link(sc33.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/shixue.js');
+const sx34=window.ATLAS_SHIXUE;
+const sx34Part=nine.parts.find(p=>p.shixue);
+assert.deepEqual([sx34Part.route,sx34Part.portrait],[135,430]);
+assert.deepEqual(nine.paths.slice(135,138).map(p=>p.keys.length),[4,4,5]);
+assert.deepEqual(sx34.wumen.map(f=>f[0]),['shenwen','xiangji','qingteng','xingling','huachan']);
+assert.deepEqual(sx34.shixue.map(f=>f[0]),['erchen','shanghai','kunming','lingnan','dituji']);
+for(const frames of [sx34.wumen,sx34.shixue]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=sx34.places[place];
+      assert(label&&english&&x>=102&&x<=122&&y>=22&&y<=41);
+      assert(z&&e);
+      link(sx34.sources[ref][2]);
     }
   }
 }

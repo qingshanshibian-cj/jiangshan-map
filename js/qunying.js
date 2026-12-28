@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4915,6 +4915,163 @@
        [1223,'温州','退居温州水心村讲学十六年卒','Sixteen years teaching in Wenzhou','晚年归居温州水心村著《习学记言序目》，倡“通商惠工”，嘉定十六年卒。','Taught sixteen years in Wenzhou, leaving a pioneering philosophy of commerce and empirical inquiry.']],
       [1223,'文','“四民交致其用”：八百年前的永嘉工商实学','All four classes flourishing together: Yongjia pragmatism','当同时代多数儒者还在羞于言利时，叶适在温州水心村冷静地写下了“抑末厚本，非正论也”。这份尊重工商与实证的思想火种，穿越八百年依然在东南沿海熠熠生辉。','While most Confucians looked down on trade, Ye Shi argued calmly from Wenzhou that suppressing merchants weakens the realm—an insight that still resonates eight centuries later.',wiki('宋史/卷434')],
       ['1150年','1223年']);
+  }
+
+  // XXXIV. 明清吴门性灵与近现代史学群星 (13 figures -> 575 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,shixue:true,
+    title:['明清吴门性灵与近现代史学群星','Ming Wumen arts & modern Chinese historiography']});
+  Object.assign(places,{
+    昆山:['Kunshan, Jiangsu',120.98,31.39],公安:['Gong’an, Hubei',112.23,30.06],
+    松江:['Songjiang (Huating), Shanghai',121.23,31.03],北京:['Beijing',116.40,39.90],
+    上海:['Shanghai',121.47,31.23],昆明:['Kunming, Yunnan',102.71,25.04],
+    香港:['Hong Kong',114.17,22.32],吴江:['Wujiang (Kaixiangong), Jiangsu',120.64,31.14],
+    台北:['Taipei, Taiwan',121.56,25.03]
+  });
+  {
+    const wurl=x=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(x);
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('明代吴门画派与散文巨匠 · 沈周、文徵明、徐渭与归有光','Ming Wumen masters & prose (1467–1593)','沈周开吴门画派、文徵明诗书画四绝、徐渭青藤书屋创大写意、归有光以《项脊轩志》动人千古，绘就明代江南最温润又最炽热的文人画卷。','Shen Zhou, Wen Zhengming, Xu Wei and Gui Youguang—the artistic and literary soul of Ming Jiangnan.');
+    life('shenzhou','沈周','Shen Zhou','ming',1427,1509,'启南 · 石田先生 · 吴门画派鼻祖','Founder of the Ming Wumen painting school & foremost of the Four Masters',['沈石田','白石翁'],
+      ['《明史·隐逸传》',wiki('明史/卷298')],wurl('沈周'),print('Shen_Zhou_at_age_80.Palace_Museum_Beijing.jpg',115,315,270,566,800),
+      '沈周，字启南，号石田，晚号白石翁，长洲（今江苏苏州）人，明代杰出画家、诗人，“明四家”（沈周、文徵明、唐寅、仇英）之首，吴门画派创始人。他出身江南书画世家，终身隐居不仕、侍母尽孝，筑“有竹居”吟诗作画。其山水上追董巨与元四家，融合黄公望的苍润与倪瓒的简远，《庐山高图》《沧州趣图》雄浑浑厚，又首创文人写意花鸟《卧游图》。门下文徵明、唐寅皆成一代宗师，80岁自题肖像藏北京故宫博物院。',
+      'Founder of the Wumen school and leader of the Four Masters of Ming (1427–1509) who declined office in Suzhou, synthesized Yuan masters in Majestic Mount Lu, and mentored Wen Zhengming and Tang Yin.',
+      '沈周画的《庐山高图》是给谁祝寿的？','成化三年（1467年）沈周为老师陈宽七十寿辰精心绘制《庐山高图》，以巍峨高山比喻师恩崇高，今藏台北故宫博物院，被公认为吴门画派的开山丰碑。','He painted Majestic Mount Lu in 1467 to honor his teacher Chen Kuan’s seventieth birthday—now a centerpiece of the National Palace Museum in Taipei.',
+      [[1467,'苏州','四十岁绘《庐山高图》为师祝寿','Painting Majestic Mount Lu','为恩师陈宽七十大寿绘《庐山高图》，奠定吴门画派雄浑温润之宗。','Painted Majestic Mount Lu for his teacher’s birthday, inaugurating the Wumen school.'],
+       [1495,'苏州','筑有竹居传授文徵明唐寅画艺','Mentoring Wen Zhengming & Tang Yin','终身不仕，在苏州相城有竹居讲艺论诗，培育文徵明等一代画坛巨匠。','Taught Wen Zhengming and Tang Yin from his Bamboo Residence in Suzhou.',['约1495年 · 苏州有竹居','c. 1495; Suzhou']],
+       [1506,'苏州','八十岁留自题肖像正德四年卒','Portrait at 80 & passing','八十岁作自题像诗坦然面对生死，1509年卒于苏州，年八十三。','Inscribed his famous 80-year-old portrait (Beijing Palace Museum) before passing at eighty-two.']],
+      [1467,'文','《庐山高图》与有竹居：吴门画派的温厚开山','Majestic Mount Lu: gentle founder of the Wumen school','沈周一生不求官爵、只守江南烟水与师友温情，八十岁对着肖像笑题“人谓眼差小，又说颧太窄，我自不能知，亦不知其失”。这份从容宽厚，正是吴门画派最迷人的底色。','Declining office for friendship and Jiangnan hills, Shen Zhou inscribed his own 80-year-old portrait with gentle humor—capturing the warm soul of Wumen art.',wiki('明史/卷298')],
+      ['1427年','1509年']);
+    life('wenzhengming','文徵明','Wen Zhengming','ming',1470,1559,'徵仲 · 衡山居士 · 吴门四才子','Polymath of Ming Suzhou excelling in poetry, prose, calligraphy & painting',['文壁','文衡山'],
+      ['《明史·文苑传》',wiki('明史/卷287')],wurl('文徵明'),print('Portrait_of_Wen_Zhengming.jpg',270,310,205,761,800),
+      '文徵明，初名壁，字徵明，更字徵仲，号衡山居士，长洲（今江苏苏州）人，明代杰出书画家、文学家，与唐寅、祝允明、徐祯卿并称“吴门四才子”，与沈周、唐寅、仇英并称“明四家”。他早年九次乡试落第仍笃志不倦，学画于沈周、学书于李应祯、学文于吴宽，五十四岁始以岁贡入京任翰林院待诏，三年即辞官归苏州主持吴门艺坛三十余年。其小楷《离骚经》、行书《赤壁赋》与青绿细笔《拙政园图》清雅绝伦，九十岁伏案书墓志铭掷笔而逝。',
+      'Suzhou polymath (1470–1559), one of both the Four Talents and Four Masters of Ming, who persevered through nine failed exams to lead Jiangnan poetry, calligraphy and painting until dying brush-in-hand at ninety.',
+      '文徵明九次乡试落榜，是怎么成为晚明文坛盟主的？','他从不因科场失意自暴自弃，反而每天清晨临写《千字文》十本、深耕诗文书画，连九十岁高龄去世当天都还在替人书写墓志铭——用七十年的“笨功夫”熬出了最清雅的传奇！','Unbroken by nine exam failures, he copied the Thousand Character Classic ten times every morning and brushed his final inscription on the very day he died at ninety.',
+      [[1500,'苏州','师承沈周跻身吴门四才子','Wumen Four Talents','在苏州随沈周学画，与唐寅、祝允明诗酒唱和，声誉渐隆。','Trained under Shen Zhou and joined Tang Yin and Zhu Yunming as Suzhou’s celebrated Four Talents.',['约1500年 · 苏州吴门','c. 1500; Suzhou']],
+       [1523,'北京','五十四岁入京任翰林院待诏','Hanlin Academy in Beijing','以岁贡推荐入北京任翰林待诏参修《武宗实录》，厌倦官场三年后乞归。','Served three years at the Hanlin Academy in Beijing before happily retiring home.'],
+       [1551,'苏州','主持吴门艺坛绘《拙政园图》至九十岁','Leading Suzhou arts to age 90','归隐玉磬山房三十余年，绘《拙政园图》《真赏斋图》，1559年九十岁掷笔而逝。','Led Suzhou’s cultural world for over three decades, passing brush-in-hand at ninety in 1559.']],
+      [1551,'文','九试不第到九十掷笔：文徵明的“衡山清风”','From nine failed exams to dying brush-in-hand at ninety','唐寅靠天才惊艳，文徵明却靠七十年的清正与坚持成为吴门灵魂。他定下的“不与藩王、宦官、外夷作画”三不戒律，让江南文人画有了挺直的骨气。','Where Tang Yin dazzled with flash, Wen Zhengming anchored Ming art through seventy years of discipline and fierce personal integrity.',wiki('明史/卷287')],
+      ['1470年','1559年']);
+    life('xuwei','徐渭','Xu Wei','ming',1521,1593,'文长 · 青藤道士 · 大写意鼻祖','Ming visionary painter, dramatist & strategist of Shaoxing',['徐文长','青藤道士','天池生'],
+      ['《明史·文苑传》',wiki('明史/卷288')],wurl('徐渭'),print('Xu_Wei_portrait.jpg',85,175,365,525,800),
+      '徐渭，字文长，号青藤道士、天池生，山阴（今浙江绍兴）人，明代最具狂放天才气质的画家、书法家、戏曲家与军事幕僚。少聪颖却八次乡试不第，曾入浙直总督胡宗宪幕府参与东南抗倭谋划，代写《献白鹿表》名动朝野。胡宗宪获罪下狱后徐渭忧惧发狂，入狱七年获友人张元忭营救出狱。他以淋漓泼墨创立中国大写意花鸟画，《墨葡萄图》《杂花图卷》打破工细束缚；撰杂剧《四声猿》与首部南戏理论《南词叙录》。齐白石自叹“恨不生三百年前，为青藤磨墨理纸”。',
+      'Fierce Ming genius of Shaoxing (1521–1593), anti-pirate strategist, playwright of Four Cries of the Gibbon, and founder of bold splashing-ink xieyi flower painting admired by Bada Shanren and Qi Baishi.',
+      '为什么齐白石和郑板桥都自称是“青藤门下走狗”？','在徐渭之前，花鸟画多讲求工整秀雅；徐渭把满腔悲愤化作奔腾不羁的泼墨狂草，在《墨葡萄图》上题“半生落魄已成翁，独立书斋啸晚风”，彻底解放了中国写意画的灵魂！','Xu Wei shattered polite, tidy flower painting with tempestuous splashing ink and raw personal emotion—liberating expressive Chinese brushwork for the next four centuries.',
+      [[1558,'杭州','入胡宗宪幕府筹划东南抗倭','Advisor to Hu Zongxian','受浙直总督胡宗宪礼聘入幕，出谋划策抗击倭寇并草拟《献白鹿表》。','Advised Supreme Commander Hu Zongxian in Hangzhou during coastal anti-pirate campaigns.'],
+       [1573,'绍兴','出狱后居青藤书屋创大写意画','Green Vine Study & ink revolution','历经七年牢狱重获自由，居绍兴青藤书屋泼墨作《墨葡萄图》与《四声猿》。','Released after seven years in prison, forged splashing-ink xieyi painting in Shaoxing’s Green Vine Study.'],
+       [1593,'绍兴','贫病交加卒于绍兴留青藤墨魂','Passing in Shaoxing','晚年穷困卖画为生，万历二十一年病逝绍兴，袁宏道为作传令其名震海内。','Died in poverty in 1593 before Yuan Hongdao’s biography propelled his art to eternal fame.']],
+      [1573,'文','《墨葡萄图》与青藤书屋：泼墨炸开的大写意革命','Ink Grapes in Green Vine Study: the splashing-ink revolution','“笔底明珠无处卖，闲抛闲掷野藤中。”一生坎坷疯癫的徐渭，把所有的不平与孤傲都倾泻进一池浓墨里，成就了明清写意花鸟最惊雷般的一声呐喊。','“Nowhere to sell the bright pearls beneath my brush—toss them freely among wild vines.” Xu Wei poured a shattered life into thunderous ink that transformed Chinese art.',wiki('明史/卷288')],
+      ['1521年','1593年']);
+    life('guiyouguang','归有光','Gui Youguang','ming',1507,1571,'熙甫 · 震川先生 · 《项脊轩志》','Ming prose master & author of Record of Xiangji Studio',['归震川','归熙甫'],
+      ['《明史·文苑传》',wiki('明史/卷287')],wiki('項脊軒志'),print('Gui_Youguang.jpg',115,380,175,393,800),
+      '归有光，字熙甫，号震川，昆山（今江苏昆山）人，明代中后期最伟大的散文家，“唐宋派”核心代表。他九岁能文，却八次会试落第，在嘉定安亭江边讲学二十年，直至六十岁（1565年）才考中进士，官终南京太仆寺丞。面对当时“文必秦汉”的拟古风气，归有光力主回归唐宋古文自然真挚传统，尤擅以极其平实的家常琐事抒写深沉骨肉之情——十八岁所作《项脊轩志》及后来补记的“庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣”，成为中国古代抒情散文千古绝唱。',
+      'Great Ming prose master of Kunshan (1507–1571) who resisted sterile archaism, passed the metropolitan exam at age sixty, and moved generations with the quiet domestic grief of Record of Xiangji Studio.',
+      '《项脊轩志》最后那句枇杷树，为什么能让千年读者瞬间落泪？','全文没有一句嚎啕大哭，只是在写完老屋与亲人记忆十余年后，轻轻补了一句“庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣”——树越长越茂盛，人却永不归来，克制到了极致反而最痛彻心扉。','Without a single dramatic outcry, a brief postscript noting how the loquat tree planted the year his wife died now stands tall as a canopy turns quiet restraint into unbearable tenderness.',
+      [[1524,'昆山','十八岁在昆山老屋作《项脊轩志》','Writing Record of Xiangji Studio','修葺百年老屋南阁子并作《项脊轩志》，后补记亡妻手植枇杷树成千古绝唱。','Renovated his tiny Kunshan study at eighteen and later added his immortal postscript on the loquat tree.'],
+       [1542,'上海','徙居嘉定安亭江讲学二十年','Twenty years teaching at Anting','八次会试不第，在安亭江畔设馆授徒，弟子数百人，被尊“震川先生”（标上海嘉定）。','Taught hundreds of students along the Anting River near Shanghai through decades of exam setbacks.',['1542—1565年 · 安亭讲学（标上海嘉定）','1542–1565; Jiading, Shanghai']],
+       [1565,'北京','六十岁登进士第后任南京太仆寺丞','Exam success at 60 & passing','嘉靖四十四年六十岁终登进士第，任长兴知县、南京太仆寺丞，1571年卒。','Finally passed the jinshi exam at sixty in 1565 and served until his death in 1571.']],
+      [1524,'文','《项脊轩志》：一棵枇杷树撑起的明代真情散文','Record of Xiangji Studio: a loquat tree and Ming prose renewal','当满朝文人都在模仿秦汉古奥字句时，归有光低头看见了漏雨的小阁楼、祖母轻掩的门扉、亡妻手植的枇杷树。他证明了最伟大的文章，永远长在最真诚的人间烟火里。','While court writers imitated ancient bronze inscriptions, Gui Youguang looked at a leaky attic and a growing loquat tree—proving great prose grows from honest human love.',wiki('明史/卷287')],
+      ['1507年','1571年']);
+
+    path('晚明性灵、南北宗论与“史学二陈” · 袁宏道、董其昌、陈垣与陈寅恪','Late Ming spirit & the Two Chens of modern history (1595–1969)','袁宏道倡“独抒性灵”、董其昌立南北宗画论、陈垣精研校勘宗教史、陈寅恪以“独立之精神，自由之思想”照亮现代中国学术。','Yuan Hongdao, Dong Qichang, and modern China’s twin historiographical titans Chen Yuan and Chen Yinke.');
+    life('yuanhongdao','袁宏道','Yuan Hongdao','ming',1568,1610,'中郎 · 石公 · 公安派领袖','Leader of the late Ming Gong’an school championing personal authenticity',['袁中郎','袁石公'],
+      ['《明史·文苑传》',wiki('明史/卷288')],wiki('滿井遊記'),print('袁宏道.jpg',380,65,245,744,800),
+      '袁宏道，字中郎，号石公，湖广公安（今湖北公安）人，晚明文学革新“公安派”核心领袖，与兄袁宗道、弟袁中道并称“三袁”。万历二十年（1592年）进士，任吴县（今苏州）知县政声卓著，却因厌倦官场繁文缛节辞官漫游西湖、绍兴。他受思想家李贽启发，旗帜鲜明提出“独抒性灵，不拘格套”，反对复古抄袭，极力推崇《水浒传》《金瓶梅》与民间山歌的真情实感。其游记小品《满井游记》《晚游六桥待月记》清新灵动，并慧眼发掘徐渭传世画名。',
+      'Leader of the late Ming Gong’an literary school (1568–1610) who championed “expressing one’s innate spirit without rigid formulas,” wrote sparkling travel vignettes, and rescued Xu Wei from obscurity.',
+      '袁宏道对明清白话小说有什么惊人的前瞻评价？','在士大夫把小说视为“小道”的明代，袁宏道公开把《水浒传》与《史记》、把《西厢记》与《离骚》并列，认为真性情的白话文学远胜虚伪的复古诗文！','At a time when scholars dismissed fiction, Yuan Hongdao ranked Water Margin alongside the Shiji, declaring heartfelt vernacular writing superior to stiff archaic imitation.',
+      [[1595,'苏州','任吴县令漫游江南倡“独抒性灵”','Magistrate of Suzhou & Xingling','任吴县知县廉明高效，旋即弃官游西湖、绍兴，发掘徐渭并确立公安派纲领。','Governed Suzhou with acclaim before resigning to roam Jiangnan, championing Xingling authenticity and discovering Xu Wei.'],
+       [1599,'北京','任顺天府教授作《满井游记》','Spring Outing at Manjing','复出任顺天府儒学教授，春游北京郊外写就清新名篇《满井游记》。','Wrote his beloved spring vignette Excursion to Manjing outside Beijing.'],
+       [1610,'公安','官至稽勋郎中归乡公安病逝','Return to Gong’an & passing','辞官归湖北公安营建柳浪馆，万历三十八年卒，年仅四十三岁。','Retired home to Gong’an in Hubei, where he passed at forty-two in 1610.']],
+      [1595,'文','“独抒性灵，不拘格套”：晚明小品文的清风','Expressing innate spirit: the fresh breeze of late Ming essays','无论是西湖月色下的游人如织，还是北京早春柳条将舒未舒的生机，在袁宏道笔下都鲜活如昨。他替晚明文坛打开了一扇透气的大窗，也让“性灵”成了中国散文最灵动的基因。','Whether describing moonlit crowds at West Lake or Beijing’s earliest spring thaw, Yuan Hongdao threw open the windows of Ming prose to fresh air and genuine feeling.',wiki('明史/卷288')],
+      ['1568年','1610年']);
+    life('dongqichang','董其昌','Dong Qichang','ming',1555,1636,'玄宰 · 思白 · 南北宗画论宗师','Late Ming painter, calligrapher & theorist of the Northern/Southern schools',['董玄宰','董思白','香光居士'],
+      ['《明史·文苑传》',wiki('明史/卷288')],wurl('董其昌'),print('董其昌.jpg',365,95,165,800,744),
+      '董其昌，字玄宰，号思白、香光居士，松江华亭（今上海松江）人，晚明最具影响力的书画家、鉴藏家与美术理论家。万历十七年（1589年）进士，官至南京礼部尚书。他总结历代山水画史，提出著名的“南北宗论”——借禅宗南北分派，将重水墨渲染与文人意趣的王维、董巨、元四家尊为“南宗”正脉，深刻左右了此后三百年清代画坛与康熙、乾隆宫廷审美。其行草书飘逸秀润，《秋兴八景图》空灵疏秀，并创“松江画派”。',
+      'Preeminent late Ming painter, calligrapher and art theorist from Songjiang (1555–1636) whose Northern and Southern Schools theory canonized literati ink painting for three centuries.',
+      '董其昌的“南北宗论”是按地理南北划分的吗？','不是！他借禅宗“南顿北渐”比喻艺术风格：北宗指李思训、马远、夏圭等工整刚健的青绿院体画，南宗指王维、董源、黄公望等注重笔墨写意与顿悟意趣的文人水墨画。','Not geographic—borrowing Chan Buddhism’s Sudden/Gradual split, he contrasted crisp academic court painting (“Northern”) with expressive literati ink landscapes (“Southern”).',
+      [[1589,'北京','万历进士入翰林兼擅书画鉴藏','Hanlin scholar in Beijing','登进士第授翰林编修，广泛观摩京师及江南名迹，酝酿书画理论体系。','Entered the Hanlin Academy and studied masterworks across northern and southern collections.'],
+       [1620,'松江','绘《秋兴八景图》立“南北宗论”','Eight Autumn Scenes & art theory','在华亭画禅室著《画旨》《画眼》，绘《秋兴八景图》，确立文人画理论正统。','Painted Eight Autumn Scenes and crystallized his Northern/Southern Schools theory in Songjiang.'],
+       [1636,'松江','官至礼部尚书卒于华亭年八十二','Passing in Songjiang','崇祯间官至南京礼部尚书，1636年卒于故里，谥文敏。','Served as Minister of Rites in Nanjing before passing in Songjiang at eighty-one.']],
+      [1620,'文','《画禅室随笔》与南北宗论：重塑三百年中国画史的理论家','Notes from the Painting-Chan Studio: reshaping Chinese art history','无论后人如何评说董其昌的画史偏爱，他把山水画从“模仿山川外貌”彻底推向“笔墨抽象结构与文人意境”，开启了清代四王、八大与石涛共同对话的广阔美学空间。','By elevating ink brushwork and inner spirit over literal scenery, Dong Qichang framed the aesthetic conversation of Qing painting from the Four Wangs to Shitao.',wiki('明史/卷288')],
+      ['1555年','1636年']);
+    life('chenyuan','陈垣','Chen Yuan','roc',1880,1971,'援庵 · 史学四大家 · 辅仁北师大校长','Modern Chinese historian of religion & textual criticism, one of the Four Great Historians',['陈援庵'],
+      ['维基百科 · 陈垣与《史讳举例》',wurl('陈垣')],wurl('史讳举例'),print('Chen_Yuan.jpg',165,80,295,607,800),
+      '陈垣，字援庵，广东新会人，中国近现代杰出历史学家、教育家，与陈寅恪、吕思勉、钱穆并称现代“史学四大家”，又与陈寅恪并誉“史学二陈”。早年自学成才，精研中国宗教史（景教、摩尼教、伊斯兰教、佛教与基督教入华史）、元史、年代学与校勘学，所著《元西域人华化考》《史讳举例》《校勘学释例》《中西回史日历》皆为开山典范，毛泽东称其为“国宝”。1926年起长期担任辅仁大学校长，抗战北平沦陷期间坚持气节写就“抗战史学”名著，新中国成立后任北京师范大学校长至逝世。',
+      'Self-taught titan of modern Chinese historiography (1880–1971), paired with Chen Yinke as the “Two Chens,” who pioneered Chinese religious history, chronology and textual criticism while leading Fu Jen and Beijing Normal University.',
+      '陈垣在日伪占领下的北平写了哪些“以史明志”的著作？','七七事变后北平沦陷，陈垣坚守辅仁大学不向日伪低头，接连写出《明季滇黔佛教考》《清初僧诤记》《通鉴胡注表微》，借明末清初遗民高僧的气节激励国人，史称“有意义之史学”！','During the Japanese occupation of Beijing, he remained at Fu Jen University and wrote histories of late-Ming loyalist monks and Hu Sanxing’s Song-collapse commentary to quietly sustain national resolve.',
+      [[1923,'北京','撰《元西域人华化考》奠基宗教史学','Western Regions Scholars in Yuan','任北京大学研究所国学门导师，以精密考据开创中国多元宗教史与历史年代学。','Pioneered the study of religious exchange and historical chronology in Beijing.'],
+       [1926,'北京','执掌辅仁大学抗战坚守北平气节','President of Fu Jen University','任辅仁大学校长二十余年，北平沦陷期间著《通鉴胡注表微》明志抗敌。','Led Fu Jen University for over two decades, maintaining moral defiance throughout the wartime occupation.'],
+       [1952,'北京','任北京师范大学校长桃李满天下','President of Beijing Normal University','1952年起任北京师范大学校长兼中科院历史二所所长，1971年病逝北京，年九十二。','Served as President of Beijing Normal University until his passing at ninety-one in 1971.']],
+      [1926,'史','“史学二陈”与有意义之史学：从自学奇才到北平国宝','The Two Chens & meaningful history: Beijing’s scholarly bedrock','没有留洋学位，全凭苦读与严谨实证成为世界公认的宗教史与校勘学泰斗。在北平最黑暗的沦陷岁月里，陈垣用《通鉴胡注表微》证明了考据之学同样能挺起民族的脊梁。','Self-taught yet globally revered, Chen Yuan proved during occupied Beijing’s darkest winters that rigorous textual scholarship can also be an act of quiet patriotism.',wurl('陈垣')],
+      ['1880年','1971年']);
+    life('chenyinke','陈寅恪','Chen Yinke','roc',1890,1969,'鹤寿 · 教授的教授 · 独立之精神','Polyglot modern historian of Sui–Tang China & Qinghua mentor',['陈恪'],
+      ['维基百科 · 陈寅恪与《隋唐制度渊源略论稿》',wurl('陈寅恪')],wurl('柳如是别传'),print('陈寅恪.jpg',60,115,430,541,800),
+      '陈寅恪，江西义宁（今修水）人，生于长沙，中国现代最具传奇色彩的历史学家与古典文学研究大家，位列“史学四大家”。青年游学日本、德国、瑞士、法国与美国十六年，通晓梵文、巴利文、藏文、满文、蒙文、突厥文等二十余种古今文字，1925年应聘清华大学国学研究院四大导师，被梁启超赞为“教授的教授”。1929年为王国维撰碑铭“独立之精神，自由之思想”传诵天下。抗战流亡昆明著《隋唐制度渊源略论稿》《唐代政治史述论稿》；晚年在广州中山大学双目失明仍口述完成八十五万字《柳如是别传》。',
+      'Legendary polyglot historian (1890–1969) fluent in over twenty languages, “professor of professors” at Tsinghua, author of foundational Sui–Tang institutional studies, and blind author of the monumental Biography of Liu Rushi.',
+      '陈寅恪晚年双目失明，是怎么写完八十五万字《柳如是别传》的？','他靠惊人的记忆力背诵浩如烟海的明清诗集与史料，在广州康乐园请助手黄萱逐字查核古籍、由他口述成章，历时十年写成这部“以诗证史”的巅峰巨著！','Relying on an astonishing memory of Ming–Qing poetry and archives, he dictated 850,000 characters over a decade in Guangzhou with his assistant Huang Xuan checking every citation.',
+      [[1925,'北京','任清华大学国学研究院四大导师','Tsinghua Institute of Chinese Learning','与王国维、梁启超、赵元任同任清华导师，1929年撰《王观堂先生纪念碑铭》。','Joined Tsinghua’s four great mentors and penned the immortal Wang Guowei memorial inscription in 1929.'],
+       [1940,'昆明','西南联大著隋唐史双璧名著','Sui–Tang masterpieces in Kunming','抗战南迁任教西南联大，著《隋唐制度渊源略论稿》《唐代政治史述论稿》奠基现代唐史研究。','Authored his revolutionary Sui–Tang institutional and political histories during wartime exile in Kunming.'],
+       [1964,'广州','康乐园盲目口述成《柳如是别传》','Biography of Liu Rushi in Guangzhou','任教广州中山大学，双目失明膑足卧榻仍坚持十年口述完成八十五万字巨著，1969年卒。','Despite total blindness at Sun Yat-sen University, completed his 850,000-character Biography of Liu Rushi before passing in 1969.']],
+      [1925,'文','“独立之精神，自由之思想”：清华园到康乐园的不灭灯火','Independent spirit, free thought: from Tsinghua to Guangzhou','从清华园石碑上的十二个字，到广州康乐园盲目口述十年写就的《柳如是别传》，陈寅恪用一生守护着学术尊严与文化薪火，至今仍是无数读书人心中的精神坐标。','From twelve immortal words carved at Tsinghua to ten years of blind dictation in Guangzhou, Chen Yinke remains the enduring north star of Chinese scholarly integrity.',wurl('陈寅恪')],
+      ['1890年','1969年']);
+
+    path('现代通史、古史辨、社会学与历史地图泰斗 · 吕思勉、钱穆、顾颉刚、费孝通与谭其骧','Modern general history, sociology & historical geography (1923–1987)','吕思勉开白话通史先河、钱穆《国史大纲》倡温情敬意、顾颉刚创古史辨与《禹贡》、费孝通写《乡土中国》、谭其骧主编《中国历史地图集》压轴致敬青衫舆图！','Lü Simian, Qian Mu, Gu Jiegang, Fei Xiaotong and Tan Qixiang—the architects of modern Chinese historiography and historical cartography.');
+    life('lvsimian','吕思勉','Lü Simian','roc',1884,1957,'诚之 · 史学四大家 · 《白话本国史》','Modern Chinese historian who read the Twenty-Four Histories multiple times',['吕诚之'],
+      ['维基百科 · 吕思勉与《白话本国史》',wurl('吕思勉')],wurl('白话本国史'),print('Lü_Simian.jpg',45,65,485,578,800),
+      '吕思勉，字诚之，江苏常州人，中国现代最具功力的通史大家，与陈垣、陈寅恪、钱穆并称“史学四大家”。他早年自学成才，曾两度通读整部《二十四史》并做海量札记，1923年出版中国第一部用白话文写成的通史巨著《白话本国史》，以严谨社会经济视角颠覆旧式帝王家谱史观。自1926年起长期在上海光华大学（今华东师范大学前身）任教，培养了钱穆（中学时代弟子）、严耕望、谭其骧等大批史学名家，著有《中国通史》《先秦史》《秦汉史》《两晋南北朝史》《隋唐五代史》等千万言巨著。',
+      'One of modern China’s Four Great Historians (1884–1957), who read the entire Twenty-Four Histories multiple times, authored China’s first vernacular general history, and mentored Qian Mu and Tan Qixiang.',
+      '吕思勉的中学学生里居然走出过另一位“史学四大家”？','正是钱穆！吕思勉在常州府中学堂教历史时，就曾破格赏识并启发少年钱穆，后来在上海又指导青年谭其骧，堪称现代中国史学的“超级导师”！','Yes—he taught young Qian Mu in Changzhou middle school and later guided Tan Qixiang in Shanghai, nurturing an entire generation of modern historians.',
+      [[1923,'上海','出版中国首部《白话本国史》','China’s first vernacular history','在上海商务印书馆出版《白话本国史》，首开现代白话通史与社会史先河。','Published China’s first vernacular general history with Commercial Press in Shanghai.'],
+       [1940,'上海','上海孤岛闭门著成《中国通史》','General History of China in wartime','抗战期间坚守上海光华大学，闭门潜心撰成《中国通史》与多部断代史巨著。','Wrote his classic General History of China and multi-volume dynastic histories in wartime Shanghai.'],
+       [1957,'上海','执教华东师大病逝留千万言史稿','Passing at East China Normal Univ.','新中国成立后任华东师范大学历史系教授，1957年病逝上海，遗泽深远。','Taught at East China Normal University until his passing in Shanghai in 1957.']],
+      [1923,'史','通读二十四史两遍：《白话本国史》的厚重底气','Reading the Twenty-Four Histories twice: Lü Simian’s depth','在浮躁与标签盛行的年代，吕思勉一辈子只做了一件事：把中国两千年正史与笔记扎扎实实读透，再用最平易的白话讲给普通人听。他写出的不仅是通史，更是普通中国人看清自己来路的灯盏。','By reading the entire official historical canon twice over and writing in clear vernacular, Lü Simian handed ordinary readers a steady lantern into China’s past.',wurl('吕思勉')],
+      ['1884年','1957年']);
+    life('qianmu','钱穆','Qian Mu','roc',1895,1990,'宾四 · 史学四大家 · 《国史大纲》','Modern Chinese historian & founder of Hong Kong’s New Asia College',['钱宾四'],
+      ['维基百科 · 钱穆与《国史大纲》',wurl('钱穆')],wurl('国史大纲'),print('錢穆.jpg',65,75,425,550,800),
+      '钱穆，字宾四，江苏无锡人，中国现代杰出历史学家、思想家、教育家，“史学四大家”之一。他以中学辍学之身苦读成才，从乡村小学教师起步，1930年凭《刘向歆父子年谱》获顾颉刚破格推荐入燕京大学、北京大学执教，旋即成为北平最受欢迎的中国通史名师。抗战期间在昆明西南联大与宜良岩泉寺著成传世巨著《国史大纲》，提出对本国历史当怀“温情与敬意”。1949年南赴香港白手起家创办新亚书院（今香港中文大学核心书院之一），1967年迁居台北素书楼讲学至九十六岁辞世。',
+      'Self-taught historian and educator (1895–1990), one of the Four Great Historians, who wrote Outline of National History in wartime Yunnan urging “warmth and reverence” for China’s past and founded New Asia College in Hong Kong.',
+      '钱穆《国史大纲》扉页上那段最著名的话写了什么？','“凡读本书请先具下列诸信念：一、当信任何一国之国民……对其本国已往历史略有所知；二、所谓对其本国已往历史略有所知者，尤必附随一种对其本国已往历史之温情与敬意。”','On its opening page he urged every reader to know their nation’s past—and above all to approach it with “warmth and reverence.”',
+      [[1931,'北京','自乡村教师跃登北大史学讲台','From village teacher to Peking Univ.','由顾颉刚力荐入燕京、北大主讲中国通史，堂堂爆满，著《中国近三百年学术史》。','Recommended by Gu Jiegang from a rural school to Peking University, packing every lecture hall.'],
+       [1940,'昆明','抗战烽火中完成《国史大纲》','Writing Outline of National History','在西南联大与云南宜良岩泉寺历时一年半写成《国史大纲》，激励抗战人心。','Completed Outline of National History in wartime Yunnan, uplifting national morale.'],
+       [1949,'香港','白手起家创办香港新亚书院','Founding New Asia College','在香港深水埗桂林街艰难创办新亚书院，1967年后居台北素书楼著书至1990年卒。','Founded New Asia College in Hong Kong before spending his final decades lecturing at Sushulou in Taipei.']],
+      [1940,'文','“温情与敬意”：战火中写就的《国史大纲》','Warmth and reverence: Outline of National History in wartime','1938年的西南山寺里，日军战机掠过天空，钱穆在油灯下疾书《国史大纲》。他知道一个民族在最危难的时刻，唯有看见自己数千年文明生生不息的脉络，才能挺起不屈的胸膛。','By oil lamp under wartime skies in Yunnan, Qian Mu wrote to remind a beleaguered nation of the deep, resilient roots of its civilization.',wurl('钱穆')],
+      ['1895年','1990年']);
+    life('gujiegang','顾颉刚','Gu Jiegang','prc',1893,1980,'铭坚 · 古史辨派 · 《禹贡》学会','Founder of the Doubting Antiquity school & co-founder of historical geography',['顾铭坚'],
+      ['维基百科 · 顾颉刚与《古史辨》',wurl('顾颉刚')],wurl('古史辨'),print('顾颉刚院士.png',140,60,260,587,800),
+      '顾颉刚，江苏苏州人，中国现代最具革命性的历史学家、民俗学家与历史地理学奠基人，古史辨学派创始人。1920年毕业于北京大学，1923年提出震撼学界的“层累地造成的中国古史”假说，主编七册《古史辨》，彻底打破数千年盲从三皇五帝传说的旧观念，以实证眼光重审先秦典籍。1934年他与青年弟子谭其骧在北平共同创立《禹贡》学会并创办《禹贡》半月刊，将传统沿革地理推升为现代历史地理学；晚年又主持标点《资治通鉴》与《二十四史》，嘉惠亿万读者。',
+      'Revolutionary modern historian from Suzhou (1893–1980) who founded the Doubting Antiquity (Gushibian) school, co-founded the Yugong Society for historical geography with Tan Qixiang, and led the modern punctuation of the Twenty-Four Histories.',
+      '顾颉刚提出的“层累地造成的中国古史”是什么意思？','他发现时代越晚，古书里出现的上古帝王反而越早、越神圣（周代只说禹，春秋有尧舜，战国才有黄帝，汉代再加盘古）——就像滚雪球一样层层累加，这一洞见彻底革新了中国古史研究方法！','He demonstrated that the later a text was written, the earlier and grander its mythical emperors became—like layers of a snowball—revolutionizing modern textual archaeology.',
+      [[1923,'北京','提出“层累古史说”主编《古史辨》','Doubting Antiquity movement','在《读书杂志》发表古史讨论引发学界震动，开启现代实证古史研究。','Published his landmark “layered antiquity” thesis, sparking modern critical historiography.'],
+       [1934,'北京','与谭其骧共创《禹贡》学会','Founding the Yugong Society','在北平燕京大学与谭其骧共同发起《禹贡》学会，奠基中国现代历史地理学。','Co-founded the Yugong Society with Tan Qixiang, launching modern Chinese historical geography.'],
+       [1958,'北京','主持标点《二十四史》惠泽后世','Punctuating the Twenty-Four Histories','在北京主持组织全国史家完成《资治通鉴》与《二十四史》现代标点校勘，1980年卒。','Directed the monumental modern punctuated edition of the Twenty-Four Histories before passing in 1980.']],
+      [1934,'史','从《古史辨》到《禹贡》：推倒神坛，丈量山河','From Gushibian to Yugong: questioning myth and mapping rivers','顾颉刚一手推倒了层层附会的上古神坛，一手与谭其骧创办《禹贡》学会，把中国史学从书斋空谈带回真实的山川地理与民俗田野，更为今天我们阅读标点本《二十四史》铺平了道路。','With one hand Gu Jiegang dismantled accumulated myths; with the other he launched historical geography and modern punctuated classics.',wurl('顾颉刚')],
+      ['1893年','1980年']);
+    life('feixiaotong','费孝通','Fei Xiaotong','prc',1910,2005,'乡土中国 · 江村经济 · 社会学泰斗','Founder of modern Chinese sociology & anthropology, author of From the Soil',['费老'],
+      ['维基百科 · 费孝通与《乡土中国》',wurl('费孝通')],wurl('乡土中国'),print('Xiaotong.jpg',210,55,295,600,800),
+      '费孝通，江苏吴江人，中国现代社会学与人类学最伟大的奠基人。1936年在姐姐费达生协助下深入家乡吴江开弦弓村开展田野调查，赴伦敦政治经济学院师从马林诺夫斯基写成英文名著《江村经济》，被誉人类学发展里程碑。抗战期间在昆明西南联大主持魁阁社会学工作站，1947年出版传世经典《乡土中国》，以“差序格局”“熟人社会”精准剖解中国传统社会肌理。晚年提出“中华民族多元一体格局”与“各美其美，美人之美，美美与共，天下大同”十六字箴言，享年九十五岁。',
+      'Founding titan of Chinese sociology and anthropology (1910–2005), author of Peasant Life in China and From the Soil, who coined the concept of China’s “pluralistic unity” and the maxim “Appreciate each beauty, share beauty in common.”',
+      '费孝通《乡土中国》里的“差序格局”是什么比喻？','他把中国传统人际关系比作把一块石头丢进水面泛起的一圈圈波纹：以自己为中心，由亲及疏一圈圈往外推开，伸缩自如——这个比喻至今仍是理解中国社会最精准的钥匙！','He compared Chinese social ties to concentric ripples spreading from a stone dropped in water—expanding outward from the self in flexible rings of kinship and trust.',
+      [[1936,'吴江','深入开弦弓村调研写就《江村经济》','Fieldwork in Kaixiangong village','在江苏吴江开弦弓村完成系统田野调查，后于伦敦写成《江村经济》震动世界学界。','Conducted groundbreaking village fieldwork in Wujiang that became Peasant Life in China.'],
+       [1947,'昆明','昆明魁阁耕耘出版《乡土中国》','From the Soil & wartime research','基于抗战昆明西南联大与魁阁长期农村调研讲稿，整理出版经典名著《乡土中国》。','Synthesized his wartime Yunnan fieldwork and lectures into the immortal classic From the Soil.',['1940—1947年 · 昆明魁阁与《乡土中国》','1940–1947; Kunming & From the Soil']],
+       [1988,'北京','提出“中华民族多元一体格局”','Pluralistic unity of the Chinese nation','晚年奔走边疆与苏南温州调研乡镇企业，提出“多元一体”理论与“美美与共”箴言，2005年卒。','Articulated China’s “pluralistic unity” theory and championed rural development before passing at ninety-four in 2005.']],
+      [1947,'文','《乡土中国》与“美美与共”：用双脚丈量中国的学者','From the Soil: the scholar who walked across China to understand it','从1936年吴江江村的桑基鱼塘，到晚年九十岁仍在奔走的苏南、温州与西部边疆，费孝通把学问真正写在了中国大地上。“各美其美，美美与共”，是他留给世界最温柔的文明智慧。','From Wujiang’s mulberry ponds in 1936 to remote frontiers in his eighties, Fei Xiaotong walked China to understand it—leaving the timeless call to honor every culture’s beauty.',wurl('费孝通')],
+      ['1910年','2005年']);
+    life('tanqixiang','谭其骧','Tan Qixiang','prc',1911,1992,'季龙 · 《中国历史地图集》主编','Founder of Chinese historical geography & chief editor of the Historical Atlas of China',['谭季龙'],
+      ['维基百科 · 谭其骧与《中国历史地图集》',wurl('谭其骧')],wurl('中国历史地图集'),print('谭其骧院士.jpg',80,85,445,600,800),
+      '谭其骧，字季龙，浙江嘉善人，生于沈阳，中国现代历史地理学最伟大的奠基人、中国科学院院士，复旦大学历史地理研究所创始人。1930年毕业于暨南大学，旋入燕京大学师从顾颉刚，1934年共同创办《禹贡》学会。自1955年起，谭其骧以国家之托领衔全国百余位学者，历经三十年寒暑、跨越动荡岁月，亲自主编完成八卷本划时代巨著《中国历史地图集》，系统考定从原始社会至清末长达数千年的疆域变迁、政区沿革、黄河河道变迁与七万余古地名，被誉为“二十世纪中国历史地理学最高丰碑”——亦是今日“青衫舆图”致敬的学术灯塔！',
+      'Architect of modern Chinese historical geography (1911–1992) and chief editor of the monumental eight-volume Historical Atlas of China—spending thirty years mapping millennia of borders, rivers and 70,000 ancient place names.',
+      '为什么说谭其骧先生是“青衫舆图”必须压轴致敬的灯塔？','今天我们能在屏幕上滑动时间轴、看见历代疆域政区与黄河改道变迁，背后正离不开谭其骧先生领衔百余位学者历时三十年考订出的八卷本《中国历史地图集》！将其作为第575位人物压轴收录，正是向中国历史地理学致以最高敬意。','Every time we slide a timeline across ancient borders, prefectures and shifting Yellow River courses, we stand on the shoulders of Tan Qixiang’s thirty-year Historical Atlas of China—making him the fitting 575th figure in Qingshan Atlas.',
+      [[1934,'北京','与恩师顾颉刚在北平共创《禹贡》学会','Co-founding the Yugong Society','在北平主编《禹贡》半月刊并发表《中国内地移民史》等开拓性论文。','Co-founded the Yugong Society in Beijing and pioneered Chinese historical migration and river studies.'],
+       [1955,'上海','复旦领衔启动《中国历史地图集》编绘','Launching the Historical Atlas of China','在复旦大学挑起编纂重任，率全国学者逐朝逐代考证七万余古地名与水系变迁。','Took the helm at Fudan University to lead a nationwide team mapping 70,000 historical place names.'],
+       [1987,'上海','历三十年八卷《中国历史地图集》全帙告成','Completing all eight volumes','历经三十二年寒暑，八卷本《中国历史地图集》全部出版问世，1992年病逝上海。','Completed all eight volumes of the Historical Atlas of China in 1987 before passing in Shanghai in 1992.']],
+      [1987,'史','三十年绘就八卷《中国历史地图集》：致敬中国历史地理灯塔','Thirty years for eight volumes: honoring the beacon of historical cartography','三十年光阴，七万多个古地名，从春秋列国到清末州府，从黄河东流到沧海桑田。谭其骧先生用毕生心血替中华文明画下了最精确的时空坐标，让后世每一个热爱历史的人，都能在地图上读懂山河。','Thirty years, eight volumes, and over 70,000 ancient place names—Tan Qixiang gave Chinese civilization its definitive spatial-temporal compass so future generations could read history right on the map.',wurl('谭其骧')],
+      ['1911年','1992年']);
   }
 
 
