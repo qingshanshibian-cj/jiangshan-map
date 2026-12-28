@@ -42,20 +42,6 @@ const STATIC_TAG_ASSETS = [
   'js/power.js',
   'js/rulers.js',
   'js/same_time.js',
-  'js/coast.js',
-  'js/voyages.js',
-  'js/jiashen.js',
-  'js/nanming.js',
-  'js/kangqian.js',
-  'js/jindai.js',
-  'js/minguo.js',
-  'js/silkwomen.js',
-  'js/liangdan.js',
-  'js/baigong.js',
-  'js/sijia.js',
-  'js/wenyi.js',
-  'js/xiqu.js',
-  'js/yuelv.js',
   'js/people.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
@@ -69,6 +55,20 @@ const STATIC_TAG_ASSETS = [
 const LAZY_ATTR_ASSETS = [
   { attr: 'data-v-snapshots', datasetKey: 'vSnapshots', relPath: 'js/atlas_snapshots.js' },
   { attr: 'data-v-i18n', datasetKey: 'vI18n', relPath: 'js/i18n_dict.js' },
+  { attr: 'data-v-coast', datasetKey: 'vCoast', relPath: 'js/coast.js' },
+  { attr: 'data-v-voyages', datasetKey: 'vVoyages', relPath: 'js/voyages.js' },
+  { attr: 'data-v-jiashen', datasetKey: 'vJiashen', relPath: 'js/jiashen.js' },
+  { attr: 'data-v-nanming', datasetKey: 'vNanming', relPath: 'js/nanming.js' },
+  { attr: 'data-v-kangqian', datasetKey: 'vKangqian', relPath: 'js/kangqian.js' },
+  { attr: 'data-v-jindai', datasetKey: 'vJindai', relPath: 'js/jindai.js' },
+  { attr: 'data-v-minguo', datasetKey: 'vMinguo', relPath: 'js/minguo.js' },
+  { attr: 'data-v-silkwomen', datasetKey: 'vSilkwomen', relPath: 'js/silkwomen.js' },
+  { attr: 'data-v-liangdan', datasetKey: 'vLiangdan', relPath: 'js/liangdan.js' },
+  { attr: 'data-v-baigong', datasetKey: 'vBaigong', relPath: 'js/baigong.js' },
+  { attr: 'data-v-sijia', datasetKey: 'vSijia', relPath: 'js/sijia.js' },
+  { attr: 'data-v-wenyi', datasetKey: 'vWenyi', relPath: 'js/wenyi.js' },
+  { attr: 'data-v-xiqu', datasetKey: 'vXiqu', relPath: 'js/xiqu.js' },
+  { attr: 'data-v-yuelv', datasetKey: 'vYuelv', relPath: 'js/yuelv.js' },
 ];
 
 function shortSha256(filePath) {
@@ -111,10 +111,11 @@ function applyHashesToIndexHtml(indexHtml, hashes) {
   const appTagRe = /<script\b[^>]*\bsrc="js\/app\.js\?v=[0-9a-zA-Z_.-]+"[^>]*><\/script>/;
   const appTagMatch = out.match(appTagRe);
   assert(appTagMatch, 'Expected <script ... src="js/app.js?v=..."> tag in index.html');
+  const lazyAttrs = LAZY_ATTR_ASSETS
+    .map(({ attr, relPath }) => ` ${attr}="${hashes[relPath]}"`)
+    .join('');
   const expectedAppTag =
-    `<script id="atlas-app-script" src="js/app.js?v=${hashes['js/app.js']}"` +
-    ` data-v-snapshots="${hashes['js/atlas_snapshots.js']}"` +
-    ` data-v-i18n="${hashes['js/i18n_dict.js']}"></script>`;
+    `<script id="atlas-app-script" src="js/app.js?v=${hashes['js/app.js']}"${lazyAttrs}></script>`;
   out = out.replace(appTagRe, expectedAppTag);
   return out;
 }

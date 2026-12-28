@@ -1646,60 +1646,70 @@
   }
 
   // Earlier or undated sites cannot reliably use a dated political snapshot.
-  const transition=window.ATLAS_TRANSITION;
-  const nanmingMaps=window.ATLAS_NANMING;
-  const kangqianMaps=window.ATLAS_KANGQIAN;
-  const jindaiMaps=window.ATLAS_JINDAI;
-  const minguoMaps=window.ATLAS_MINGUO;
-  const silkWomenMaps=window.ATLAS_SILKWOMEN;
-  const liangdanMaps=window.ATLAS_LIANGDAN;
-  const baigongMaps=window.ATLAS_BAIGONG;
-  const sijiaMaps=window.ATLAS_SIJIA;
-  const wenyiMaps=window.ATLAS_WENYI;
-  const xiquMaps=window.ATLAS_XIQU;
-  const yuelvMaps=window.ATLAS_YUELV;
+  // Thematic map bundles are lazy-loaded on demand with SHA-256 hashes from #atlas-app-script.
+  const lazyScripts=new Map();
+  function ensureScript(relPath,datasetKey,globalName){
+    if(window[globalName])return Promise.resolve(window[globalName]);
+    if(lazyScripts.has(relPath))return lazyScripts.get(relPath);
+    const p=new Promise((resolve,reject)=>{
+      const tag=document.getElementById('atlas-app-script');
+      const v=tag?.dataset?.[datasetKey];
+      const s=document.createElement('script');
+      s.src=v?relPath+'?v='+v:relPath;
+      s.onload=()=>resolve(window[globalName]);
+      s.onerror=()=>reject(new Error('Failed to load '+relPath));
+      document.body.append(s);
+    });
+    lazyScripts.set(relPath,p);
+    return p;
+  }
   const chronicleMeta={
-    liaodong:{data:transition,title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
-    jiashen:{data:transition,title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
-    nanming:{data:nanmingMaps,title:['南明山河流亡图','Southern Ming courts & frontiers'],seal:['南明','SM'],peer:'taiwan',tabs:{hongguang:['弘光','Hongguang'],longwu:['隆武·鲁','Longwu/Lu'],yuegui:['绍武·永历','Shaowu/YL'],daxi:['桂林·联明','Guilin/SW'],burma:['昆明·缅甸','Burma']},intro:['1644—1662 · 按政权与阶段切换视角。闽浙、粤桂曾多朝并立，勿将不同朝廷驻地连成单人逃亡线。','Switch by court and phase. Rival regimes overlapped; sites are not one continuous escape track.']},
-    taiwan:{data:nanmingMaps,title:['海上明月 · 郑成功与台湾','Zheng Chenggong & Taiwan'],seal:['东都','TW'],peer:'nanming',tabs:{'1':['1646–55','1646–55'],'2':['1659北伐','1659'],'3':['1661.4登岸','Apr 1661'],'4':['1661–62围城','1661–62'],'5':['1662缔约','1662']},intro:['1646—1662 · 兼采明郑与荷方档案，区分1661登岸与1662缔约撤离，不以直线冒充确证航线。','Cross-checks Ming-Zheng and VOC records; separates 1661 landing from 1662 treaty without drawing speculative sea tracks.']},
-    kangqian:{data:kangqianMaps,title:['康乾万里经略图','High Qing frontier campaigns'],seal:['康乾','KQ'],peer:'qingwen',tabs:{sanfan:['平三藩','Sanfan'],penghu:['澎湖·台湾','Taiwan'],nerchinsk:['尼布楚','Nerchinsk'],junggar:['准噶尔·伊犁','Ili'],torghut:['土尔扈特','Torghuts']},intro:['1673—1771 · 按五大战区与外交阶段展开康雍乾三朝边疆定型历程，古地按今地概示。','Five phases of High Qing frontier consolidation across southwest, Taiwan, Amur, Ili and Chengde.']},
-    qingwen:{data:kangqianMaps,title:['盛清文坛与四库行迹图','High Qing letters & Siku Quanshu'],seal:['文苑','LIT'],peer:'kangqian',tabs:{nalan:['饮水词','Nalan'],liaozhai:['聊斋','Liaozhai'],taohua:['桃花扇','Peach Fan'],rulin:['儒林·红楼','Fiction'],siku:['随园·四库','Siku']},intro:['1670—1798 · 串联关外行营、淄川柳泉、秦淮随园、北京西山与文渊阁，读盛世下的多元文心。','Five literary landscapes connecting Shanhai Pass, Zichuan, Nanjing, Beijing’s Western Hills and Wenyuan Hall.']},
-    jindai:{data:jindaiMaps,title:['晚清变局与铁路实业图','Late Qing crisis & modernization'],seal:['变局','MOD'],peer:'qimeng',tabs:{yapian:['1839警钟','1839–43'],zhennanguan:['镇南关','1885'],wuxu:['戊戌维新','1895–98'],jingzhang:['京张铁路','1905–09'],xinhai:['辛亥改制','1911–12']},intro:['1839—1912 · 从《海国图志》、镇南关、戊戌维新到京张铁路与辛亥教育改制，读近代中国的艰难转型。','Five turning points from world geography and border defence to reform, railways and the Republic.']},
-    qimeng:{data:jindaiMaps,title:['近代启蒙与新文化行迹图','Modern enlightenment & New Culture'],seal:['启蒙','NEW'],peer:'jindai',tabs:{tianyan:['天演·时务','1896–98'],liuri:['留日自题','1900–08'],xinqingnian:['新青年','1915–17'],beida:['北大·清华','1917–27'],shanghai:['上海文坛','1927–36']},intro:['1896—1936 · 串联天津、上海、北京红楼与清华园，看白话文、现代大学与新文学如何改变一代中国。','Five intellectual hubs tracing evolution theory, New Youth, Peking University, Tsinghua and modern Shanghai letters.']},
-    lianda:{data:minguoMaps,title:['西南联大南迁与战时学脉图','Southwest Associated Univ. & wartime trek'],seal:['联大','SWU'],peer:'kexue',tabs:{beiping:['平津南迁','1937'],changsha:['长沙徒步','1937–38'],kunming:['昆明八年','1938–45'],lizhuang:['宜宾李庄','1940–45'],fuyuan:['烽火复员','1940–46']},intro:['1937—1946 · 沿着北平、天津、长沙、昆明与四川李庄，读抗战烽火中的“文军长征”与山河防线。','Five phases tracing the wartime evacuation of China’s universities to Changsha, Kunming and Lizhuang alongside frontline defence.']},
-    kexue:{data:minguoMaps,title:['民国科学与实业兴邦图','Republican science, bridges & industry'],seal:['格致','SCI'],peer:'lianda',tabs:{nantong:['南通博物','1895–05'],tanggu:['塘沽制碱','1926–43'],qiantang:['钱塘·庐山','1934–37'],foguang:['佛光唐构','1931–44'],meitan:['浙大湄潭','1937–46']},intro:['1895—1946 · 串联南通、塘沽、杭州钱塘江、五台山佛光寺与贵州湄潭，看一代科学家与工程师的实业救国足迹。','Five landmarks of modern Chinese industry, chemical engineering, bridge-building, geology and architectural preservation.']},
-    hongzhuang:{data:silkWomenMaps,title:['历代才女与巾帼行迹图','Women of letters, science & defence'],seal:['红妆','HER'],peer:'silu',tabs:{hantang:['汉唐和亲','33 BCE–680'],lingnan:['岭南·江淮','540–1130'],songyuan:['棉纺·丹青','1295–1310'],mingqing:['白杆·观星','1621–1797'],kexue:['古建·物理','1934–1997']},intro:['前33—1997 · 跨越两千年，从王昭君、谢道韫、文成公主、冼夫人到黄道婆、王贞仪、吴健雄，在地图上读中华女性的才学与担当。','Two millennia of Chinese women in diplomacy, poetry, textile innovation, astronomy, defence and modern physics.']},
-    silu:{data:silkWomenMaps,title:['丝路边疆与万里行纪图','Silk Road envoys & Dunhuang'],seal:['丝路','SR'],peer:'hongzhuang',tabs:{han:['两汉凿空','138 BCE–97'],tang:['唐蕃西行','629–680'],songyuan:['草原通途','1219–1295'],ming:['永乐双绝','1405–1420'],dunhuang:['守护敦煌','1936–1994']},intro:['前138—1994 · 串联长安、龟兹、喀什、拉萨、哈密与敦煌莫高窟，看张骞、甘英、玄奘、陈诚与常书鸿的万里行纪。','Five milestones across Chang’an, Kucha, Kashgar, Lhasa, Hami and Dunhuang from Zhang Qian and Gan Ying to Chen Cheng and Chang Shuhong.']},
-    liangdan:{data:liangdanMaps,title:['两弹一星大漠群星图','Two Bombs, One Satellite'],seal:['两弹','ATOM'],peer:'zhongqi',tabs:{guiguo:['赤子归国','1948–56'],ereryi:['青海221','1958–63'],luobupo:['1964罗布泊','1964'],qingdan:['氢弹丰碑','1965–67'],dongfanghong:['东方红一号','1958–70']},intro:['1948—1970 · 沿着北京、上海、青海金银滩221基地、新疆罗布泊马兰与甘肃酒泉，读“两弹一星”功勋科学家的自力更生之路。','Five phases tracing China’s atomic bomb, hydrogen bomb, missile, and Dong Fang Hong 1 satellite breakthroughs.']},
-    zhongqi:{data:liangdanMaps,title:['现代农医与大国重器图','Modern science, medicine & engineering'],seal:['重器','TECH'],peer:'liangdan',tabs:{heqianting:['深海核潜艇','1958–88'],shuidao:['杂交水稻','1964–73'],tangwan:['脊灰糖丸','1957–2000'],xiehe:['万婴之母','1921–83'],gedebahe:['陈氏定理','1953–73']},intro:['1921—2000 · 串联葫芦岛、安江与三亚、昆明玉案山、北京协和与中关村，看核潜艇、杂交水稻、糖丸疫苗与哥德巴赫猜想的中国篇章。','Five modern landmarks across nuclear submarines, hybrid rice, polio vaccines, obstetrics and number theory.']},
-    yigong:{data:baigongMaps,title:['中华医药与农工格致图','Medicine, agronomy & crafts'],seal:['百工','TECH'],peer:'danqing',tabs:{yisheng:['医圣·药王','400 BCE–682'],qimin:['齐民要术','533–544'],huozi:['庆历活字','1041–1088'],jihe:['几何·农政','1607–1633'],tiangong:['天工开物','1637']},intro:['前400—1637 · 沿着临淄、南阳、耀州、寿光、汴梁与分宜，读扁鹊、张仲景、孙思邈、贾思勰、毕昇、徐光启与宋应星的实学坐标。','Five milestones of ancient Chinese medicine, agronomy, ceramic movable type and late-Ming science.']},
-    danqing:{data:baigongMaps,title:['历代丹青与书法百工图','Masters of painting & tea culture'],seal:['丹青','ART'],peer:'yigong',tabs:{wudaozi:['吴带当风','713–755'],chajing:['茶圣陆羽','758–780'],qingming:['清明上河','1101–1125'],fuchun:['富春·太湖','1347–1374'],wumen:['吴门唐寅','1498–1524']},intro:['713—1524 · 串联洛阳、长安、湖州苕溪、开封汴梁、富春江与苏州桃花坞，看吴道子、陆羽、张择端、黄公望、倪瓒与唐寅的艺林风骨。','Five artistic landscapes from Tang murals and tea aesthetics to the Qingming Scroll, Fuchun Mountains and Suzhou literati painting.']},
-    rujia:{data:sijiaMaps,title:['儒家道统与书院讲学图','Confucian lineage & academies'],seal:['书院','RU'],peer:'daoshi',tabs:{qufu:['曲阜杏坛','518–479 BCE'],jixia:['稷下·太学','265–134 BCE'],bailudong:['白鹿洞','1060–1179'],ehu:['鹅湖之会','1175'],xinxue:['心学·启蒙','1508–1777']},intro:['前518—1777 · 从曲阜杏坛、临淄稷下、庐山白鹿洞与鹅湖书院，到阳明龙场与明清启蒙，在地图上读两千五百年儒学脉络。','Five epochs of Confucian education and philosophy from Qufu and Jixia to White Deer Grotto, Goose Lake and Ming–Qing thought.']},
-    daoshi:{data:sijiaMaps,title:['道家名山与禅宗祖庭图','Daoist peaks & Buddhist patriarchs'],seal:['道释','ZEN'],peer:'rujia',tabs:{hangu:['函谷·漆园','518–300 BCE'],xiyu:['罗浮·长安','320–413'],tiantai:['天台祖庭','575–597'],caoxi:['曹溪六祖','661–713'],lunheng:['疾虚妄','27–1602']},intro:['前518—1602 · 沿着函谷关、罗浮山、天台山国清寺、黄梅与韶关曹溪南华寺，读道家哲思、佛学中国化与独立批判精神。','Five spiritual and critical landmarks across Hangu Pass, Mount Luofu, Mount Tiantai, Nanhua Temple and independent rationalism.']},
-    wentan:{data:wenyiMaps,title:['近现代文坛与书城行迹图','Modern Chinese literary geography'],seal:['文坛','LIT'],peer:'yishu',tabs:{beiping:['北平胡同','1927–57'],shanghai:['上海书城','1931–47'],xiangxi:['湘西·成都','1896–34'],kunming:['昆明·重庆','1938–45'],xianggang:['香港·晚年','1941–98']},intro:['1896—1998 · 串联北平胡同、上海书城、湘西凤凰、重庆北碚与香港浅水湾，读老舍、沈从文、巴金、茅盾、朱自清、钱锺书与张爱玲的文学地图。','Five literary hubs tracing Lao She, Shen Congwen, Ba Jin, Mao Dun, Zhu Ziqing, Qian Zhongshu and Eileen Chang.']},
-    yishu:{data:wenyiMaps,title:['近现代丹青、梨园与音乐巨匠图','Modern painting, Peking Opera & music'],seal:['艺坛','ART'],peer:'wentan',tabs:{baishi:['白石变法','1864–57'],beihong:['徐悲鸿马','1927–53'],daqian:['大千敦煌','1941–83'],meipai:['梅派京剧','1913–61'],huanghe:['国歌·黄河','1935–39']},intro:['1864—1983 · 沿着湘潭、北京、敦煌莫高窟、上海、香港与延安窑洞，看齐白石、徐悲鸿、张大千、梅兰芳、聂耳与冼星海的艺术丰碑。','Five artistic peaks across Qi Baishi, Xu Beihong, Zhang Daqian, Mei Lanfang, Nie Er and Xian Xinghai.']},
-    xiqu:{data:xiquMaps,title:['中华戏曲与名剧戏台图','Chinese opera & classic stages'],seal:['戏台','OPERA'],peer:'mingzhu',tabs:{dadu:['元大都西厢','1279–1330'],kunshan:['昆山水磨调','1522–66'],linchuan:['临川牡丹亭','1583–1616'],changan:['南洪北孔','1688–99'],jingju:['徽班京剧','1790–1880']},intro:['1279—1880 · 沿着元大都、昆山太仓、临川玉茗堂、南京秦淮与北京三庆班，读《西厢记》《牡丹亭》《长生殿》与京剧诞生的戏台地图。','Five epochs of Chinese theater from Yuan Zaju and Kunqu to The Peony Pavilion, Palace of Eternal Life and Peking Opera.']},
-    mingzhu:{data:xiquMaps,title:['古典名著与江南园林图','Classical novels & Jiangnan gardens'],seal:['名著','BOOK'],peer:'xiqu',tabs:{shuihu:['水浒·三国','1350–1400'],xiyou:['淮安西游','1550–82'],sanyan:['姑苏三言','1620–46'],yuanye:['吴江园冶','1631–42'],jieziyuan:['芥子园闲情','1662–80']},intro:['1350—1680 · 串联兴化、太原、淮安、苏州、吴江与南京芥子园，看《水浒》《三国》《西游》、“三言”与《园冶》《闲情偶寄》的江南风雅。','Five literary and architectural landscapes linking Water Margin, Three Kingdoms, Journey to the West, Sanyan, Yuanye and Mustard Seed Garden.']},
-    yuelv:{data:yuelvMaps,title:['中华乐律与琴韵丝竹图','Chinese music, guqin & modern conservatories'],seal:['乐律','MUS'],peer:'diancang',tabs:{qiyun:['汉魏古琴','178–263'],shenglv:['宋代乐律','1046–95'],xueyuan:['国立音专','1920–40'],erquan:['无锡二泉','1950'],guoge:['山河强音','1935–39']},intro:['178—1950 · 沿着吴地焦尾、山阳洛阳、镇江梦溪园、上海国立音乐院、无锡惠山二泉与延安窑洞，读两千年中华乐律与丝竹薪火。','Five chapters of Chinese music from Han–Wei guqin and Song acoustics to the Shanghai Conservatory, Abing’s Erquan Spring and wartime anthems.']},
-    diancang:{data:yuelvMaps,title:['金石甲骨与藏书典籍图','Epigraphy, oracle bones & classical libraries'],seal:['典籍','LIB'],peer:'yuelv',tabs:{tianlu:['天禄·说文','26 BCE–121'],tianyige:['天一·乾嘉','1561–1820'],jiagu:['甲骨惊世','1899–1927'],yinxu:['安阳殷墟','1928–45'],hanfen:['孤岛护籍','1902–58']},intro:['前26—1958 · 串联长安天禄阁、洛阳召陵、宁波天一阁、杭州学海堂、安阳殷墟与上海涵芬楼，读中华目录、金石甲骨与古籍护脉史。','Five landmarks of Chinese bibliography, Tianyi Pavilion, oracle-bone archaeology at Yinxu and wartime rare-book rescue in Shanghai.']}
+    liaodong:{script:['js/jiashen.js','vJiashen','ATLAS_TRANSITION'],years:[1619,1621,1626,1629,1631,1641,1642],people:['yanghao','nurhaci','maowenlong','sunchengzong','yuanchonghuan','huangtaiji','zudashou','dorgon','hongchengchou','wusangui'],title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
+    jiashen:{script:['js/jiashen.js','vJiashen','ATLAS_TRANSITION'],people:['lizicheng','shunzhi','chongzhen','dorgon','wusangui','hongguang','hongchengchou','zhangxianzhong','shikefa'],title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
+    nanming:{script:['js/nanming.js','vNanming','ATLAS_NANMING'],people:['hongguang','shikefa','longwu','zhanghuangyan','yongli','qushisi','lidingguo','sunkewang'],title:['南明山河流亡图','Southern Ming courts & frontiers'],seal:['南明','SM'],peer:'taiwan',tabs:{hongguang:['弘光','Hongguang'],longwu:['隆武·鲁','Longwu/Lu'],yuegui:['绍武·永历','Shaowu/YL'],daxi:['桂林·联明','Guilin/SW'],burma:['昆明·缅甸','Burma']},intro:['1644—1662 · 按政权与阶段切换视角。闽浙、粤桂曾多朝并立，勿将不同朝廷驻地连成单人逃亡线。','Switch by court and phase. Rival regimes overlapped; sites are not one continuous escape track.']},
+    taiwan:{script:['js/nanming.js','vNanming','ATLAS_NANMING'],people:['zhengzhilong','zhengchenggong','zhanghuangyan'],title:['海上明月 · 郑成功与台湾','Zheng Chenggong & Taiwan'],seal:['东都','TW'],peer:'nanming',tabs:{'1':['1646–55','1646–55'],'2':['1659北伐','1659'],'3':['1661.4登岸','Apr 1661'],'4':['1661–62围城','1661–62'],'5':['1662缔约','1662']},intro:['1646—1662 · 兼采明郑与荷方档案，区分1661登岸与1662缔约撤离，不以直线冒充确证航线。','Cross-checks Ming-Zheng and VOC records; separates 1661 landing from 1662 treaty without drawing speculative sea tracks.']},
+    kangqian:{script:['js/kangqian.js','vKangqian','ATLAS_KANGQIAN'],people:['kangxi','shilang','songgotu','niangengyao','qianlong'],title:['康乾万里经略图','High Qing frontier campaigns'],seal:['康乾','KQ'],peer:'qingwen',tabs:{sanfan:['平三藩','Sanfan'],penghu:['澎湖·台湾','Taiwan'],nerchinsk:['尼布楚','Nerchinsk'],junggar:['准噶尔·伊犁','Ili'],torghut:['土尔扈特','Torghuts']},intro:['1673—1771 · 按五大战区与外交阶段展开康雍乾三朝边疆定型历程，古地按今地概示。','Five phases of High Qing frontier consolidation across southwest, Taiwan, Amur, Ili and Chengde.']},
+    qingwen:{script:['js/kangqian.js','vKangqian','ATLAS_KANGQIAN'],people:['nalanxingde','pusongling','kongshangren','wujingzi','zhengbanqiao','caoxueqin','yuanmei','jiyun'],title:['盛清文坛与四库行迹图','High Qing letters & Siku Quanshu'],seal:['文苑','LIT'],peer:'kangqian',tabs:{nalan:['饮水词','Nalan'],liaozhai:['聊斋','Liaozhai'],taohua:['桃花扇','Peach Fan'],rulin:['儒林·红楼','Fiction'],siku:['随园·四库','Siku']},intro:['1670—1798 · 串联关外行营、淄川柳泉、秦淮随园、北京西山与文渊阁，读盛世下的多元文心。','Five literary landscapes connecting Shanhai Pass, Zichuan, Nanjing, Beijing’s Western Hills and Wenyuan Hall.']},
+    jindai:{script:['js/jindai.js','vJindai','ATLAS_JINDAI'],people:['gongzizhen','weiyuan','fengzicai','kangyouwei','tansitong','zhantianyou','sunzhongshan','caiyuanpei','yanfu'],title:['晚清变局与铁路实业图','Late Qing crisis & modernization'],seal:['变局','MOD'],peer:'qimeng',tabs:{yapian:['1839警钟','1839–43'],zhennanguan:['镇南关','1885'],wuxu:['戊戌维新','1895–98'],jingzhang:['京张铁路','1905–09'],xinhai:['辛亥改制','1911–12']},intro:['1839—1912 · 从《海国图志》、镇南关、戊戌维新到京张铁路与辛亥教育改制，读近代中国的艰难转型。','Five turning points from world geography and border defence to reform, railways and the Republic.']},
+    qimeng:{script:['js/jindai.js','vJindai','ATLAS_JINDAI'],people:['liangqichao','yanfu','wangguowei','zhoushuren','caiyuanpei','chenduxiu','hushi'],title:['近代启蒙与新文化行迹图','Modern enlightenment & New Culture'],seal:['启蒙','NEW'],peer:'jindai',tabs:{tianyan:['天演·时务','1896–98'],liuri:['留日自题','1900–08'],xinqingnian:['新青年','1915–17'],beida:['北大·清华','1917–27'],shanghai:['上海文坛','1927–36']},intro:['1896—1936 · 串联天津、上海、北京红楼与清华园，看白话文、现代大学与新文学如何改变一代中国。','Five intellectual hubs tracing evolution theory, New Youth, Peking University, Tsinghua and modern Shanghai letters.']},
+    lianda:{script:['js/minguo.js','vMinguo','ATLAS_MINGUO'],people:['meiyiqi','zhukezhen','wenyiduo','hualuogeng','liangsicheng','linhuiyin','houdebang','zhangzizhong','zuoquan'],title:['西南联大南迁与战时学脉图','Southwest Associated Univ. & wartime trek'],seal:['联大','SWU'],peer:'kexue',tabs:{beiping:['平津南迁','1937'],changsha:['长沙徒步','1937–38'],kunming:['昆明八年','1938–45'],lizhuang:['宜宾李庄','1940–45'],fuyuan:['烽火复员','1940–46']},intro:['1937—1946 · 沿着北平、天津、长沙、昆明与四川李庄，读抗战烽火中的“文军长征”与山河防线。','Five phases tracing the wartime evacuation of China’s universities to Changsha, Kunming and Lizhuang alongside frontline defence.']},
+    kexue:{script:['js/minguo.js','vMinguo','ATLAS_MINGUO'],people:['zhangjian','daianlan','houdebang','hualuogeng','lisiguang','maoyisheng','liangsicheng','linhuiyin','zhukezhen'],title:['民国科学与实业兴邦图','Republican science, bridges & industry'],seal:['格致','SCI'],peer:'lianda',tabs:{nantong:['南通博物','1895–05'],tanggu:['塘沽制碱','1926–43'],qiantang:['钱塘·庐山','1934–37'],foguang:['佛光唐构','1931–44'],meitan:['浙大湄潭','1937–46']},intro:['1895—1946 · 串联南通、塘沽、杭州钱塘江、五台山佛光寺与贵州湄潭，看一代科学家与工程师的实业救国足迹。','Five landmarks of modern Chinese industry, chemical engineering, bridge-building, geology and architectural preservation.']},
+    hongzhuang:{script:['js/silkwomen.js','vSilkwomen','ATLAS_SILKWOMEN'],people:['wangzhaojun','xiedaoyun','wencheng','xifuren','lianghongyu','huangdaopo','guandaosheng','qinliangyu','wangzhenyi','linhuiyin','wujianxiong'],title:['历代才女与巾帼行迹图','Women of letters, science & defence'],seal:['红妆','HER'],peer:'silu',tabs:{hantang:['汉唐和亲','33 BCE–680'],lingnan:['岭南·江淮','540–1130'],songyuan:['棉纺·丹青','1295–1310'],mingqing:['白杆·观星','1621–1797'],kexue:['古建·物理','1934–1997']},intro:['前33—1997 · 跨越两千年，从王昭君、谢道韫、文成公主、冼夫人到黄道婆、王贞仪、吴健雄，在地图上读中华女性的才学与担当。','Two millennia of Chinese women in diplomacy, poetry, textile innovation, astronomy, defence and modern physics.']},
+    silu:{script:['js/silkwomen.js','vSilkwomen','ATLAS_SILKWOMEN'],people:['zhangqian','banchao','ganying','xuanzang','wencheng','yeluchucai','marcopolo','zhenghe','chencheng','changshuhong'],title:['丝路边疆与万里行纪图','Silk Road envoys & Dunhuang'],seal:['丝路','SR'],peer:'hongzhuang',tabs:{han:['两汉凿空','138 BCE–97'],tang:['唐蕃西行','629–680'],songyuan:['草原通途','1219–1295'],ming:['永乐双绝','1405–1420'],dunhuang:['守护敦煌','1936–1994']},intro:['前138—1994 · 串联长安、龟兹、喀什、拉萨、哈密与敦煌莫高窟，看张骞、甘英、玄奘、陈诚与常书鸿的万里行纪。','Five milestones across Chang’an, Kucha, Kashgar, Lhasa, Hami and Dunhuang from Zhang Qian and Gan Ying to Chen Cheng and Chang Shuhong.']},
+    liangdan:{script:['js/liangdan.js','vLiangdan','ATLAS_LIANGDAN'],people:['qianxuesen','qiansanqiang','guoyonghuai','dengjiaxian','wangganchang','chengkaijia','yumin','zhaojiuzhang','huangxuhua'],title:['两弹一星大漠群星图','Two Bombs, One Satellite'],seal:['两弹','ATOM'],peer:'zhongqi',tabs:{guiguo:['赤子归国','1948–56'],ereryi:['青海221','1958–63'],luobupo:['1964罗布泊','1964'],qingdan:['氢弹丰碑','1965–67'],dongfanghong:['东方红一号','1958–70']},intro:['1948—1970 · 沿着北京、上海、青海金银滩221基地、新疆罗布泊马兰与甘肃酒泉，读“两弹一星”功勋科学家的自力更生之路。','Five phases tracing China’s atomic bomb, hydrogen bomb, missile, and Dong Fang Hong 1 satellite breakthroughs.']},
+    zhongqi:{script:['js/liangdan.js','vLiangdan','ATLAS_LIANGDAN'],people:['huangxuhua','yuanlongping','gufangzhou','linqiaozhi','chenjingrun'],title:['现代农医与大国重器图','Modern science, medicine & engineering'],seal:['重器','TECH'],peer:'liangdan',tabs:{heqianting:['深海核潜艇','1958–88'],shuidao:['杂交水稻','1964–73'],tangwan:['脊灰糖丸','1957–2000'],xiehe:['万婴之母','1921–83'],gedebahe:['陈氏定理','1953–73']},intro:['1921—2000 · 串联葫芦岛、安江与三亚、昆明玉案山、北京协和与中关村，看核潜艇、杂交水稻、糖丸疫苗与哥德巴赫猜想的中国篇章。','Five modern landmarks across nuclear submarines, hybrid rice, polio vaccines, obstetrics and number theory.']},
+    yigong:{script:['js/baigong.js','vBaigong','ATLAS_BAIGONG'],people:['bianque','zhangzhongjing','sunsimiao','jiasixie','zhangzeduan','bisheng','shenkuo','xuguangqi','songyingxing'],title:['中华医药与农工格致图','Medicine, agronomy & crafts'],seal:['百工','TECH'],peer:'danqing',tabs:{yisheng:['医圣·药王','400 BCE–682'],qimin:['齐民要术','533–544'],huozi:['庆历活字','1041–1088'],jihe:['几何·农政','1607–1633'],tiangong:['天工开物','1637']},intro:['前400—1637 · 沿着临淄、南阳、耀州、寿光、汴梁与分宜，读扁鹊、张仲景、孙思邈、贾思勰、毕昇、徐光启与宋应星的实学坐标。','Five milestones of ancient Chinese medicine, agronomy, ceramic movable type and late-Ming science.']},
+    danqing:{script:['js/baigong.js','vBaigong','ATLAS_BAIGONG'],people:['wudaozi','luyu','zhangzeduan','huanggongwang','nizan','tangyin'],title:['历代丹青与书法百工图','Masters of painting & tea culture'],seal:['丹青','ART'],peer:'yigong',tabs:{wudaozi:['吴带当风','713–755'],chajing:['茶圣陆羽','758–780'],qingming:['清明上河','1101–1125'],fuchun:['富春·太湖','1347–1374'],wumen:['吴门唐寅','1498–1524']},intro:['713—1524 · 串联洛阳、长安、湖州苕溪、开封汴梁、富春江与苏州桃花坞，看吴道子、陆羽、张择端、黄公望、倪瓒与唐寅的艺林风骨。','Five artistic landscapes from Tang murals and tea aesthetics to the Qingming Scroll, Fuchun Mountains and Suzhou literati painting.']},
+    rujia:{script:['js/sijia.js','vSijia','ATLAS_SIJIA'],people:['kongzi','xunzi','dongzhongshu','zhoudunyi','zhangzai','zhuxi','lujiuyuan','wangyangming','lizhi','daizhen'],title:['儒家道统与书院讲学图','Confucian lineage & academies'],seal:['书院','RU'],peer:'daoshi',tabs:{qufu:['曲阜杏坛','518–479 BCE'],jixia:['稷下·太学','265–134 BCE'],bailudong:['白鹿洞','1060–1179'],ehu:['鹅湖之会','1175'],xinxue:['心学·启蒙','1508–1777']},intro:['前518—1777 · 从曲阜杏坛、临淄稷下、庐山白鹿洞与鹅湖书院，到阳明龙场与明清启蒙，在地图上读两千五百年儒学脉络。','Five epochs of Confucian education and philosophy from Qufu and Jixia to White Deer Grotto, Goose Lake and Ming–Qing thought.']},
+    daoshi:{script:['js/sijia.js','vSijia','ATLAS_SIJIA'],people:['laozi','zhuangzi','gehong','huiyuan','kumarajiva','zhiyi','huineng','wangchong','lizhi'],title:['道家名山与禅宗祖庭图','Daoist peaks & Buddhist patriarchs'],seal:['道释','ZEN'],peer:'rujia',tabs:{hangu:['函谷·漆园','518–300 BCE'],xiyu:['罗浮·长安','320–413'],tiantai:['天台祖庭','575–597'],caoxi:['曹溪六祖','661–713'],lunheng:['疾虚妄','27–1602']},intro:['前518—1602 · 沿着函谷关、罗浮山、天台山国清寺、黄梅与韶关曹溪南华寺，读道家哲思、佛学中国化与独立批判精神。','Five spiritual and critical landmarks across Hangu Pass, Mount Luofu, Mount Tiantai, Nanhua Temple and independent rationalism.']},
+    wentan:{script:['js/wenyi.js','vWenyi','ATLAS_WENYI'],people:['zhuziqing','laoshe','shencongwen','maodun','bajin','qianzhongshu','zhangailing'],title:['近现代文坛与书城行迹图','Modern Chinese literary geography'],seal:['文坛','LIT'],peer:'yishu',tabs:{beiping:['北平胡同','1927–57'],shanghai:['上海书城','1931–47'],xiangxi:['湘西·成都','1896–34'],kunming:['昆明·重庆','1938–45'],xianggang:['香港·晚年','1941–98']},intro:['1896—1998 · 串联北平胡同、上海书城、湘西凤凰、重庆北碚与香港浅水湾，读老舍、沈从文、巴金、茅盾、朱自清、钱锺书与张爱玲的文学地图。','Five literary hubs tracing Lao She, Shen Congwen, Ba Jin, Mao Dun, Zhu Ziqing, Qian Zhongshu and Eileen Chang.']},
+    yishu:{script:['js/wenyi.js','vWenyi','ATLAS_WENYI'],people:['qibaishi','xubeihong','zhangdaqian','meilanfang','nieer','xianxinghai'],title:['近现代丹青、梨园与音乐巨匠图','Modern painting, Peking Opera & music'],seal:['艺坛','ART'],peer:'wentan',tabs:{baishi:['白石变法','1864–57'],beihong:['徐悲鸿马','1927–53'],daqian:['大千敦煌','1941–83'],meipai:['梅派京剧','1913–61'],huanghe:['国歌·黄河','1935–39']},intro:['1864—1983 · 沿着湘潭、北京、敦煌莫高窟、上海、香港与延安窑洞，看齐白石、徐悲鸿、张大千、梅兰芳、聂耳与冼星海的艺术丰碑。','Five artistic peaks across Qi Baishi, Xu Beihong, Zhang Daqian, Mei Lanfang, Nie Er and Xian Xinghai.']},
+    xiqu:{script:['js/xiqu.js','vXiqu','ATLAS_XIQU'],people:['guanhanqing','wangshifu','weiliangfu','tangxianzu','hongsheng','kongshangren','chengchanggeng','meilanfang'],title:['中华戏曲与名剧戏台图','Chinese opera & classic stages'],seal:['戏台','OPERA'],peer:'mingzhu',tabs:{dadu:['元大都西厢','1279–1330'],kunshan:['昆山水磨调','1522–66'],linchuan:['临川牡丹亭','1583–1616'],changan:['南洪北孔','1688–99'],jingju:['徽班京剧','1790–1880']},intro:['1279—1880 · 沿着元大都、昆山太仓、临川玉茗堂、南京秦淮与北京三庆班，读《西厢记》《牡丹亭》《长生殿》与京剧诞生的戏台地图。','Five epochs of Chinese theater from Yuan Zaju and Kunqu to The Peony Pavilion, Palace of Eternal Life and Peking Opera.']},
+    mingzhu:{script:['js/xiqu.js','vXiqu','ATLAS_XIQU'],people:['shinaian','luoguanzhong','wuchengen','fengmenglong','jicheng','liyu_qing'],title:['古典名著与江南园林图','Classical novels & Jiangnan gardens'],seal:['名著','BOOK'],peer:'xiqu',tabs:{shuihu:['水浒·三国','1350–1400'],xiyou:['淮安西游','1550–82'],sanyan:['姑苏三言','1620–46'],yuanye:['吴江园冶','1631–42'],jieziyuan:['芥子园闲情','1662–80']},intro:['1350—1680 · 串联兴化、太原、淮安、苏州、吴江与南京芥子园，看《水浒》《三国》《西游》、“三言”与《园冶》《闲情偶寄》的江南风雅。','Five literary and architectural landscapes linking Water Margin, Three Kingdoms, Journey to the West, Sanyan, Yuanye and Mustard Seed Garden.']},
+    yuelv:{script:['js/yuelv.js','vYuelv','ATLAS_YUELV'],people:['caiyan','ruanji','jikang','ouyangxiu','shenkuo','xiaoyoumei','abing','nieer','xianxinghai'],title:['中华乐律与琴韵丝竹图','Chinese music, guqin & modern conservatories'],seal:['乐律','MUS'],peer:'diancang',tabs:{qiyun:['汉魏古琴','178–263'],shenglv:['宋代乐律','1046–95'],xueyuan:['国立音专','1920–40'],erquan:['无锡二泉','1950'],guoge:['山河强音','1935–39']},intro:['178—1950 · 沿着吴地焦尾、山阳洛阳、镇江梦溪园、上海国立音乐院、无锡惠山二泉与延安窑洞，读两千年中华乐律与丝竹薪火。','Five chapters of Chinese music from Han–Wei guqin and Song acoustics to the Shanghai Conservatory, Abing’s Erquan Spring and wartime anthems.']},
+    diancang:{script:['js/yuelv.js','vYuelv','ATLAS_YUELV'],people:['liuxiang','xushen','fanqin','jiyun','ruanyuan','wangyirong','luozhenyu','wangguowei','dongzuobin','zhangyuanji','zhengzhenduo'],title:['金石甲骨与藏书典籍图','Epigraphy, oracle bones & classical libraries'],seal:['典籍','LIB'],peer:'yuelv',tabs:{tianlu:['天禄·说文','26 BCE–121'],tianyige:['天一·乾嘉','1561–1820'],jiagu:['甲骨惊世','1899–1927'],yinxu:['安阳殷墟','1928–45'],hanfen:['孤岛护籍','1902–58']},intro:['前26—1958 · 串联长安天禄阁、洛阳召陵、宁波天一阁、杭州学海堂、安阳殷墟与上海涵芬楼，读中华目录、金石甲骨与古籍护脉史。','Five landmarks of Chinese bibliography, Tianyi Pavilion, oracle-bone archaeology at Yinxu and wartime rare-book rescue in Shanghai.']}
   };
-  function chronicleLink(a,key,at=0,stop=0){
-    return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop));
+  function chronicleLink(a,key,at=0,stop=0,focusPerson=null,focusYear=null){
+    return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop,focusPerson,focusYear));
   }
   function chronicleFor(a,container,person,year){
     for(const key of Object.keys(chronicleMeta)){
-      const frames=chronicleMeta[key].data[key];
-      const relevant=frames.flatMap(([date,,,rows],i)=>rows.map(([,who],j)=>({date,i,j,who}))).filter(x=>x.who===person);
-      if(!relevant.length)continue;
-      const target=relevant.find(x=>key==='liaodong'&&x.date===year)||relevant[0];
-      container.append(chronicleLink(a,key,target.i,target.j));
+      if(!chronicleMeta[key].people.includes(person))continue;
+      container.append(chronicleLink(a,key,-1,-1,person,year));
     }
   }
-  function chronicle(a,key,index,selected){
+  async function chronicle(a,key,index=0,selected=0,focusPerson=null,focusYear=null){
     a.stopAutoplay();
-    const meta=chronicleMeta[key],srcData=meta.data;
+    const meta=chronicleMeta[key];
+    const srcData=await ensureScript(...meta.script);
     const tr=(z,e)=>t(a,z,e),calendar=!!meta.calendar,frames=srcData[key];
+    if(focusPerson){
+      const hits=frames.flatMap(([date,,,rows],i)=>rows.map(([,who],j)=>({date,i,j,who}))).filter(x=>x.who===focusPerson);
+      const hit=hits.find(x=>key==='liaodong'&&x.date===focusYear)||hits[0];
+      if(hit){index=hit.i;selected=hit.j;}
+    }
+    if(index<0||index>=frames.length)index=0;
+    if(selected<0)selected=0;
     const title=tr(...meta.title);
     const modal=el('dialog','cj-reader cj-book cj-chronicle');
     modal.setAttribute('aria-label',title);
@@ -1825,8 +1835,10 @@
   function voyageLink(a,n=1){
     return button(t(a,'郑和七下西洋 · 打开航海图 ›','Zheng He · seven voyages ›'),'cj-tour cj-sea-open',()=>voyageMap(a,n));
   }
-  function voyageMap(a,number,defence=false){
+  async function voyageMap(a,number,defence=false){
     a.stopAutoplay();
+    if(!defence)await ensureScript('js/coast.js','vCoast','ATLAS_COAST');
+    await ensureScript('js/voyages.js','vVoyages','ATLAS_VOYAGES');
     const tr=(zh,en)=>t(a,zh,en);
     const {trips,sites,sources}=defence?window.ATLAS_COAST_DEFENCE:window.ATLAS_VOYAGES;
     const modal=el('dialog','cj-reader cj-book cj-sea');
@@ -2219,7 +2231,7 @@
         const cardTitle=tr(...(item.title||meta.title));
         const sealText=tr(...(item.seal||meta.seal));
         const introText=tr(...(item.intro||meta.intro));
-        const castKeys=item.cast||[...new Set(meta.data[item.id].flatMap(([,,,rows])=>rows.map(([,who])=>who)))].slice(0,4);
+        const castKeys=item.cast||meta.people.slice(0,4);
         const card=button('','cj-map-card',()=>{
           mapsDialog.close();
           if(item.open)item.open(a);
@@ -2430,9 +2442,15 @@
     const v=volumes.find(v=>v.id===params.get('volume'));
     const work=params.get('poem');
     const defence=defenceYears.indexOf(Number(params.get('defence')));
-    const topic=Object.keys(chronicleMeta).find(key=>chronicleMeta[key].data[key].some(row=>String(row[0])===params.get(key)));
+    const topicKeys=k=>{
+      const m=chronicleMeta[k];
+      if(m.calendar)return Array.from({length:12},(_,i)=>String(i+1));
+      if(m.years)return m.years.map(String);
+      return Object.keys(m.tabs||{});
+    };
+    const topic=Object.keys(chronicleMeta).find(key=>params.has(key)&&topicKeys(key).includes(params.get(key)));
     if(params.has('maps'))showMapsHub(a,params.get('maps')==='1'?'':params.get('maps'));
-    else if(topic)chronicle(a,topic,chronicleMeta[topic].data[topic].findIndex(row=>String(row[0])===params.get(topic)),Number(params.get('stop'))-1);
+    else if(topic)chronicle(a,topic,topicKeys(topic).indexOf(params.get(topic)),Number(params.get('stop'))-1);
     else if(defence>=0)voyageMap(a,defence+1,true);
     else if(/^[1-7]$/.test(params.get('voyage')))voyageMap(a,Number(params.get('voyage')));
     else if(['1','coverage'].includes(params.get('moment')))moment(a,a.year,params.get('moment')==='coverage');

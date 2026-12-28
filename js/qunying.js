@@ -1080,7 +1080,7 @@
   person('yuanzhen','元稹','Yuan Zhen','tang',[779,831],'字微之 · 河南人','Weizhi of Henan',['元微之'],oldTang(166),'《旧唐书·元稹传》',trad('聞樂天授江州司馬'),
     '元稹与白居易同登书判拔萃科，交往终生。任监察御史时敢于弹劾，后贬江陵，又任通州司马。两人相隔千里，靠书信与诗篇互通消息。长庆年间元稹短暂入相，晚年任武昌军节度使，卒于任所。',
     'Yuan met Bai Juyi through the examinations. Demotions took him to Jiangling and Tongzhou. The friends exchanged letters and verse. He briefly became chancellor and died at his Wuchang command.',
-    '诗中的九江是谁的去处？','元稹在通州，今四川达州。白居易被贬江州，治所在今江西九江。标题里的乐天是白居易的字。','Yuan was at Dazhou in Sichuan. Letian was Bai Juyi, demoted to Jiangzhou near modern Jiujiang.',lateArt(0,1),
+    '诗中的九江是谁的去处？','元稹在通州，今四川达州。白居易被贬江州，治所在今江西九江。标题里的乐天是白居易的字。','Yuan was at Dazhou in Sichuan. Letian was Bai Juyi, demoted to Jiangzhou near modern Jiujiang.',print('Yuan_Chen.jpg',170,35,220,542,800),
     [[810,'江陵','贬为士曹参军','Demotion','离京赴江陵府。','He went to Jiangling.'],
      [815,'通州','得知好友被贬','News of Bai','白居易被贬江州，元稹作诗。','News of Bai’s demotion prompted the poem.'],
      [819,'峡口','峡口相会','Meeting again','白居易赴忠州途中，两人重逢。','Bai was travelling to Zhongzhou.'],
@@ -1810,7 +1810,7 @@
   path('曲中山河 · 一城与四季','Cities and seasons in song','杭州在关汉卿笔下铺开。马致远用小令和套曲写两种秋思，白朴让同一支曲牌唱过四季。','Explore Hangzhou, two songs of autumn, and four seasons in one tune.');
   person('guanhanqing','关汉卿','Guan Hanqing','yuan',[1220,1310],'号已斋叟 · 杂剧与散曲','Playwright',['已斋叟','己斋叟','窦娥冤'],drama,'王国维《宋元戏曲史》附录所辑曲家资料',artist('关汉卿'),
     '关汉卿活跃于元代前期，传世杂剧有《窦娥冤》《救风尘》《单刀会》等。他善于让身处困境的人开口说话，几句对白就能听出身份与处境。读他的散曲，也能听见独守南窗的人和穿行杭州街巷的人各自的语气。','Guan wrote plays including The Injustice to Dou E. His songs move between intimate monologue and the voice of a bustling city.',
-    '杭州是他的确切行踪吗？','《录鬼簿》有大都人之说，籍贯尚有异议。《杭州景》确实写到杭州和西湖，未据此给他排定某年南游的行程。','Sources differ on his origins. The song describes Hangzhou but cannot date a visit.',yuanArt(0,2),
+    '杭州是他的确切行踪吗？','《录鬼簿》有大都人之说，籍贯尚有异议。《杭州景》确实写到杭州和西湖，未据此给他排定某年南游的行程。','Sources differ on his origins. The song describes Hangzhou but cannot date a visit.',print('Guanhanqing.jpg',200,155,280,613,800),
     [[1280,'元大都','曲家著录','Biographical tradition','以大都作为曲家资料的阅读起点。四季小令写作地不详。','Biographical association only. The songs are undated.',quDate],
      [1281,'杭州','城中街衢','City streets','套曲写街市、楼阁和江边亭榭。标作品地点。','Cityscape in the suite.',quDate],
      [1282,'杭州西湖','尾曲远望','Closing view','尾曲转向西湖暮山。此处是曲中远景。','The closing view turns to West Lake.',quDate]],
@@ -2282,7 +2282,7 @@
        [1557,'舟山岑港','汪直船至','Wang Zhi’s arrival','招抚交涉所涉港口。','Site of negotiations.',true],
        [1565,'北京','再度下狱','Imprisonment','因严世蕃案受牵连，死于狱中。','He died in custody.']],
       [1556,'史','一座围城外的几封信','Letters beyond a siege','桐乡受围时，胡宗宪遣人游说徐海，又让不同首领怀疑彼此已在暗中求降。徐海交还部分被掳者，撤离桐乡。后来官军又进攻其营。把这几步分开，才能理解招抚为何会在短时间里转为武力。','Negotiations fractured a coalition. The return of captives and withdrawal from Tongxiang preceded an attack on Xu Hai’s camp.']);
-    life('yudayou','俞大猷','Yu Dayou',1503,1579,'字志辅 · 号虚江','Coastal commander',['俞虚江'],212,222,art(2,1),
+    life('yudayou','俞大猷','Yu Dayou',1503,1579,'字志辅 · 号虚江','Coastal commander',['俞虚江'],212,222,print('Bust_of_Yu_Dayou.jpg',190,55,390,787,800),
       '晋江人俞大猷早年读《易》，也学习剑术与兵法。他的战场横跨浙、闽、粤沿海。围攻岑港久未奏效时，他一度受到追究。福建兴化失陷后，他主张等待援军会合，后来与刘显、戚继光同战平海。','Yu fought along three provinces and favoured concentrating forces before attacking at Pinghai.',
       '为什么等援军也可能是将领的选择？','本传与戚继光传交代了兵力不足、敌方据险和浙兵尚未到齐的背景。守候与失机的界限在当时就有争论。','The commanders faced limited troops, strong positions and delayed reinforcements.',
       [[1503,'晋江县','泉州晋江人','Native county','图取当时府县治附近。','County seat.',exam],
@@ -2545,7 +2545,7 @@
     path('云间余响 · 两代人的故乡','Voices of Songjiang','以松江师生的两篇作品收卷。陈子龙的春雨与夏完淳临别的山河，各有自己的声调。','Read a lyric and a farewell poem by two generations of Songjiang writers.');
     const lyric='點絳脣·春日風雨有感';
     const songjiang='https://www.songjiang.gov.cn/sjsz/sjnj/sjnj2019/files/basic-html/page346.html';
-    life('chenzilong','陈子龙','Chen Zilong',1608,1647,'字卧子 · 华亭人','Poet of Songjiang',['陈卧子'],277,lyric,art(1,1),
+    life('chenzilong','陈子龙','Chen Zilong',1608,1647,'字卧子 · 华亭人','Poet of Songjiang',['陈卧子'],277,lyric,print('陳子龍.jpg',435,165,175,800,743),
       '陈子龙是松江华亭人，工诗词和骈文，曾任绍兴推官。福王即位后，他在南京上疏议论防守，批评朝廷在危急时刻因循自安。南京失守后，他在江南继续组织抵抗，后来被捕，乘隙投水而死。','A Songjiang poet and official, Chen urged the Nanjing court to prepare its defences. He died after capture.',
       '词里的故国可以直接换成某场战役吗？','这首词没有写出具体战役或日期。此处按故乡与作者经历合读，时间仅作篇目编排。','The lyric names neither a battle nor a date.',
       [exam(1637),[1644,'南京城','上疏议防','Defence proposals','在南京朝廷进言。','Advised the court.'],
@@ -2765,7 +2765,7 @@
     });
 
     path('海疆与中枢 · 康雍两朝经略','Frontiers & council · Kangxi and Yongzheng','从澎湖海战、尼布楚缔约到军机处设立与青海大捷，看康熙、雍正两朝的武将与枢臣怎样把辽阔边疆纳入常态治理。','Follow naval expeditions, border treaties, frontier campaigns and the Grand Council across Kangxi and Yongzheng.');
-    life('shilang','施琅','Shi Lang',1621,1696,'字尊侯 · 靖海侯','Qing naval admiral',['施靖海'],260,wiki('恭陳臺灣棄留疏'),art(0),
+    life('shilang','施琅','Shi Lang',1621,1696,'字尊侯 · 靖海侯','Qing naval admiral',['施靖海'],260,wiki('恭陳臺灣棄留疏'),print('Generaal_Shi_Lang_met_een_gezelschap_hoogwaardigheidsbekleders_bij_een_waterput_aan_zee_(cropped).jpg',140,105,310,600,800),
       '施琅是福建晋江人，早年曾为郑芝龙、郑成功部将，因与郑成功产生嫌隙且父弟遇害而归降清廷，屡任福建水师提督。1683年六月他统率水师自铜山出征，在澎湖大破刘国轩主力，促使明郑归降。随后上《恭陈台湾弃留疏》力陈海防要冲，促成清廷1684年在台湾设府置县。',
       'Originally a commander under the Zheng clan before defecting to Qing after a family feud, Admiral Shi Lang defeated Ming-Zheng naval forces at Penghu in 1683 and persuaded Kangxi to retain Taiwan as a prefecture.',
       '澎湖海战胜利后，清廷最初想保留台湾吗？','朝议一度主张“迁其人、弃其地”。施琅呈上《恭陈台湾弃留疏》，逐条分析台湾屏藩江浙闽粤的海防地位，康熙帝才最终拍板设府。','Many officials initially favoured evacuating Taiwan; Shi Lang’s memorial convinced Kangxi of its coastal defence importance.',
@@ -2792,7 +2792,7 @@
        [1755,'桐城','卒于故里','Death in Tongcheng','乾隆二十年卒，谥文和，配享太庙。','Died at home in Tongcheng in 1755.']],
       [1729,'政','一间简陋值房如何改变清代中枢','The modest room of the Grand Council','军机处起初只是隆宗门内数间值房，没有独立衙署与属官，却凭“廷寄”直达督抚，绕开繁复的内阁票拟流程。张廷玉拟定的日值、抄录与保密规制，奠定了此后近两百年清朝最高中枢的运转方式。','With no formal ministry building, the Grand Council’s direct secret dispatches reshaped Qing imperial governance for nearly two centuries.'],
       [1739,'文','历时九十余年的《明史》定稿','Ninety years to finish Ming History','自顺治二年开明史馆起，历经黄宗羲弟子万斯同、王鸿绪等人几代修纂，至张廷玉总裁最终于1739年刊布。今天阅读明代与南明人物时，仍要将这部官修定本与明末清初私家野史相互参校。','Completed in 1739 after nine decades of work by multiple generations, the official History of Ming remains a baseline best read alongside private memoirs.']);
-    life('niangengyao','年羹尧','Nian Gengyao',1679,1726,'字亮工 · 抚远大将军','Frontier general under Yongzheng',['年大将军'],295,9,art(2),
+    life('niangengyao','年羹尧','Nian Gengyao',1679,1726,'字亮工 · 抚远大将军','Frontier general under Yongzheng',['年大将军'],295,9,print('年羹尧.jpg',165,65,200,527,800),
       '年羹尧出身汉军镶黄旗，康熙进士，早年任四川巡抚、川陕总督，妹妹为雍正帝敦肃皇贵妃。1723至1724年任抚远大将军出镇西宁，与岳钟琪奇袭平定青海罗卜藏丹津之乱，权势煊赫一时。旋因傲慢专权、结党贪渎触怒雍正，1725年连贬至杭州将军，岁末（公历1726年1月）赐自尽。',
       'Governor-General of Sichuan and Shaanxi whose sister was Yongzheng’s consort, Nian Gengyao crushed the 1723–1724 Qinghai uprising before his arrogance and patronage networks led Yongzheng to order his suicide in early 1726.',
       '年羹尧赐死在雍正三年还是1726年？','雍正三年十二月十一日赐自尽；十二月已跨入公历1726年1月，故本图按公历标1726年并注旧历。','The eleventh day of lunar month 12 in Yongzheng 3 fell in January 1726.',
@@ -2831,7 +2831,7 @@
       [1699,'文','桃花扇：借离合之情写兴亡之感','Love and dynastic collapse','《桃花扇》脱稿于康熙三十八年，此时距弘光朝覆灭已逾半个世纪。孔尚任把史可法、左良玉、马士英、阮大铖与秦淮歌妓李香君同置一台，末折“哀江南”一套曲把南明故都的残山剩水定格在戏曲史巅峰。','Half a century after Nanjing fell, Kong placed generals, corrupt ministers and courtesan Li Xiangjun on one stage to examine how a dynasty unravels.',wiki('桃花扇')]);
 
     path('世态与孤愤 · 雍乾小说与扬州墨竹','Satire, dreams & bamboo','吴敬梓冷眼笑看儒林科举，曹雪芹在西山以十年心血写家族浮沉，郑板桥在潍县与扬州把民间疾苦画进一枝墨竹。','Three masterpieces of satire, family tragedy and ink bamboo across Nanjing, Beijing and Yangzhou.');
-    life('wujingzi','吴敬梓','Wu Jingzi',1701,1754,'字敏轩 · 号粒民','Satirical novelist',['吴敏轩','文木老人'],485,wiki('儒林外史'),art(3),
+    life('wujingzi','吴敬梓','Wu Jingzi',1701,1754,'字敏轩 · 号粒民','Satirical novelist',['吴敏轩','文木老人'],485,wiki('儒林外史'),print('WuJingzi.jpg',280,35,270,726,800),
       '吴敬梓出身安徽全椒科举世家，早年散财好客、家道中落，雍正十一年（1733年）移居南京秦淮水亭，拒应乾隆博学鸿词科。他熟知八股取士对士人人格的扭曲，历经十余年于1749年前后写成章回小说《儒林外史》，塑造范进、严监生、杜少卿等经典人物，1754年客死扬州。',
       'Born into a scholarly family in Quanjiao, Wu Jingzi moved to Nanjing after his fortune waned and refused imperial examination recommendations. Completed around 1749, his novel The Scholars remains China’s sharpest satire of exam culture.',
       '《儒林外史》为什么把背景设在明代？','全书托言明代成化至万历间，实则处处写雍正、乾隆年间的科举、幕府与江南名士风气，以古写今既避文网，也拉开了审视礼教的距离。','Set nominally in the Ming dynasty, the novel vividly satirizes High Qing examination obsession, gentry hypocrisy and literati pretensions.',
@@ -2839,7 +2839,7 @@
        [1749,'南京城','《儒林外史》成书','The Scholars completed','寓居南京秦淮十余年，约乾隆十四年定稿。','Completed The Scholars in Nanjing around 1749.'],
        [1754,'扬州城','客死扬州','Death in Yangzhou','乾隆十九年冬客游扬州病逝。','Died while visiting Yangzhou in winter 1754.']],
       [1749,'文','儒林外史：没有主角的士林群像','A satire without a single hero','与传统演义不同，《儒林外史》没有贯穿全书的单一主角：范进中举发疯、严监生临终伸两根指头、杜少卿携妻游清凉山，一个个登场又退场。吴敬梓用近乎冷酷的克制白描，写透了功名制度对人心的塑形。','Moving seamlessly from character to character, Wu’s understated realism exposes how the quest for official rank reshapes human dignity.',wiki('儒林外史')]);
-    life('caoxueqin','曹雪芹','Cao Xueqin',1715,1763,'名霑 · 号雪芹','Author of Dream of the Red Chamber',['曹霑','芹圃','梦阮'],485,wiki('紅樓夢'),art(4),
+    life('caoxueqin','曹雪芹','Cao Xueqin',1715,1763,'名霑 · 号雪芹','Author of Dream of the Red Chamber',['曹霑','芹圃','梦阮'],485,wiki('紅樓夢'),print('Cao_Xueqin.jpg',180,130,190,611,800),
       '曹雪芹出身清初内务府正白旗包衣世家，祖父曹寅久任江宁织造，康熙南巡多次驻跸曹家。雍正六年（1728年）曹家因亏空获罪抄家，少年曹雪芹随家北归北京，晚年困居西山黄叶村一带，在“举家食粥酒常赊”的清贫中披阅十载写成《石头记》（《红楼梦》），约卒于乾隆二十七或二十八年岁末。',
       'Descendant of the imperial textile commissioners in Nanjing whose household was confiscated in 1728, Cao Xueqin lived in poverty near Beijing’s Western Hills, spending a decade crafting Dream of the Red Chamber.',
       '曹雪芹的生卒年为何学界至今有争论？','清代正史未为曹雪芹立传，其生年有1715年、1724年等说，卒年有壬午除夕（1763年2月）与癸未除夕（1764年2月）两说，均据敦诚、敦敏诗文与脂砚斋批语考订。','No official biography survives; scholars deduce his approximate birth and death (early 1763 or 1764) from friends’ poems and manuscript commentaries.',
@@ -3684,7 +3684,7 @@
        [-104,'长安','退居著《春秋繁露》终老','Luxuriant Dew of Spring & Autumn','曾任江都相、胶西相，晚年退居长安闭门著述，朝廷每有大议仍遣使就问。','Retired to Chang’an to write Chunqiu Fanlu, consulted by the court until his death.']],
       [-134,'政','天人三策与太学制度：重塑帝国的文教秩序','The 134 BCE memorials and Imperial Academy','面对汉武帝“大道之要，至论之极”的策问，董仲舒没有只谈法网刑名，而是提出以太学育才、以经学凝聚大一统帝国的精神共识，并借“天人感应”微妙地为至高皇权套上一道道德约束。','Answering Emperor Wu in 134 BCE, Dong proposed an Imperial Academy to train officials and used Heaven-human resonance to place moral limits on imperial power.',wiki('漢書/卷056')]);
     life('zhiyi','智顗','Master Zhiyi','sui',538,597,'俗姓陈 · 智者大师 · 天台宗祖','Founder of Tiantai Buddhism',['智者大师'],
-      ['道宣《续高僧传》卷十七·智顗传',wurl('智顗')],wurl('天台宗'),ai25(0),
+      ['道宣《续高僧传》卷十七·智顗传',wurl('智顗')],wurl('天台宗'),print('Sramana_Zhiyi.jpeg',115,175,195,426,800),
       '智顗俗姓陈，字德安，荆州华容（今湖北潜江一带）人，隋代高僧，中国佛教天台宗实际创始人。早年师从慧思修习法华三昧，在陈朝建康瓦官寺弘法八年名震江南。太建七年（575年）入浙江天台山结庐修禅，晚年返荆州建玉泉寺并再归天台，受隋晋王杨广（隋炀帝）礼敬尊为“智者大师”。他创立“五时八教”判教体系与“一念三千”圆融哲理，开创中国化佛教首个独立宗派。',
       'Sui-dynasty master honored as Zhizhe who retired to Mount Tiantai in 575, harmonized Indian Buddhist scriptures into the “Five Periods and Eight Teachings”, and founded China’s first indigenous Buddhist school.',
       '智顗在佛教中国化历史上为何具有里程碑意义？','魏晋南北朝时大量印度佛经纷繁传入、彼此抵牾；智顗以《法华经》为归宿，把全部佛典梳理为严密的“五时八教”体系，并强调止（禅定）观（智慧）并重，彻底开启了中国本土佛教宗派时代。','He organized conflicting translated sutras into one coherent philosophical hierarchy centered on the Lotus Sutra, launching indigenous Chinese Buddhist schools.',
@@ -3713,7 +3713,7 @@
        [1073,'江西庐山','结庐庐山濂溪书堂终老','Retiring to Mount Lu','晚年筑濂溪书堂于庐山莲花峰下讲学著述，熙宁六年（1073年）卒，年五十七。','Retired to Lianxi Studio beneath Mount Lu, where he died in 1073.']],
       [1063,'文','爱莲说','On Loving the Lotus','全文仅一百一十九字，借陶渊明爱菊、唐人爱牡丹作衬，把莲花“出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝”的姿态化作中国士人最清澈的精神自画像。','In 119 crystalline characters contrasting chrysanthemum and peony, Zhou turned the unstained lotus into the defining portrait of Confucian integrity.',wiki('愛蓮說')]);
     life('zhangzai','张载','Zhang Zai','beisong',1020,1077,'字子厚 · 号横渠 · 凤翔郿县人','Founder of the Guanzhong school & author of the Four Sentences',['张横渠'],
-      ['《宋史》卷四百二十七·张载传',wiki('宋史/卷427')],wiki('正蒙'),ai25(1),
+      ['《宋史》卷四百二十七·张载传',wiki('宋史/卷427')],wiki('正蒙'),print('至聖先賢半身像_冊-115-張載.jpg',140,310,340,576,800),
       '张载字子厚，号横渠，北宋凤翔郿县（今陕西眉县）横渠镇人。少喜谈兵，年二十一上书范仲淹，得范公劝读《中庸》而折节治学。嘉祐二年与苏轼同榜进士，后辞官归隐横渠讲学，创立“关学”一派。他以“气一元论”著《正蒙》《西铭》，提出“民吾同胞，物吾与也”的宏阔仁爱观，并写下震撼千古的“横渠四句”——为天地立心，为生民立命，为往圣继绝学，为万世开太平。',
       'Northern Song philosopher from Meixian, Shaanxi, encouraged by Fan Zhongyan to study the Classics, who founded the Guanzhong school and penned the immortal Four Sentences of scholarly purpose.',
       '著名的“横渠四句”出自哪里？','出自张载《横渠语录》（亦收《近思录》）：“为天地立心，为生民立命，为往圣继绝学，为万世开太平。”这二十二字高度凝练了中国知识分子的终极精神抱负。','Recorded in his philosophical sayings, those twenty-two characters became the supreme motto of Chinese intellectual responsibility.',
