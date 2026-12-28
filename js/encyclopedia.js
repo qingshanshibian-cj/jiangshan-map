@@ -1174,5 +1174,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'After twenty years of rebuilding, King Goujian and strategist Fan Li conquered Wu in 473 BCE—whereupon Fan Li wisely resigned and sailed into Lake Tai.',url:'https://zh.wikisource.org/wiki/史記/卷041'},
   {year:-227,who:['jingke','qinshihuang'],kind:'刺秦',title:'咸阳宫图穷匕见：荆轲刺秦王',
     body:'前227年荆轲高歌《易水歌》告别燕太子丹，携督亢地图入咸阳宫献秦王政，图穷匕见刺秦未中殉命，秦国随即全力破燕加速统一六国进程。',
-    en:'In 227 BCE Jing Ke unrolled the Yan map in Xianyang Palace to reveal a hidden dagger; his failed strike on Qin Shi Huang triggered Qin’s decisive invasion of Yan.',url:'https://zh.wikisource.org/wiki/史記/卷086'}
+    en:'In 227 BCE Jing Ke unrolled the Yan map in Xianyang Palace to reveal a hidden dagger; his failed strike on Qin Shi Huang triggered Qin’s decisive invasion of Yan.',url:'https://zh.wikisource.org/wiki/史記/卷086'},
+  {year:158,who:['marong','zhengxuan'],kind:'师承',title:'扶风绛帐师徒：马融与郑玄',
+    body:'约158年郑玄西入扶风拜经学宗师马融为师，三年尽得其传，临别马融叹曰“郑生今去，吾道东矣”；二人一破门户、一集大成，共同完成两汉经学总结。',
+    en:'Around 158 CE Zheng Xuan studied for three years under Ma Rong in Fufeng; as he departed, Ma sighed that the Way had moved east.',url:'https://zh.wikisource.org/wiki/後漢書/卷35'},
+  {year:190,who:['caiyong','caiyan'],kind:'父女',title:'焦尾琴与悲愤诗：蔡邕、蔡文姬父女',
+    body:'蔡邕博通经史音律、刊立熹平石经，其女蔡文姬自幼承袭家学；后来蔡邕冤死狱中，蔡文姬历尽乱离归汉后仍凭记忆默写父藏古籍四百余篇，接续家学文脉。',
+    en:'Master calligrapher Cai Yong trained his daughter Cai Yan in classics and music; after his death and her exile, she reconstructed over 400 books of his library from memory.',url:'https://zh.wikisource.org/wiki/後漢書/卷84'},
+  {year:208,who:['kongrong','caocao'],kind:'建安',title:'许都交锋：孔融与曹操',
+    body:'孔融以“建安七子”之首名重海内，归许都后屡以犀利书信讽刺曹操禁酒与专权，终在建安十三年（208年）遭曹操罗织罪名处死，折射汉末清流与霸府的激烈冲突。',
+    en:'Kong Rong, leader of the Seven Masters of Jian’an, repeatedly lampooned Cao Cao’s growing autocracy in Xuchang until his execution in 208 CE.',url:'https://zh.wikisource.org/wiki/後漢書/卷70'}
 );

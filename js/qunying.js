@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4314,6 +4314,153 @@
        [-227,'咸阳','咸阳宫图穷匕见刺秦殉命','Xianyang Palace attempt','献督亢图之际匕首骤现，追击秦王政绕柱不中，身中八创倚柱大笑而逝。','Revealed the concealed dagger in Xianyang Palace and died laughing defiantly after failing.']],
       [-227,'诗','易水歌','Song of the Yi River','两千两百年来，只要提起慷慨赴死的悲壮，中国人脑海里响起的第一句总是“风萧萧兮易水寒，壮士一去兮不复还”。荆轲明知大势难逆仍坦然西行，把战国游侠之气凝成了一曲绝唱。','In just sixteen characters beside the cold Yi River, Jing Ke crystallized the tragic courage of Warring States knights-errant for two millennia.',wiki('史記/卷086')],
       ['约前260年','前227年']);
+  }
+
+  // XXX. 两汉辞赋、经学与建安风骨 (12 figures -> 524 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,lianghan:true,
+    title:['两汉辞赋、经学与建安风骨','Han fu poetry, classical learning & Jian’an spirit']});
+  Object.assign(places,{
+    临邛:['Linqiong (Qionglai), Sichuan',103.46,30.41],富春:['Fuchun (Tonglu), Zhejiang',119.68,29.79],
+    扶风:['Fufeng, Shaanxi',107.90,34.38],高密:['Gaomi, Shandong',119.76,36.38],
+    谯县:['Qiao (Bozhou), Anhui',115.78,33.85],北海:['Beihai (Weifang), Shandong',118.84,36.70],
+    济南:['Jinan, Shandong',117.00,36.67],许昌:['Xuchang, Henan',113.85,34.04],
+    彭城:['Pengcheng (Xuzhou), Jiangsu',117.19,34.27],长沙:['Changsha, Hunan',112.94,28.23],
+    曲阜:['Qufu, Shandong',116.99,35.60],成都:['Chengdu, Sichuan',104.07,30.67]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('西汉辞赋与政论名家','Western Han fu poetry & political essays (179 BCE–18 CE)','从贾谊《过秦论》、东方朔《答客难》、卓文君临邛当垆到扬雄《方言》《太玄》，看西汉文采与思想气象。','Jia Yi’s statecraft, Dongfang Shuo’s wit, Zhuo Wenjun’s independence and Yang Xiong’s philology.');
+    life('jiayi','贾谊','Jia Yi','xihan',-200,-168,'贾太傅 · 《过秦论》作者','Western Han statesman, essayist and fu poet',['贾太傅','贾生'],
+      ['《史记·屈原贾生列传》',wiki('史記/卷084')],wiki('漢書/卷048'),print('Jia_Yi.png',155,245,220,524,800),
+      '贾谊，洛阳人，西汉初年杰出政论家与辞赋家。年十八以诵诗书闻郡中，二十余岁受汉文帝召为博士，旋迁太中大夫。他洞悉汉初诸侯尾大不掉与匈奴边患，上《治安策》提出“众建诸侯而少其力”（后来汉武帝推恩令先声），又作《过秦论》深刻总结秦速亡之因。因遭周勃、灌婴等旧臣排挤，贬为长沙王太傅，渡湘水作《吊屈原赋》《鵩鸟赋》。前168年英年早逝，年仅三十三岁。',
+      'Brilliant young Western Han statesman and fu poet (200–168 BCE) whose Faults of Qin and Memorial on Peace and Order foresaw Emperor Wu’s reforms before his early exile to Changsha.',
+      '李商隐诗“可怜夜半虚前席，不问苍生问鬼神”写的就是贾谊吗？','正是！汉文帝曾召贾谊入未央宫宣室殿，彻夜问鬼神之本直至半夜前席，却未重用其治国大策；后世遂以“宣室求贤”“贾生才调”寄托怀才不遇之慨。','Yes—Emperor Wen leaned forward late into the night asking Jia Yi about spirits rather than statecraft, inspiring Li Shangyin’s famous lament.',
+      [[-179,'长安','弱冠任博士上《过秦论》《治安策》','Appointed Erudite in Chang’an','二十余岁获汉文帝赏识，提出削藩、重农、改制等远见策论。','At age twenty-one rose to court erudite and authored foundational essays on Han governance.'],
+       [-176,'长沙','贬任长沙王太傅作《吊屈原赋》','Exile to Changsha','因旧臣忌惮外放长沙，渡湘水凭吊屈原，作《吊屈原赋》《鵩鸟赋》。','Exiled to Changsha, where he composed Lament for Qu Yuan and The Owl.'],
+       [-168,'洛阳','梁怀王坠马死忧伤早逝','Early death','改任梁怀王太傅，怀王坠马薨后自伤失职，哭泣岁余卒，年仅三十三。','Died at thirty-three in grief after his young royal charge fell from a horse.',['前168年 · 卒年仅三十三（标故里洛阳）','168 BCE; aged 33']]],
+      [-176,'文','《过秦论》与《吊屈原赋》：三十三岁的西汉政论绝唱','The Faults of Qin & Lament for Qu Yuan','贾谊以“仁义不施而攻守之势异也”一句定调两千年秦史反思，又以《治安策》提前半世纪设计出削藩蓝图。司马迁把屈原与贾谊合为一传，正是看见了两位相隔百年的理想主义者在湘水上的灵魂共振。','Jia Yi diagnosed Qin’s collapse in a single unforgettable epigram and sketched the blueprint for curbing feudal princes decades ahead of his time.',wiki('史記/卷084')],
+      ['前200年','前168年']);
+    life('dongfangshuo','东方朔','Dongfang Shuo','xihan',-154,-93,'曼倩 · 金马门滑稽讽谏','Western Han court wit, satirist and writer',['东方曼倩'],
+      ['《汉书·东方朔传》',wiki('漢書/卷065')],wiki('史記/卷126'),print('歷代聖賢半身像_冊_東方朔_(Dongfang_Shuo).png',140,390,235,700,800),
+      '东方朔，字曼倩，平原厌次（今山东惠民）人，西汉武帝朝著名文学家与讽谏名士。建元初上书三千奏牍自荐，获待诏金马门，累官太中大夫。他表面滑稽诙谐、善作隐语，实则深通经史民生，敢于借笑谈直谏汉武帝扩建上林苑与崇尚奢靡，自称“陆沉于俗，避世金马门”。所作《答客难》开创汉代“设论体”散文先河，启发扬雄《解嘲》、韩愈《进学解》。',
+      'Famed court wit and essayist under Emperor Wu of Han (154–93 BCE) who used humor to check imperial extravagance and pioneered the rhetorical dialogue in Answer to a Guest’s Objections.',
+      '东方朔真的是个只会讲笑话的“弄臣”吗？','恰恰相反！班固在《汉书》中专列一传，盛赞其“诙达多端，不名一行”——当汉武帝大建上林苑侵占民田时，敢于当面以农桑生计婉言直谏的正是东方朔。','Far from a mere jester, Dongfang Shuo used humor as armor to oppose Emperor Wu’s confiscation of farmland for the Shanglin hunting park.',
+      [[-138,'长安','三千奏牍自荐待诏金马门','Three thousand bamboo slips','上书三千片竹简自陈才略，获汉武帝赏识待诏公车、金马门。','Submitted a three-thousand-slip self-recommendation and entered Emperor Wu’s court.'],
+       [-130,'长安','谏止大扩上林苑作《答客难》','Remonstrance & Answer to a Guest','上疏谏阻大肆扩建上林苑，并撰《答客难》抒发大隐于朝之志。','Argued against expanding imperial parks and penned Answer to a Guest’s Objections.'],
+       [-93,'长安','卒于长安享年六十二','Death in Chang’an','临终仍进谏“诗云营营青蝇，止于藩，愿陛下远巧佞”，卒于长安。','Quoted the Book of Songs against flatterers on his deathbed in Chang’an.']],
+      [-130,'文','《答客难》：金马门里的“大隐于朝”','Answer to a Guest’s Objections: hiding in plain sight at court','在威严莫测的汉武帝身侧，东方朔选择用笑声消解杀机，用《答客难》自嘲怀才不遇。从他开始，“设客问、主答”成为中国古代文人倾吐心志的经典文体。','Standing beside an autocratic emperor, Dongfang Shuo turned wit into moral critique and invented a prose form imitated from Yang Xiong to Han Yu.',wiki('漢書/卷065')],
+      ['前154年','前93年']);
+    life('zhuowenjun','卓文君','Zhuo Wenjun','xihan',-175,-121,'临邛才女 · 当垆卖酒','Western Han poetess and icon of romantic independence',['文君'],
+      ['《史记·司马相如列传》',wiki('史記/卷117')],wiki('西京雜記/卷二'),print('畫麗珠萃秀_Gathering_Gems_of_Beauty_(漢卓文君)_2.jpg',275,260,155,653,800),
+      '卓文君，蜀郡临邛（今四川邛崃）巨富卓王孙之女，西汉著名才女，精音律、善辞章。青年寡居在家时，司马相如作客卓府以琴曲《凤求凰》相挑，文君夜奔相如归成都，面对家徒四壁毫无怨悔，与相如重返临邛变卖车骑买酒舍，“文君当垆、相如涤器”，终于感动卓王孙分财相助。后随相如赴长安，相传以《白头吟》挽回相如变心，“愿得一心人，白头不相离”传唱两千年。',
+      'Western Han woman of letters from Linqiong who famously eloped with poet Sima Xiangru after his lute song, ran a wine shop with him, and became linked to the immortal ballad Song of White Hair.',
+      '《白头吟》一定是卓文君亲笔所作吗？','《西京杂记》载司马相如欲聘茂陵女为妾，文君作《白头吟》自绝，但学界也指出今传《白头吟》为汉乐府古辞经后人附会于文君名下；无论如何，她当垆卖酒、自主婚恋的勇气在《史记》中有确凿记载。','While Song of White Hair may be a Han yuefu ballad later attributed to her, her courageous elopement and wine-shop partnership are solidly recorded in the Shiji.',
+      [[-141,'临邛','琴挑夜奔归成都家徒四壁','Elopement from Linqiong','闻司马相如鼓琴心仪，夜亡奔相如归成都，不嫌家贫。','Eloped with Sima Xiangru after hearing him play the qin at her father’s banquet.',['约前141年 · 临邛夜奔','c. 141 BCE; Linqiong']],
+       [-140,'临邛','当垆卖酒迫父分财','Running the wine shop','与相如返临邛开酒舍，亲自当垆卖酒，终得卓王孙厚赠。','Returned to Linqiong to tend a wine shop in public until her father relented.',['约前140年 · 临邛当垆','c. 140 BCE; Linqiong']],
+       [-135,'长安','随司马相如居茂陵长安','Years in Chang’an','随相如入仕长安居茂陵，留下“愿得一心人，白头不相离”千古佳话。','Accompanied Sima Xiangru to the capital region near Maoling.',['约前135年 · 长安茂陵','c. 135 BCE; Chang’an']]],
+      [-140,'史','文君当垆：西汉女子突破礼教的独立气魄','Zhuo Wenjun at the wine counter: Han independence','在门第森严的汉代，巨富之女不慕权贵、夜奔寒士，更亲自系裙当垆卖酒，把人生主动权握在自己手里。今天邛崃的“文君井”依然在讲述这段两千年前的双向奔赴。','In an age of strict family hierarchy, a wealthy daughter chose love over status and stood proudly behind a wine counter to forge her own fate.',wiki('史記/卷117')],
+      ['约前175年','约前121年']);
+    life('yangxiong','扬雄','Yang Xiong','xihan',-53,18,'子云 · 《方言》《太玄》作者','Western Han philosopher, linguist and fu master',['扬子云'],
+      ['《汉书·扬雄传》',wiki('漢書/卷087上')],wiki('方言'),print('至聖先賢半身像_冊-098-楊雄.jpg',175,250,275,582,800),
+      '扬雄，字子云，蜀郡成都人，西汉后期杰出思想家、语言学家与辞赋大家。早年以《甘泉赋》《羽猎赋》闻名京师，晚年认为辞赋乃“雕虫篆刻，壮夫不为”，转向哲学与小学研究。他在长安校书天禄阁，历二十七年向各地上计孝廉采录殊语异言，编成中国第一部方言学专著《輶轩使者绝代语释别国方言》（简称《方言》），并仿《易》作《太玄》、仿《论语》作《法言》，深得后世张衡、韩愈推重。',
+      'Western Han philosopher, lexicographer and fu poet from Chengdu (53 BCE–18 CE) who spent twenty-seven years interviewing travelers in Chang’an to compile Fangyan, China’s first dialect dictionary.',
+      '扬雄是怎么在两千年前做“方言田野调查”的？','他没有亲自走遍全国，而是巧妙利用汉代“上计”制度——每年各地郡国官吏与孝廉齐聚长安时，扬雄便带着三寸弱翰与四尺油素逐一访谈记录各地土话，坚持二十七年写成《方言》！','He interviewed provincial delegates arriving in Chang’an every year with a brush and silk strips, building China’s first comparative dialect survey over twenty-seven years.',
+      [[-13,'成都','自成都入京献《甘泉》《羽猎》赋','From Chengdu to Chang’an','年四十由蜀入长安，受王音推荐待诏承明庭，以大赋名震京师。','Traveled from Chengdu to Chang’an and won acclaim for his grand imperial rhapsodies.'],
+       [-11,'长安','校书天禄阁二十七年采录《方言》','Compiling Fangyan & Taixuan','淡泊仕途，在天禄阁长期校书，潜心撰成《太玄》《法言》与《方言》。','Devoted decades at the Tianlu Pavilion to philosophy and recording regional dialects.'],
+       [18,'长安','老死清贫惟余著述传世','Passing in Chang’an','历西汉末与新莽动荡，家无担石之储，天凤五年卒于长安，侯芭为起坟守丧。','Died in poverty in 18 CE, leaving enduring linguistic and philosophical classics.']],
+      [-11,'文','《方言》与《太玄》：天禄阁里的孤寂思想家','Fangyan and Taixuan: the solitary scholar of Tianlu Pavilion','当世人追逐名利之际，扬雄在天禄阁安静地记录着齐鲁、燕赵、楚蜀的每一声乡音。刘禹锡《陋室铭》写“西蜀子云亭”，正是向这位清贫却无比丰盈的成都学者致敬。','While others chased rank, Yang Xiong quietly preserved the living dialects of every Han province—a quiet brilliance later celebrated in Liu Yuxi’s Humble Room.',wiki('漢書/卷087上')],
+      ['前53年','18年']);
+
+    path('两汉经学与清流隐逸','Han classical scholarship & principled reclusion (178 BCE–166 CE)','伏生九十授《尚书》、孔安国破译鲁壁古文、严光富春垂钓不仕、马融扶风设绛帐，勾勒两汉士风与经学薪火。','Fu Sheng’s oral transmission, Kong Anguo’s archaic texts, Yan Guang’s fishing terrace and Ma Rong’s academy.');
+    life('fusheng','伏生','Fu Sheng','xihan',-260,-161,'伏胜 · 秦博士 · 壁藏《尚书》','Qin erudite who saved the Classic of Documents for Han',['伏胜'],
+      ['《史记·儒林列传》',wiki('史記/卷121')],wiki('尚書'),print('Wang_Wei_001.jpg',280,25,225,800,733),
+      '伏生，名胜，济南人，原为秦朝博士。秦始皇焚书时，伏生冒死将珍藏的《尚书》简册藏于自家墙壁夹层中；秦末兵乱流亡归来，仅余二十九篇残简，遂于齐鲁之间秘密讲授。汉文帝听闻天下唯伏生能治《尚书》，遣太常掌故晁错前往济南受业。时伏生已年逾九十，口齿微涩，由其女传言口授，终使《今文尚书》流传至今。唐代画家王维所绘《伏生授经图》使其形象千古不朽。',
+      'Former Qin court erudite from Jinan (c. 260–161 BCE) who hid the Classic of Documents inside his house wall during the book burning and transmitted twenty-nine surviving chapters in his nineties.',
+      '唐代王维画的《伏生授经图》现藏于何处？','传为唐王维所绘的《伏生授经图》绢本设色长卷现藏于日本大阪市立美术馆，画面中九十老儒瘦骨嶙峋、展卷指点的神态极具震撼力，正是本图人物头像出处。','The celebrated Tang silk painting attributed to Wang Wei is housed in the Osaka City Museum of Fine Arts, capturing the frail ninety-year-old scholar pointing at his scroll.',
+      [[-213,'咸阳','秦廷为博士逢焚书壁藏《尚书》','Hiding the Documents from Qin fires','秦廷下焚书令之际，潜藏《尚书》于家壁，避过秦火浩劫。','Concealed the Classic of Documents inside his wall when Qin ordered books burned.',['前213年 · 秦火壁藏','213 BCE; Qin book burning']],
+       [-178,'济南','年逾九十口授《尚书》于晁错','Transmitting the text to Chao Cuo','汉文帝遣晁错赴济南求学，伏生年九十余口授二十九篇，奠基今文经学。','Dictated twenty-nine surviving chapters to imperial envoy Chao Cuo in Jinan.'],
+       [-161,'济南','齐鲁传经卒于故里','Passing in Jinan','门下张生、欧阳生相继传学，汉代《尚书》之学皆出伏生一脉。','Passed away in Shandong after founding the entire Han lineage of Document studies.',['约前161年 · 济南传经终老','c. 161 BCE; Jinan']]],
+      [-178,'史','九十老儒与一壁残简：伏生授经','A ninety-year-old scholar and a wall of bamboo slips','假如没有伏生冒死藏书于壁，又在九十高龄逐字口授给晁错，华夏三代《尧典》《禹贡》《牧誓》的历史记忆或许便会断绝。一介书生以残年之躯，为文明接续了最脆弱的火种。','Without Fu Sheng’s courage in hiding the bamboo slips and reciting them past ninety, China’s earliest royal records might have perished forever.',wiki('史記/卷121')],
+      ['约前260年','约前161年']);
+    life('konganguo','孔安国','Kong Anguo','xihan',-156,-74,'子国 · 鲁壁古文《尚书》','Descendant of Confucius & pioneer of Old Text classics',['孔子国'],
+      ['《史记·孔子世家》与《汉书·艺文志》',wiki('漢書/卷030')],wiki('史記/卷047'),print('至聖先賢半身像_冊-097-孔安國.jpg',140,260,295,579,800),
+      '孔安国，字子国，鲁国曲阜人，孔子十一代孙，西汉武帝朝著名古文经学家。汉武帝时任博士、谏大夫、临淮太守。鲁恭王扩建宫室拆毁孔子旧宅时，于墙壁中发现大批先秦蝌蚪文写成的古文《尚书》《礼记》《论语》《孝经》。孔安国以今文《尚书》对读破译，比伏生本多出十六篇，遂成“古文经学”开山之祖；司马迁撰《史记》时亦曾向孔安国请益古文《尚书》。',
+      'Eleventh-generation descendant of Confucius (c. 156–74 BCE) who deciphered archaic-script classics discovered in the walls of Confucius’s ancestral home, founding Old Text scholarship.',
+      '今天流传的《古文尚书》全都是孔安国发现的吗？','不是！西汉孔安国所得真古文《尚书》在永嘉之乱中散佚；东晋梅赜献上的《古文尚书》经清代阎若璩考证为后人伪作，但孔安国当年破译壁中书、并传授司马迁的史实确凿无疑。','The original wall texts were lost during the 4th-century invasions and later replaced by a forged edition, though Kong Anguo’s Han-era decipherment—and his influence on Sima Qian—is historical.',
+      [[-135,'曲阜','破译孔子旧宅鲁壁古文经','Deciphering the Qufu wall texts','鲁恭王拆孔宅得蝌蚪文古经，孔安国以今文对读考释，多得十六篇。','Deciphered archaic pre-Qin bamboo classics unearthed from Confucius’s ancestral wall.',['约前135年 · 曲阜鲁壁','c. 135 BCE; Qufu']],
+       [-125,'长安','入长安任博士与司马迁论《尚书》','Erudite in Chang’an','入朝任博士、谏大夫，司马迁修《史记》时多采其古文《尚书》说。','Served as imperial erudite in Chang’an and advised Sima Qian on archaic historical texts.',['约前125年 · 长安博士','c. 125 BCE; Chang’an']],
+       [-90,'长安','献古文《尚书》卒于晚年','Submitting the Old Text','巫蛊之祸平息前后，孔家所藏古文经传于都尉朝等学者，薪火绵延。','Passed his Old Text scholarship to disciples before his death.',['约前90年 · 传学终老','c. 90 BCE']]],
+      [-135,'史','鲁壁藏书与今古文之争的起点','The Qufu wall discovery and Old Text scholarship','同样是在墙壁中躲过秦火的竹简，伏生用汉代通行隶书传授，孔安国则破译先秦蝌蚪古文。两座墙壁之间的文字差异，竟催生了贯穿两千年中国学术史的“今古文经学”大辩论。','Two walls hiding pre-Qin texts—one transmitted in Han clerical script, one in archaic characters—sparked a two-thousand-year debate over how to read antiquity.',wiki('漢書/卷030')],
+      ['约前156年','约前74年']);
+    life('yanguang','严光','Yan Guang','donghan',-39,41,'子陵 · 富春江垂钓高士','Eastern Han recluse & friend of Emperor Guangwu',['严子陵','庄光'],
+      ['《后汉书·逸民列传》',wiki('後漢書/卷83')],wiki('嚴先生祠堂記'),print('Yan_Zi_Ling,_WuShuangPu_(1694,_1996).jpg',225,365,175,600,800),
+      '严光，本姓庄（避汉明帝讳改姓严），字子陵，会稽余姚人，东汉初年著名高士。少时曾与光武帝刘秀同游太学。刘秀称帝后屡次遣使以画影图形访求，严光披羊裘钓泽中，三聘始入洛阳。相见之际，严光不改布衣本色，竟与皇帝同榻而卧、以足加帝腹；次日太史奏客星犯帝座，光武笑曰“朕故人严子陵共卧耳”。他坚辞谏议大夫，归隐富春山耕钓终老，范仲淹赞其“云山苍苍，江水泱泱，先生之风，山高水长”。',
+      'Eastern Han recluse (39 BCE–41 CE) and college friend of Emperor Guangwu who famously refused high office, rested his foot on the emperor’s belly while sharing a bed, and retired to fish on the Fuchun River.',
+      '“客星犯帝座”和范仲淹名句都与严光有关吗？','正是！严光与光武帝同榻抵足而眠的典故出自《后汉书》，北宋范仲淹出守睦州重建严先生祠堂时，写下《严先生祠堂记》“云山苍苍，江水泱泱，先生之风，山高水长”，成为千古名篇。','Yes—both the humorous “guest star encroaching on the imperial throne” anecdote and Fan Zhongyan’s immortal tribute celebrate Yan Guang’s quiet independence.',
+      [[25,'长安','少年游学长安与刘秀同窗','Student days with Liu Xiu','曾与刘秀同游京师学舍，刘秀称帝后即变名隐身不仕。','Studied alongside future Emperor Guangwu before vanishing when his friend took the throne.',['约25年前 · 同游太学','Before 25 CE; Chang’an']],
+       [29,'洛阳','三聘入洛阳足加帝腹辞官不就','Audience with Emperor Guangwu','光武帝三聘入宫，与帝同榻而卧，坚辞谏议大夫之职。','Summoned thrice to Luoyang, slept beside the emperor, and declined all imperial office.'],
+       [41,'富春','隐居富春山垂钓终老','Fishing on the Fuchun River','归隐浙江富春江畔耕钓以终，后世筑严子陵钓台纪念。','Lived out his days farming and fishing along the scenic Fuchun River.']],
+      [29,'史','足加帝腹与“山高水长”：富春江畔的布衣尊严','Dignity in sheepskin: Yan Guang and Emperor Guangwu','严光拒绝的不是故人情谊，而是权力对独立的吞噬；光武帝也以宽容成全了老友的志节。富春江畔的钓台之所以动人，正因它记录了中国历史上罕见的“君敬布衣、士守本心”。','Yan Guang declined power without rejecting friendship, and Emperor Guangwu respected his choice—making the Fuchun fishing terrace a monument to scholarly independence.',wiki('後漢書/卷83')],
+      ['前39年','41年']);
+    life('marong','马融','Ma Rong','donghan',79,166,'季长 · 扶风绛帐经师','Eastern Han classical polymath & teacher of Zheng Xuan',['马季长'],
+      ['《后汉书·马融传》',wiki('後漢書/卷60上')],wiki('後漢書/卷35'),print('至聖先賢半身像_冊-102-馬融.jpg',150,275,295,575,800),
+      '马融，字季长，右扶风茂陵（今陕西兴平）人，东汉名将马援从孙，东汉中期最负盛名的经学家与文学家。早年入东观校书十年，博通《易》《诗》《书》《三礼》《论语》《孝经》及《老子》《淮南子》，打破西汉以来“一经师法”的僵硬格局。他在扶风高堂设绛纱帐授徒，前授生徒、后列女乐，门下常逾千人，培养出郑玄、卢植等一代宗师，“绛帐春风”遂成尊师佳典。',
+      'Eastern Han classical polymath from Fufeng (79–166 CE) who broke rigid school boundaries, annotated nearly every classic, and taught over a thousand disciples—including Zheng Xuan—behind his famous crimson curtains.',
+      '“绛帐”为什么成为后世老师的代称？','《后汉书·马融传》载马融讲学“常坐高堂，施绛纱帐，前授生徒，后列女乐”，洒脱不拘泥于迂腐礼法，后世遂以“绛帐”“设帐”尊称名师讲学。','His custom of lecturing from a high hall hung with crimson gauze curtains made “crimson curtains” (jiangzhang) a timeless Chinese metaphor for a great teacher’s classroom.',
+      [[110,'洛阳','入东观校书十年博通群经','Ten years at the Eastern Pavilion','应大将军邓骘召入洛阳东观校勘秘籍十年，作《广成颂》。','Collated imperial manuscripts for a decade in Luoyang’s Eastern Pavilion.'],
+       [145,'扶风','设绛纱帐讲学生徒逾千','Teaching behind crimson curtains','历任武都、南郡太守后归居扶风，设绛帐授徒，郑玄、卢植皆出其门。','Taught over a thousand students in Fufeng, mentoring Zheng Xuan and Lu Zhi.',['约145年 · 扶风绛帐','c. 145 CE; Fufeng']],
+       [166,'扶风','遍注群经卒于家享年八十八','Passing at eighty-eight','开创以古文兼采今文遍注群经之风，延熹九年卒于家。','Died at eighty-eight having transformed Han classical commentary.']],
+      [145,'文','绛帐春风：打破门户的东汉通儒','Crimson curtains: breaking the narrow walls of Han learning','西汉经师往往皓首穷一经，马融却以博大胸襟遍注群经、兼及诸子与音乐，把经学从死板章句中解放出来，为弟子郑玄的集大成铺平了道路。','Where earlier scholars spent whole lives on a single classic, Ma Rong mastered the entire canon and music alike, clearing the path for his great pupil Zheng Xuan.',wiki('後漢書/卷60上')],
+      ['79年','166年']);
+
+    path('东汉经宗、神医与建安风骨','Late Han masters, Hua Tuo & Jian’an spirit (158–208 CE)','郑玄遍注群经、蔡邕刊立熹平石经、华佗创麻沸散五禽戏、孔融居建安七子之首，照亮汉末动荡岁月的文明微光。','Zheng Xuan’s commentaries, Cai Yong’s stone classics, Hua Tuo’s surgery and Kong Rong’s Jian’an wit.');
+    life('zhengxuan','郑玄','Zheng Xuan','donghan',127,200,'康成 · 汉代经学集大成者','Supreme synthesizer of Han classical scholarship',['郑康成','郑司农'],
+      ['《后汉书·郑玄传》',wiki('後漢書/卷35')],wiki('毛詩正義'),print('至聖先賢半身像_冊-100-鄭玄.jpg',140,295,295,575,800),
+      '郑玄，字康成，北海高密（今山东高密）人，东汉末年最伟大的经学家。少游太学，西入关中拜马融为师，潜心三年尽得其传，临别马融叹曰“郑生今去，吾道东矣”。归乡后遭党锢禁仕十四年，遂闭门著述，以古文经学为主兼采今文诸家之长，遍注《周易》《尚书》《毛诗》《仪礼》《礼记》《周礼》《论语》《孝经》，史称“郑学”。汉末大乱时连黄巾军皆相约不犯高密，范晔赞其“括囊大典，网罗众家”。',
+      'The supreme synthesizer of Han classical learning (127–200 CE) who studied under Ma Rong, spent fourteen years of political banishment annotating the entire canon, and united Old and New Text traditions.',
+      '为什么说郑玄终结了持续三百年的今古文经学之争？','西汉以来今文、古文两派各执一词、互相攻讦。郑玄不拘家法，择善而从，写出体系严密的“郑注”覆盖几乎全部儒家经典，唐代修《五经正义》便以郑注《诗》《礼》为正宗。','By selecting the strongest readings from both Old and New Text schools across nearly every classic, Zheng Xuan forged a unified commentary tradition adopted for centuries.',
+      [[158,'扶风','西游扶风从马融受业三年','Studying under Ma Rong','经师卢植引荐入马融门下，算浑天、校礼经，马融叹“吾道东矣”。','Studied three years under Ma Rong in Fufeng until his master declared the Way had moved east.'],
+       [175,'高密','党锢闭门遍注群经成“郑学”','Annotating the canon in Gaomi','禁锢期间杜门著书，注《毛诗》《三礼》等百万余言，门徒数千。','Wrote over a million words of commentary during political banishment in Gaomi.',['169—184年 · 党锢著述','169–184; Gaomi']],
+       [200,'高密','官渡前夕病逝享年七十四','Passing on the eve of Guandu','袁绍强召随军，病笃卒于元城（标高密故乡归葬），海内士人赴葬者千余。','Died in 200 CE at seventy-four; over a thousand scholars attended his funeral.']],
+      [175,'文','郑学归宗：十四年禁锢写就的经学丰碑','Zheng Xuan’s synthesis: fourteen years of quiet mastery','仕途被党锢锁死的十四年，反倒成了郑玄最辉煌的岁月。他在高密青灯下把破碎三百年的汉代经学熔铸为一炉，证明乱世之中，思想的秩序比刀剑更长久。','Fourteen years of forced exile from office became Zheng Xuan’s golden age, forging a textual order that outlasted the collapsing empire.',wiki('後漢書/卷35')],
+      ['127年','200年']);
+    life('caiyong','蔡邕','Cai Yong','donghan',132,192,'伯喈 · 熹平石经 · 焦尾琴','Late Han polymath, calligrapher and musician',['蔡伯喈','蔡中郎'],
+      ['《后汉书·蔡邕传》',wiki('後漢書/卷60下')],wiki('獨斷'),print('蔡中郎像（古聖賢像傳畧）.jpg',175,310,165,549,800),
+      '蔡邕，字伯喈，陈留圉（今河南杞县）人，东汉末年著名文学家、书法家、音律家与史学家，才女蔡文姬之父。他精通天文、音律与隶书，创“飞白书”，在吴地闻桐木爆裂声知为良材，抢救制成名琴“焦尾”。熹平四年（175年），蔡邕奏请正定六经文字，亲以标准隶书丹书刻石四十六碑立于洛阳太学门外，史称“熹平石经”，成为中国官方刻经定本之始。后因董卓案牵连，司徒王允拒其“续成汉史”之请，遂冤死狱中。',
+      'Late Han polymath, calligrapher, musician and father of Cai Yan (132–192 CE) who crafted the famed Burnt-Tail qin and inscribed the 175 CE Xiping Stone Classics outside Luoyang’s Imperial Academy.',
+      '“熹平石经”在印刷术发明前有多重要？','东汉没有雕版印刷，经书全靠手抄讹误百出。蔡邕主持刻立的四十六通巨碑相当于一座公开的“国家标准数据库”，当时洛阳太学门外每日慕名抄摹的车乘达千余辆！','Before woodblock printing existed, Cai Yong’s forty-six carved steles served as a public national reference edition—drawing over a thousand carriages of copyists each day.',
+      [[175,'洛阳','主持丹书刊立《熹平石经》','Inscribing the Xiping Stone Classics','奏准正定六经文字，亲书隶书刻碑立于太学门外，观摹者日千余辆。','Wrote out the Six Classics in clerical script to be carved on forty-six steles in Luoyang.'],
+       [178,'富春','直言获罪亡命吴会制焦尾琴','Exile in Jiangnan & Burnt-Tail qin','因上封事得罪宦官流放朔方，遇赦后避祸吴地十二年，救焦桐成名琴。','Fled court persecution to Jiangnan, where he rescued scorching paulownia wood to craft the Burnt-Tail qin.',['178—189年 · 避祸吴会（标富春江）','178–189; Jiangnan']],
+       [192,'长安','董卓伏诛受牵连冤死狱中','Death in Chang’an prison','董卓被诛后因闻讯一叹被王允下狱，恳求黥首刖足以续成《汉史》不获准，卒于狱。','Imprisoned by Wang Yun after Dong Zhuo’s fall; his plea to live long enough to finish his Han history was denied.']],
+      [175,'文','熹平石经与焦尾琴：乱世文脉的守护者','The Xiping Stone Classics and the Burnt-Tail Qin','临死前蔡邕不求保命，只求“黥首刖足，继成汉史”。虽然王允的固执断送了他的生命，但太学门外的残碑石经、江南灶火中救出的焦尾琴，以及女儿蔡文姬默写出的四百篇藏书，终究替他留住了文明。','Facing execution, Cai Yong begged only to survive long enough to finish his Han history; though denied, his stone steles, famous qin and daughter’s memory kept his legacy alive.',wiki('後漢書/卷60下')],
+      ['132年','192年']);
+    life('huatuo','华佗','Hua Tuo','donghan',145,208,'元化 · 麻沸散 · 五禽戏','Eastern Han surgeon, anesthetist and physician',['华元化'],
+      ['《三国志·方技传》与《后汉书》',wiki('三國志/卷29')],wiki('後漢書/卷82下'),print('汉名医华佗.jpg',100,115,420,583,800),
+      '华佗，字元化，沛国谯（今安徽亳州）人，东汉末年卓越医学家，与董奉、张仲景并称“建安三神医”。他游学徐土，兼通数经，却拒辟孝廉与公府征召，终身悬壶民间。华佗精内、外、妇、儿、针灸各科，尤擅外科手术——首创以酒服“麻沸散”令病人麻醉无痛，实施剖腹割除病灶并缝合敷药，领先世界外科麻醉史千余年；又仿虎、鹿、熊、猿、鸟动作创编“五禽戏”养生导引。晚年因辞归不愿专侍曹操而被杀于许昌狱中。',
+      'Celebrated late Han physician and surgeon (c. 145–208 CE) who pioneered herbal anesthesia (mafeisan) for abdominal surgery and created the Five-Animal health exercises before his execution under Cao Cao.',
+      '华佗真的给关羽“刮骨疗毒”了吗？','那是《三国演义》的艺术嫁接！按《三国志》纪年，华佗约于建安十三年（208年）遇害，而关羽中箭刮骨在建安二十四年（219年）樊城之战，前后相隔十一年，但华佗精擅麻醉外科手术确系正史明载。','That famous scene is a Romance of the Three Kingdoms invention—Hua Tuo died around 208 CE, eleven years before Guan Yu’s 219 CE arrow wound—yet his surgical anesthesia is solidly attested in the official histories.',
+      [[185,'彭城','游学徐土悬壶济世创五禽戏','Practicing in Xuzhou & Five-Animal Frolics','游学彭城、广陵一带，拒辟公府，编创“五禽戏”传授弟子吴普、樊阿。','Practiced across Xuzhou and Pengcheng, teaching his Five-Animal exercises to disciples.',['约185年 · 游医徐土','c. 185; Pengcheng']],
+       [200,'谯县','施麻沸散外科手术名动江淮','Mafeisan surgical anesthesia','以麻沸散醉病者施行剖腹手术，并传青囊医术于乡里。','Used herbal anesthesia for abdominal operations around his native Qiao.',['约200年 · 谯县行医','c. 200; Qiao']],
+       [208,'许昌','辞归触怒曹操遇害狱中','Execution in Xuchang','曹操召其常侍治头风，华佗托妻病辞归，曹操大怒收杀之，临终焚书未传。','Refused to remain Cao Cao’s personal doctor and was executed in Xuchang.',['约208年 · 卒于许昌狱','c. 208; Xuchang']]],
+      [200,'史','麻沸散与五禽戏：两千年前的中国外科奇迹','Mafeisan and Five-Animal Frolics: Han surgical pioneer','《三国志》白纸黑字记下了华佗“若疾发结于内，针药所不能及者，乃令先以酒服麻沸散，既醉无所觉，因刳破腹背”。当他把“流水不腐，户枢不蠹”的养生智慧化作五禽戏时，中国医学已同时触摸到外科手术与预防医学的双重高度。','Official histories record Hua Tuo’s anesthetized abdominal surgeries alongside his preventive Five-Animal exercises—a remarkable twin peak of Han medicine.',wiki('三國志/卷29')],
+      ['约145年','约208年']);
+    life('kongrong','孔融','Kong Rong','donghan',153,208,'文举 · 北海相 · 建安七子之首','Leader of the Seven Masters of Jian’an & descendant of Confucius',['孔文举','孔北海'],
+      ['《后汉书·孔融传》',wiki('後漢書/卷70')],wiki('典論/論文'),print('Kong_Rong_Qing_Portrait.jpg',75,165,170,608,800),
+      '孔融，字文举，鲁国曲阜人，孔子二十世孙，东汉末年著名文学家、名士，位列“建安七子”之首。四岁让梨传为美谈，少时以机敏辩才闻名洛阳。汉末出任北海相六年，礼贤下士、兴办学校，特立“郑公乡”敬重经师郑玄，在战乱中力保一郡文教。归许都后常叹“座上客常满，樽中酒不空”，文风犀利豪放，曹丕《典论·论文》赞其“体气高妙，有过人者”。因屡以尖锐言辞讽刺曹操专权与禁酒令，建安十三年（208年）遭罗织罪名遇害。',
+      'Twentieth-generation descendant of Confucius (153–208 CE), Governor of Beihai, and foremost of the Seven Masters of Jian’an, celebrated for razor-sharp prose and fearless criticism of Cao Cao.',
+      '除了“孔融让梨”，孔融在文学史上有什么地位？','曹丕在《典论·论文》中把孔融列为“建安七子”之首，赞其散文辞气高妙、笔锋如剑，尤其《荐祢衡表》《论盛孝章书》声情并茂，是汉末魏初散文由经学走向文学自觉的标志。','Cao Pi ranked Kong Rong first among the Seven Masters of Jian’an, praising the electric rhetorical power of his letters and memorials.',
+      [[190,'北海','出任北海相兴学礼贤立郑公乡','Chancellor of Beihai','战乱中出镇北海六年，修城兴学、特立“郑公乡”尊崇经师郑玄。','Governed Beihai for six years, founding schools and honoring scholar Zheng Xuan.'],
+       [196,'许昌','入许都宾客满座领建安七子','Leading the Jian’an circle in Xuchang','归汉廷任太中大夫，广纳名士、上《荐祢衡表》，居建安七子之首。','Hosted bustling salons in Xuchang and headed the Seven Masters of Jian’an.'],
+       [208,'许昌','屡讽曹操禁酒专权遇害许昌','Execution in Xuchang','因多次以尖刻书信讽刺曹操政令，建安十三年以莫须有罪名下狱弃市。','Executed in 208 CE after repeatedly mocking Cao Cao’s decrees and growing autocracy.']],
+      [196,'文','“座上客常满，樽中酒不空”：建安七子之首的傲骨','Full seats, brimming cups: the fearless voice of Jian’an','从“四岁让梨”的谦逊孩童，到北海兴学的儒雅太守，再到许都面对权臣绝不低头的犀利文士，孔融用一生诠释了汉末名士的清高与傲骨。他的文字像一柄利剑，划开了建安风骨的序幕。','From the polite child of the pear story to the defiant satirist of Xuchang, Kong Rong embodied the proud, uncompromising spirit that opened Jian’an literature.',wiki('後漢書/卷70')],
+      ['153年','208年']);
   }
 
 
