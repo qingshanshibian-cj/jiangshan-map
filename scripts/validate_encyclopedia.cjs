@@ -317,6 +317,8 @@ assert(early.every(p=>p.siteMap&&p.stops.every(e=>e.year < -403)));
 assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
+assert.equal(Object.keys(parallels).length,60);
+assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;

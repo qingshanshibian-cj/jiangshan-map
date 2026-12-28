@@ -215,14 +215,22 @@
     block.append(link);
     return block;
   }
+  function textGenre(key,w){
+    if(/西厢记|牡丹亭|一枝花|夜行船|大德歌|天净沙|醉太平/.test(key))return 'qu';
+    if(/序$|记$|赋$|铭$|说$|表$|传$/.test(key)||w.lines.some(l=>l.length>45))return 'prose';
+    if(/·/.test(key)&&/长相思|木兰花|点绛唇|望江南|传言玉女|临江仙|六州歌头|念奴娇|定风波|水调歌头|武陵春|破阵子|永遇乐|满江红|如梦令|声声慢|青玉案|扬州慢|钗头凤|虞美人|谒金门|减字木兰花|菩萨蛮|清平乐|蝶恋花|浣溪沙|鹧鸪天|卜算子|水龙吟|贺新郎|江城子|西江月|沁园春|渔家傲|苏幕遮|一剪梅|醉花阴|声声慢|我侬词/.test(key)||/我侬词/.test(key))return 'ci';
+    return 'shi';
+  }
   function showText(a,title){
     const tr=(zh,en)=>t(a,zh,en);
     const top=el('div','cj-head');
     const label=el('h2','',tr('诗文原典','Original texts'));
     label.id='cj-verse-title';
+    const totalCount=Object.keys(works).length;
+    const vCount=el('span','cj-count',tr(totalCount+' 篇',totalCount+' texts'));
     const close=button('×','cj-close',()=>verseDialog.close());
     close.setAttribute('aria-label',tr('关闭','Close'));
-    top.append(label,close);
+    top.append(label,vCount,close);
     const page=el('div','cj-article');
     const list=el('div','cj-text-list');
     const search=el('input','');
@@ -231,9 +239,27 @@
     search.setAttribute('aria-label',search.placeholder);
     const tools=el('div','cj-tools');
     tools.append(search);
+    const genreBar=el('div','cj-verse-genres');
+    let curGenre='';
+    const genres=[
+      ['','全部','All'],
+      ['shi','古诗','Poetry'],
+      ['ci','宋词','Ci Lyrics'],
+      ['qu','元曲戏文','Opera & Qu'],
+      ['prose','古文辞赋','Prose & Fu']
+    ];
+    for(const [gk,gz,ge] of genres){
+      const b=button(tr(gz,ge),'cj-link',()=>{
+        curGenre=gk;
+        for(const child of genreBar.children)child.setAttribute('aria-pressed',String(child===b));
+        search.oninput();
+      });
+      b.setAttribute('aria-pressed',String(!gk));
+      genreBar.append(b);
+    }
     const browse=()=>{
       page.replaceChildren(list);
-      verseDialog.replaceChildren(top,tools,page);
+      verseDialog.replaceChildren(top,tools,genreBar,page);
       verseDialog.scrollTop=0;
     };
     const open=key=>{
@@ -256,10 +282,14 @@
     search.oninput=()=>{
       const q=a._toHans(search.value.trim());
       list.replaceChildren();
+      let shown=0;
       for(const [key,w] of Object.entries(works)){
+        if(curGenre&&textGenre(key,w)!==curGenre)continue;
         if(q&&![key,w.author,w.preface,...w.lines].some(x=>x?.includes(q)))continue;
+        shown++;
         list.append(button(a._zh(w.author+' · '+key)+' ›','cj-feature',()=>open(key)));
       }
+      vCount.textContent=tr(shown+' / '+totalCount+' 篇',shown+' / '+totalCount);
       if(!list.children.length)list.append(el('p','',tr('没有找到这句，试试更短的词。','Try a shorter phrase.')));
     };
     search.oninput();
@@ -2260,9 +2290,26 @@
       }
     },
     near(a,lore,point) {
-      const keys=[...catalog(a).values()].filter(events=>events.some(e=>e.coord&&a.projector.greatCircleKm(point,e.coord)<=30));
-      if(!keys.length)return;
-      lore.prepend(button(t(a,'附近人物 · 30 km 内 ','Nearby · 30 km · ')+keys.length+' ›','cj-feature',()=>gallery(a,'',null,'',point)));
+      const idx=catalog(a);
+      const nearby=[];
+      for(const p of ordered){
+        const ev=(idx.get(p.key)||[]).find(e=>e.coord&&a.projector.greatCircleKm(point,e.coord)<=30);
+        if(ev)nearby.push({p,ev});
+      }
+      if(!nearby.length)return;
+      const box=el('section','cj-near-box');
+      const head=el('div','cj-near-head');
+      head.append(el('strong','',t(a,'同城古今名士 · 30 km 内 '+nearby.length+' 位','Figures here · '+nearby.length+' within 30 km')),
+        button(t(a,'全部 '+nearby.length+' ›','All '+nearby.length+' ›'),'cj-link',()=>gallery(a,'',null,'',point)));
+      const strip=el('div','cj-near-row');
+      for(const {p,ev} of nearby.slice(0,8)){
+        const b=button('','cj-near-person',()=>biography(a,p));
+        b.title=name(a,p)+' · '+eraName(a,p)+' · '+recordDate(a,ev);
+        b.append(face(a,p),el('span','',name(a,p)));
+        strip.append(b);
+      }
+      box.append(head,strip);
+      lore.prepend(box);
       lore.classList.remove('is-hidden');
     },
     updateYear(a) {

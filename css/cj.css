@@ -756,3 +756,19 @@ body,#scrubber-dock {background:#f7fafc}
   .cj-map-card {padding:11px 12px}
   .cj-map-card-top strong {font-size:15px}
 }
+
+/* Phase 2 Polish: Same-city figures avatar strip & Original texts genre filter */
+.cj-near-box {margin-bottom:8px;padding:8px 10px;background:#f4f9fe;border:1px solid #c9dff2;border-radius:8px}
+.cj-near-head {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:12.5px;color:var(--navy)}
+.cj-near-head .cj-link {padding:3px 7px;font-size:12px;background:#e3f0fc}
+.cj-near-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px}
+.cj-near-person {display:grid;justify-items:center;gap:3px;border:0;background:transparent;padding:3px 2px;border-radius:7px;color:var(--navy);font-size:11.5px;line-height:1.25;cursor:pointer;overflow-wrap:anywhere}
+.cj-near-person:hover,.cj-near-person:focus-visible {background:#e3f1fd}
+.cj-near-person .cj-face {width:36px;font-size:16px}
+.cj-verse-genres {display:flex;flex-wrap:wrap;gap:5px;padding:4px 24px 8px}
+.cj-verse-genres .cj-link {padding:5px 11px;font-size:13px;background:#f7efe0;color:#6c4711;border-radius:15px}
+.cj-verse-genres [aria-pressed=true] {background:#8c5a13;color:white}
+@media(max-width:650px){
+  .cj-verse-genres {padding:2px 12px 6px}
+  .cj-verse-genres .cj-link {font-size:12px;padding:4px 8px}
+}
