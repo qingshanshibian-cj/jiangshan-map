@@ -1405,7 +1405,7 @@
       p.set('year', String(this.year));
       const person = this.activePerson;
       const personKeys = person && Array.isArray(person.profiles) ? person.profiles.map((pr) => String(pr.key || '')) : [];
-      if (personKeys.length && personKeys.every((k) => k && !k.startsWith('adhoc_'))) {
+      if (personKeys.length && personKeys.every((k) => k && !k.startsWith('adhoc_') && !k.startsWith('special_'))) {
         p.set('person', personKeys.join(','));
         if (this.activePersonEventIdx >= 0) p.set('stop', String(this.activePersonEventIdx));
       } else {
@@ -1660,7 +1660,11 @@
         );
       }
       this._id('txt-genealogy-kicker').textContent = this.activePerson
-        ? this.activePerson.profile && this.activePerson.profile.isRelic
+        ? this.activePerson.profile && this.activePerson.profile.isSpecialMap
+          ? isEn
+            ? 'Special Map · Live Historical Map'
+            : '专题舆图 · 主地图实景投射'
+          : this.activePerson.profile && this.activePerson.profile.isRelic
           ? this.locale === 'en'
             ? 'Relic Provenance · Across Dynasties'
             : '点物溯史 · 传世国器流转'
@@ -5855,6 +5859,8 @@
             eventOnly: st.eventOnly,
             period: st.period,
             skipInbound: st.skipInbound,
+            specialWho: st.specialWho || null,
+            specialSource: st.specialSource || null,
             prio: 3,
           });
         });
@@ -6959,7 +6965,7 @@
 
         if (isCur) {
           const keys = isShared ? ev.participants.map(pt => pt.personKey)
-            : [isMulti ? ev.personKey : this.activePerson.profile.key];
+            : [ev.specialWho || (isMulti ? ev.personKey : this.activePerson.profile.key)];
           window.atlasPeople?.pinPortraits(this, inner, keys);
         }
         const showStartLbl = isMulti && ev.personStepIdx === 0 && !dimmed;
@@ -7052,7 +7058,11 @@
 
       const kickerEl = this._id('txt-genealogy-kicker');
       if (kickerEl) {
-        kickerEl.textContent = profile.isRelic
+        kickerEl.textContent = profile.isSpecialMap
+          ? isEn
+            ? 'Special Map · Live Historical Map'
+            : '专题舆图 · 主地图实景投射'
+          : profile.isRelic
           ? isEn
             ? 'Relic Provenance · Across Dynasties'
             : '点物溯史 · 传世国器流转'
@@ -7127,16 +7137,21 @@
             : profile.aliases && profile.aliases.length
               ? `字号 / 检索词：${profile.aliases.slice(0, 4).join(' · ')}`
               : '';
-          const badgeLabel = profile.isRelic
+          const badgeLabel = profile.isSpecialMap
             ? isEn
-              ? 'Imperial Relic'
-              : '国器本纪'
-            : isEn
-              ? 'Biography'
-              : '人物小传';
-          const descText = profile.isRelic
-            ? (isEn ? profile.descEn : profile.descZh) || aliasHint
-            : aliasHint;
+              ? 'Special Map'
+              : '专题舆图'
+            : profile.isRelic
+              ? isEn
+                ? 'Imperial Relic'
+                : '国器本纪'
+              : isEn
+                ? 'Biography'
+                : '人物小传';
+          const descText =
+            profile.isRelic || profile.isSpecialMap
+              ? (isEn ? profile.descEn : profile.descZh) || aliasHint
+              : aliasHint;
 
           if (subTitle || descText) {
             loreEl.innerHTML =

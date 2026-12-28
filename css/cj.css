@@ -772,3 +772,18 @@ body,#scrubber-dock {background:#f7fafc}
   .cj-verse-genres {padding:2px 12px 6px}
   .cj-verse-genres .cj-link {font-size:12px;padding:4px 8px}
 }
+
+/* Special Map -> Main Map Projection */
+.chron-project-bar {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.chron-project-bar .cj-project-primary {background:#135e63;color:#fff;font-weight:700;padding:7px 14px;border-radius:7px}
+.chron-project-bar .cj-project-primary:hover {background:#0c4549}
+.chron-project-bar .cj-project-all {background:#eaf3f4;color:#114f54;border:1px solid #b8d8db;font-weight:600;padding:7px 12px;border-radius:7px}
+.chron-project-bar .cj-project-all:hover {background:#d6eaec}
+.cj-special-badge {flex-wrap:wrap;gap:6px}
+.cj-special-stop-meta {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
+.cj-special-who {display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;font-size:12px;background:#edf5fb;color:var(--navy);border-radius:16px}
+.cj-special-who:hover {background:#d8eaf9}
+.cj-special-who .cj-face {width:22px;font-size:11px}
+@media(max-width:600px){
+  .chron-project-bar .cj-link {flex:1 1 auto;text-align:center;font-size:12.5px;padding:7px 8px}
+}

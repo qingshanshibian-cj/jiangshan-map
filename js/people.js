@@ -128,6 +128,7 @@
   const bios = new Map(readings.filter(r=>r.bio).map(r=>[r.person,r]));
   for(const bio of (window.ATLAS_BIOS||[]))bios.set(bio.person,bio);
   function lifeSpan(a,p,adhoc=false){
+    if(p.isSpecialMap)return '';
     const dates=bios.get(p.key)?.dates;
     return dates?t(a,...dates):a._formatPersonSpan(p.span,adhoc);
   }
@@ -1887,13 +1888,83 @@
       });
       pick(rows[j]?j:0);
     }
+    function parseFrameYear(meta,date,zh){
+      if(meta.calendar)return Number(date)===12?1645:1644;
+      if(meta.years)return Number(date);
+      const mZh=String(zh||'').match(/(前)?(\d{2,4})/);
+      if(mZh)return Number(mZh[2])*(mZh[1]?-1:1);
+      const tabEn=meta.tabs?.[String(date)]?.[1]||'';
+      const mEn=tabEn.match(/(\d{2,4})/);
+      if(mEn)return Number(mEn[1])*(/BCE/i.test(tabEn)?-1:1);
+      return 1000;
+    }
+    function projectToMainMap(phaseOnly){
+      const chosenFrames=phaseOnly?[frames[index]]:frames;
+      const stops=[];
+      let focusIdx=0;
+      chosenFrames.forEach(([d,zhF,enF,rows],fi)=>{
+        const rawYear=parseFrameYear(meta,d,zhF);
+        const mapYear=Math.max(a.minYear,Math.min(a.maxYear,rawYear));
+        const realPhaseIdx=phaseOnly?index:fi;
+        const pTagZh=period(d);
+        const pTagEn=meta.calendar?'M'+d:meta.tabs?.[String(d)]?.[1]||String(d);
+        rows.forEach(([siteId,who,ref,z,e],rj)=>{
+          if(realPhaseIdx===index&&rj===selected)focusIdx=stops.length;
+          const [placeZh,placeEn,lon,lat]=srcData.places[siteId];
+          const whoObj=byKey.get(who);
+          const src=srcData.sources[ref];
+          const realYearLabel=rawYear<a.minYear?['前'+Math.abs(rawYear)+'年',Math.abs(rawYear)+' BCE']:null;
+          stops.push({
+            year:mapYear,
+            period:realYearLabel,
+            ancientZh:placeZh,
+            ancientEn:placeEn,
+            coord:[lon,lat],
+            titleZh:'【'+pTagZh+'】'+(whoObj?whoObj.zh:''),
+            titleEn:'['+pTagEn+'] '+(whoObj?whoObj.en:''),
+            descZh:z,
+            descEn:e,
+            skipInbound:true,
+            specialWho:who,
+            specialSource:src
+          });
+        });
+      });
+      if(!stops.length)return;
+      const ys=stops.map(s=>s.year);
+      const curFrame=frames[index];
+      const profile={
+        key:'special_'+key+(phaseOnly?'_p'+index:''),
+        isSpecialMap:true,
+        curatedStops:true,
+        zh:meta.title[0],
+        en:meta.title[1],
+        courtesyZh:phaseOnly?period(curFrame[0])+' · '+curFrame[1]:'全专题 '+frames.length+' 幕 · 共 '+stops.length+' 处现场',
+        courtesyEn:phaseOnly?curFrame[2]:'All '+frames.length+' phases · '+stops.length+' sites',
+        descZh:meta.intro[0],
+        descEn:meta.intro[1],
+        span:[Math.min(...ys),Math.max(...ys)],
+        stops,
+        specialMeta:{kind:'chronicle',key,phaseIdx:index,stopIdx:selected,phaseOnly,totalPhases:frames.length,reopen:()=>chronicle(a,key,index,selected),toggle:()=>projectToMainMap(!phaseOnly)}
+      };
+      modal.close();
+      dismiss();
+      if(a.mobileChronicleOpen)a.toggleMobileChronicle(false);
+      a.openPersonChronicle([profile],focusIdx);
+      a.selectPersonEvent(focusIdx,true);
+    }
+    const projectBar=el('div','chron-project-bar');
+    projectBar.append(
+      button(tr('投射本幕到主地图 →','Project phase to main map →'),'cj-link cj-project-primary',()=>projectToMainMap(true)),
+      button(tr('全专题投射主地图（'+frames.reduce((n,f)=>n+f[3].length,0)+' 处）→','Project all ('+frames.reduce((n,f)=>n+f[3].length,0)+' sites) →'),'cj-link cj-project-all',()=>projectToMainMap(false))
+    );
     frames.forEach(([d],i)=>tabs.append(button(period(d),'cj-link',()=>show(i))));
     head.prepend(el('span','chron-seal',tr(...meta.seal)));
     foot.append(prior,share,next);side.append(detail,foot);
     const left=el('div','chron-left');left.append(map,list);stage.append(left,side);
     const intro=tr(...meta.intro);
     const allHubBtn=button(tr('‹ 专题舆图总览馆（全部 '+specialMapsCatalog.length+' 幅）','‹ Special Maps Hub (All '+specialMapsCatalog.length+')'),'cj-link',()=>{modal.close();showMapsHub(a);});
-    page.append(el('small','cj-volume-note',intro),tabs,caption,stage,
+    page.append(el('small','cj-volume-note',intro),tabs,caption,projectBar,stage,
       el('small','cj-volume-note',tr('编号为阅读顺序，引线指向地点，头像指关联人物。古地按今地概示，底图为现代中国省界，不表示当时疆域。','Numbers show reading order, portraits related people. Approximate sites on modern provincial outlines.')),
       chronicleLink(a,meta.peer),allHubBtn);
     modal.append(head,page);modal.onclose=()=>modal.remove();
@@ -2011,12 +2082,61 @@
       });
       choose(0);
     }
+    let curTripNum=number;
+    function projectSeaToMainMap(){
+      const stops=[];
+      trips.forEach(([dates,zhT,enT,rows],ti)=>{
+        const mY=String(dates).match(/(\d{4})/);
+        const yr=mY?Number(mY[1]):(defence?1561:1405);
+        rows.forEach(([siteKey,type,srcIdx,noteZh,noteEn])=>{
+          const [sZh,sEn,lon,lat]=sites[siteKey];
+          if(!defence&&(lon<100||lat<18))return;
+          const src=sources[srcIdx];
+          stops.push({
+            year:yr,
+            ancientZh:sZh,
+            ancientEn:sEn,
+            coord:[lon,lat],
+            titleZh:'【'+(defence?dates:'第'+(ti+1)+'航')+'】'+zhT,
+            titleEn:'['+(defence?dates:'Voyage #'+(ti+1))+'] '+enT,
+            descZh:noteZh,
+            descEn:noteEn,
+            skipInbound:true,
+            specialWho:defence?'qijiguang':'zhenghe',
+            specialSource:src
+          });
+        });
+      });
+      if(!stops.length)return;
+      const ys=stops.map(s=>s.year);
+      const profile={
+        key:'special_'+(defence?'defence':'voyage'),
+        isSpecialMap:true,
+        curatedStops:true,
+        zh:defence?'戚继光与东南海防图':'郑和七下西洋（大明启航港）',
+        en:defence?'Qi Jiguang & Coastal Defence':'Zheng He’s Voyages (Ming Ports)',
+        courtesyZh:defence?'全专题 4 阶段 · 共 '+stops.length+' 处防线现场':'主地图展示大明启航与沿海港埠（印度洋/东非航段请回海图弹窗）',
+        courtesyEn:defence?'All 4 campaign phases · '+stops.length+' coastal sites':'Ming domestic departure ports (return to sea chart for Indian Ocean & East Africa)',
+        descZh:defence?'1556—1563 · 串联浙闽海疆台州、横屿、平海卫与明代东南抗倭防线。':'1405—1433 · 在大明疆域底图上查看龙江龙湾、刘家港与长乐五虎门启航节点。',
+        descEn:defence?'1556–1563 · Zhejiang and Fujian coastal defence sites on the Ming map.':'1405–1433 · Ming departure ports on the historical map.',
+        span:[Math.min(...ys),Math.max(...ys)],
+        stops,
+        specialMeta:{kind:'voyage',defence,reopen:()=>voyageMap(a,curTripNum,defence)}
+      };
+      modal.close();
+      dismiss();
+      if(a.mobileChronicleOpen)a.toggleMobileChronicle(false);
+      a.openPersonChronicle([profile],0);
+      a.selectPersonEvent(0,true);
+    }
+    const seaProjectBar=el('div','chron-project-bar');
+    seaProjectBar.append(button(defence?tr('全专题投射到主地图 →','Project coastal map to main map →'):tr('大明启航港投射到主地图 →','Project Ming ports to main map →'),'cj-link cj-project-primary',projectSeaToMainMap));
     trips.forEach(([dates],i)=>{
-      const tab=button(defence?(i?dates:'1556–58'):tr('第'+(i+1)+'航','#'+(i+1)),'cj-link',()=>select(i+1));
+      const tab=button(defence?(i?dates:'1556–58'):tr('第'+(i+1)+'航','#'+(i+1)),'cj-link',()=>{curTripNum=i+1;select(i+1);});
       tab.title=dates;tabs.append(tab);
     });
     const allSeaHub=button(tr('‹ 专题舆图总览馆（全部 '+specialMapsCatalog.length+' 幅）','‹ Special Maps Hub (All '+specialMapsCatalog.length+')'),'cj-link',()=>{modal.close();showMapsHub(a);});
-    page.append(tabs,caption,chart,detail,list,el('small','cj-volume-note',defence?tr('青色标军务，赭色标相关战事，紫色标同地另一篇列传。编号为阅读顺序。底图采用现代省界，古地名按所在区域概示。','Teal marks command, ochre related events, purple a parallel account. Numbers show reading order. Modern boundaries and approximate sites.'):tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link,allSeaHub);
+    page.append(tabs,caption,seaProjectBar,chart,detail,list,el('small','cj-volume-note',defence?tr('青色标军务，赭色标相关战事，紫色标同地另一篇列传。编号为阅读顺序。底图采用现代省界，古地名按所在区域概示。','Teal marks command, ochre related events, purple a parallel account. Numbers show reading order. Modern boundaries and approximate sites.'):tr('青色为船队行程，赭色为文献关联，紫色为分遣人员。点号按选读顺序排列。古港、国名按今地概示，日期沿用农历。海岸线取自 Natural Earth。','Teal marks fleet calls, ochre documentary links, purple delegates. Numbers indicate reading order. Approximate sites, lunar dates and modern Natural Earth coastlines.')),link,allSeaHub);
     select(number);
     modal.append(head,page);modal.onclose=()=>modal.remove();
     document.body.append(modal);modal.showModal();
@@ -2471,6 +2591,26 @@
       if(work&&node)node.append(textButton(a,work));
     },
     timeline(a,profOrList,ev,li) {
+      if(!Array.isArray(profOrList)&&profOrList?.isSpecialMap){
+        const val=li.querySelector('.t-val');
+        const metaRow=el('div','cj-special-stop-meta');
+        if(ev.specialWho&&byKey.has(ev.specialWho)){
+          const who=byKey.get(ev.specialWho);
+          const whoBtn=button('','cj-link cj-special-who',e=>{
+            e.stopPropagation();
+            biography(a,who);
+          });
+          whoBtn.append(face(a,who),document.createTextNode(name(a,who)+' · '+t(a,'读小传','Life')+' ›'));
+          metaRow.append(whoBtn);
+        }
+        if(ev.specialSource&&ev.specialSource[2]){
+          const srcLink=cite(a,ev.specialSource[2],t(a,ev.specialSource[0],ev.specialSource[1]));
+          srcLink.addEventListener('click',e=>e.stopPropagation());
+          metaRow.append(srcLink);
+        }
+        if(metaRow.children.length)val.append(metaRow);
+        return;
+      }
       this.addText(a,li.querySelector('.t-val'),ev.quoteZh||ev.textZh||'');
       const isMulti=Array.isArray(profOrList);
       const targets=isMulti
@@ -2496,6 +2636,18 @@
       }
     },
     badge(a,p,lore) {
+      if(p.isSpecialMap){
+        const bar=el('div','cj-badge cj-special-badge');
+        const sm=p.specialMeta||{};
+        if(sm.reopen)bar.append(button(t(a,'‹ 返回专题弹窗','‹ Back to modal'),'cj-link',()=>sm.reopen()));
+        if(sm.toggle)bar.append(button(sm.phaseOnly?t(a,'展开全专题（'+sm.totalPhases+' 幕）','Show all '+sm.totalPhases+' phases'):t(a,'仅看本幕','Current phase only'),'cj-link',()=>sm.toggle()));
+        bar.append(button(t(a,'专题总览馆 · '+specialMapsCatalog.length+' 幅','All '+specialMapsCatalog.length+' maps'),'cj-link',()=>showMapsHub(a)));
+        lore.prepend(bar);
+        if(p.stops?.some(e=>e.period))lore.append(el('small','cj-disclaimer',t(a,
+          '注：公元前403年以前的春秋站点借用战国初年（前403年）底图展示。','Note: Spring & Autumn sites before 403 BCE use the earliest 403 BCE map background.')));
+        lore.classList.remove('is-hidden');
+        return;
+      }
       const bar=el('div','cj-badge');
       bar.append(button(t(a,'保存人物卡','Save PNG'),'cj-link',()=>save(a,p)),
         button(t(a,'同图对照','Compare'),'cj-link',()=>gallery(a,'',p)));
