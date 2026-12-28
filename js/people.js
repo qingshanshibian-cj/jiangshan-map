@@ -2345,7 +2345,7 @@
     for(const [ck,cz,ce] of cats){
       catBar.append(button(tr(cz,ce),'cj-link',()=>{curCat=ck;renderHub();}));
     }
-    page.append(el('small','cj-volume-note',tr('汇集全站 26 幅跨时代交互专题地图：点击任一卡片即可进入分幕舆图、点读历史现场与关联人物小传。','Browse all 26 interactive thematic maps across military campaigns, maritime routes, philosophy, literature, arts and science.')),catBar,grid);
+    page.append(el('small','cj-volume-note',tr('汇集全站 '+specialMapsCatalog.length+' 幅跨时代交互专题地图：点击任一卡片即可进入分幕舆图、点读历史现场与关联人物小传。','Browse all '+specialMapsCatalog.length+' interactive thematic maps across military campaigns, maritime routes, philosophy, literature, arts and science.')),catBar,grid);
     mapsDialog.replaceChildren(head,page);
     renderHub();
     mapsDialog.showModal();
