@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,132);
-assert.equal(nine.bios.length,417);
+assert.equal(nine.paths.length,135);
+assert.equal(nine.bios.length,430);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,549);
+assert.equal(people.size,562);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,549);
+assert.equal(people.size,562);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1084,6 +1084,26 @@ for(const frames of [ts32.chutang,ts32.wantang]){
       assert(label&&english&&x>=104&&x<=122&&y>=27&&y<=40);
       assert(z&&e);
       link(ts32.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/songci.js');
+const sc33=window.ATLAS_SONGCI;
+const sc33Part=nine.parts.find(p=>p.songci);
+assert.deepEqual([sc33Part.route,sc33Part.portrait],[132,417]);
+assert.deepEqual(nine.paths.slice(132,135).map(p=>p.keys.length),[4,4,5]);
+assert.deepEqual(sc33.badajia.map(f=>f[0]),['hanliu','oumei','sansu','nanfeng','zhedong']);
+assert.deepEqual(sc33.songhua.map(f=>f[0]),['xihu','luoyangqiao','sishijia','sumen','luoyang']);
+for(const frames of [sc33.badajia,sc33.songhua]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=sc33.places[place];
+      assert(label&&english&&x>=103&&x<=122&&y>=22&&y<=38);
+      assert(z&&e);
+      link(sc33.sources[ref][2]);
     }
   }
 }

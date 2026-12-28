@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4758,6 +4758,163 @@
        [866,'长安','晚年任国子助教卒于贫病','Final years as academy instructor','晚年短暂任国子助教，约866年贫病而逝，词作冠《花间集》之首。','Passed away in poverty around 866; his lyrics later opened the celebrated Huajian Anthology.',['约866年 · 卒于晚唐','c. 866']]],
       [858,'文','“鸡声茅店月，人迹板桥霜”与花间词祖','Rooster crow, thatched inn, moon and frost: father of ci lyrics','一联十个字，全是名词没有一个动词，却让千年后的读者瞬间听见寒村鸡鸣、踏上霜冻木桥。温庭筠在大唐余晖里写下最冷清的旅途，也亲手推开了宋词繁花似锦的大门。','Ten nouns and not a single verb—yet readers still hear the dawn rooster and feel the frost on the wooden bridge. In the Tang twilight, Wen Tingyun unlocked the golden age of Song ci.',wiki('舊唐書/卷190下')],
       ['约812年','约866年']);
+  }
+
+  // XXXIII. 两宋八大家拼图、书画四家与浙东学脉 (13 figures -> 562 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,songci:true,
+    title:['两宋八大家拼图、书画四家与浙东学脉','Completing the Eight Masters, Song Four & Zhedong thought']});
+  Object.assign(places,{
+    杭州:['Hangzhou, Zhejiang',120.15,30.25],开封:['Kaifeng (Bianjing), Henan',114.35,34.80],
+    眉山:['Meishan, Sichuan',103.85,30.08],南丰:['Nanfeng, Jiangxi',116.53,27.21],
+    昆仑关:['Kunlun Pass (Nanning), Guangxi',108.37,22.82],泉州:['Quanzhou, Fujian',118.68,24.96],
+    镇江:['Zhenjiang (Runzhou), Jiangsu',119.45,32.20],郴州:['Chenzhou, Hunan',113.01,25.77],
+    金华:['Jinhua, Zhejiang',119.65,29.08],永康:['Yongkang, Zhejiang',120.05,28.89],
+    温州:['Wenzhou, Zhejiang',120.65,28.02]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('北宋诗文革新与唐宋八大家拼图 · 林逋、梅尧臣、苏洵与曾巩','Northern Song renewal & completing the Eight Masters (1012–1083)','林逋孤山咏梅、梅尧臣开宋诗之祖、苏洵携二子入汴京、曾巩成八大家最后拼图，自此“唐宋八大家”8/8全部齐聚青衫舆图。','Lin Bu, Mei Yaochen, Su Xun and Zeng Gong—completing all Eight Great Prose Masters in the atlas.');
+    life('linbu','林逋','Lin Bu','beisong',967,1028,'君复 · 和靖先生 · 梅妻鹤子','Northern Song hermit poet of West Lake famed for plum blossoms & cranes',['林和靖','林君复'],
+      ['《宋史·隐逸传》',wiki('宋史/卷457')],wiki('山園小梅'),print('四明人鑑·宋和靖處士林先生逋.png',230,435,140,562,800),
+      '林逋，字君复，杭州钱塘（今浙江杭州）人，北宋初年著名隐逸诗人。早年漫游江淮，后归隐杭州西湖孤山结庐，二十年足不入城市。他终身不仕不娶，唯在孤山植梅三百余株、畜仙鹤两只，有客至则童子放鹤凌空召其泛舟归来，世称“梅妻鹤子”。其《山园小梅》“疏影横斜水清浅，暗香浮动月黄昏”被誉为咏梅千古绝唱。天圣六年（1028年）卒，宋仁宗赐谥“和靖先生”。',
+      'Northern Song recluse poet of Hangzhou’s West Lake (967–1028) who lived twenty years on Solitary Hill with plum trees as his “wife” and cranes as his “sons,” penning China’s most celebrated plum-blossom couplet.',
+      '林逋真的靠放白鹤通知自己家里来客人了吗？','《宋史》记载他常泛小舟游西湖诸寺，嘱咐童子若有客来便开笼放鹤，林逋在湖上望见白鹤盘旋即摇橹归来；这份散淡雅致成了宋代文人审美的精神图腾。','The History of Song records that his boy released his trained cranes whenever guests arrived on Solitary Hill, signaling Lin Bu to row back across West Lake.',
+      [[1005,'杭州','结庐西湖孤山植梅蓄鹤','Hermitage on Solitary Hill','结束江淮漫游归隐杭州西湖孤山，二十年不入城市，自得其乐。','Settled on West Lake’s Solitary Hill for twenty peaceful years away from the city.',['约1005年 · 西湖孤山','c. 1005; West Lake']],
+       [1012,'杭州','作《山园小梅》成咏梅千古绝唱','Small Plum Tree in a Hill Garden','写下“疏影横斜水清浅，暗香浮动月黄昏”，欧阳修叹为前无古人。','Composed his immortal plum-blossom couplet admired by Ouyang Xiu.',['约1012年 · 咏梅孤山','c. 1012; West Lake']],
+       [1028,'杭州','卒于孤山仁宗赐谥“和靖先生”','Passing on Solitary Hill','年六十二卒于孤山，葬于庐侧，后世筑放鹤亭纪念。','Died at sixty-two on Solitary Hill, honored posthumously as Master Hejing.']],
+      [1012,'文','“疏影横斜水清浅”：孤山二十年的宋式清雅','Sparse shadows slant across clear water: Lin Bu’s West Lake','当世人忙着科举奔走时，林逋用二十年光阴静静守着西湖一山的梅花与两只白鹤。短短十四个字写尽梅花风骨，也替两宋文人定下了清雅孤高的审美底色。','While others chased office, Lin Bu spent twenty years tending plum blossoms and cranes, setting the understated aesthetic tone of Song literati culture.',wiki('宋史/卷457')],
+      ['967年','1028年']);
+    life('meiyaochen','梅尧臣','Mei Yaochen','beisong',1002,1060,'圣俞 · 宛陵先生 · 宋诗开山祖师','Pioneer of Northern Song poetry & close friend of Ouyang Xiu',['梅圣俞','梅宛陵'],
+      ['《宋史·文苑传》',wiki('宋史/卷443')],wiki('宛陵集'),print('Song_dynasty_poet_Mei_Yaochen.jpg',225,435,155,529,800),
+      '梅尧臣，字圣俞，宣州宣城（今安徽宣城）人，世称宛陵先生，北宋诗文革新运动核心人物，被誉为“宋诗开山祖师”。他一生仕途坎坷、历任县令等微官，却与欧阳修结为生死诗友，坚决反对宋初华丽空洞的“西昆体”，主张写诗当求“平淡”“意新语工”。其《陶者》《汝坟贫女》直面民生疾苦，1057年与欧阳修同主嘉祐二年礼部贡举，亲手拔擢苏轼、苏辙、曾巩。欧阳修曾叹其“诗穷而后工”。',
+      'Pioneer of Northern Song poetry (1002–1060) and lifelong friend of Ouyang Xiu who rejected ornate court style for lucid everyday realism and helped select Su Shi on the famed 1057 exam.',
+      '欧阳修名言“诗穷而后工”就是写给梅尧臣的吗？','正是！欧阳修为挚友《梅圣俞诗集》作序时痛惜其才高命蹇，提出“非诗之能穷人，殆穷者而后工也”，成为中国文学批评史上影响深远的经典论断。','Yes—Ouyang Xiu coined the famous maxim “poetry flourishes after adversity” in his preface to Mei Yaochen’s collected poems.',
+      [[1031,'洛阳','洛阳结交欧阳修共倡诗风革新','Befriending Ouyang Xiu in Luoyang','在洛阳与欧阳修切磋诗艺，力破西昆浮艳，确立宋诗平淡写实新风。','Partnered with Ouyang Xiu in Luoyang to launch Northern Song’s poetic renewal.'],
+       [1057,'开封','任嘉祐二年同考官拔擢苏轼曾巩','1057 imperial exam board','任国子监直讲、礼部同考官，与欧阳修联手录取苏轼兄弟与曾巩。','Served on the historic 1057 exam board that discovered Su Shi, Su Zhe and Zeng Gong.'],
+       [1060,'开封','参修《新唐书》书成未奏而卒','New Book of Tang & passing','参与编修《新唐书》，嘉祐五年卒于汴京，年五十九。','Helped compile the New Book of Tang before passing in Kaifeng at fifty-eight.']],
+      [1057,'文','“诗穷而后工”与宋诗开山：梅尧臣的平淡力量','Poetry refined by adversity: pioneer of Song verse','唐诗像盛夏烈酒，宋诗则如深秋清茶。梅尧臣把烧窑工、农妇、蚯蚓与日常柴米都写进诗里，亲手为两宋三百年诗歌推开了“平淡而有味”的新世界。','Trading Tang grandeur for quiet everyday truth, Mei Yaochen brought potters, villagers and daily life into verse, founding three centuries of Song poetry.',wiki('宋史/卷443')],
+      ['1002年','1060年']);
+    life('suxun','苏洵','Su Xun','beisong',1009,1066,'明允 · 老泉 · 唐宋八大家','Northern Song prose master, father of Su Shi & Su Zhe',['苏老泉','老苏'],
+      ['《宋史·苏洵传》',wiki('宋史/卷443')],wiki('六國論'),print('宋太常编校苏洵.jpg',80,105,465,585,800),
+      '苏洵，字明允，自号老泉，眉州眉山（今四川眉山）人，北宋杰出散文家，与长子苏轼、次子苏辙并称“三苏”，同列“唐宋八大家”。《三字经》传颂“苏老泉，二十七，始发愤，读书籍”——他早年游荡不羁，二十七岁幡然醒悟闭门苦读，焚毁旧稿深研经史与战国纵横之术。嘉祐元年（1056年）携二子出蜀入汴京，向欧阳修献《权书》《衡论》《几策》二十二篇，其中《六国论》以“弊在赂秦”借古讽今、振聋发聩，一时名动京师，任秘书省校书郎。',
+      'Late-blooming Northern Song prose master from Meishan (1009–1066), father of Su Shi and Su Zhe, who began serious study at twenty-seven and shook Kaifeng with his incisive essay The Six States.',
+      '苏洵写《六国论》真的是在议论战国历史吗？','表面评战国六国割地赂秦而亡，实则借古讽今，痛切针砭北宋朝廷岁输“岁币”向辽、西夏买和平的积弱国策，全文气势磅礴、逻辑如刀。','Beneath its analysis of Warring States appeasement of Qin, The Six States was a blistering critique of Northern Song’s tribute payments to the Liao and Western Xia.',
+      [[1036,'眉山','二十七岁发愤苦读教子成才','Awakening at 27 in Meishan','焚毁少作闭门深读经史百家，于眉山纱縠行悉心培育苏轼、苏辙。','Burned his early drafts at twenty-seven to study intensely while mentoring Su Shi and Su Zhe.'],
+       [1056,'开封','携二子入汴京献《六国论》轰动朝野','Dazzling Kaifeng with The Six States','率苏轼、苏辙赴汴京拜谒欧阳修，献《六国论》等二十二篇，京师争相传抄。','Presented twenty-two essays including The Six States to Ouyang Xiu, sparking a sensation in Kaifeng.'],
+       [1066,'开封','修《太常因革礼》书成病逝汴京','Passing in Kaifeng','受命编修《太常因革礼》一百卷，书成旋即病逝，苏轼兄弟扶柩归葬眉山。','Completed a 100-juan ritual code in Kaifeng before passing at fifty-seven.']],
+      [1056,'文','《六国论》与“二十七始发愤”：三苏家风的起点','The Six States & starting at twenty-seven: patriarch of the Three Sus','二十七岁重启人生永不嫌晚。苏洵用凌厉如刀的史论《六国论》震撼汴京，更用言传身教撑起了“一门父子三词客，千古文章八大家”的中国文坛奇迹。','Proving twenty-seven is never too late to begin, Su Xun stunned Kaifeng with razor-sharp political prose and founded China’s most celebrated literary family.',wiki('宋史/卷443')],
+      ['1009年','1066年']);
+    life('zenggong','曾巩','Zeng Gong','beisong',1019,1083,'子固 · 南丰先生 · 唐宋八大家','Northern Song prose master & model governor completing the Eight Masters',['曾南丰','曾子固'],
+      ['《宋史·曾巩传》',wiki('宋史/卷319')],wiki('墨池記'),print('Zeng_Gong.jpg',165,20,175,500,800),
+      '曾巩，字子固，建昌南丰（今江西南丰）人，世称南丰先生，北宋著名散文家、史学家与循吏，“唐宋八大家”之一。早年即以古文深获欧阳修赏识，并慷慨将同乡好友王安石举荐给欧阳修。嘉祐二年（1057年）进士及第，历任齐州（济南）、襄州、洪州、福州、明州、亳州知州，所到之处兴修水利、严惩豪强、救荒安民，在济南筑百花堤至今犹存。其散文《墨池记》《越州赵公救灾记》古雅平正、委婉醇厚，清代桐城派奉为楷模。',
+      'Northern Song prose master and beloved local governor (1019–1083) who completed the Eight Great Prose Masters, recommended Wang Anshi to Ouyang Xiu, and left enduring public works across six prefectures.',
+      '为什么说曾巩是八大家里最“实干”的模范地方官？','他在济南治盗修堤、在福州疏浚西湖、在越州写下中国最早的系统救灾行政报告《越州赵公救灾记》，把古文写进了实实在在的民生治理里。','Across six prefectures he built flood dikes, curbed bullies, and even turned famine-relief administration into a literary classic.',
+      [[1057,'开封','嘉祐二年进士及第补齐八大家','1057 exam laureate','年三十九登嘉祐二年进士第，与苏轼兄弟同榜，为欧阳修最重门生。','Passed the famed 1057 exam alongside Su Shi and Su Zhe as Ouyang Xiu’s prized disciple.'],
+       [1071,'济南','出知齐州筑百花堤政声卓著','Model governor of Jinan','知齐州期间整顿治安、兴修大明湖百花堤，留《墨池记》等名文。','Governed Jinan with distinction, building dikes around Daming Lake and winning public love.'],
+       [1083,'江宁','官至中书舍人病逝江宁','Passing in Nanjing','元丰五年召入汴京修史、任中书舍人，次年丁母忧南归卒于江宁。','Served as Palace Drafter in Kaifeng before passing in Nanjing in 1083.']],
+      [1071,'文','《墨池记》与循吏文章：补齐“唐宋八大家”最后一块拼图','Record of the Ink Pond: completing the Eight Great Prose Masters','曾巩的文字没有苏轼的奔放奇崛，却如秋水般平正澄澈、润物无声；更难得的是，他走过六州皆留惠政。随着曾巩入图，韩、柳、欧、三苏、王、曾八大家终在青衫舆图全员聚首！','Calm, lucid and deeply humane, Zeng Gong paired timeless prose with exemplary local governance—and his arrival completes all Eight Great Prose Masters in the atlas.',wiki('宋史/卷319')],
+      ['1019年','1083年']);
+
+    path('北宋书画四家与昆仑名将 · 狄青、蔡襄、米芾与李公麟','Song military & artistic masters (1053–1106)','狄青夜袭昆仑关平岭南、蔡襄筑泉州洛阳桥、米芾创米氏云山补齐宋四家、李公麟以《五马图》立白描之宗。','General Di Qing, bridge-builder Cai Xiang, calligrapher Mi Fu and painter Li Gonglin.');
+    life('diqing','狄青','Di Qing','beisong',1008,1057,'汉臣 · 面涅将军 · 夜袭昆仑关','Northern Song general who rose from common soldier & won Kunlun Pass',['狄汉臣','面涅将军'],
+      ['《宋史·狄青传》',wiki('宋史/卷290')],wiki('續資治通鑑長編'),print('Ti_Ching.jpg',120,25,155,438,800),
+      '狄青，字汉臣，汾州西河（今山西汾阳）人，北宋最负盛名的军事家。少年替兄顶罪刺面充军，因骁勇善战在宋夏前线屡立奇功，作战时常披发戴铜面具冲锋陷阵，敌军望风披靡。范仲淹奇其才授以《左氏春秋》，使其成长为文武兼备的统帅；宋仁宗劝其用药去面涅，狄青辞曰“陛下以功擢臣，不问门地，留此以劝军中”。皇祐五年（1053年）元宵夜雪中奇袭广西昆仑关大破侬智高，官至枢密使，却终因朝廷文臣猜忌外贬陈州郁郁病逝。',
+      'Northern Song general (1008–1057) who rose from a face-tattooed common soldier mentored by Fan Zhongyan to crush the southern rebellion at Kunlun Pass in 1053 before court jealousy cut short his career.',
+      '狄青为什么拒绝皇帝帮他洗掉脸上的刺字？','北宋士卒刺面本是贱籍烙印，狄青却坦然保留：“留此以劝军中”——让天下底层士兵看见，只要拼死报国，一样可以凭战功做到最高军事长官！','He refused Emperor Renzong’s offer to remove his soldier’s facial tattoo so common troops could see that valor, not pedigree, could carry a man to the highest military office.',
+      [[1041,'洛阳','西夏前线骁勇善战受范仲淹授史','Western frontier & Fan Zhongyan','宋夏战争中二十五战屡破敌军，得范仲淹赠《左氏春秋》研习兵略。','Fought twenty-five battles on the Western Xia front and studied history under Fan Zhongyan.',['约1041年 · 宋夏前线（标西路洛阳）','c. 1041; Western front']],
+       [1053,'昆仑关','元宵夜奇袭昆仑关大破侬智高','Night assault on Kunlun Pass','佯装元宵宴饮麻痹敌军，连夜冒风雪奇袭广西昆仑关，一战平定岭南。','Feigned a Lantern Festival banquet before storming Kunlun Pass in darkness to end the southern revolt.'],
+       [1057,'开封','升枢密使遭文臣猜忌外贬卒','Court distrust & early death','官至枢密使仍谦恭自守，却遭文官屡劾外贬陈州，嘉祐二年忧愤卒（标汴京朝局）。','Demoted from Military Commissioner amid civilian distrust and died at forty-nine.',['1057年 · 遭忌郁卒（标汴京）','1057; Kaifeng court']]],
+      [1053,'史','面涅将军与元宵奇袭：北宋少见的布衣战神','The scarred general at Kunlun Pass: Song’s rare soldier-hero','从脸上刺字的普通骑兵到执掌枢密院的军事统帅，狄青是北宋“重文轻武”格局里最耀眼的一道铁血闪电。他的昆仑关奇袭与晚年遭忌，恰是整个北宋国防悲剧的缩影。','Rising from tattooed private to top commander, Di Qing’s triumph at Kunlun Pass and subsequent demotion capture both the brilliance and the tragic flaw of Northern Song.',wiki('宋史/卷290')],
+      ['1008年','1057年']);
+    life('caixiang','蔡襄','Cai Xiang','beisong',1012,1067,'君谟 · 宋四家 · 泉州洛阳桥','Song Four calligrapher, tea connoisseur & builder of Luoyang Bridge',['蔡君谟','蔡忠惠'],
+      ['《宋史·蔡襄传》',wiki('宋史/卷320')],wiki('茶錄'),print('Cai_Xiang-001.JPG',190,295,285,581,800),
+      '蔡襄，字君谟，兴化仙游（今福建仙游）人，北宋杰出书法家、政治家、桥梁工程组织者与农学茶学大家，与苏轼、黄庭坚、米芾并称“宋四家”。天圣八年（1030年）进士，曾与欧阳修等作《四贤一不肖诗》声援范仲淹改革。任泉州知州期间（1053—1059年），主持修建中国现存最早的跨海梁式大石桥——洛阳桥（万安桥），首创“筏型基础”与“种蛎固基法”，将生物工程奇迹般用于海潮建桥。并著《茶录》《荔枝谱》，亲书《万安桥记》楷书碑刻传世。',
+      'One of the Four Great Calligraphers of Song (1012–1067), author of classic treatises on tea and lychees, who engineered Quanzhou’s iconic Luoyang Bridge using raft foundations and live oysters to cement the piers.',
+      '蔡襄建泉州洛阳桥的“种蛎固基法”是怎么运作的？','面对汹涌海潮无法稳固桥墩，蔡襄率工匠抛石筑水下长堤后，在石缝间大量养殖牡蛎——牡蛎分泌的钙质像天然钢筋水泥一样把巨石死死胶结成整体，让石桥屹立近千年不倒！','After dumping a submerged stone foundation across the tidal estuary, he cultivated oysters on the stones—their calcified shells fused the blocks into a living, tide-proof monolith.',
+      [[1036,'开封','作《四贤一不肖诗》声援范仲淹','Supporting Fan Zhongyan','在汴京直笔声援范仲淹、欧阳修改革，名重士林，后任谏官直言敢谏。','Defended Fan Zhongyan’s reform faction in Kaifeng and served as a fearless remonstrator.'],
+       [1059,'泉州','历六年首创种蛎固基建成洛阳桥','Completing Luoyang Bridge','知泉州六年主持建成跨海石桥洛阳桥，亲书《万安桥记》刻石立碑。','Completed Quanzhou’s pioneering sea-crossing Luoyang Bridge and brushed its monumental stele.'],
+       [1065,'杭州','出知杭州治政清简著《茶录》','Governor of Hangzhou & Tea Record','晚年知杭州体恤民生，所著《茶录》《荔枝谱》与书法并垂千古，1067年卒。','Governed Hangzhou benevolently while his Tea Record and calligraphy set Song standards.']],
+      [1059,'史','种蛎固基洛阳桥：当书法宗师遇上海洋工程','Oyster-cemented piers: a calligrapher’s marine engineering marvel','很少有人既能写出苏轼盛赞“本朝第一”的端庄楷书，又能设计出让牡蛎替人类加固海桥的生物工程奇迹，还顺手写下中国最早的《荔枝谱》与《茶录》。蔡襄正是北宋全能士大夫的完美化身。','Few figures in history could rival Song’s finest calligraphy, write classics on tea and lychees, and enlist living oysters to anchor a sea bridge for nearly a millennium.',wiki('宋史/卷320')],
+      ['1012年','1067年']);
+    life('mifu','米芾','Mi Fu','beisong',1051,1107,'元章 · 襄阳漫士 · 宋四家 · 米氏云山','Eccentric Song Four calligrapher, painter & connoisseur',['米元章','米南宫','米颠'],
+      ['《宋史·米芾传》',wiki('宋史/卷444')],wiki('書史'),print('米芾.jpg',285,180,210,755,800),
+      '米芾，初名黻，字元章，号襄阳漫士、海岳外史，祖籍太原、迁居襄阳，晚年定居润州（今江苏镇江），北宋杰出书法家、画家、书画鉴藏家，“宋四家”之一。他生性痴爱奇石与古帖，见巨石具袍笏下拜呼为“石丈”，人称“米颠”。书法集晋唐诸家大成而自出机杼，“刷字”痛快沉着，《蜀素帖》《苕溪诗帖》《研山铭》皆为传世国宝；绘画与子米友仁共创水墨点染的“米氏云山”，开文人写意山水新境。官至书画学博士、礼部员外郎。',
+      'Flamboyant Song Four calligrapher, art critic and painter (1051–1107), nicknamed “Crazy Mi” for bowing to scholar rocks, who pioneered misty “Mi-dot” ink landscapes and brushed the immortal Shusu Tie.',
+      '“米颠拜石”是真的，还是后人编的笑话？','《宋史》明载他任无为军知州时见衙署巨石奇秀，大喜穿戴官服朝笏下拜称“石丈”！正是这份对天地灵秀与笔墨艺术的极致痴迷，成就了独步宋代的“米字”与“米氏云山”。','The History of Song records him putting on full court robes to bow before a striking boulder he called “Elder Brother Stone”—an obsession that fueled his electric brushwork.',
+      [[1088,'苏州','游吴越书《蜀素帖》《苕溪诗帖》','Brushing Shusu Tie in Jiangnan','漫游苏州、湖州一带，在珍贵蜀素丝卷上挥毫《蜀素帖》，行书“中华第一美帖”问世。','Brushed his dazzling Shusu Tie on Sichuan silk in Suzhou, crowning Song running script.'],
+       [1105,'开封','任书画学博士深得徽宗赏识','Imperial Doctor of Painting & Calligraphy','召入汴京任书画学博士、礼部员外郎，与蔡京、徽宗论鉴古今法帖。','Appointed Imperial Doctor of Calligraphy and Painting in Kaifeng under Emperor Huizong.'],
+       [1107,'镇江','晚居镇江海岳庵创“米氏云山”卒','Mi-dot landscapes in Zhenjiang','定居润州海岳庵，以江南烟雨创水墨点染“米氏云山”，大观元年卒。','Settled in Zhenjiang, inventing wet-ink “Mi-dot” cloudy hills before passing in 1107.']],
+      [1088,'文','《蜀素帖》与“米氏云山”：补齐宋四家的绝世奇才','Shusu Tie & Mi-dot clouds: completing the Four Song Calligraphers','苏轼赞他“风樯阵马，沉着痛快”。随着米芾与蔡襄同步入图，“苏、黄、米、蔡”北宋书法四大家已在青衫舆图全部齐聚，每一笔都跃动着大宋尚意美学的自由灵魂。','Praised by Su Shi as swift as wind-driven sails and battle steeds, Mi Fu’s arrival alongside Cai Xiang completes all Four Song Calligraphers in the atlas.',wiki('宋史/卷444')],
+      ['1051年','1107年']);
+    life('ligonglin','李公麟','Li Gonglin','beisong',1049,1106,'伯时 · 龙眠居士 · 宋画第一白描','Supreme Northern Song master of baimiao ink-line painting',['李伯时','李龙眠'],
+      ['《宋史·文苑传》',wiki('宋史/卷444')],wiki('宣和畫譜'),print('李公麟.jpg',220,290,185,563,800),
+      '李公麟，字伯时，号龙眠居士，舒州（今安徽桐城、舒城）人，北宋最伟大的文人画家、古器物鉴藏家，被苏轼、黄庭坚推为“宋画第一”。熙宁三年（1070年）进士，为官清正淡泊，晚年因痹疾退隐龙眠山庄。他摒弃浓艳设色，纯以简练灵动的墨线勾勒人物、鞍马与山水，将中国画“白描”技法推向绝顶，传世名作《五马图》《维摩演教图》《临韦偃牧放图》气韵高古，又编纂《考古图》影响宋代金石学。',
+      'Supreme Northern Song literati painter and antiquarian (1049–1106), hailed by Su Shi as “First among Song Painters,” who elevated pure monochrome ink-line (baimiao) drawing to perfection in Five Horses.',
+      '李公麟的《五马图》为什么堪称中国画史上的白描绝顶？','整卷只用极简淡墨勾线，不施重彩，却把西域进贡的五匹骏马与牵马胡人的神态、肌肉与衣褶画得呼之欲出；黄庭坚写题跋赞其笔力直追唐代韩干。','Using nothing but crisp monochrome ink lines, Five Horses captures the anatomy, spirit and ethnic attire of five tribute steeds and their Central Asian grooms with breathtaking economy.',
+      [[1070,'开封','熙宁进士入京与苏轼黄庭坚雅集','Kaifeng literati circle','登进士第，与苏轼、黄庭坚、米芾、秦观雅集西园，以画名倾动汴京。','Entered Kaifeng’s inner artistic circle alongside Su Shi, Huang Tingjian and Mi Fu.'],
+       [1090,'开封','绘白描绝品《五马图》名震画坛','Painting Five Horses','在御马监写生绘《五马图》，纯以墨线白描传神写照，成宋画最高典范。','Sketched imperial tribute steeds in Kaifeng to create the baimiao masterpiece Five Horses.',['约1090年 · 汴京绘《五马图》','c. 1090; Kaifeng']],
+       [1106,'镇江','晚隐龙眠山庄卒于崇宁五年','Retiring to Longmian','因病致仕退隐舒州龙眠山庄，绘《山庄图》自娱，1106年卒（标江淮）。','Retired to his Longmian mountain estate in Anhui before passing in 1106.',['1106年 · 归隐龙眠山（标江淮）','1106; Jianghuai']]],
+      [1090,'文','《五马图》与白描之宗：一管淡墨抵过万千丹青','Five Horses: monochrome ink outshining ten thousand pigments','在徽宗朝盛行浓丽院体花鸟之际，李公麟却化繁为简，只靠一根充满弹性与书卷气的墨线就撑起了整个文人画世界，真正实现了“画中有诗、以书入画”。','Amid lavish court color, Li Gonglin proved that a single calligraphic ink line could carry the full weight and poetry of literati painting.',wiki('宋史/卷444')],
+      ['1049年','1106年']);
+
+    path('苏门婉约词宗与两宋思想星辰 · 秦观、邵雍、吕祖谦、陈亮与叶适','Qin Guan & Song philosophical schools (1060–1223)','秦观以《鹊桥仙》冠绝婉约词坛、邵雍居洛阳成北宋五子、吕祖谦主持鹅湖之会、陈亮与叶适树起南宋浙东事功之学大旗。','Lyricist Qin Guan, cosmologist Shao Yong, and Zhedong pragmatic thinkers Lü Zuqian, Chen Liang and Ye Shi.');
+    life('qinguan','秦观','Qin Guan','beisong',1049,1100,'少游 · 淮海居士 · 苏门四学士','Northern Song master of delicate ci lyrics & Four Scholars of Su Shi',['秦少游','秦淮海'],
+      ['《宋史·文苑传》',wiki('宋史/卷444')],wiki('鵲橋仙_(纖雲弄巧)'),print('宋太史秦观.jpg',45,220,445,590,800),
+      '秦观，字少游，一字太虚，号淮海居士，扬州高邮（今江苏高邮）人，北宋最负盛名的婉约派词宗，与黄庭坚、张耒、晁补之并称“苏门四学士”。元丰八年（1085年）进士，任太学博士、国史院编修。他的词情韵兼胜、清丽深婉，一曲《鹊桥仙》“两情若是久长时，又岂在朝朝暮暮”升华千年牛郎织女传说。元祐党争起后屡遭贬谪，远徙郴州、横州、雷州，在郴州旅舍作《踏莎行》“雾失楼台，月迷津渡”，苏轼痛惜其“山抹微云秦学士”。1100年遇赦北归卒于藤州。',
+      'Foremost lyrical master of the Northern Song delicate (wanyue) ci tradition (1049–1100) and one of the Four Scholars of Su Shi, immortalized by Magpie Bridge Immortal and haunting exile lyrics.',
+      '“两情若是久长时，又岂在朝朝暮暮”为何被称作七夕词绝唱？','历代七夕词多叹牛郎织女一年一会之苦，唯有秦观翻转陈意：只要真情长久，又何必计较朝夕相守！格局瞬间超越儿女私情，传唱九百年不衰。','Instead of lamenting the annual separation of Cowherd and Weaver Girl, Qin Guan elevated devotion above physical distance in two of China’s most beloved lines.',
+      [[1085,'开封','登进士第入苏门任国史院编修','Entering Kaifeng & Su’s circle','受苏轼极力提携登进士第，居汴京写下《鹊桥仙》《满庭芳》等婉约名篇。','Rose in Kaifeng under Su Shi’s mentorship, composing his most luminous ci lyrics.'],
+       [1096,'郴州','党争南贬郴州作《踏莎行》','Exile to Chenzhou','因元祐党籍连贬处州、郴州，于郴州旅舍写下“郴江幸自绕郴山，为谁流下潇湘去”。','Exiled to Chenzhou during factional purges, writing his haunting “Mist hides the towers” lyric.'],
+       [1100,'昆仑关','远谪雷州遇赦北归卒于藤州','Final return north','再贬横州、雷州，徽宗初遇赦北返，行至广西藤州饮水而逝，年五十二（标桂境）。','Pardoned in 1100 after exile to the far south, he passed away on the journey home in Guangxi.',['1100年 · 卒于广西藤州（标桂境）','1100; Guangxi']]],
+      [1096,'文','“雾失楼台”与“两情久长”：婉约词坛的至情绝响','Mist-veiled towers & enduring love: the voice of Qin Guan','王国维赞秦观“境最为凄婉”。从汴京春风里的《鹊桥仙》，到郴州孤馆里的《踏莎行》，秦观把一生跌宕都化作了宋词里最晶莹、最深情的泪光。','From bright Kaifeng springtimes to mist-shrouded southern exile, Qin Guan turned personal heartbreak into the purest music of Song ci.',wiki('宋史/卷444')],
+      ['1049年','1100年']);
+    life('shaoyong','邵雍','Shao Yong','beisong',1011,1077,'尧夫 · 康节先生 · 北宋五子','Northern Song philosopher & cosmologist of the Five Masters',['邵康节','邵尧夫'],
+      ['《宋史·道学传》',wiki('宋史/卷427')],wiki('皇極經世書'),print('宋著作郎邵雍.jpg',115,245,420,586,800),
+      '邵雍，字尧夫，自号安乐先生，范阳人（后徙共城、洛阳），北宋著名哲学家、易学家与诗人，与周敦颐、张载、程颢、程颐并称“北宋五子”。早年刻苦游学，三十年居洛阳天津桥南“安乐窝”，终身隐居不仕，却与司马光、富弼、吕公著、二程结为挚友，司马光称其“内圣外王之学”。他著《皇极经世书》以“元会运世”构建宏大宇宙历史周期模型，又绘先天八卦次序图（后世经白晋传至欧洲启发莱布尼茨二进制研究！），所作《伊川击壤集》通俗明快，谥“康节”。',
+      'One of the Five Masters of Northern Song philosophy (1011–1077) who lived in Luoyang’s “Nest of Peace,” authored the cosmological Book of Supreme World-Ordering Principles, and drew hexagram diagrams that later inspired Leibniz’s binary arithmetic.',
+      '邵雍的《先天八卦图》真的和现代计算机二进制有关吗？','1701年法国传教士白晋将邵雍所传《伏羲六十四卦方位图》寄给数学家莱布尼茨，莱布尼茨惊叹其阴阳爻排列与自己发明的0/1二进制完全吻合，并在1703年法国科学院论文中盛赞中华先贤！','Yes—when Jesuit Joachim Bouvet sent Shao Yong’s 64-hexagram diagram to Leibniz in 1701, Leibniz marveled that its yin–yang sequence matched his own binary notation 0–63.',
+      [[1049,'洛阳','定居洛阳天津桥南筑“安乐窝”','Settling in Luoyang’s Nest of Peace','移居洛阳讲学著书，司马光、富弼为之集资购园，号“安乐窝”。','Moved to Luoyang, where admirers like Sima Guang gifted him a garden retreat named the Nest of Peace.'],
+       [1065,'洛阳','撰成《皇极经世书》与先天易图','Book of Supreme World-Ordering','系统构建象数哲学与宇宙周期理论，提出以物观物的哲思方法。','Completed his cosmological treatise and hexagram diagrams in Luoyang.',['约1065年 · 洛阳著《皇极经世》','c. 1065; Luoyang']],
+       [1077,'洛阳','安详卒于洛阳赐谥“康节”','Passing in Luoyang','与司马光、二程诀别后安然离世，年六十七，程颐亲撰墓志铭。','Died peacefully at sixty-six in Luoyang with Sima Guang and the Cheng brothers at his bedside.']],
+      [1065,'文','洛阳安乐窝与先天易图：跨越六百年对话莱布尼茨','The Nest of Peace: a Song diagram that astounded Leibniz','在洛阳天津桥畔的小院里，邵雍不追官爵、只观天道，用阴阳六十四卦推演宇宙节律。六百多年后，他画下的那张易图漂洋过海，竟在莱布尼茨书桌上与现代二进制完成了惊人握手。','In a quiet Luoyang courtyard, Shao Yong mapped cosmic patterns into hexagram arrays that six centuries later struck Leibniz as an ancient mirror of binary math.',wiki('宋史/卷427')],
+      ['1011年','1077年']);
+    life('lvzuqian','吕祖谦','Lü Zuqian','nansong',1137,1181,'伯恭 · 东莱先生 · 主持鹅湖之会','Southern Song historian, educator & convener of the Goose Lake debate',['吕东莱','吕伯恭'],
+      ['《宋史·儒林传》',wiki('宋史/卷434')],wiki('東萊博議'),print('宋太史吕祖谦.jpg',85,190,460,589,800),
+      '吕祖谦，字伯恭，世称东莱先生，婺州（今浙江金华）人，南宋杰出思想家、史学家与教育家，与朱熹、张栻并称“东南三贤”，亦是金华学派（婺学）奠基人。他在金华创办丽泽书院，倡导博学务实、经史并重，反对门户之见。淳熙二年（1175年），他先与朱熹在寒泉精舍合编理学经典《近思录》，旋即亲自主持江西铅山“鹅湖之会”，搭建朱熹与陆九渊世纪学术大辩论的舞台。所著《东莱博议》《大事记》史识卓绝，影响深远。',
+      'Southern Song historian, educator and founder of the Jinhua school (1137–1181) who co-edited Reflections on Things at Hand with Zhu Xi and convened the landmark 1175 Goose Lake philosophical debate.',
+      '为什么说没有吕祖谦，就没有中国思想史上著名的“鹅湖之会”？','朱熹偏重“道问学”，陆九渊偏重“尊德性”，两派分歧尖锐。正是胸襟宽广、与双方皆为挚友的吕祖谦主动发函牵线并亲赴江西鹅湖寺主持会讲，才促成了这场中国古代最文明的学术辩论！','Bridging the rival camps of Zhu Xi and Lu Jiuyuan, the broad-minded Lü Zuqian personally organized and moderated the 1175 Goose Lake meeting, creating China’s classic model of civil scholarly debate.',
+      [[1166,'金华','创办丽泽书院奠基婺学','Founding Lize Academy in Jinhua','在金华建丽泽书院讲学，订立书院规约，门生云集四方。','Founded Lize Academy in Jinhua, uniting classical learning with practical historical study.'],
+       [1175,'金华','编《近思录》并主持“鹅湖之会”','Goose Lake debate & Reflections','与朱熹合编《近思录》，随后主持江西鹅湖之会调和朱陆异同（标金华婺学基地）。','Co-compiled Reflections on Things at Hand and convened the historic Goose Lake debate.',['1175年 · 主持鹅湖之会（标金华）','1175; Goose Lake / Jinhua']],
+       [1181,'金华','奉诏编《皇朝文鉴》病逝年四十五','Passing at 45','编纂《皇朝文鉴》一百五十卷保存北宋文献，淳熙八年积劳早逝。','Compiled a 150-juan anthology of Northern Song prose before dying from overwork at forty-four.']],
+      [1175,'文','丽泽书院与鹅湖之会：宽容理性的学术桥梁','Lize Academy and Goose Lake: the bridge-builder of Song thought','历史上最珍贵的学者，往往不是嗓门最大的辩手，而是能让不同学派坐下来平等对话的搭桥人。吕祖谦用“讲实理、育实材、求实用”的婺学精神，撑起了南宋最开放的书院气象。','The rarest thinkers are bridge-builders: by bringing Zhu Xi and Lu Jiuyuan to the same table, Lü Zuqian modeled open-minded scholarship for generations.',wiki('宋史/卷434')],
+      ['1137年','1181年']);
+    life('chenliang','陈亮','Chen Liang','nansong',1143,1194,'同甫 · 龙川先生 · 永康学派','Southern Song pragmatic thinker, patriot & close friend of Xin Qiji',['陈同甫','陈龙川'],
+      ['《宋史·陈亮传》',wiki('宋史/卷436')],wiki('龍川文集'),print('陳亮.jpg',135,150,275,564,800),
+      '陈亮，字同甫，号龙川，婺州永康（今浙江永康）人，南宋杰出唯物主义思想家、政论家与豪放词人，永康学派创始人。他一生力主抗金北伐，多次上《中兴五论》痛斥偏安苟且；与理学大师朱熹展开著名“王霸义利之辨”，主张“功到成处，便是有德；事到济处，便是有理”，旗帜鲜明捍卫事功实用。淳熙十五年（1188年）冬赴铅山鹅湖与挚友辛弃疾抵足夜谈十日，留下《破阵子》等千古唱和。绍熙四年（1193年）五十一岁始中状元，次年病逝。',
+      'Founder of the Yongkang pragmatic school (1143–1194), fearless advocate of northern recovery, philosophical debater against Zhu Xi, and bosom friend of patriot-lyricist Xin Qiji.',
+      '陈亮和朱熹吵得最凶的“义利之辨”在争什么？','朱熹强调先正心诚意、严分“天理人欲”；陈亮则尖锐指出如果只谈空洞心性却救不了江山百姓，那才是假道学——“汉唐英雄也有功于生民”，把现实功利与民生救国理直气壮地摆上了台面！','Against Zhu Xi’s strict separation of pure moral principle from practical results, Chen Liang argued that real achievements protecting the people are themselves moral virtue.',
+      [[1178,'杭州','诣临安上《中兴五论》力主北伐','Memorials for northern recovery','多次赴南宋行在临安上书孝宗痛陈北伐大计，辞气激烈震动朝野。','Traveled to Hangzhou to submit fiery memorials urging Emperor Xiaozong to reclaim the north.'],
+       [1188,'永康','鹅湖与辛弃疾抵足夜谈十日','Ten days with Xin Qiji','与辛弃疾在鹅湖盘桓十日纵论天下与抗金，又与朱熹书信激辩义利（标故里永康）。','Spent ten unforgettable days debating national recovery with Xin Qiji and exchanging letters with Zhu Xi.',['1188年 · 鹅湖夜话与义利之辨（标永康）','1188; Goose Lake / Yongkang']],
+       [1193,'杭州','五十一岁状元及第次年病逝','Top exam laureate at 51','屡遭诬陷下狱仍百折不挠，绍熙四年光宗亲擢状元，未及赴任次年卒。','After repeated imprisonments, placed first in the 1193 palace exam before passing the next year.']],
+      [1188,'文','义利之辨与鹅湖夜话：永康铁汉的事功呐喊','Principle vs. results: the pragmatic thunder of Chen Liang','在空谈心性渐成风气的南宋，陈亮像一团不肯熄灭的烈火，一边与朱熹笔战“王霸义利”，一边和辛弃疾醉里挑灯看剑。他证明中国儒学从来不只是书斋静坐，更有经世济民的滚烫担当。','Debating Zhu Xi by letter and drinking with Xin Qiji by candlelight, Chen Liang kept alive the fiery, practical conscience of Chinese Confucianism.',wiki('宋史/卷436')],
+      ['1143年','1194年']);
+    life('yeshi','叶适','Ye Shi','nansong',1150,1223,'正则 · 水心先生 · 永嘉学派集大成','Southern Song pragmatic philosopher & champion of commerce and statecraft',['叶水心','叶正则'],
+      ['《宋史·叶适传》',wiki('宋史/卷434')],wiki('水心文集'),print('Ye_Shi_wzm.jpg',285,15,215,800,600),
+      '叶适，字正则，号水心居士，温州永嘉（今浙江温州）人，南宋杰出思想家、文学家与政治家，永嘉学派集大成者。淳熙五年（1178年）进士第二名，历任兵部侍郎、知建康府兼沿江制置使，开禧北伐之际镇守建康、组织民兵保境安民。他在思想史上极具前瞻性：尖锐批评传统“重农抑商”观念，提出“四民交致其用”“通商惠工”的工商并重学说，又以“道在物中”反对空谈玄理。晚年退居温州水心村讲学十六年，著《习学记言序目》，影响后世浙东实学数百年。',
+      'Synthesizer of the Yongjia school of Southern Song pragmatism (1150–1223) who defended Jiankang during wartime, challenged ancient anti-merchant dogma, and argued that commerce and crafts enrich the nation.',
+      '为什么现代温州商业文化常把叶适尊为思想先驱？','早在八百年前的南宋，叶适就公开反驳“抑末厚本”，指出“夫四民交致其用，而后治化兴，抑末厚本，非正论也”——肯定商人与工匠对社会财富和国家兴盛的正当贡献！','Eight hundred years ago, Ye Shi publicly refuted anti-commercial orthodoxy, arguing that farmers, artisans, scholars and merchants must all flourish together for a prosperous society.',
+      [[1178,'杭州','淳熙五年进士榜眼步入仕途','Second-place exam laureate','二十九岁登进士第二名，旋即以务实政论名动南宋士林。','Placed second in the 1178 imperial examinations and rose rapidly as a reform-minded thinker.'],
+       [1206,'江宁','开禧年间知建康府筹划江防','Defending Jiankang','出任知建康府兼沿江制置使，修堡坞、练民兵，在战火中稳住长江防线。','Governed Nanjing and fortified the Yangtze frontier during the Kaixi war.'],
+       [1223,'温州','退居温州水心村讲学十六年卒','Sixteen years teaching in Wenzhou','晚年归居温州水心村著《习学记言序目》，倡“通商惠工”，嘉定十六年卒。','Taught sixteen years in Wenzhou, leaving a pioneering philosophy of commerce and empirical inquiry.']],
+      [1223,'文','“四民交致其用”：八百年前的永嘉工商实学','All four classes flourishing together: Yongjia pragmatism','当同时代多数儒者还在羞于言利时，叶适在温州水心村冷静地写下了“抑末厚本，非正论也”。这份尊重工商与实证的思想火种，穿越八百年依然在东南沿海熠熠生辉。','While most Confucians looked down on trade, Ye Shi argued calmly from Wenzhou that suppressing merchants weakens the realm—an insight that still resonates eight centuries later.',wiki('宋史/卷434')],
+      ['1150年','1223年']);
   }
 
 

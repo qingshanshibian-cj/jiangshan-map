@@ -1204,5 +1204,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'When Meng Haoran sailed east to Yangzhou in 730, Li Bai bid him farewell at Yellow Crane Tower in one of China’s most beloved poems of friendship.',url:'https://zh.wikisource.org/wiki/黃鶴樓送孟浩然之廣陵'},
   {year:807,who:['lihe','hanyu'],kind:'伯乐',title:'洛阳倒履相迎：韩愈赏识少年李贺',
     body:'十八岁的李贺携《雁门太守行》拜谒韩愈，韩愈读罢“黑云压城城欲摧”急忙束带出迎，后来李贺遭避讳排挤不得应举，韩愈特作《讳辩》力挺。',
-    en:'When seventeen-year-old Li He presented Song of the Governor of Yanmen, Han Yu rushed out to greet him and later wrote a passionate defense of his right to sit the imperial exams.',url:'https://zh.wikisource.org/wiki/舊唐書/卷137'}
+    en:'When seventeen-year-old Li He presented Song of the Governor of Yanmen, Han Yu rushed out to greet him and later wrote a passionate defense of his right to sit the imperial exams.',url:'https://zh.wikisource.org/wiki/舊唐書/卷137'},
+  {year:1057,who:['ouyangxiu','meiyaochen','suxun','zenggong'],kind:'龙虎',title:'嘉祐二年文坛盛事：欧阳修、梅尧臣与三苏、曾巩',
+    body:'嘉祐二年欧阳修与梅尧臣主考礼部，坚决革除浮靡文风，一举录取苏轼、苏辙、曾巩等英才，此前苏洵携二子献《六国论》亦获欧阳修激赏，北宋诗文革新至此大成。',
+    en:'In 1057 Ouyang Xiu and Mei Yaochen led the civil exam that launched Su Shi, Su Zhe and Zeng Gong, crowning Northern Song’s literary revolution.',url:'https://zh.wikisource.org/wiki/宋史/卷319'},
+  {year:1175,who:['lvzuqian','zhuxi','lujiuyuan'],kind:'鹅湖',title:'鹅湖之会：吕祖谦牵线朱熹与陆九渊世纪大辩论',
+    body:'淳熙二年吕祖谦先与朱熹合编《近思录》，旋即发函邀陆九渊、陆九龄赴江西铅山鹅湖寺与朱熹会讲，开启中国思想史上最著名的理学与心学平等对话。',
+    en:'In 1175 Lü Zuqian brought Zhu Xi and Lu Jiuyuan together at Goose Lake Temple for China’s most famous philosophical debate.',url:'https://zh.wikisource.org/wiki/宋史/卷434'},
+  {year:1188,who:['chenliang','xinqiji'],kind:'鹅湖',title:'鹅湖夜话十日：陈亮与辛弃疾把酒论北伐',
+    body:'淳熙十五年冬陈亮远赴铅山鹅湖拜访辛弃疾，二人同游鹅湖、抵足夜谈十日，慷慨纵论抗金恢复，分别后互赠《破阵子》《贺新郎》，留下南宋词坛最豪迈的知音唱和。',
+    en:'In the winter of 1188 Chen Liang spent ten intense days with Xin Qiji at Goose Lake debating northern recovery and exchanging heroic ci lyrics.',url:'https://zh.wikisource.org/wiki/宋史/卷436'}
 );
