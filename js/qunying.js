@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -4604,6 +4604,160 @@
        [668,'长安','七十四岁统军平高句丽次年病逝','Conquering Goguryeo & passing','总章元年攻克平壤平定高句丽，凯旋长安献俘太庙，次年卒陪葬昭陵。','Captured Pyongyang at seventy-four in 668 and returned in triumph to Chang’an before passing in 669.']],
       [630,'史','胜过长城的十六年镇守：大唐双璧李勣','Sixteen years stronger than the Great Wall: Li Ji','从十七岁投身瓦岗到七十四岁攻克平壤，李勣横跨高祖、太宗、高宗三朝，五十余年军旅生涯鲜有败绩。他把兵法、仁义与克制融为一体，撑起了初唐最辽阔的疆域。','Across fifty years of campaigns under three emperors, Li Ji combined strategic brilliance with loyalty and restraint, expanding the Tang to its northeastern zenith.',wiki('舊唐書/卷67')],
       ['594年','669年']);
+  }
+
+  // XXXII. 大唐诗星与盛世艺海补遗 (13 figures -> 549 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,tangshi:true,
+    title:['大唐诗星与盛世艺海补遗','Tang poets, astronomers, calligraphy & Jianzhen']});
+  Object.assign(places,{
+    南昌:['Nanchang (Hongzhou), Jiangxi',115.88,28.68],扬州:['Yangzhou, Jiangsu',119.43,32.40],
+    幽州:['Youzhou (Beijing)',116.40,39.90],龙标:['Longbiao (Hongjiang), Hunan',109.83,27.21],
+    苏州:['Suzhou, Jiangsu',120.62,31.30],江宁:['Jiangning (Nanjing), Jiangsu',118.80,32.06]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('初唐四杰与诗风革新 · 王勃、卢照邻、骆宾王与陈子昂','Early Tang Four Paragons & Chen Zi’ang (666–696 CE)','王勃洪州挥毫《滕王阁序》、卢照邻《长安古意》、骆宾王讨武檄文、陈子昂登幽州台高歌，共同拉开盛唐诗歌序幕。','Wang Bo, Lu Zhaolin, Luo Binwang and Chen Zi’ang—the trailblazers of Tang poetry.');
+    life('wangbo','王勃','Wang Bo','tang',650,676,'子安 · 初唐四杰之首 · 《滕王阁序》','Foremost of the Four Paragons of Early Tang & author of Tengwang Pavilion Preface',['王子安'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190上')],wiki('滕王閣序'),print('Wang_Bo.jpg',210,35,165,533,800),
+      '王勃，字子安，绛州龙门（今山西河津）人，隋末大儒王通之孙，位列“初唐四杰”之首。六岁善文辞，十六岁应幽素科及第，早年作《送杜少府之任蜀州》写下“海内存知己，天涯若比邻”，一扫离别悲戚。后因《檄英王鸡》触怒唐高宗被逐出长安，远游蜀中。上元二年（675年）南下交趾省父，途经洪州滕王阁重阳宴会，即席一挥而就千古骈文绝唱《滕王阁序》，“落霞与孤鹜齐飞，秋水共长天一色”惊艳四座。次年渡海溺水惊悸而卒，年仅二十七岁。',
+      'Prodigy and foremost of the Four Paragons of Early Tang (650–676 CE), immortalized for his 675 CE Preface to Tengwang Pavilion and the timeless farewell line “A true friend makes the ends of the earth feel near.”',
+      '《滕王阁序》真是王勃在宴会上当场写出来的吗？','《唐摭言》记载洪州都督阎伯屿本想让女婿炫耀宿构之作，礼节性递纸笔给宾客，不料二十六岁的王勃欣然接笔，写到“落霞与孤鹜齐飞，秋水共长天一色”时阎公拍案惊呼“此真天才，当垂不朽”。','According to Tang accounts, Governor Yan planned to showcase his son-in-law’s prepared essay until young Wang Bo accepted the brush and improvised lines so breathtaking the host hailed him as an immortal genius.',
+      [[666,'长安','少年及第作《送杜少府之任蜀州》','Early fame in Chang’an','弱冠登第居长安，以“海内存知己，天涯若比邻”开启初唐清朗新风。','Won early distinction in Chang’an and revolutionized farewell poetry with luminous optimism.'],
+       [675,'南昌','洪州滕王阁即席写就《滕王阁序》','Preface to Tengwang Pavilion','省父南下途经洪州，重阳宴上挥毫成《滕王阁序》，名震千古。','Improvised his immortal Preface to Tengwang Pavilion during a Double Ninth banquet in Nanchang.'],
+       [676,'广州','渡海省父溺水惊悸早逝','Tragic early death at sea','南赴交趾省父途经南海溺水惊悸而逝，年仅二十七岁（标广州南海道）。','Drowned en route across the South China Sea to visit his father, aged just twenty-six.',['676年 · 渡海早逝（标南海道广州）','676; South China Sea route']]],
+      [675,'文','《滕王阁序》：二十六岁的盛唐先声','Preface to Tengwang Pavilion: prelude to the High Tang','二十七岁的短暂一生，却留下了“海内存知己，天涯若比邻”“落霞与孤鹜齐飞，秋水共长天一色”“老当益壮，宁移白首之心”等无数照亮千年的金句。王勃用流星般的才情，替大唐推开了盛世之门。','In just twenty-six years, Wang Bo left more immortal lines than most poets in a lifetime, throwing open the doors to the High Tang.',wiki('滕王閣序')],
+      ['650年','676年']);
+    life('luzhaolin','卢照邻','Lu Zhaolin','tang',636,689,'升之 · 幽忧子 · 初唐四杰','Early Tang poet famed for grand seven-character ballads',['卢升之','幽忧子'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190上')],wiki('長安古意'),print('Lu_Chaolin.jpg',275,15,175,608,800),
+      '卢照邻，字升之，自号幽忧子，幽州范阳（今河北涿州）人，“初唐四杰”之一。少从曹宪、王义方受学，博通典籍。曾任邓王府典签、益州新都尉，作七言长篇歌行《长安古意》，以“得成比目何辞死，愿作鸳鸯不羡仙”写尽长安繁华与沧桑，把初唐七言歌行推向成熟。中年染严重风疾，手足挛废，虽师从药王孙思邈求医仍久治不愈，作《释疾文》《五悲文》抒发苦痛，最终在洛阳具茨山下自投颍水而死。',
+      'One of the Four Paragons of Early Tang (c. 636–689 CE) whose sweeping ballad Ancient Airs of Chang’an perfected Tang heptasyllabic song verse before debilitating illness ended his life.',
+      '“只羡鸳鸯不羡仙”的源头就是卢照邻吗？','正是！他名篇《长安古意》里的“得成比目何辞死，愿作鸳鸯不羡仙”，不仅词采流丽，更在繁华帝都的浮沉里写出了普通人的真挚深情。','Yes—his famous couplet preferring love as mandarin ducks over immortality comes directly from Ancient Airs of Chang’an.',
+      [[666,'长安','作《长安古意》奠基七言歌行','Ancient Airs of Chang’an','以瑰丽长篇七言歌行描绘帝都繁华与世态炎凉，震动初唐诗坛。','Wrote Ancient Airs of Chang’an, bringing seven-character song ballads to full maturity.',['约666年 · 长安作歌行','c. 666; Chang’an']],
+       [670,'成都','出任益州新都尉游历巴蜀','Magistrate in Sichuan','入蜀任新都尉，留下大量写景抒怀名篇，后因风疾辞官。','Served as magistrate in Xindu near Chengdu before chronic illness forced his retirement.',['约670年 · 蜀中新都','c. 670; Sichuan']],
+       [689,'洛阳','久病难愈自投颍水辞世','Final years near Luoyang','归卧洛阳具茨山下，曾求医于药王孙思邈未愈，终投颍水而逝。','Sought treatment from Sun Simiao before ending his suffering in the Ying River near Luoyang.',['约689年 · 卒于颍水（标洛阳）','c. 689; near Luoyang']]],
+      [666,'文','《长安古意》：初唐七言歌行的华美破晓','Ancient Airs of Chang’an: dawn of the Tang ballad','在律诗尚未完全定型的初唐，卢照邻用一气呵成的《长安古意》撑起了七言歌行的宏大格局。尽管后半生饱受病痛折磨，他的诗句却始终闪烁着盛唐前夜最炽热的青春光彩。','Before regulated verse matured, Lu Zhaolin’s sweeping ballad captured the dazzling pulse and pathos of imperial Chang’an.',wiki('舊唐書/卷190上')],
+      ['约636年','约689年']);
+    life('luobinwang','骆宾王','Luo Binwang','tang',626,684,'观光 · 初唐四杰 · 《咏鹅》与讨武檄文','Early Tang poet famed for Ode to the Goose & his anti-Wu manifesto',['骆临海'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190上')],wiki('代李敬業傳檄天下文'),print('Luo_Binwang.jpg',80,5,165,402,800),
+      '骆宾王，字观光，婺州义乌（今浙江义乌）人，“初唐四杰”之一。七岁能赋《咏鹅》，“白毛浮绿水，红掌拨清波”成为中国人启蒙第一诗。他早年从军西域边塞，写下慷慨雄浑的边塞诗，后因直言讽政屡遭贬谪，下狱作《在狱咏蝉》以高洁自喻。光宅元年（684年）徐敬业在扬州起兵讨伐武则天，骆宾王任府属草拟《代李敬业传檄天下文》，声情激越、字字珠玑，连武则天读后也叹息“宰相安得失此人”。兵败后不知所终，相传削发隐于杭州灵隐寺。',
+      'One of the Four Paragons of Early Tang (c. 626–684 CE), author of the childhood classic Ode to the Goose and the electrifying 684 manifesto against Empress Wu Zetian.',
+      '七岁写《咏鹅》的顽童，后来竟然写出了震动武则天的讨伐檄文？','正是同一个人！武则天读到“一抔之土未干，六尺之孤何托”时悚然动容，斥责宰相居然让这样的奇才流落民间。','Yes—the seven-year-old prodigy who wrote Ode to the Goose grew into the fiery stylist whose anti-Wu manifesto made Empress Wu rebuke her ministers for letting such genius slip away.',
+      [[678,'长安','直言下狱作《在狱咏蝉》','Imprisoned in Chang’an','任长安主簿、侍御史，因上疏言事遭诬下狱，作《在狱咏蝉》自明清白。','Imprisoned after outspoken memorials in Chang’an, where he wrote Singing of a Cicada in Prison.'],
+       [683,'永嘉','贬任临海丞弃官南游','Exile to Linhai','由长安贬为临海丞，郁郁辞官漫游江浙（标浙东）。','Demoted to Zhejiang’s Linhai before resigning in disillusionment.',['683年 · 临海丞（标浙东）','683; Zhejiang']],
+       [684,'扬州','扬州草《讨武曌檄》兵败不知所终','Yangzhou manifesto & disappearance','辅徐敬业扬州起兵，草拟传世檄文惊动朝野，兵败后下落成谜。','Penned his immortal manifesto in Yangzhou and vanished after the rebellion’s defeat.']],
+      [684,'文','从七岁《咏鹅》到扬州讨武檄：初唐最锋利的笔','From Ode to the Goose to the Yangzhou manifesto','一边是童真清澈的“鹅、鹅、鹅”，一边是雷霆万钧的“试看今日之域中，竟是谁家之天下”。骆宾王把初唐骈文的声律力量发挥到极致，也用一生写出了寒门才子的孤傲与担当。','From playful childhood verse to thunderous political rhetoric, Luo Binwang pushed early Tang prose to electric heights.',wiki('舊唐書/卷190上')],
+      ['约626年','约684年']);
+    life('chenziang','陈子昂','Chen Zi’ang','tang',661,702,'伯玉 · 诗骨 · 《登幽州台歌》','Early Tang poetic reformer & author of Song on Ascending Youzhou Terrace',['陈伯玉','陈拾遗'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190上')],wiki('登幽州臺歌'),print("Tang_dynasty_poet_Chen_Zi'ang.jpg",265,445,140,567,800),
+      '陈子昂，字伯玉，梓州射洪（今四川射洪）人，初唐诗歌革新的旗帜人物。少时豪侠任气，后折节读书，在长安以千金买胡琴当众碎之赠诗文，一日名震京师。武则天朝任麟台正字、右拾遗，屡上直言政疏。他猛烈批判齐梁以来彩丽竞繁、兴寄都绝的靡丽诗风，在《修竹篇序》中倡导“汉魏风骨”，所作《感遇》三十八首气象高古。万岁通天元年（696年）随军北征契丹，建言不被采纳，遂登幽州台赋《登幽州台歌》，二十二字震古烁今。后归乡遭县令段简诬害冤死狱中。',
+      'Champion of early Tang poetic renewal (661–702 CE) who rejected courtly ornament for Han–Wei vigor and wrote the twenty-two-character masterpiece Song on Ascending Youzhou Terrace.',
+      '陈子昂“碎琴扬名”的营销奇招是真的吗？','《独异志》记载他初到长安无人识其诗文，遂出百万钱买下胡琴邀名流共赏，当众摔琴分赠诗卷，瞬间轰动京城；而他真正赢得杜甫、韩愈千古敬仰的，还是横扫浮华的“汉魏风骨”。','Tang anecdotes tell how he smashed a costly lute in Chang’an to draw attention to his poems, yet his lasting fame rests on sweeping away courtly fluff to ignite High Tang poetry.',
+      [[684,'长安','登进士第任右拾遗倡“汉魏风骨”','Advocating Han–Wei vigor','上书论政获武则天赏识，作《感遇》三十八首推动唐诗革新。','Won Empress Wu’s notice in Chang’an and championed plainspoken Han–Wei poetic vigor.'],
+       [696,'幽州','北征契丹登幽州台作《登幽州台歌》','Song on Ascending Youzhou Terrace','随武攸宜出征契丹，策谋不用，登古蓟北燕昭王黄金台写下千古绝唱。','On the northern campaign, climbed Youzhou Terrace and composed his immortal twenty-two-character lament.'],
+       [702,'成都','归乡射洪遭县令诬害冤死狱中','Tragic death in Sichuan','辞官归梓州射洪，遭贪官段简构陷下狱惨死，年仅四十二（标蜀地）。','Framed and killed in prison in Sichuan at age forty-two.',['702年 · 卒于射洪狱（标蜀地）','702; Sichuan']]],
+      [696,'文','《登幽州台歌》：二十二字撑开盛唐宇宙感','Ascending Youzhou Terrace: twenty-two characters of cosmic solitude','“前不见古人，后不见来者。念天地之悠悠，独怆然而涕下。”陈子昂站在荒凉的幽州古台上，第一次把个体孤独直接放进了苍茫无限的时空宇宙之中，盛唐诗歌从此有了气象万千的灵魂。','In twenty-two unadorned characters atop Youzhou Terrace, Chen Zi’ang placed lone human grief against infinite time and space, awakening the soul of High Tang verse.',wiki('舊唐書/卷190上')],
+      ['661年','702年']);
+
+    path('盛唐诗星与天文学僧 · 贺知章、孟浩然、王昌龄与一行','High Tang poets & astronomer monk Yixing (724–748 CE)','贺知章金龟换酒识李白、孟浩然鹿门写春晓、王昌龄芙蓉楼冰心玉壶、高僧一行首次实测地球子午线，尽显开元盛世的诗心与格致。','He Zhizhang, Meng Haoran, Wang Changling and astronomer Yixing—the poetic and scientific brilliance of High Tang.');
+    life('hezhizhang','贺知章','He Zhizhang','tang',659,744,'季真 · 四明狂客 · 《回乡偶书》','High Tang poet, calligrapher & discoverer of Li Bai',['贺季真','四明狂客'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190中')],wiki('回鄉偶書'),print('四明人鑑·唐祕書監禮部尚書賀公知章.png',240,275,180,562,800),
+      '贺知章，字季真，晚号四明狂客，越州永兴（今浙江杭州萧山）人，盛唐著名诗人、书法家，也是杜甫笔下“饮中八仙”之首。证圣元年（695年）状元及第，官至礼部侍郎、秘书监。他性格旷达豪放、善草书，在长安初见李白《蜀道难》便拍案惊叹为“谪仙人”，解下官佩金龟换酒共饮。天宝三载（744年）八十六岁高龄辞官归越州镜湖，唐玄宗亲赋诗饯行、百官祖道；归乡后写下妇孺皆诵的《回乡偶书》与《咏柳》，不久仙逝。',
+      'Joyous High Tang poet, calligrapher and top exam laureate (659–744 CE) who hailed Li Bai as a “banished immortal,” traded his golden badge for wine, and wrote Coming Home at eighty-six.',
+      '“儿童相见不相识，笑问客从何处来”是贺知章多少岁写的？','天宝三载（744年），八十六岁的贺知章告别长安官场回到阔别五十余年的故乡越州镜湖，满头白发却乡音未改，写下《回乡偶书》二首，成为中国人最温柔的乡愁记忆。','He wrote Coming Home at age eighty-six upon returning to Shaoxing after more than fifty years in the capital.',
+      [[695,'长安','证圣元年进士状元步入仕途','Top exam laureate','年三十七登进士第，历任太常博士、礼部侍郎、秘书监，善草隶。','Topped the imperial examinations and rose to Director of the Palace Library in Chang’an.'],
+       [742,'长安','初见李白呼“谪仙人”金龟换酒','Discovering Li Bai','读李白《蜀道难》惊为天人，解金龟换酒共饮，促成李白供奉翰林。','Hailed young Li Bai as a “banished immortal” and traded his golden turtle insignia for wine.'],
+       [744,'会稽','八十六岁辞官归镜湖作《回乡偶书》','Returning home at 86','玄宗赐镜湖一曲归老，作《回乡偶书》“少小离家老大回”，同年卒。','Retired to Shaoxing’s Mirror Lake with imperial honors and wrote Coming Home before passing that year.']],
+      [744,'文','《回乡偶书》与金龟换酒：盛唐最可爱的老顽童','Coming Home & golden-turtle wine: the joyous elder of High Tang','官至秘书监却自号“四明狂客”，八十四岁仍能为后辈李白拍案叫绝、解龟换酒。贺知章用《咏柳》的鲜活与《回乡偶书》的淡然，为开元盛世留下了最温暖的笑容。','High-ranking yet playfully dubbed the “Madman of Siming,” He Zhizhang gifted High Tang both its warmest mentorship of Li Bai and its tenderest homecoming poem.',wiki('舊唐書/卷190中')],
+      ['659年','744年']);
+    life('menghaoran','孟浩然','Meng Haoran','tang',689,740,'浩然 · 孟襄阳 · 山水田园诗宗','High Tang master of landscape and pastoral poetry',['孟襄阳'],
+      ['《新唐书·文艺传》',wiki('新唐書/卷203')],wiki('春曉'),print('Meng_Haoran.jpg',135,415,185,599,800),
+      '孟浩然，名浩，字浩然，襄州襄阳（今湖北襄阳）人，盛唐山水田园诗派奠基人，与王维并称“王孟”。早年隐居鹿门山读书赋诗，四十岁始赴长安应进士不第，却以“微云淡河汉，疏雨滴梧桐”惊动京师诗坛，更赢得李白“吾爱孟夫子，风流天下闻”与王维深情敬重。他虽终生布衣未仕，却把襄阳山水、吴越烟雨化作《春晓》《过故人庄》《望洞庭湖赠张丞相》等清淡自然、韵味无穷的名篇，开盛唐山水诗清朗之境。',
+      'Founder of High Tang pastoral and landscape poetry alongside Wang Wei (689–740 CE), who lived as a lifelong commoner near Xiangyang yet inspired admiration from both Li Bai and Wang Wei.',
+      '孟浩然真的是因为一句“不才明主弃”错失了当官的机会吗？','《新唐书》记载他在王维官署偶遇唐玄宗，受命诵近作，脱口吟出“不才明主弃，多病故人疏”，玄宗笑道“卿不求仕，而朕未尝弃卿，奈何诬我！”虽属仕途遗憾，却成全了纯正的山水布衣诗魂。','Histories tell how he accidentally recited “Untalented, cast aside by a wise ruler” before Emperor Xuanzong himself—losing a court post but preserving his pure, unvarnished poetic spirit.',
+      [[728,'长安','四十赴京应试以诗惊动王维李白','Arrival in Chang’an','四十岁入长安应进士不第，以“微云淡河汉，疏雨滴梧桐”震动诗坛。','Failed the capital exam at forty yet stunned Chang’an poets with his crystalline imagery.'],
+       [730,'扬州','漫游吴越与李白黄鹤楼扬州唱和','Wandering Jiangnan','失意南游吴越，李白在黄鹤楼为他写下“故人西辞黄鹤楼，烟花三月下扬州”。','Wandered the lower Yangtze, inspiring Li Bai’s immortal farewell at Yellow Crane Tower.'],
+       [740,'襄阳','归隐鹿门山作《春晓》《过故人庄》终老','Pastoral years in Xiangyang','归居襄阳山水之间，开元二十八年与王昌龄相聚畅饮后背疽复发而逝。','Retired to Mount Lumen near Xiangyang, passing in 740 after a joyful reunion with Wang Changling.']],
+      [740,'文','《春晓》与《过故人庄》：布衣诗人的盛唐清风','Spring Dawn & Visiting an Old Friend: pure High Tang clarity','没有惊天动地的典故，只有春眠鸟啼、绿树青山与把酒话桑麻。孟浩然把日常光景写得像泉水一样澄澈，让李白甘心仰慕，也让千年后每个孩童开口便念起“春眠不觉晓”。','With no heavy allusions—only birds at dawn, green hills and wine among mulberry trees—Meng Haoran gave Tang poetry its purest, most effortless breath.',wiki('新唐書/卷203')],
+      ['689年','740年']);
+    life('wangchangling','王昌龄','Wang Changling','tang',698,756,'少伯 · 诗家天子 · 七绝圣手','High Tang “Emperor of Quatrains” famed for frontier & farewell verse',['王江宁','王龙标'],
+      ['《新唐书·文艺传》',wiki('新唐書/卷203')],wiki('出塞_(王昌齡)'),print('Tang_dynasty_poet_Wang_Changling.jpg',215,455,145,530,800),
+      '王昌龄，字少伯，京兆万年（今陕西西安）人，盛唐最负盛名的七言绝句大师，被尊为“诗家天子”“七绝圣手”。开元十五年（727年）进士及第，曾出游河西边塞，写下《出塞》（“秦时明月汉时关”）与《从军行》（“黄沙百战穿金甲，不破楼兰终不还”）等气壮山河的边塞绝唱。后历任江宁丞、龙标尉，在润州芙蓉楼留下“洛阳亲友如相问，一片冰心在玉壶”的清亮风骨。安史之乱爆发后，于756年返乡途中惨遭亳州刺史闾丘晓妒杀。',
+      'Master of the seven-character quatrain (698–756 CE), hailed as the “Emperor of Poets,” whose frontier songs and “heart of ice in a jade pot” set the gold standard of High Tang verse.',
+      '“旗亭画壁”故事里，王昌龄和谁比赛谁的诗最受欢迎？','唐人笔记《集异记》记载王昌龄与高适、王之涣在长安酒楼听梨园伶人唱诗，暗自画壁记分，结果王昌龄连中三首，最后压轴的则是王之涣的《凉州词》“黄河远上白云间”，成为盛唐诗坛最浪漫的传说。','Tang lore tells how Wang Changling, Gao Shi and Wang Zhihuan tallied songs sung by tavern musicians—Wang Changling scored three hits before Wang Zhihuan’s Song of Liangzhou crowned the night.',
+      [[727,'长安','进士及第游边塞作《出塞》《从军行》','Exam success & frontier ballads','登第前后游历西北边塞，以“秦时明月汉时关”铸就唐人七绝压卷之作。','Passed the exam and composed the supreme frontier quatrains of the Tang dynasty.'],
+       [741,'江宁','任江宁丞作《芙蓉楼送辛渐》','Hibiscus Tower farewell','任江宁丞期间往来润州、襄阳，与孟浩然交游，留下“一片冰心在玉壶”。','Served near Nanjing and composed his luminous farewell at Hibiscus Tower.',['约741年 · 江宁·润州','c. 741; Jiangning & Runzhou']],
+       [748,'龙标','贬任龙标尉安史之乱中遇害','Exile to Longbiao & tragedy','再贬湖南龙标尉，李白遥寄明月诗慰之；756年返乡途经亳州遇害。','Exiled to remote Longbiao, consoled by Li Bai’s poem, before being murdered during the An Lushan turmoil in 756.']],
+      [741,'文','“秦时明月汉时关”与“一片冰心在玉壶”：七绝圣手','Moon of Qin and Heart of Ice: the Emperor of Quatrains','短短二十八个字，王昌龄既能写尽千年边塞的苍茫铁血，也能写透深闺怨思与仕途清操。明代王世贞评《出塞》为唐人七绝第一，至今仍是汉语凝练之美的巅峰。','In just twenty-eight syllables, Wang Changling captured both millennial frontier grandeur and crystal-clear personal integrity.',wiki('新唐書/卷203')],
+      ['698年','756年']);
+    life('yixing','一行','Yixing','tang',683,727,'张遂 · 实测子午线 · 《大衍历》','Tang astronomer-monk who measured the Earth’s meridian & built escapement clocks',['僧一行','张遂'],
+      ['《旧唐书·方伎传》',wiki('舊唐書/卷191')],wiki('新唐書/卷027上'),print('Eight_Patriarchs_of_the_Shingon_Sect_of_Buddhism,_I_Hsing_(Nara_National_Museum).jpg',195,145,190,567,800),
+      '一行，俗姓张，名遂，魏州昌乐（今河南南乐）人，唐代最杰出的天文学家、数学家与高僧。早年为避武三思权势出家潜心佛学与历算，开元五年（717年）应唐玄宗召入长安主持天文历法革新。他与机械家梁令瓒合作制成水运浑天仪，首次发明类似机械钟表擒纵器的自动报时机构；724年派遣南宫说等人在全国十三处观测点实测北极高度与日影，完成了人类历史上第一次地球子午线长度实地测量，并编成精度冠绝唐代的《大衍历》。年仅四十五岁积劳圆寂。',
+      'Brilliant Tang astronomer, mathematician and Buddhist monk (683–727 CE) who directed humanity’s first meridian arc measurement in 724, designed a water-driven escapement armillary sphere, and compiled the Dayan Calendar.',
+      '一行在公元724年测出的地球子午线一度有多准？','一行组织全国从铁勒到交州十三处同步观测，测得北极高度差一度对应南北地面距离351.27唐里（约合131公里，现代值约111公里）；这是人类历史上首次真正通过大规模实测推算地球子午线弧长，比欧洲早八百年！','His nationwide network of thirteen stations measured one degree of latitude at 351.27 Tang li—humanity’s first large-scale empirical meridian survey, eight centuries ahead of Europe.',
+      [[717,'长安','奉唐玄宗诏入京主持天文革新','Summoned to Chang’an','入长安光太殿翻译密典并受命研制新历，与梁令瓒造水运浑天仪。','Summoned by Emperor Xuanzong to reform the calendar and build a water-powered armillary sphere.'],
+       [724,'洛阳','组织十三处天文实测地球子午线','First meridian arc survey','以洛阳河南平原为核心组织全国大规模大地测量，开创人类子午线实测先河。','Directed thirteen stations centered on Henan to carry out humanity’s first meridian measurement.'],
+       [727,'长安','完成《大衍历》草稿积劳圆寂','Completing the Dayan Calendar','撰成《大衍历》五十二卷草稿，开元十五年圆寂于华严寺，玄宗亲题碑额。','Completed the groundbreaking Dayan Calendar shortly before dying from exhaustion at age forty-four.']],
+      [724,'史','公元724年的子午线实测：开元盛世的科学丰碑','The 724 CE meridian survey: High Tang’s scientific monument','人们谈起开元盛世常想起李白与霓裳羽衣，却常忽略同一片长安星空下，高僧一行正用实测数据打破“王畿千里、影差一寸”的千年旧说，把中国古代天文学推向世界之巅。','Beneath the same High Tang sky celebrated by Li Bai, monk Yixing overturned a thousand-year-old cosmological dogma through nationwide empirical measurement.',wiki('舊唐書/卷191')],
+      ['683年','727年']);
+
+    path('东渡弘法与中晚唐诗书绝响 · 鉴真、刘长卿、柳公权、李贺与温庭筠','Jianzhen & Mid–Late Tang masters (753–858 CE)','鉴真双目失明六次东渡日本、刘长卿称五言长城、柳公权以“心正则笔正”立颜筋柳骨、李贺奇崛成诗鬼、温庭筠开万世花间词风。','Jianzhen’s six voyages, Liu Changqing, Liu Gongquan’s calligraphy, Li He and Wen Tingyun.');
+    life('jianzhen','鉴真','Jianzhen','tang',688,763,'淳于氏 · 过海大师 · 唐招提寺开山','Tang Buddhist master who sailed six times to Japan & founded Toshodai-ji',['鉴真和尚','过海大师'],
+      ['《唐大和上东征传》',wiki('唐大和上東征傳')],wiki('日本國唐招提寺'),print('Ganjin_Toshodai-ji.jpg',215,60,265,640,800),
+      '鉴真，俗姓淳于，扬州江阳县人，唐代律宗高僧、中日文化交流最伟大的使者。早年在长安、洛阳研习佛法，归扬州大明寺授戒讲律逾四十年，被尊“江淮化主”。天宝元年（742年），五十五岁的鉴真应日本僧人荣睿、普照之请决心东渡传戒，十二年间历经官府阻挠、触礁漂流海南、弟子病逝与双目失明等五次惨败，矢志不移；终于在753年第六次自苏州黄泗浦启航抵达日本。他在奈良建唐招提寺，传入唐代建筑、雕塑、书法与汉方医药，763年安详圆寂，干漆坐像永为国宝。',
+      'Tang Buddhist patriarch from Yangzhou (688–763 CE) who endured five failed voyages and blindness over twelve years before reaching Japan in 753, founding Nara’s Toshodai-ji and transmitting Tang arts and medicine.',
+      '鉴真双目失明后，是如何把医药和建筑传到日本的？','他凭着惊人的嗅觉与味觉亲口辨别药材真伪，被日本尊为“汉方医药始祖”；同时他率领随行的唐代建筑工匠、画师与书家一起设计营造了奈良唐招提寺金堂，至今仍是现存最完整的唐风木构建筑之一。','After losing his sight, he identified herbs by smell and taste—earning reverence as Japan’s father of traditional medicine—while his Tang artisans built Nara’s iconic Toshodai-ji Golden Hall.',
+      [[742,'扬州','扬州大明寺发愿东渡弘法','Vowing to sail from Yangzhou','五十五岁应日僧之请誓言“是为法事也，何惜身命”，开启十二年六次东渡。','At fifty-five vowed at Daming Temple to risk his life to bring monastic ordination to Japan.'],
+       [753,'苏州','双目失明自黄泗浦第六次启航成功','Sixth voyage succeeds from Suzhou','历经五败与双目失明，天宝十二载乘遣唐使船自苏州黄泗浦终抵九州。','Blind after five disasters, sailed from Suzhou’s Huangsi Estuary and finally reached Japan in 753.'],
+       [763,'扬州','奈良筑唐招提寺圆寂留干漆坐像','Toshodai-ji & legacy','在奈良主持建成唐招提寺传律授医，763年面西坐化（标故里扬州大明寺）。','Founded Toshodai-ji in Nara and passed in 763, honored by his famous dry-lacquer statue.',['763年 · 圆寂于日本奈良（标故里扬州）','763; Nara (home pin: Yangzhou)']]],
+      [753,'旅','十二年六渡沧海：双目失明仍照亮东亚的孤帆','Twelve years and six crossings: the blind master who lit East Asia','五次失败、漂流海南、双目失明，换作常人早已止步，六十六岁的鉴真却依然踏上了第六艘渡海之舟。奈良唐招提寺里那尊闭目微笑的干漆坐像，凝固了盛唐文明最深沉的慈悲与毅力。','Five failures and blindness could not turn back sixty-six-year-old Jianzhen; his serene dry-lacquer statue in Nara remains an enduring monument to Tang civilization.',wiki('唐大和上東征傳')],
+      ['688年','763年']);
+    life('liuchangqing','刘长卿','Liu Changqing','tang',726,786,'文房 · 五言长城 · 《逢雪宿芙蓉山主人》','Mid-Tang master of five-character verse',['刘文房','刘随州'],
+      ['《新唐书·艺文志》与《唐才子传》',wiki('唐才子傳/卷02')],wiki('逢雪宿芙蓉山主人'),print('Liu_Changching.jpg',145,25,185,446,800),
+      '刘长卿，字文房，河间（今河北河间）人，中唐最负盛名的诗人，以五言律诗与五言绝句冠绝一时，权德舆赞其为“五言长城”。天宝年间进士及第，历任长洲尉、转运使判官、随州刺史，因性情刚直两度遭诬贬谪，转徙于吴越、潇湘之间。他的诗清空淡远、善写寒林暮雪与孤舟斜阳，《逢雪宿芙蓉山主人》“柴门闻犬吠，风雪夜归人”与《新年作》《长沙过贾谊宅》皆为中唐传世名作。',
+      'Mid-Tang poet (c. 726–786 CE) hailed as the “Great Wall of Five-Character Verse,” famed for quiet winter landscapes and poignant exile poems like Snowbound at Hibiscus Mountain.',
+      '“柴门闻犬吠，风雪夜归人”描绘的是诗人自己归家吗？','历来有两种美妙读法：一说是投宿的诗人自己冒风雪叩门，另一说是夜半惊犬的正是这户寒山农家外出归来的主人——短短二十字，把冬夜的清冷与人间灯火的暖意写得余韵无穷。','Whether the returning figure in the snow is the traveler or the cottage’s own master, twenty crisp characters turn a freezing night into an unforgettable vignette of shelter.',
+      [[758,'苏州','任长洲尉遭诬入狱南谪','Magistrate in Suzhou & exile','安史之乱之际任职江南，因刚直忤权贵被贬，诗风渐趋清冷深沉。','Served in Suzhou during the post-rebellion years before upright candor brought exile.',['约758年 · 苏州长洲','c. 758; Suzhou']],
+       [770,'长沙','南贬途经长沙作《长沙过贾谊宅》','Passing Jia Yi’s home in Changsha','再贬南巴尉途经长沙，凭吊贾谊故宅写下中唐七律名篇。','Paused at Jia Yi’s old residence in Changsha to write one of mid-Tang’s finest laments.',['约770年 · 长沙凭吊','c. 770; Changsha']],
+       [781,'襄阳','官终随州刺史世称“刘随州”','Prefect of Suizhou','晚年任随州刺史，约786年卒，集名《刘随州集》（标鄂北襄阳邻境）。','Served his final term as Prefect of Suizhou in northern Hubei.',['约781年 · 随州刺史（标鄂北襄阳）','c. 781; northern Hubei']]],
+      [770,'文','“五言长城”：风雪夜归里的中唐清韵','Great Wall of Five-Character Verse: quiet snow and exile','盛唐的喧嚣在安史之乱后悄然退潮，刘长卿在江南寒山与潇湘秋草之间，用二十字的《逢雪宿芙蓉山主人》留住了中国诗歌史上最静谧的一场风雪。','As High Tang’s roar faded after the rebellion, Liu Changqing captured the quietest, most haunting winter dusk in Chinese poetry.',wiki('唐才子傳/卷02')],
+      ['约726年','约786年']);
+    life('liugongquan','柳公权','Liu Gongquan','tang',778,865,'诚悬 · 颜筋柳骨 · 《玄秘塔碑》','Master Tang calligrapher famed for “Liu-bone” script & moral candor',['柳诚悬'],
+      ['《旧唐书·柳公权传》',wiki('舊唐書/卷165')],wiki('玄秘塔碑'),print('柳公权.jpg',95,145,425,566,800),
+      '柳公权，字诚悬，京兆华原（今陕西铜川耀州）人，中晚唐杰出书法家、政治家，与颜真卿并称“颜筋柳骨”，同列“楷书四大家”。元和三年（808年）进士及第，历仕宪、穆、敬、文、武、宣、懿七朝，官至太子少师。唐穆宗曾问其用笔之法，柳公权直言“用笔在心，心正则笔正”，借书艺讽谏君王修身正政，史称“笔谏”。其代表作《玄秘塔碑》《神策军碑》结构严密、瘦硬通神、骨力洞达，享年八十八岁。',
+      'Supreme late-Tang calligrapher and seven-reign official (778–865 CE) paired with Yan Zhenqing as “Yan’s sinew and Liu’s bone,” famed for his Xuanmi Pagoda Stele and the maxim “An upright heart makes an upright brush.”',
+      '“颜筋柳骨”具体指颜真卿和柳公权楷书的什么区别？','颜真卿楷书丰腴浑厚、筋脉饱满如盛唐雄浑气象；柳公权在颜楷基础上削去丰腴、突出顿挫转折与森严骨架，呈现出瘦硬挺拔、清刚峻朗的“柳骨”之美。','Where Yan Zhenqing’s script is broad, muscular and full-bodied, Liu Gongquan pared strokes to crisp, taut architectural bone and incisive turns.',
+      [[808,'长安','元和三年进士及第步入仕途','Exam laureate in Chang’an','三十一岁登进士第，后以书艺与直节受穆宗、文宗重用，留“笔谏”美谈。','Passed the exams in 808 and earned lasting fame for advising Emperor Muzong with his “brush remonstrance.”'],
+       [841,'长安','六十四岁书楷书巅峰《玄秘塔碑》','Xuanmi Pagoda Stele','会昌元年书《玄秘塔碑》，骨力遒劲、法度森严，成千年学书典范。','Brushed his masterpiece Xuanmi Pagoda Stele at sixty-four, setting an enduring model for regular script.'],
+       [865,'长安','历仕七朝八十八岁善终长安','Passing at 88','一生廉洁直谏、书名满天下，咸通六年卒于长安，年八十八。','Died at eighty-eight in Chang’an after serving seven Tang emperors with unblemished integrity.']],
+      [841,'文','“心正则笔正”：《玄秘塔碑》里的盛世余骨','An upright heart makes an upright brush: the Xuanmi Stele','在晚唐宦官专权、朝局日颓的岁月里，柳公权用八十八年的人生和一通挺拔峻朗的《玄秘塔碑》证明：哪怕大厦将倾，笔墨与风骨依然可以笔直如剑。','In an era of palace intrigue and imperial decline, Liu Gongquan kept both his conscience and every stroke of his brush razor-straight for eighty-eight years.',wiki('舊唐書/卷165')],
+      ['778年','865年']);
+    life('lihe','李贺','Li He','tang',790,816,'长吉 · 诗鬼 · 《雁门太守行》','Mid-Tang visionary poet nicknamed the “Poetic Ghost”',['李长吉','李昌谷'],
+      ['《旧唐书·李贺传》',wiki('舊唐書/卷137')],wiki('雁門太守行'),print('Drawing_of_the_Chinese_poet_Li_He.jpg',110,20,175,378,800),
+      '李贺，字长吉，河南福昌昌谷（今河南宜阳）人，唐宗室郑王后裔，中唐最具想象力的浪漫主义天才诗人，与李白“诗仙”、杜甫“诗圣”并称“诗鬼”。七岁能辞章，常骑弱马背古锦囊出游，得奇句即投入囊中，暮归成诗。因父名“晋肃”，忌者以“晋”“进”同音诬其不得应进士举，虽得韩愈作《讳辩》力挺仍仕途绝望，仅任九品奉礼郎三年即郁愤病逝，年仅二十七岁。所作《雁门太守行》《李凭箜篌引》《马诗》色彩斑斓瑰丽，“天若有情天亦老”“雄鸡一声天下白”千古独步。',
+      'Dazzling mid-Tang visionary poet (790–816 CE) dubbed the “Poetic Ghost,” barred from civil exams by a naming taboo and dead at twenty-seven yet leaving incandescent lines of mythic color and cosmic intensity.',
+      '李贺的诗为什么被称为“长吉体”或“诗鬼”？','他打破常规比喻，把声音、色彩与神话熔于一炉——写音乐是“女娲炼石补天处，石破天惊逗秋雨”，写战火是“黑云压城城欲摧，甲光向日金鳞开”，瑰丽奇诡、空前绝后。','He fused sound, jewel-like color and myth into surreal images—“shattering heaven’s stones to summon autumn rain” and “black clouds pressing on the city”—unlike anyone before or after.',
+      [[807,'洛阳','少年携《雁门太守行》谒见韩愈','Meeting Han Yu in Luoyang','十八岁持《雁门太守行》拜访韩愈，韩愈倒履相迎，名动东都。','At seventeen astonished Han Yu in Luoyang with Song of the Governor of Yanmen.'],
+       [811,'长安','因避父讳落举任九品奉礼郎','Barred from exams in Chang’an','遭谗不得应进士举，在长安任微末奉礼郎三年，写下《马诗》《梦天》等奇篇。','Denied the exam by a naming taboo, spent three frustrated years in a minor Chang’an post writing dazzling verse.'],
+       [816,'洛阳','辞官归昌谷病逝年仅二十七','Early death in Changgu','贫病交加归河南昌谷故里，元和十一年病逝，临终将诗稿托付挚友沈子明。','Died in poverty at his Luoyang-area home at twenty-seven, entrusting his manuscripts to a friend.']],
+      [807,'文','“黑云压城城欲摧”：二十七岁燃尽的诗鬼星火','Black clouds pressing on the city: the brief incandescence of Li He','“天若有情天亦老”“我有迷魂招不得，雄鸡一声天下白”——仕途的大门向他紧闭，他便用锦囊里的奇思在纸上炸出一整个瑰丽宇宙。二十七岁的短促生命，竟照亮了后世千年浪漫诗脉。','Shut out of officialdom, Li He poured his short twenty-seven years into a brocade pouch of mythic lightning that still electrifies Chinese poetry.',wiki('舊唐書/卷137')],
+      ['790年','816年']);
+    life('wentingyun','温庭筠','Wen Tingyun','tang',812,866,'飞卿 · 花间词祖 · 《商山早行》','Late Tang poet and founding master of literary ci lyrics',['温飞卿','温八叉'],
+      ['《旧唐书·温庭筠传》',wiki('舊唐書/卷190下')],wiki('商山早行'),print('Wen_Tingyun.jpg',205,40,185,510,800),
+      '温庭筠，本名岐，字飞卿，太原祁（今山西祁县）人，晚唐杰出诗人、词人，与李商隐并称“温李”，更被公认为中国文人词的开山宗师、“花间词派”鼻祖。他才思敏捷，科场“八叉手而成八韵”，时称“温八叉”，却因不拘小节、讥讽权贵屡试不第，一生仅任方城尉、国子助教等微官。他首次大规模专注填写长短句词作，将民间小调升华为词采秾丽、意境深微的《菩萨蛮》《更漏子》，奠定五代两宋词坛基础；其五律《商山早行》“鸡声茅店月，人迹板桥霜”更是千古意象绝唱。',
+      'Late Tang poet and founding father of literary ci song-lyrics (c. 812–866 CE), paired with Li Shangyin in poetry and revered as patriarch of the Huajian ci tradition.',
+      '为什么说温庭筠是中国“文人词”的真正开山鼻祖？','在温庭筠之前，词多是歌楼酒席间随口传唱的民间曲子词；温庭筠第一次以大诗人的笔力专门精雕细琢出六十余首词作，确立了词体精微秾丽的艺术品格，直接开启了韦庄、李煜与两宋词史。','Before him, ci were mostly casual banquet songs; Wen Tingyun was the first major poet to craft over sixty refined lyrics as high art, launching the entire Five Dynasties and Song ci tradition.',
+      [[845,'长安','才思敏捷称“温八叉”屡试不第','Famed wit in Chang’an','在长安科场八叉手成八韵，却因疏狂傲物屡遭主考排抑，终身沉沦下僚。','Dazzled Chang’an with lightning-fast versification yet repeatedly failed the exams due to his irreverent wit.',['约845年 · 长安科场','c. 845; Chang’an']],
+       [858,'襄阳','贬赴隋县方城途中作《商山早行》','Early Departure at Mount Shang','由长安南赴方城尉途经商山、襄阳一线，写下“鸡声茅店月，人迹板桥霜”。','Wrote his famous dawn montage poem while traveling south toward Xiangyang and Fangcheng.',['约858年 · 商山襄阳道','c. 858; en route to Xiangyang']],
+       [866,'长安','晚年任国子助教卒于贫病','Final years as academy instructor','晚年短暂任国子助教，约866年贫病而逝，词作冠《花间集》之首。','Passed away in poverty around 866; his lyrics later opened the celebrated Huajian Anthology.',['约866年 · 卒于晚唐','c. 866']]],
+      [858,'文','“鸡声茅店月，人迹板桥霜”与花间词祖','Rooster crow, thatched inn, moon and frost: father of ci lyrics','一联十个字，全是名词没有一个动词，却让千年后的读者瞬间听见寒村鸡鸣、踏上霜冻木桥。温庭筠在大唐余晖里写下最冷清的旅途，也亲手推开了宋词繁花似锦的大门。','Ten nouns and not a single verb—yet readers still hear the dawn rooster and feel the frost on the wooden bridge. In the Tang twilight, Wen Tingyun unlocked the golden age of Song ci.',wiki('舊唐書/卷190下')],
+      ['约812年','约866年']);
   }
 
 

@@ -1195,5 +1195,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'In 383 CE Chancellor Xie An steadied Jiankang while his nephew Xie Xuan led 80,000 Beifu troops to shatter Former Qin at the Battle of Feishui.',url:'https://zh.wikisource.org/wiki/晉書/卷079'},
   {year:621,who:['qinqiong','yuchigong'],kind:'凌烟',title:'虎牢关并肩与中华双门神：秦琼、尉迟恭',
     body:'秦琼与尉迟恭皆随李世民转战洛阳、虎牢关建唐立业，同列凌烟阁二十四功臣，后世民间更将二人戎装英姿奉为守卫万家门户的中华门神。',
-    en:'Comrades-in-arms Qin Qiong and Yuchi Gong helped Li Shimin found the Tang, entered Lingyan Pavilion, and became China’s iconic twin Door Gods.',url:'https://zh.wikisource.org/wiki/舊唐書/卷68'}
+    en:'Comrades-in-arms Qin Qiong and Yuchi Gong helped Li Shimin found the Tang, entered Lingyan Pavilion, and became China’s iconic twin Door Gods.',url:'https://zh.wikisource.org/wiki/舊唐書/卷68'},
+  {year:742,who:['hezhizhang','libai'],kind:'知音',title:'长安金龟换酒：贺知章与“谪仙人”李白',
+    body:'天宝元年贺知章在长安初见李白并读《蜀道难》，拍案惊呼其为“谪仙人”，解下官佩金龟换酒共饮并力荐于唐玄宗，成为盛唐诗坛最动人的忘年知音。',
+    en:'In 742 He Zhizhang read Li Bai’s Hard Road to Shu in Chang’an, hailed him as a “banished immortal,” and pawned his golden turtle badge for wine.',url:'https://zh.wikisource.org/wiki/舊唐書/卷190中'},
+  {year:730,who:['menghaoran','libai'],kind:'诗交',title:'黄鹤楼下烟花三月：孟浩然与李白',
+    body:'孟浩然与李白在襄阳、江夏深相交契，730年孟浩然东游广陵时，李白在黄鹤楼写下“故人西辞黄鹤楼，烟花三月下扬州”，把盛唐友谊定格在滚滚长江之上。',
+    en:'When Meng Haoran sailed east to Yangzhou in 730, Li Bai bid him farewell at Yellow Crane Tower in one of China’s most beloved poems of friendship.',url:'https://zh.wikisource.org/wiki/黃鶴樓送孟浩然之廣陵'},
+  {year:807,who:['lihe','hanyu'],kind:'伯乐',title:'洛阳倒履相迎：韩愈赏识少年李贺',
+    body:'十八岁的李贺携《雁门太守行》拜谒韩愈，韩愈读罢“黑云压城城欲摧”急忙束带出迎，后来李贺遭避讳排挤不得应举，韩愈特作《讳辩》力挺。',
+    en:'When seventeen-year-old Li He presented Song of the Governor of Yanmen, Han Yu rushed out to greet him and later wrote a passionate defense of his right to sit the imperial exams.',url:'https://zh.wikisource.org/wiki/舊唐書/卷137'}
 );
