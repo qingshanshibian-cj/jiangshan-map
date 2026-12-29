@@ -415,6 +415,11 @@
       this.musicTrackIdx = 0;
       this.musicAudio = null;
       this.terrainMode = true;
+      this.satelliteMode = false;
+      this._satBaseLoaded = false;
+      this._satZoom = -1;
+      this._satTiles = new Map();
+      this._satTimer = null;
       this.hydroData = window.HYDRO_DATA || { rivers: [], lakes: [] };
       this.activeTrace = null;
       this.activePerson = null;
@@ -832,6 +837,9 @@
       this.viewportFrame = this._id('viewport-frame');
       this._stageWrap = this._id('svg-stage-wrap');
       this.svg = this._id('atlas-svg');
+      this.grpSatellite = this._id('grp-satellite');
+      this.grpSatBase = this._id('grp-sat-base');
+      this.grpSatDetail = this._id('grp-sat-detail');
       this.grpTerrain = this._id('grp-terrain');
       this.grpRivers = this._id('grp-rivers');
       this.grpNeighbors = this._id('grp-neighbors');
@@ -1418,6 +1426,7 @@
         }
       }
       if (prev.has('terrain')) p.set('terrain', prev.get('terrain'));
+      if (this.satelliteMode) p.set('sat', '1');
       if (prev.has('maps')) p.set('maps', prev.get('maps'));
       if (this.locale === 'en') p.set('lang', 'en');
       else if (this.locale === 'zh-tw') p.set('lang', 'zh-tw');
@@ -1498,6 +1507,21 @@
       if (actLayersBtn) {
         actLayersBtn.title =
           this.locale === 'en' ? 'Toggle map layers' : '展开或收起地图图层开关';
+      }
+      const lblSatBtn = this._id('lbl-sat-btn');
+      if (lblSatBtn) {
+        lblSatBtn.textContent = this.locale === 'en' ? 'Satellite' : '卫星';
+      }
+      const actSatBtn = this._id('act-satellite');
+      if (actSatBtn) {
+        actSatBtn.title =
+          this.locale === 'en'
+            ? 'Toggle satellite imagery to inspect mountain passes & topography'
+            : '切换高清卫星地形图层，洞察山川关隘与战争地理';
+      }
+      const lblSatChk = this._id('lbl-satellite-chk');
+      if (lblSatChk) {
+        lblSatChk.textContent = this.locale === 'en' ? 'Satellite Terrain' : '卫星地形';
       }
       const lblTerrainChk = this._id('lbl-terrain-chk');
       if (lblTerrainChk) {
@@ -1947,6 +1971,160 @@
       if (this.svg && this.camera && this.grpCorridors && this.grpSettlements) {
         this._rescaleSvgTypography();
       }
+    }
+
+    toggleSatelliteMode(forceState) {
+      this.satelliteMode =
+        forceState !== undefined ? Boolean(forceState) : !this.satelliteMode;
+      if (this.svg) {
+        this.svg.classList.toggle('satellite-active', this.satelliteMode);
+      }
+      if (this.grpSatellite) {
+        this.grpSatellite.classList.toggle('is-hidden', !this.satelliteMode);
+      }
+      const chk = this._id('chk-satellite');
+      if (chk) chk.checked = this.satelliteMode;
+      const btn = this._id('act-satellite');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.satelliteMode));
+        btn.classList.toggle('is-active', this.satelliteMode);
+      }
+      if (this.satelliteMode) {
+        this._renderSatelliteTiles(true);
+      }
+      this._scheduleUrlSync();
+    }
+
+    _satTileBox(z, tx, ty) {
+      const n = 2 ** z;
+      const westLng = (tx / n) * 360 - 180;
+      const eastLng = ((tx + 1) / n) * 360 - 180;
+      const northMerc = Math.PI * (1 - (2 * ty) / n);
+      const southMerc = Math.PI * (1 - (2 * (ty + 1)) / n);
+      const x0 = (westLng - this.projector.bounds.west) * this.projector.scale + this.projector.padX;
+      const x1 = (eastLng - this.projector.bounds.west) * this.projector.scale + this.projector.padX;
+      const y0 = (this.projector.northMerc - northMerc) * RAD_TO_DEG * this.projector.scale + this.projector.padY;
+      const y1 = (this.projector.northMerc - southMerc) * RAD_TO_DEG * this.projector.scale + this.projector.padY;
+      return { x: x0, y: y0, w: x1 - x0 + 0.18, h: y1 - y0 + 0.18 };
+    }
+
+    _satTileUrl(z, tx, ty) {
+      return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    }
+
+    _ensureSatelliteBase() {
+      if (this._satBaseLoaded || !this.grpSatBase || !this.projector) return;
+      this._satBaseLoaded = true;
+      const z = 4;
+      const n = 16;
+      const [wLng, nLat] = this.projector.toGeo(-120, -80);
+      const [eLng, sLat] = this.projector.toGeo(1120, 780);
+      const lng2x = (lng) => Math.max(0, Math.min(n - 1, Math.floor(((lng + 180) / 360) * n)));
+      const lat2y = (lat) => {
+        const cl = Math.max(-85, Math.min(85, lat));
+        const r = cl * DEG_TO_RAD;
+        return Math.max(0, Math.min(n - 1, Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)));
+      };
+      const xMin = lng2x(wLng);
+      const xMax = lng2x(eLng);
+      const yMin = lat2y(nLat);
+      const yMax = lat2y(sLat);
+      for (let ty = yMin; ty <= yMax; ty++) {
+        for (let tx = xMin; tx <= xMax; tx++) {
+          const b = this._satTileBox(z, tx, ty);
+          this._svgNode(
+            'image',
+            {
+              href: this._satTileUrl(z, tx, ty),
+              x: b.x.toFixed(2),
+              y: b.y.toFixed(2),
+              width: b.w.toFixed(2),
+              height: b.h.toFixed(2),
+              preserveAspectRatio: 'none',
+            },
+            this.grpSatBase
+          );
+        }
+      }
+    }
+
+    _scheduleSatelliteTiles(immediate = false) {
+      if (!this.satelliteMode || !this.grpSatDetail || !this.camera) return;
+      if (immediate) {
+        clearTimeout(this._satTimer);
+        this._satTimer = null;
+        this._renderSatelliteTiles(true);
+        return;
+      }
+      if (this._satTimer) return;
+      this._satTimer = setTimeout(() => {
+        this._satTimer = null;
+        this._renderSatelliteTiles(false);
+      }, 90);
+    }
+
+    _renderSatelliteTiles(force = false) {
+      if (!this.satelliteMode || !this.grpSatDetail || !this.camera || !this.projector) return;
+      this._ensureSatelliteBase();
+      const rect = this._cameraViewportRect || this._getUnscaledSvgRect();
+      const rw = rect.width || 1000;
+      const rh = rect.height || 700;
+      const screenScale = Math.min(rw / this.camera.w, rh / this.camera.h);
+      const rawZ = Math.round(Math.log2((360 * this.projector.scale * screenScale) / 256) + 0.35);
+      const z = Math.max(5, Math.min(11, rawZ));
+      const n = 2 ** z;
+      const padX = this.camera.w * 0.08;
+      const padY = this.camera.h * 0.08;
+      const [wLng, nLat] = this.projector.toGeo(this.camera.x - padX, this.camera.y - padY);
+      const [eLng, sLat] = this.projector.toGeo(
+        this.camera.x + this.camera.w + padX,
+        this.camera.y + this.camera.h + padY
+      );
+      const lng2x = (lng) => Math.max(0, Math.min(n - 1, Math.floor(((lng + 180) / 360) * n)));
+      const lat2y = (lat) => {
+        const cl = Math.max(-85, Math.min(85, lat));
+        const r = cl * DEG_TO_RAD;
+        return Math.max(0, Math.min(n - 1, Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)));
+      };
+      const xMin = lng2x(wLng);
+      const xMax = lng2x(eLng);
+      const yMin = lat2y(nLat);
+      const yMax = lat2y(sLat);
+      const tileCount = (xMax - xMin + 1) * (yMax - yMin + 1);
+      if (tileCount > 64) return;
+      const needed = new Set();
+      for (let ty = yMin; ty <= yMax; ty++) {
+        for (let tx = xMin; tx <= xMax; tx++) {
+          const key = `${z}/${tx}/${ty}`;
+          needed.add(key);
+          if (!this._satTiles.has(key)) {
+            const b = this._satTileBox(z, tx, ty);
+            const img = this._svgNode(
+              'image',
+              {
+                href: this._satTileUrl(z, tx, ty),
+                x: b.x.toFixed(2),
+                y: b.y.toFixed(2),
+                width: b.w.toFixed(2),
+                height: b.h.toFixed(2),
+                preserveAspectRatio: 'none',
+                'data-sat-key': key,
+              },
+              this.grpSatDetail
+            );
+            this._satTiles.set(key, img);
+          }
+        }
+      }
+      if (force || this._satZoom !== z || this._satTiles.size > 72) {
+        for (const [k, node] of this._satTiles.entries()) {
+          if (!needed.has(k)) {
+            if (node.parentNode) node.parentNode.removeChild(node);
+            this._satTiles.delete(k);
+          }
+        }
+      }
+      this._satZoom = z;
     }
 
     _simplifyPolylineRdp(pts, eps) {
@@ -9492,6 +9670,7 @@
       const rect = this.svg.getBoundingClientRect();
       this._cameraViewportRect = rect;
       this.svg.classList.remove('is-camera-moving');
+      if (this.satelliteMode) this._scheduleSatelliteTiles(true);
       if (this.viewportFrame && this.viewportFrame.classList) {
         this.viewportFrame.classList.remove('is-camera-moving');
       }
@@ -9529,6 +9708,7 @@
         clearTimeout(this._cameraSettleTimer);
         this._cameraSettleTimer = null;
         this.svg.classList.remove('is-camera-moving');
+      if (this.satelliteMode) this._scheduleSatelliteTiles(true);
         if (this.viewportFrame && this.viewportFrame.classList) {
           this.viewportFrame.classList.remove('is-camera-moving');
         }
@@ -9558,6 +9738,7 @@
         this._rescaleSvgTypography({ zoomOnly });
       }
       this._updateScaleBar(rect);
+      if (this.satelliteMode) this._scheduleSatelliteTiles(forceTypography);
       if (this.activeMilestone) this._positionMilestoneBalloon(rect);
     }
 
@@ -12848,6 +13029,18 @@
           this.toggleTerrainMode(e.target.checked);
         });
       }
+      const chkSatellite = this._id('chk-satellite');
+      if (chkSatellite) {
+        chkSatellite.addEventListener('change', (e) => {
+          this.toggleSatelliteMode(e.target.checked);
+        });
+      }
+      const actSatellite = this._id('act-satellite');
+      if (actSatellite) {
+        actSatellite.addEventListener('click', () => {
+          this.toggleSatelliteMode();
+        });
+      }
       bindToggle('chk-provinces', this.grpProvinces);
       bindToggle('chk-prov-names', this.grpProvNames);
       this._id('chk-polities').addEventListener('change', (e) => {
@@ -15317,6 +15510,10 @@
       if (q.has('terrain')) {
         const tv = q.get('terrain');
         this.toggleTerrainMode(tv !== '0' && tv !== 'false');
+      }
+      if (q.has('sat') || q.has('satellite')) {
+        const sv = q.get('sat') ?? q.get('satellite');
+        this.toggleSatelliteMode(sv !== '0' && sv !== 'false');
       }
       if (q.has('place') || (q.has('lng') && q.has('lat'))) {
         this.locate({
