@@ -1512,6 +1512,7 @@
       if (lblSatBtn) {
         lblSatBtn.textContent = this.locale === 'en' ? 'Satellite' : '卫星';
       }
+      if (typeof this._syncThemeButton === 'function') this._syncThemeButton();
       const actSatBtn = this._id('act-satellite');
       if (actSatBtn) {
         actSatBtn.title =
@@ -2053,6 +2054,61 @@
         this._renderSatelliteTiles(true);
       }
       this._scheduleUrlSync();
+    }
+
+    _syncThemeButton() {
+      const mode = this.displayTheme || 'light';
+      const btn = this._id('act-theme');
+      const lbl = this._id('lbl-theme-btn');
+      const ico = this._id('ico-theme-btn');
+      if (lbl) {
+        if (this.locale === 'en') {
+          lbl.textContent = mode === 'dark' ? 'Dark' : mode === 'sepia' ? 'Warm' : 'Light';
+        } else if (this.locale === 'zh-tw') {
+          lbl.textContent = mode === 'dark' ? '暗夜' : mode === 'sepia' ? '護眼' : '日間';
+        } else {
+          lbl.textContent = mode === 'dark' ? '暗夜' : mode === 'sepia' ? '护眼' : '日间';
+        }
+      }
+      if (ico) {
+        ico.innerHTML =
+          mode === 'dark'
+            ? '<path d="M12.6 10.4A5.5 5.5 0 0 1 5.6 3.4a5.6 5.6 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>'
+            : mode === 'sepia'
+              ? '<path d="M2.5 3.6c1.8-.5 3.8-.2 5.5.8 1.7-1 3.7-1.3 5.5-.8v8.8c-1.8-.5-3.8-.2-5.5.8-1.7-1-3.7-1.3-5.5-.8V3.6zM8 4.4v8.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
+              : '<circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M12.6 3.4l-1.3 1.3M4.7 11.3l-1.3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>';
+      }
+      if (btn) {
+        btn.setAttribute('data-theme-mode', mode);
+        btn.setAttribute('aria-pressed', String(mode !== 'light'));
+        btn.classList.toggle('is-active', mode !== 'light');
+        btn.title =
+          this.locale === 'en'
+            ? 'Display mode: Light / Warm eye-care / Dark ink'
+            : '切换显示模式：日间白底 / 护眼暖纸 / 暗夜墨青';
+      }
+    }
+
+    setDisplayTheme(mode, persist = true) {
+      const m = mode === 'sepia' || mode === 'dark' ? mode : 'light';
+      this.displayTheme = m;
+      if (typeof document !== 'undefined' && document.documentElement) {
+        if (m === 'light') delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = m;
+      }
+      if (persist) {
+        try {
+          if (typeof localStorage !== 'undefined') localStorage.setItem('qingshan_theme', m);
+        } catch (e) {}
+      }
+      this._syncThemeButton();
+    }
+
+    cycleDisplayTheme() {
+      const order = ['light', 'sepia', 'dark'];
+      const cur = order.indexOf(this.displayTheme || 'light');
+      const next = order[(cur + 1) % order.length];
+      this.setDisplayTheme(next, true);
     }
 
     _satTileBox(z, tx, ty) {
@@ -13153,6 +13209,23 @@
           this.toggleSatelliteMode();
         });
       }
+      const actTheme = this._id('act-theme');
+      if (actTheme) {
+        actTheme.addEventListener('click', () => {
+          this.cycleDisplayTheme();
+        });
+      }
+      let savedTheme = 'light';
+      try {
+        const qt =
+          typeof location !== 'undefined'
+            ? new URLSearchParams(location.search).get('theme')
+            : null;
+        const ls = typeof localStorage !== 'undefined' ? localStorage.getItem('qingshan_theme') : null;
+        if (qt === 'sepia' || qt === 'dark' || qt === 'light') savedTheme = qt;
+        else if (ls === 'sepia' || ls === 'dark') savedTheme = ls;
+      } catch (e) {}
+      this.setDisplayTheme(savedTheme, false);
       bindToggle('chk-provinces', this.grpProvinces);
       bindToggle('chk-prov-names', this.grpProvNames);
       this._id('chk-polities').addEventListener('change', (e) => {

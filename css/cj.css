@@ -787,3 +787,178 @@ body,#scrubber-dock {background:#f7fafc}
 @media(max-width:600px){
   .chron-project-bar .cj-link {flex:1 1 auto;text-align:center;font-size:12.5px;padding:7px 8px}
 }
+
+/* Display Mode Switcher: Warm Eye-Care (sepia) & Ink Night (dark) */
+#act-theme[data-theme-mode="sepia"] {background:#efe1c4;color:#6e4710;border-color:#c9a86a}
+#act-theme[data-theme-mode="dark"] {background:#1d354d;color:#d6ecff;border-color:#3b6388}
+
+/* 1. Warm Eye-Care Parchment Mode (护眼暖纸) */
+html[data-theme="sepia"] {
+  --brand:#8a4f16; --navy:#3e2a14; --line:#d8cbb2; --soft:#e8dcc5;
+  --bg-parchment:#efe6d4; --bg-parchment-alt:#e5d8c0; --water-fill:#cdd8d0;
+  --province-fill:#ebe0ca; --province-border:#bfa987;
+  --text-main:#2c2218; --text-secondary:#5b4b39; --text-muted:#7a6955;
+  --vermilion:#9c4328; --hairline:#d8cbb2;
+  --card-shadow:0 8px 24px rgba(58,41,18,.13);
+}
+html[data-theme="sepia"] body,
+html[data-theme="sepia"] #scrubber-dock {background:#ece2ce;color:#2c2218}
+html[data-theme="sepia"] #nav-bar {background:#f4ecdc;border-top-color:#6b461f;border-bottom-color:#d6c7aa}
+html[data-theme="sepia"] #atlas-svg:not(.satellite-active) #ocean-bg {fill:#cfd9d1}
+html[data-theme="sepia"] #atlas-svg:not(.satellite-active) .neighbor-shape {fill:#e5dac4;stroke:#c8b89b}
+html[data-theme="sepia"] #nav-bar .action-btn,
+html[data-theme="sepia"] #start-guide,
+html[data-theme="sepia"] #map-key,
+html[data-theme="sepia"] #milestone-balloon,
+html[data-theme="sepia"] #genealogy-card,
+html[data-theme="sepia"] .search-input-wrap,
+html[data-theme="sepia"] .search-results-list,
+html[data-theme="sepia"] #layers-popover,
+html[data-theme="sepia"] #act-reset-camera,
+html[data-theme="sepia"] #act-toggle-pane,
+html[data-theme="sepia"] #chronicle-pane,
+html[data-theme="sepia"] .genealogy-header,
+html[data-theme="sepia"] .genealogy-foot,
+html[data-theme="sepia"] #milestone-list li,
+html[data-theme="sepia"] .cj-person,
+html[data-theme="sepia"] .cj-map-card,
+html[data-theme="sepia"] .cj-note,
+html[data-theme="sepia"] .cj-badge .cj-link {background:#f6efe0;border-color:#d6c7aa;color:#2c2218}
+html[data-theme="sepia"] #nav-bar .action-btn:hover,
+html[data-theme="sepia"] #milestone-list li:hover,
+html[data-theme="sepia"] #milestone-list li.is-current,
+html[data-theme="sepia"] .pass-lore-banner,
+html[data-theme="sepia"] .genealogy-sub,
+html[data-theme="sepia"] .person-ev-row.is-current,
+html[data-theme="sepia"] #genealogy-lore:has(.cj-badge),
+html[data-theme="sepia"] .cj-near-box {background:#ebe0c9;border-color:#cbb58e}
+html[data-theme="sepia"] #people,
+html[data-theme="sepia"] .cj-reader,
+html[data-theme="sepia"] .cj-book,
+html[data-theme="sepia"] .cj-chronicle,
+html[data-theme="sepia"] .cj-maps-hub {background:#efe6d4;color:#2c2218}
+html[data-theme="sepia"] .cj-head {background:#4a3319;color:#fbf4e6}
+html[data-theme="sepia"] .cj-tools :is(input,select) {background:#faf4e8;color:#2c2218;border-color:#cbb58e}
+html[data-theme="sepia"] .cj-domains .cj-link,
+html[data-theme="sepia"] .cj-maps-cats .cj-link,
+html[data-theme="sepia"] .cj-part-groups .cj-link,
+html[data-theme="sepia"] .cj-special-who,
+html[data-theme="sepia"] .chron-project-bar .cj-project-all {background:#e7dbc3;color:#4a3319;border-color:#cbb58e}
+html[data-theme="sepia"] .cj-domains [aria-pressed=true],
+html[data-theme="sepia"] .cj-maps-cats [aria-pressed=true],
+html[data-theme="sepia"] .cj-part-groups [aria-pressed=true],
+html[data-theme="sepia"] #people-open,
+html[data-theme="sepia"] #maps-open,
+html[data-theme="sepia"] .chron-project-bar .cj-project-primary {background:#7a4b19;color:#fff;border-color:#683e13}
+html[data-theme="sepia"] .cj-info,
+html[data-theme="sepia"] .cj-map-card p,
+html[data-theme="sepia"] #site-heading .subtitle-mark {color:#5d4b37}
+html[data-theme="sepia"] .cj-map-seal {background:#6e4316;color:#fff6de}
+html[data-theme="sepia"] .cj-map-go {color:#7a4b19}
+
+/* 2. Ink Night Dark Mode (暗夜墨青) */
+html[data-theme="dark"] {
+  --brand:#5cb3f6; --navy:#d8e7f5; --line:#29394b; --soft:#213142;
+  --bg-parchment:#111821; --bg-parchment-alt:#17212d; --water-fill:#0e1b29;
+  --province-fill:#1b2633; --province-border:#314357;
+  --text-main:#e3ddd2; --text-secondary:#a9b8c8; --text-muted:#7d91a5;
+  --vermilion:#e2725b; --hairline:#29394b;
+  --card-shadow:0 12px 32px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] #scrubber-dock {background:#111821;color:#e3ddd2}
+html[data-theme="dark"] #nav-bar {background:#151f2b;border-top-color:#264b6e;border-bottom-color:#263648}
+html[data-theme="dark"] #site-heading .subtitle-mark {color:#89a5c0}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) #ocean-bg {fill:#0d1926}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) #terrain-relief-img {opacity:0.22;filter:invert(0.85) hue-rotate(180deg) brightness(0.75) contrast(1.08)}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .neighbor-shape {fill:#17212c;stroke:#29394b}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .province-boundary-interior {stroke:rgba(165,190,215,.22)}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .province-boundary-outer {stroke:rgba(165,190,215,.32)}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .polity-shape {fill-opacity:0.42;stroke-opacity:0.88}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .hydro-river {stroke:#459fd4;stroke-opacity:0.78}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .hydro-river-casing {stroke:rgba(8,18,28,.65)}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .hydro-lake {fill:#226a9c;fill-opacity:0.55;stroke:#57b7eb}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .settlement-label,
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .polity-label,
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .region-caption,
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .pass-label,
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .prov-name-label,
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .milestone-label {fill:#ede7db;stroke:rgba(10,16,24,.92);stroke-width:2.8px;paint-order:stroke fill}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .hydro-label {fill:#93d5fa;stroke:rgba(10,16,24,.92);stroke-width:2.4px;paint-order:stroke fill}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .journey-track-halo {stroke:rgba(10,16,24,.88)}
+html[data-theme="dark"] #atlas-svg:not(.satellite-active) .journey-chevron {stroke:rgba(10,16,24,.92)}
+html[data-theme="dark"] #nav-bar .action-btn,
+html[data-theme="dark"] #start-guide,
+html[data-theme="dark"] #map-key,
+html[data-theme="dark"] #milestone-balloon,
+html[data-theme="dark"] #genealogy-card,
+html[data-theme="dark"] .search-input-wrap,
+html[data-theme="dark"] .search-results-list,
+html[data-theme="dark"] #layers-popover,
+html[data-theme="dark"] #act-reset-camera,
+html[data-theme="dark"] #act-toggle-pane,
+html[data-theme="dark"] #chronicle-pane,
+html[data-theme="dark"] .genealogy-header,
+html[data-theme="dark"] .genealogy-foot,
+html[data-theme="dark"] #milestone-list li,
+html[data-theme="dark"] .cj-person,
+html[data-theme="dark"] .cj-map-card,
+html[data-theme="dark"] .cj-note,
+html[data-theme="dark"] .cj-badge .cj-link {background:#192430;border-color:#2b3d50;color:#e3ddd2}
+html[data-theme="dark"] .search-input-wrap input {color:#e3ddd2}
+html[data-theme="dark"] .search-input-wrap input::placeholder {color:#7f94aa}
+html[data-theme="dark"] #nav-bar .action-btn {color:#7cc0f7}
+html[data-theme="dark"] #nav-bar .action-btn:hover,
+html[data-theme="dark"] #milestone-list li:hover,
+html[data-theme="dark"] #milestone-list li.is-current,
+html[data-theme="dark"] .pass-lore-banner,
+html[data-theme="dark"] .genealogy-sub,
+html[data-theme="dark"] .person-ev-row.is-current,
+html[data-theme="dark"] #genealogy-lore:has(.cj-badge),
+html[data-theme="dark"] .cj-near-box {background:#213244;border-color:#3a5978;color:#e3ddd2}
+html[data-theme="dark"] #genealogy-lore:has(.cj-badge) :is(.pass-lore-range,.pass-lore-desc),
+html[data-theme="dark"] .cj-near-head,
+html[data-theme="dark"] .cj-near-person,
+html[data-theme="dark"] #era-people {color:#d8e7f5}
+html[data-theme="dark"] #people,
+html[data-theme="dark"] .cj-reader,
+html[data-theme="dark"] .cj-book,
+html[data-theme="dark"] .cj-chronicle,
+html[data-theme="dark"] .cj-maps-hub {background:#131c26;color:#e3ddd2;box-shadow:0 22px 90px rgba(0,0,0,.78)}
+html[data-theme="dark"] .cj-head {background:#0c141d;color:#edf4fb;border-bottom:1px solid #26384b}
+html[data-theme="dark"] .cj-tools :is(input,select) {background:#1d2a38;color:#e8f0f7;border-color:#354c63}
+html[data-theme="dark"] .cj-info,
+html[data-theme="dark"] .cj-map-card p,
+html[data-theme="dark"] .cj-disclaimer,
+html[data-theme="dark"] .cj-volume-note,
+html[data-theme="dark"] .chron-detail p,
+html[data-theme="dark"] .cj-page p {color:#c7d4e1}
+html[data-theme="dark"] .cj-info strong,
+html[data-theme="dark"] .cj-map-card-top strong,
+html[data-theme="dark"] .chron-caption,
+html[data-theme="dark"] .cj-part-title {color:#f0f5fa}
+html[data-theme="dark"] .cj-domains .cj-link,
+html[data-theme="dark"] .cj-maps-cats .cj-link,
+html[data-theme="dark"] .cj-part-groups .cj-link,
+html[data-theme="dark"] .cj-special-who,
+html[data-theme="dark"] .chron-project-bar .cj-project-all,
+html[data-theme="dark"] .chron-tabs .cj-link,
+html[data-theme="dark"] .chron-list .cj-link {background:#1f2e3d;color:#b8d7f2;border-color:#32485e}
+html[data-theme="dark"] .cj-domains [aria-pressed=true],
+html[data-theme="dark"] .cj-maps-cats [aria-pressed=true],
+html[data-theme="dark"] .cj-part-groups [aria-pressed=true],
+html[data-theme="dark"] .chron-tabs [aria-pressed=true],
+html[data-theme="dark"] .chron-list [aria-pressed=true] {background:#226778;color:#fff;border-color:#2c8296}
+html[data-theme="dark"] .cj-poem,
+html[data-theme="dark"] .chron-detail,
+html[data-theme="dark"] .chron-map {background:#182330;border-color:#2a3c4f;color:#e3ddd2}
+html[data-theme="dark"] .cj-map-card-foot {border-top-color:#293b4d}
+html[data-theme="dark"] .cj-map-go,
+html[data-theme="dark"] .cj-link,
+html[data-theme="dark"] .cj-cite {color:#6cc0ff}
+html[data-theme="dark"] .cj-map-seal {background:#1f5e6e;color:#fff4d2}
+html[data-theme="dark"] #people-open {background:#1b5a8a}
+html[data-theme="dark"] #maps-open {background:#175a61;border-color:#26737b}
+html[data-theme="dark"] .band-cell {border-color:#263748;color:#b8c8d8}
+html[data-theme="dark"] .band-cell.is-active {color:#fff}
