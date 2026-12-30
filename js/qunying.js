@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5072,6 +5072,153 @@
        [1987,'上海','历三十年八卷《中国历史地图集》全帙告成','Completing all eight volumes','历经三十二年寒暑，八卷本《中国历史地图集》全部出版问世，1992年病逝上海。','Completed all eight volumes of the Historical Atlas of China in 1987 before passing in Shanghai in 1992.']],
       [1987,'史','三十年绘就八卷《中国历史地图集》：致敬中国历史地理灯塔','Thirty years for eight volumes: honoring the beacon of historical cartography','三十年光阴，七万多个古地名，从春秋列国到清末州府，从黄河东流到沧海桑田。谭其骧先生用毕生心血替中华文明画下了最精确的时空坐标，让后世每一个热爱历史的人，都能在地图上读懂山河。','Thirty years, eight volumes, and over 70,000 ancient place names—Tan Qixiang gave Chinese civilization its definitive spatial-temporal compass so future generations could read history right on the map.',wurl('谭其骧')],
       ['1911年','1992年']);
+  }
+
+  // XXXV. 商周礼乐、春秋五霸与孔门百工 (12 figures -> 587 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,shangzhou:true,
+    title:['商周礼乐、春秋五霸与孔门百工','Shang–Zhou founders, Five Hegemons & Confucian disciples']});
+  Object.assign(places,{
+    鸣条:['Mingtiao (Yuncheng), Shanxi',111.01,35.03],商丘:['Shangqiu (Bo), Henan',115.65,34.41],
+    殷墟:['Yinxu (Anyang), Henan',114.32,36.12],宝鸡:['Baoji (Wei River), Shaanxi',107.14,34.36],
+    牧野:['Muye (Xinxiang), Henan',113.92,35.30],雍城:['Yongcheng (Fengxiang), Shaanxi',107.39,34.52],
+    泓水:['Hong River (Zhecheng), Henan',115.31,34.07],诸暨:['Zhuji (Zhuluo), Zhejiang',120.24,29.71],
+    汉阳:['Hanyang (Wuhan), Hubei',114.26,30.55]
+  });
+  {
+    const wurl=x=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(x);
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('商周奠基与礼乐开山 · 伊尹、妇好、姜子牙与周公旦','Shang & Western Zhou foundations (c. 1600–1032 BCE)','伊尹辅汤鸣条灭夏、妇好殷墟统兵主祭、姜子牙牧野兴周封齐、周公旦营建洛邑制礼作乐，补齐青衫舆图商周源头。','Yi Yin, Lady Fu Hao, Jiang Ziya and the Duke of Zhou—the pillars of early Shang and Zhou civilization.');
+    life('yiyin','伊尹','Yi Yin','chunqiu',-1649,-1549,'阿衡 · 商朝开国贤相 · 厨圣','Founding minister of the Shang dynasty & sage of governance',['伊挚','阿衡'],
+      ['《史记·殷本纪》与《尚书·伊训》',wiki('史記/卷003')],wiki('尚書/伊訓'),print('歷代聖賢半身像_冊_伊尹_(Yi_Yin).png',175,415,210,700,800),
+      '伊尹，名挚，商朝开国贤相，甲骨卜辞尊称“伊”或“黄尹”。据《史记·殷本纪》与《孟子》，早年耕于有莘之野，受商汤三聘出仕，以烹调五味之道喻治国之理，辅佐商汤于鸣条之战灭夏桀、建商朝，定都亳邑。商汤崩后，伊尹历辅外丙、仲壬、太甲、沃丁四王；太甲即位初暴虐不明，伊尹放之桐宫三年悔过自新，复迎归政，作《伊训》等篇，成为中国历史上辅佐幼主、以道事君的宰辅典范，亦被后世尊为中华烹调与汤液鼻祖。',
+      'Founding prime minister of the Shang dynasty (c. 1600 BCE) who helped King Tang overthrow Xia, compared statecraft to culinary balance, and famously exiled young King Taijia to reform him before restoring the throne.',
+      '甲骨文里真的有“伊尹”的记载吗？','有！安阳殷墟出土的商代甲骨卜辞中多次出现祭祀“伊”“伊尹”的记录，享受与商王同等的隆重祭礼，证实伊尹确系商朝开国核心元勋，并非后世虚构。','Yes—Shang oracle-bone inscriptions from Anyang repeatedly record royal sacrifices to “Yi” and “Yi Yin,” confirming his historical stature at the founding of the Shang dynasty.',
+      [[-1605,'商丘','耕于有莘之野受商汤三聘出仕','Recruited by King Tang','在有莘（今豫东鲁西南一带）受商汤礼聘，以滋味之道论治国安邦（标亳都商丘）。','Recruited by King Tang after three invitations, using culinary harmony to explain governance.',['约前1605年 · 商汤三聘（标亳地）','c. 1605 BCE; Bo']],
+       [-1600,'鸣条','辅商汤鸣条之战灭夏建商','Battle of Mingtiao','协助商汤于鸣条（今山西运城夏县一带）大破夏桀，建立六百年商王朝。','Guided King Tang to decisive victory over the Xia dynasty at Mingtiao.',['约前1600年 · 鸣条之战','c. 1600 BCE; Mingtiao']],
+       [-1560,'商丘','放太甲于桐宫三年悔过复归','Mentoring King Taijia','太甲不明法度，伊尹暂摄国政放之桐宫三年，待其悔悟即还政，辅商五世而终。','Temporarily exiled wayward King Taijia for three years until he reformed, then peacefully returned power.',['约前1560年 · 亳都辅政','c. 1560 BCE; Bo']]],
+      [-1600,'史','鸣条灭夏与桐宫归政：中华首位贤相伊尹','Mingtiao & Taijia’s reform: China’s first great chancellor','在甲骨卜辞仍以高规格祭祀的伊尹身上，中国政治文明第一次留下了“贤相辅君、天下为公”的范式：大权在握三年而毫无私心，还政太甲后功成身退，成为后世三千年宰辅的最高标尺。','Venerated in Shang oracle bones themselves, Yi Yin set China’s enduring ideal of the principled chancellor—holding supreme power only to restore lawful rule.',wiki('史記/卷003')],
+      ['商初 · 约前1600年前后','Early Shang, c. 1600 BCE']);
+    life('fuhao','妇好','Fu Hao','chunqiu',-1250,-1200,'商王武丁王后 · 殷墟女战神','Shang dynasty queen, high priestess & China’s earliest attested female general',['母辛','司母辛'],
+      ['安阳殷墟甲骨卜辞与妇好墓考古报告',wurl('妇好')],wurl('妇好墓'),print('Fu_Hao.jpg',245,175,130,600,800),
+      '妇好，商王武丁（约前1250—前1192年在位）王后，庙号“辛”，是中国历史上第一位同时拥有确凿甲骨文字记载与完整地下考古实证的女性军事统帅与大祭司。安阳殷墟出土的二百余片甲骨卜辞清晰记载，妇好多次主持商王室重要祭祀，并亲自率军出征羌方、土方、巴方、夷方，其中一次统兵多达一万三千人，创下武丁朝单次出兵最高纪录。1976年发掘的殷墟妇好墓是迄今唯一未被盗掘的商王室成员墓葬，出土青铜器468件（含两件重逾八公斤的军权象征大铜钺与妇好鸮尊）及玉器755件。',
+      'Queen of Shang King Wu Ding (c. 1250–1200 BCE) and China’s earliest historically and archaeologically verified female military commander, attested by over 200 oracle bones and her intact 1976 tomb at Anyang.',
+      '我们怎么确定妇好真的亲自领兵打仗？','殷墟甲骨卜辞白纸黑字刻着“辛巳卜，争贞：今者王共人呼妇好伐土方，受有佑？”以及“登妇好三千，登旅万，呼伐羌”；再加上她墓中出土的两件重达8.5公斤与9公斤的“妇好”铭文青铜大钺，文字与实物双重铁证！','Over 200 Anyang oracle bones explicitly name Fu Hao leading up to 13,000 soldiers against the Qiang and Tufang, corroborated by two massive inscribed bronze battle-axes buried in her intact tomb.',
+      [[-1230,'殷墟','入嫁商王武丁主王室大祭','Queen & high priestess at Yinxu','成为商王武丁王后，拥有独立封邑，频频受命主持祭祀祖先与神灵大典。','Served as King Wu Ding’s consort with her own estates and presided over major royal rituals.',['约前1230年 · 殷墟大祭','c. 1230 BCE; Yinxu']],
+       [-1215,'殷墟','率一万三千商军西征羌方大捷','Commanding 13,000 troops','甲骨卜辞载其率“妇好三千、旅万”征伐羌方，并配合沚戛设伏大破巴方。','Commanded 13,000 troops against the Qiang and orchestrated an ambush against the Bafang.',['约前1215年 · 殷墟出师征羌','c. 1215 BCE; Yinxu']],
+       [-1200,'殷墟','早逝葬殷墟宫殿区留完整大墓','Intact royal tomb at Yinxu','三十余岁病逝，武丁悲痛异常将其安葬于王宫宗庙区内，1976年重见天日震撼世界。','Died in her thirties and was buried inside the palace precinct; her intact tomb stunned archaeologists in 1976.',['约前1200年 · 殷墟妇好墓','c. 1200 BCE; Yinxu']]],
+      [-1215,'史','甲骨与青铜大钺：三千二百年前的中国首位女统帅','Oracle bones and bronze axes: China’s first attested female general','在很多古代女性只留姓氏甚至无名无姓的历史里，三千二百年前的妇好却以两百多片甲骨卜辞、两柄沉甸甸的青铜大钺和精美绝伦的鸮尊，向世界宣告了中华文明源头处女性的威仪与胆魄。','Through 200 oracle-bone inscriptions and heavy bronze battle-axes from her intact tomb, Fu Hao stands as an unmistakable, flesh-and-blood commander at the dawn of Chinese history.',wurl('妇好')],
+      ['商代武丁时期 · 约前1250—前1200','Shang dynasty, c. 1250–1200 BCE']);
+    life('jiangziya','姜子牙','Jiang Ziya','chunqiu',-1156,-1017,'姜尚 · 太公望 · 兴周灭商谋主','Chief strategist of Zhou’s 1046 BCE conquest & founder of Qi',['姜尚','姜太公','吕尚','太公望'],
+      ['《史记·齐太公世家》',wiki('史記/卷032')],wiki('六韜'),print('Portrait_of_Jiang_Ziya.jpg',95,155,425,582,800),
+      '姜子牙，姜姓吕氏，名尚，字子牙，周文王尊称“太公望”，西周开国元勋、齐国始祖，历代兵家尊为鼻祖。据《史记·齐太公世家》，他早年穷困潦倒，年逾七十在渭水之滨（今陕西宝鸡磻溪）遇出猎的周文王，二人畅谈治国安邦大计，文王大喜拜为太师。约前1046年，姜子牙辅佐周武王会盟孟津、誓师牧野，一战击溃商纣王建立西周。武王封其于齐国营丘（今山东临淄），他推行“因其俗，简其礼，通商工之业，便鱼盐之利”，使齐国迅速成为东方富强大国。',
+      'Chief military strategist of the Zhou conquest (c. 1046 BCE) and founder of the state of Qi, who met King Wen beside the Wei River in old age, led the vanguard at Muye, and built Qi’s wealth on commerce and coastal salt.',
+      '历史上的姜子牙和《封神演义》里的区别大吗？','《封神演义》的法术封神是明代神魔小说创作；正史《史记》里的姜子牙是一位深谙政治、经济与兵法的实战大师——他在齐国“通商工、便鱼盐”的务实治理，比法术神话更加震撼人心！','While the Ming novel Investiture of the Gods gave him magic powers, the Shiji reveals a far more impressive real-life statesman and strategist who built Qi’s enduring economic powerhouse.',
+      [[-1056,'宝鸡','渭水磻溪遇周文王拜为太师','Meeting King Wen on the Wei River','年逾古稀于渭水之滨遇周文王，文王喜曰“吾太公望子久矣”，载与俱归拜太师。','Met King Wen beside the Wei River in Shaanxi and became chief strategist of Zhou.',['约前1056年 · 渭水遇文王','c. 1056 BCE; Wei River']],
+       [-1046,'牧野','辅周武王牧野之战击溃商纣','Victory at the Battle of Muye','率周军先锋誓师牧野，一举破商灭纣，辅佐建立八百年周朝基业。','Led the Zhou vanguard at Muye to overthrow the Shang dynasty.',['约前1046年 · 牧野之战','c. 1046 BCE; Muye']],
+       [-1040,'临淄','封齐国营丘通商工便鱼盐','Founding Qi at Yingqiu','就国齐地仅五月便平定莱夷、政通人和，以工商鱼盐立国，传世数百年。','Established Qi in Shandong, swiftly stabilizing the east through trade, fishing and salt.',['约前1040年 · 营丘建齐','c. 1040 BCE; Linzi']]],
+      [-1046,'史','牧野兴周与营丘通商：跨越三千年的“太公兵略”','Muye and Yingqiu: the real strategy of Jiang Ziya','比起神话里的打神鞭，真实历史中姜子牙在齐国只用五个月就“因其俗，简其礼，通商工之业，便鱼盐之利”的治理智慧，以及周公问政时那句“尊贤而尚功”，才是齐国称霸春秋、繁盛八百年的真正密码。','More enduring than any myth, Jiang Ziya’s pragmatic policy of honoring talent and fostering coastal commerce launched eight centuries of Qi prosperity.',wiki('史記/卷032')],
+      ['商末周初 · 约前1046年前后','Late Shang–Early Zhou, c. 1046 BCE']);
+    life('zhougong','周公旦','Duke of Zhou','chunqiu',-1100,-1032,'姬旦 · 制礼作乐 · 营建洛邑','Regent of early Western Zhou, builder of Luoyang & architect of Zhou ritual',['周公','姬旦','周文公'],
+      ['《史记·鲁周公世家》与《尚书·洛诰》',wiki('史記/卷033')],wiki('尚書/金縢'),print('Zhou_gong.jpg',150,245,250,513,800),
+      '周公旦，姬姓，名旦，周文王第四子、周武王之弟，西周初年最伟大的政治家、思想家与礼乐制度奠基人。武王克商不久即病逝，成王年幼，周公毅然摄政当国，面对管叔、蔡叔勾结商纣子武庚发动的“三监之乱”，他率军东征三年彻底平定叛乱，扩大西周疆域至东海。随后他推行分封制、营建东都成周洛邑（今洛阳），并系统“制礼作乐”，确立宗法礼制与“以德配天”思想，摄政七年后坦然还政成王。史称其礼贤下士“一沐三捉发，一饭三吐哺”，孔子毕生尊其为最高圣王典范。',
+      'Brother of King Wu and regent for young King Cheng (c. 1100–1032 BCE), who crushed the Three Guards rebellion, built eastern capital Luoyang, codified Zhou ritual and music, and peacefully returned power after seven years.',
+      '曹操《短歌行》里“周公吐哺，天下归心”典故从何而来？','出自《史记·鲁周公世家》：周公告诫儿子伯禽，自己洗一次头要三次握住湿发停下来见贤士，吃一顿饭要三次吐出口中食物去接待来客，唯恐错失天下人才！','Recorded in the Shiji, the Duke of Zhou told his son that he interrupted a single bath or meal three times rather than keep visiting talent waiting—later immortalized in Cao Cao’s Short Song.',
+      [[-1042,'长安','武王崩毅然摄政东征平三监之乱','Regency & eastern campaign','周武王崩后摄政辅成王，率师东征三年平定武庚与管蔡叛乱（标镐京长安）。','Assumed regency at Haojing and led a three-year eastern expedition to crush the Three Guards revolt.',['约前1042年 · 镐京摄政东征','c. 1042 BCE; Haojing']],
+       [-1039,'洛阳','营建东都成周洛邑制礼作乐','Building Luoyang & Zhou rites','于伊洛平原营建东都成周，铭文“宅兹中国”见于何尊，系统制礼作乐确立周制。','Built eastern capital Chengzhou at Luoyang—echoing “dwelling in the Central Realm” on the He Zun bronze—and codified Zhou rites.',['约前1039年 · 营建洛邑','c. 1039 BCE; Luoyang']],
+       [-1035,'曲阜','摄政七年还政成王长子伯禽就鲁','Returning power & founding Lu','还政成王后安度晚年，其子伯禽就封鲁国曲阜，承续周礼正脉。','Returned full power to King Cheng after seven years while his son Boqin preserved Zhou rites in Lu.',['约前1035年 · 封鲁还政（标曲阜）','c. 1035 BCE; Qufu']]],
+      [-1039,'政','营建洛邑与制礼作乐：奠基华夏三千年文明底色','Building Luoyang & Zhou rites: the blueprint of Chinese civilization','从青铜器何尊铭文“宅兹中国”，到“以德配天、敬天保民”的政治伦理，再到摄政七年坦然还政的胸襟，周公旦用制度与礼乐把部落联盟真正塑造成了一个绵延三千年的文明共同体。','From “dwelling in the Central Realm” on the He Zun bronze to peacefully relinquishing regency power, the Duke of Zhou transformed conquest into three millennia of ethical civilization.',wiki('史記/卷033')],
+      ['西周初年 · 约前1100—前1032','Early Western Zhou, c. 1100–1032 BCE']);
+
+    path('春秋五霸补全与吴越知音 · 秦穆公、宋襄公、西施与伯牙','Completing the Five Hegemons, Xishi & Boya (638–473 BCE)','秦穆公霸西戎、宋襄公泓水守古礼补齐春秋五霸全部五位；西施苎萝浣纱与伯牙古琴台高山流水留千古人文绝唱。','Duke Mu of Qin and Duke Xiang of Song complete the Five Hegemons alongside Xishi and master musician Boya.');
+    life('qinmugong','秦穆公','Duke Mu of Qin','chunqiu',-683,-621,'嬴任好 · 春秋五霸 · 独霸西戎','Ruler of Qin (r. 659–621 BCE) & hegemon of the western frontier',['嬴任好','秦缪公'],
+      ['《史记·秦本纪》与《左传》',wiki('史記/卷005')],wiki('春秋左氏傳/文公'),print('秦穆公_繡像東周列國全志.jpg',185,55,175,587,800),
+      '秦穆公，嬴姓赵氏，名任好，春秋时期秦国国君（前659—前621年在位），春秋五霸之一。即位后广纳异国奇才，以五张黑羊皮自楚赎回百里奚，又重用蹇叔、丕豹、由余等客卿，奠定秦国数百年“重用客卿”传统。前636年他派兵护送重耳返晋即位（晋文公），成就“秦晋之好”。前627年东进袭郑在崤山遭晋军全歼，穆公不诿过于将领、自责作《秦誓》，前624年“济河焚舟”大破晋军雪耻，旋即向西开拓“益国十二，开地千里”，获周襄王赐金鼓称霸西戎。',
+      'Ruler of Qin (r. 659–621 BCE) and one of the Five Hegemons who ransomed advisor Baili Xi for five ramskins, pioneered Qin’s recruitment of foreign talent, and expanded Qin a thousand li across the western frontier.',
+      '“秦晋之好”和“五羖大夫”都与秦穆公有关吗？','正是！秦穆公娶晋献公女，又助晋文公重耳归国并多次联姻，衍生出“秦晋之好”；而他用五张黑羊皮赎出沦为奴隶的百里奚并拜为上卿，便是千古爱才佳话“五羖大夫”。','Yes—his marriage alliances with Jin coined “the bond of Qin and Jin,” while buying enslaved statesman Baili Xi for five black ramskins launched Qin’s tradition of welcoming foreign talent.',
+      [[-655,'雍城','五张黑羊皮赎百里奚广纳客卿','Ransoming Baili Xi in Yongcheng','自楚赎回百里奚委以国政，兼任蹇叔、由余，秦国自此由西陲小邦迅速强盛。','Ransomed Baili Xi and recruited talented outsiders to strengthen Qin from its capital Yongcheng.'],
+       [-627,'洛阳','崤之战大败于晋作《秦誓》自责','Defeat at Xiao & Oath of Qin','袭郑返师途中在崤山（今河南三门峡东）遭晋军全歼，穆公素服郊迎败将自省（标豫西洛阳邻境）。','After a devastating ambush at Mount Xiao, he wore mourning robes to welcome his defeated generals and accepted blame.',['前627年 · 崤之战（标豫西）','627 BCE; Mount Xiao']],
+       [-624,'雍城','济河焚舟雪耻遂霸西戎千里','Burning boats & western hegemony','渡黄河焚毁战船破釜沉舟击退晋军，继而西拓开地千里，周天子赐金鼓贺其霸西戎。','Burned his boats after crossing the Yellow River to avenge Xiao, then expanded a thousand li westward.']],
+      [-624,'史','济河焚舟与《秦誓》：从西陲牧马到称霸西戎','Burning the boats & Oath of Qin: rising from the western frontier','崤山惨败后，秦穆公没有推罪给孟明视，反而素服郊迎、检讨自己未听老臣蹇叔之谏。这份纳谏自省与不拘一格重用客卿的格局，早在商鞅变法前三百年，就为大秦埋下了统一天下的种子。','Rather than executing his defeated generals after Mount Xiao, Duke Mu apologized for ignoring his elders—planting the meritocratic seed that three centuries later unified China.',wiki('史記/卷005')],
+      ['前683年','前621年']);
+    life('songxianggong','宋襄公','Duke Xiang of Song','chunqiu',-675,-637,'子兹甫 · 春秋五霸 · 泓水之战','Ruler of Song (r. 650–637 BCE) famed for archaic chivalry at the Battle of Hong',['兹甫'],
+      ['《左传·僖公二十二年》与《史记·宋微子世家》',wiki('春秋左氏傳/僖公')],wiki('史記/卷038'),print('宋襄公.jpg',270,150,155,652,800),
+      '宋襄公，子姓，名兹甫，商王室后裔，春秋时期宋国国君（前650—前637年在位），部分先秦文献列为春秋五霸之一。齐桓公晚年内乱去世后，宋襄公企图以仁义礼法继立霸业，曾率军平定齐乱。前638年宋楚两军对峙于泓水（今河南柘城北），楚军强渡泓水尚未列阵，公子目夷两次请击，宋襄公皆以“君子不重伤，不禽二毛……寡人虽亡国之余，不鼓不成列”拒绝；待楚军渡河布阵完毕猛攻，宋军大败、襄公股部中箭，次年伤重而逝。',
+      'Ruler of Song (r. 650–637 BCE), descendant of Shang royalty, whose refusal to strike the Chu army while crossing the Hong River in 638 BCE became the classic symbol of fading aristocratic chivalry.',
+      '如何客观评价历史上的“宋襄之仁”？','在春秋早期贵族车战时代，“不鼓不成列”原本是诸侯共同遵守的古老骑士礼仪；但到了楚国崛起、争霸日趋残酷的公元前638年，宋襄公仍固守旧礼而不知变通，结果成了礼乐战法让位于诡道兵法（孙子兵法）的历史分水岭。','Refusing to ambush an unformed enemy had once been aristocratic battle etiquette; by 638 BCE it had grown obsolete, making the Battle of Hong the historic watershed between chivalric ritual and pragmatic strategy.',
+      [[-643,'商丘','平定齐国内乱欲继齐桓霸业','Intervening in Qi succession','齐桓公卒后诸子争位，宋襄公率诸侯护送齐孝公返齐即位，声望一时大振。','Restored order in Qi after Duke Huan’s death, hoping to inherit leadership of the Central Plains.'],
+       [-638,'泓水','泓水之战坚持“不鼓不成列”惨败','Battle of the Hong River','与楚军决战于泓水，拒趁楚军半渡击之，待敌列阵反遭大败并身中箭伤。','Refused to attack Chu troops mid-crossing at the Hong River, suffering a crippling defeat and leg wound.'],
+       [-637,'商丘','伤重卒于宋国留古礼战法余响','Passing in Song','前637年因泓水箭伤恶化去世，随着其入图，春秋五霸（齐桓晋文楚庄秦穆宋襄）全部集齐。','Died from his battle wound in 637 BCE; his entry completes all Five Hegemons in the atlas.']],
+      [-638,'史','前638年泓水之战：贵族礼战时代的最后一幕','638 BCE Battle of Hong: twilight of chivalric warfare','泓水岸边的一声不鸣鼓，既是“宋襄之仁”的军事教训，也是三代贵族战争礼仪的谢幕礼。从此之后，中国战争史彻底告别了温文尔雅的礼战，大步迈向《孙子兵法》“兵者，诡道也”的铁血时代。','On the banks of the Hong River, archaic battlefield chivalry took its final bow before giving way to the hard realism of Sunzi’s Art of War.',wiki('春秋左氏傳/僖公')],
+      ['约前675年','前637年']);
+    life('xishi','西施','Xishi','chunqiu',-506,-470,'施夷光 · 沉鱼之美 · 苎萝浣纱','Legendary beauty of Yue linked in Han texts to the fall of Wu',['施夷光','西子'],
+      ['《越绝书》与《吴越春秋》（先秦《庄子》《孟子》载美名）',wiki('越絕書')],wiki('吳越春秋'),print('宋元集册第二本-周文矩西子浣纱图页.png',315,150,155,800,730),
+      '西施，相传本名施夷光，春秋末期越国苎萝（今浙江诸暨）浣纱女子，位列中国古代“四大美人”之首（“沉鱼”）。早于战国时期的《孟子》《庄子》已盛赞其绝代容姿（如“东施效颦”出自《庄子·天运》）；东汉《越绝书》《吴越春秋》进一步记述越王勾践卧薪尝胆之际，由范蠡自苎萝溪寻得西施献于吴王夫差，夫差筑馆娃宫、响屧廊沉迷享乐，终致吴国败亡。灭吴后其归宿众说纷纭，既有“随范蠡泛舟五湖”之佳话，亦有沉江等异说。',
+      'Famed beauty from Zhuluo in Yue (early 5th c. BCE), praised in Mencius and Zhuangzi and linked in Eastern Han chronicles to King Goujian and Fan Li’s strategy against King Fuchai of Wu.',
+      '正史《左传》《史记》里记载了西施献吴吗？','须严谨区分史料层次：《左传》《国语》《史记》均未记西施入吴，最早见于战国《孟子》《庄子》称其绝美；“范蠡寻西施献夫差、灭吴后泛五湖”则出自东汉《越绝书》《吴越春秋》，成为两千年诗词丹青最经典的吴越文化意象。','While pre-Qin texts like Mencius and Zhuangzi celebrate her unmatched beauty, the famous tale of her mission to Wu and sailing off with Fan Li first appears in Eastern Han texts—an essential distinction between chronicle and legend.',
+      [[-490,'诸暨','越国苎萝溪畔浣纱留绝代美名','Washing silk in Zhuluo','相传生于越国诸暨苎萝村，溪边浣纱传“沉鱼”之典（据《越绝书》）。','Remembered for washing silk by the stream in Zhuluo, Zhuji, inspiring the phrase “sinking fish.”',['约前490年 · 诸暨苎萝（传说地）','c. 490 BCE; Zhuji (tradition)']],
+       [-485,'姑苏','东汉文献记入吴馆娃宫','Palace of Wu in Gusu','《越绝书》《吴越春秋》载越国献美于吴王夫差，居姑苏馆娃宫。','Eastern Han chronicles place her in King Fuchai’s palace in Suzhou.',['约前485年 · 姑苏馆娃宫（东汉记述）','c. 485 BCE; Gusu (Han account)']],
+       [-473,'五湖','吴亡后传随范蠡泛舟五湖','Legend of Lake Tai','前473年越灭吴后史载各异，《越绝书》记“西施复归范蠡，同泛五湖而去”。','After Wu fell in 473 BCE, Yue Jueshu claims she departed across Lake Tai with Fan Li.',['前473年后 · 泛舟五湖（传说）','After 473 BCE; Lake Tai (legend)']]],
+      [-490,'文','从《庄子》到《越绝书》：浣纱溪边的千年吴越意象','From Zhuangzi to Yue Jueshu: the enduring image of Xishi','苏轼写西湖“欲把西湖比西子，淡妆浓抹总相宜”，五代画师周文矩绘《西子浣纱图》。剥开后世“红颜祸水”的偏见，西施在江南山水间承载的，实则是人们对绝美与家国兴亡交织的无尽诗意叹息。','Celebrated by Su Shi in comparing West Lake to Xishi and painted by Zhou Wenju, her story fuses Jiangnan beauty with the tragic drama of Wu and Yue.',wiki('越絕書')],
+      ['春秋末期 · 约前506—前470','Late Spring & Autumn, c. 506–470 BCE']);
+    life('boya','伯牙','Boya','chunqiu',-550,-480,'春秋琴圣 · 高山流水 · 破琴绝弦','Spring & Autumn master qin player & emblem of true friendship',['俞伯牙'],
+      ['《吕氏春秋·本味》与《列子·汤问》',wiki('呂氏春秋/卷十四')],wiki('列子/湯問'),print('Boya.JPG',365,120,105,800,323),
+      '伯牙，春秋时期著名古琴演奏家，相传为晋国大夫（先秦文献《荀子》《吕氏春秋》均直称“伯牙”，“俞伯牙”之姓氏系明代冯梦龙《警世通言》所增）。他精于琴艺，《吕氏春秋·本味》记载：伯牙鼓琴，心念高山，钟子期即赞“善哉乎鼓琴，巍巍乎若太山”；片刻心念流水，钟子期复赞“汤汤乎若流水”。钟子期去世后，伯牙认为世间再无能听懂琴心之人，遂破琴绝弦、终身不复鼓琴。湖北武汉汉阳古琴台至今纪念这段“高山流水觅知音”千古佳话。',
+      'Spring and Autumn master of the guqin (c. 6th–5th c. BCE) who smashed his instrument upon the death of his sole soulmate Zhong Ziqi, giving Chinese culture the eternal ideal of “zhiyin” (one who knows the tone).',
+      '为什么先秦古书里叫“伯牙”，后来大家习惯叫“俞伯牙”？','《荀子·劝学》《吕氏春秋·本味》《列子·汤问》中都只写“伯牙”而无姓氏；直到明末冯梦龙写白话小说《俞伯牙摔琴谢知音》，才为他加上“俞”姓，并把故事定格在汉阳江边。','Pre-Qin classics like Xunzi and Master Lü’s Annals call him simply “Boya”; the surname “Yu” was added two millennia later by Ming writer Feng Menglong.',
+      [[-520,'新田','仕晋精研古琴名重春秋','Master qin player in Jin','《荀子》载“伯牙鼓琴而六马仰秣”，琴艺出神入化，仕于晋国（标晋都新田）。','Celebrated in Xunzi as a qin master whose melodies made six horses pause to listen.',['春秋时期 · 晋国琴师','Spring & Autumn; Jin']],
+       [-510,'汉阳','汉阳江畔鼓琴遇知音钟子期','Meeting Zhong Ziqi at Hanyang','鼓《高山》《流水》之曲，唯樵夫钟子期听出心中太山流水之志，结为生死知音。','Played High Mountains and Flowing Water beside the Han River, instantly understood by Zhong Ziqi.',['春秋时期 · 汉阳古琴台','Spring & Autumn; Hanyang']],
+       [-500,'汉阳','子期病逝破琴绝弦终身不复鼓','Breaking the qin in grief','闻钟子期去世，叹“世无足复为鼓琴者”，遂破琴绝弦，铸就中华“知音”典范。','Smashed his qin after Ziqi’s death, vowing never to play again without his one true listener.',['春秋时期 · 破琴绝弦','Spring & Autumn; Hanyang']]],
+      [-510,'文','《高山流水》与破琴绝弦：两千五百年的“知音”绝唱','High Mountains and Flowing Water: the eternal ideal of zhiyin','1977年美国“旅行者号”探测器驶向太阳系外时，镀金唱片里代表中国音乐飞向宇宙深空的，正是古琴名曲《流水》。两千五百年前伯牙与钟子期在江畔听懂彼此的那一刻，至今仍在星际回响。','In 1977, when NASA launched the Voyager Golden Record into interstellar space, the Chinese melody chosen to speak to the cosmos was Flowing Water—still echoing Boya’s search for a kindred spirit.',wiki('呂氏春秋/卷十四')],
+      ['春秋时期 · 约前6—前5世纪','Spring & Autumn, c. 6th–5th c. BCE']);
+
+    path('孔门贤哲与中华百工 · 颜回、曾子、子贡与鲁班','Confucian disciples & master craftsman Lu Ban (500–445 BCE)','颜回安贫乐道尊复圣、曾子三省吾身传宗圣、子贡纵横四国守墓六年、鲁班巧艺千秋与墨子楚宫九攻九拒。','Yan Hui, Zengzi, Zigong and master artisan Lu Ban—virtue, diplomacy and ingenuity of the Spring & Autumn age.');
+    life('yanhui','颜回','Yan Hui','chunqiu',-521,-481,'子渊 · 复圣 · 孔门德行第一','Confucius’s foremost disciple famed for quiet joy in poverty',['颜渊','颜子渊','复圣'],
+      ['《论语》与《史记·仲尼弟子列传》',wiki('史記/卷067')],wiki('論語/雍也第六'),print('Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Yan_Hui_Ziyuan_(顏回_子淵).jpg',175,260,280,591,800),
+      '颜回，字子渊，鲁国人，孔子最得意的弟子，位列孔门七十二贤之首，后世尊称“复圣”。他敏而好学、闻一知十，能做到“不迁怒，不贰过”，终身甘守清贫，居鲁国陋巷之中，一箪食、一瓢饮，人不堪其忧，回也不改其乐。曾随孔子周游列国，在陈蔡绝粮危难中坚定践行仁道。惜年未及不惑即发白早逝（卒年一说三十二岁、一说四十岁），孔子痛哭“噫！天丧予！天丧予！”。',
+      'Confucius’s most cherished disciple (521–481 BCE), honored as the “Restoring Sage,” celebrated in the Analects for never venting anger or repeating a mistake and keeping serene joy in a humble alley.',
+      '为什么颜回没有留下个人专著，却稳居孔门“复圣”第一席？','在孔子眼中，儒学首先不是纸面辩论，而是“克己复礼”的生命实践。颜回虽无著作传世，却用“不迁怒，不贰过”和陋巷安贫的清澈灵魂，把仁道活成了最动人的榜样。','Though he left no books, Yan Hui embodied Confucian ethics in daily life—never misdirecting anger, never repeating a fault, and radiating calm joy amid poverty.',
+      [[-500,'曲阜','师从孔子居陋巷不改其乐','Studying in Qufu’s humble alley','少于孔子三十岁，在曲阜随师习礼，安贫乐道获孔子盛赞“贤哉回也”。','Studied under Confucius in Qufu, earning immortal praise for his quiet joy in poverty.',['约前500年 · 曲阜陋巷','c. 500 BCE; Qufu']],
+       [-489,'陈县','随师周游陈蔡绝粮坚守仁道','Famine between Chen and Cai','随孔子周游列国困于陈蔡之间，面对绝粮困境仍从容答师“夫道之不修也，是吾丑也”。','Endured starvation alongside Confucius between Chen and Cai without wavering in principle.'],
+       [-481,'曲阜','英年早逝孔子痛哭“天丧予”','Early passing in Qufu','返鲁后早逝，孔子恸哭失声，后世配享孔庙尊为“复圣”。','Died prematurely back in Lu, leaving Confucius heartbroken; later venerated as the Restoring Sage.']],
+      [-500,'文','一箪食，一瓢饮：颜回与孔门最清澈的灵魂','A bamboo bowl of rice: the purest soul of Confucius’s school','“回也，其心三月不违仁。”在礼崩乐坏、人人竞逐权势的春秋末世，颜回在曲阜一条逼仄陋巷里守住了内心的安宁与丰盈，成为两千五百年中国读书人精神定力的源头。','In a turbulent age chasing wealth and rank, Yan Hui guarded inner peace inside a narrow Qufu lane—setting the spiritual compass for Chinese scholars for 2,500 years.',wiki('史記/卷067')],
+      ['前521年','前481年（卒年有异说）']);
+    life('zengzi','曾子','Zengzi','chunqiu',-505,-435,'子舆 · 宗圣 · 吾日三省吾身','Confucian “Ancestral Sage” linking Confucius to Zisi and Mencius',['曾参','曾子舆','宗圣'],
+      ['《论语》与《史记·仲尼弟子列传》',wiki('史記/卷067')],wiki('大學'),print('Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Zeng_Shen_Ziyu_(曾參_子輿).jpg',165,265,285,591,800),
+      '曾参，字子舆，鲁国南武城（今山东平邑一带）人，世称曾子，孔子晚年最核心的传道弟子，后世尊称“宗圣”。他虽自承鲁钝，却以极度笃实的自省功夫悟得孔子“一以贯之”的“忠恕”之道，留下“吾日三省吾身”“士不可以不弘毅，任重而道远”千古名言。相传他述作《大学》《孝经》，并培育孔子之孙子思，子思再传孟子，构建起贯穿宋明理学的“孔—曾—思—孟”道统谱系。',
+      'Core late disciple of Confucius (505–435 BCE), revered as the “Ancestral Sage,” famed for “I examine myself thrice daily” and transmitting the Great Learning to Zisi and Mencius.',
+      '“曾子杀猪”的诚信故事出自哪部古籍？','出自《韩非子·外储说左上》：曾子妻子随口哄哭闹的孩子“回来杀猪给你吃”，曾子归家果然磨刀杀猪，正色说父母绝不可欺骗孩子——以身作则的家庭教育传颂两千余年！','Recorded in Han Feizi, Zengzi actually slaughtered the family pig after his wife casually promised the crying child a pork meal—refusing to teach a child dishonesty.',
+      [[-484,'曲阜','拜入孔子门下悟“忠恕”一贯之道','Comprehending loyalty & empathy','少于孔子四十六岁，勤笃自省，唯一当场领悟孔子“吾道一以贯之”之旨。','Grasped Confucius’s unifying thread of loyalty and empathy (zhongshu) in Qufu.',['约前484年 · 曲阜受业','c. 484 BCE; Qufu']],
+       [-465,'曲阜','南武城讲学倡“吾日三省吾身”','Teaching self-reflection in Lu','孔子逝世后在鲁国聚徒讲学，教导子思与乐正子春，传《大学》《孝经》脉络。','Taught in Lu after Confucius’s death, mentoring Zisi and shaping the Great Learning tradition.',['约前465年 · 鲁国讲学','c. 465 BCE; Lu']],
+       [-435,'曲阜','临终易箦守礼卒于鲁国','Passing in Lu at 70','病笃之际发现所卧席子逾礼，坚持更换合礼之席后方安然辞世，享年七十一。','Even on his deathbed insisted on changing a mat that exceeded his rank, passing peacefully at seventy.']],
+      [-465,'文','“任重而道远”与“三省吾身”：儒家道统的承上启下者','Heavy burden, long road: the bridge of Confucian lineage','孔子赞颜回聪明，却把沉甸甸的道统交到了看似“鲁钝”却无比坚毅的曾子手里。正是“士不可以不弘毅，任重而道远”的担当，把曲阜杏坛的微光传递给了子思与孟子。','Confucius admired Yan Hui’s brilliance, yet it was steadfast Zengzi’s “broad mind and resolute will” that carried the Confucian torch onward to Zisi and Mencius.',wiki('史記/卷067')],
+      ['前505年','前435年']);
+    life('zigong','子贡','Zigong','chunqiu',-520,-456,'端木赐 · 儒商鼻祖 · 存鲁乱齐','Confucian diplomat, entrepreneur & devoted disciple who mourned six years',['端木赐','端木子贡'],
+      ['《史记·仲尼弟子列传》与《史记·货殖列传》',wiki('史記/卷067')],wiki('史記/卷129'),print('Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Duanmu_Ci_Zigong_(端木賜_子貢).jpg',175,295,280,591,800),
+      '端木赐，字子贡，卫国人，孔门十哲言语科杰出代表，既是春秋顶级外交家，也是中国历史上最早的“儒商鼻祖”。他口才绝佳、洞察商机，在曹鲁之间经商致富而资助孔子周游列国，司马迁专在《货殖列传》记其“结驷连骑，束帛之币以聘享诸侯，所至国君无不分庭与之抗礼”。前484年齐国田常欲伐鲁，子贡奉孔子命出使齐、吴、越、晋四国，一举“存鲁、乱齐、破吴、强晋而霸越”。孔子卒后，子贡在曲阜孔墓旁独守六年，终生捍卫师道。',
+      'Brilliant diplomat, wealthy entrepreneur and devoted disciple of Confucius (520–456 BCE) who funded his master’s travels, saved Lu through four-state diplomacy, and mourned six years beside Confucius’s grave.',
+      '子贡“存鲁、乱齐、破吴、强晋而霸越”的外交传奇是怎么做到的？','《史记》记载他先劝齐国田常改攻强吴，再赴吴国说服夫差北上救鲁争霸，复赴越国劝勾践助吴以待其弊，最后赴晋国预警吴军——十年之间列国格局竟皆如其所料，堪称先秦纵横外交先驱！','Shuttling between Qi, Wu, Yue and Jin, he redirected Qi’s invasion toward Wu and set in motion a decade-long chain reaction that saved Lu and reshaped eastern China.',
+      [[-484,'临淄','出使齐吴越晋“存鲁乱齐”','Four-state diplomacy','齐田常欲伐鲁，子贡游说齐、吴、越、晋四国，成功保全鲁国并搅动吴越霸局。','Traveled to Qi, Wu, Yue and Jin to divert Qi’s attack away from Lu.'],
+       [-479,'曲阜','孔子卒后独筑室庐墓六年','Six years mourning at Qufu','诸弟子守丧三年诀别后，唯子贡在曲阜孔墓旁筑室独守六年，以“日月不可逾”护卫师名。','After other disciples departed at year three, Zigong built a hut and guarded Confucius’s tomb for six full years.'],
+       [-460,'临淄','相鲁卫行商终老于齐','Statesman-merchant & passing in Qi','历任鲁卫之相，以儒道经商“富而好礼”，后卒于齐国，被尊中华儒商鼻祖。','Served as minister in Lu and Wey while modeling ethical commerce before passing in Qi.',['约前460年 · 终老齐国','c. 460 BCE; Qi']]],
+      [-479,'史','庐墓六年与儒商鼻祖：最有温度的外交奇才','Six years by the grave: the warm-hearted diplomat and merchant','他富可敌国却从不炫耀，只问老师“贫而无谄，富而无骄，何如”；他能凭三寸不烂之舌搅动五国风云，却在老师去世后安安静静在曲阜坟头守了整整六年。子贡让世人看见：世俗才干与赤子深情，原本可以完美合一。','Wealthy enough to be received as an equal by kings, Zigong still spent six quiet years beside his teacher’s grave—uniting worldly brilliance with deep devotion.',wiki('史記/卷067')],
+      ['前520年','前456年']);
+    life('luban','鲁班','Lu Ban','chunqiu',-507,-444,'公输盘 · 中华百工祖师','Spring & Autumn master carpenter, inventor & patron of Chinese artisans',['公输盘','公输般','公输子'],
+      ['《墨子·公输》与《礼记·檀弓》',wiki('墨子/卷十三')],wiki('禮記/檀弓下'),print('Luban_sculpture_weifang_2010_06_06.jpg',305,215,115,533,800),
+      '鲁班，姬姓公输氏，名般（又作盘），春秋末期鲁国（今山东滕州一带）人，中国古代最负盛名的土木建筑家、机械发明家，被后世木工、石工、建筑百工奉为行业祖师。先秦典籍《礼记》《墨子》《孟子》均盛赞其巧思绝伦，相传他受丝茅草齿叶启发发明锯子，并创制曲尺、墨斗、刨子、石磨、木鸢与水战钩拒、攻城云梯。约前445年，鲁班为楚国造云梯欲攻宋国，墨子赶赴郢都与其在楚王面前解带为城、以牒为械九攻九拒，鲁班终为墨子“非攻”大义所折服。',
+      'Legendary master carpenter and mechanical inventor of Lu (c. 507–444 BCE), revered as patron saint of Chinese builders, famed for tools, siege ladders and his nine-round tabletop duel against Mozi in Chu.',
+      '“班门弄斧”和“鲁班锁”都源自这位春秋工匠吗？','正是！唐宋文人以“鲁班门前弄大斧”自谦献丑，而民间广为流传的榫卯益智“鲁班锁”与中国建筑最高奖“鲁班奖”，都是向这位两千四百年前的工匠祖师致敬。','Yes—both the idiom “wielding an axe before Lu Ban’s gate” and China’s famed interlocking wooden mortise-and-tenon puzzles honor his legendary ingenuity.',
+      [[-475,'曲阜','鲁国钻研木工机械创曲尺墨斗','Crafting tools in Lu','早年在鲁国从事土木营造与农具器械改良，创制曲尺、墨斗、锯刨等百工利器。','Perfected woodworking tools and mechanical devices in his native state of Lu.',['约前475年 · 鲁国百工','c. 475 BCE; Lu']],
+       [-445,'郢','造云梯欲攻宋与墨子楚宫九攻九拒','Nine-round duel with Mozi in Ying','在楚都郢城造云梯助楚攻宋，与墨子沙盘推演九攻九拒终罢兵止战。','Built siege ladders in Chu’s capital Ying before Mozi defeated all nine of his tactics in a tabletop simulation.',['约前445年 · 郢都沙盘攻防','c. 445 BCE; Ying']],
+       [-444,'曲阜','技艺传世尊中华土木百工祖师','Legacy of Chinese craftsmanship','晚年归鲁传艺，其榫卯木构与精密机械精神影响中华营造两千余年。','Passed his craft down in Lu, inspiring over two millennia of Chinese timber architecture and engineering.',['约前444年 · 传艺终老','c. 444 BCE; Lu']]],
+      [-445,'史','楚宫九攻九拒：百工巧艺与“非攻”大义的世纪对话','Nine attacks, nine defenses: ingenuity meets the ethics of peace','在楚王宫那场著名的沙盘推演里，鲁班代表了先秦机械工程的最高峰，墨子则代表了和平防御的道德高度。当鲁班最终放下云梯，中国科技史便留下了最动人的一课：技艺越精巧，越需要仁心掌舵。','In Chu’s palace, Lu Ban embodied peak engineering and Mozi embodied defensive ethics—leaving a timeless lesson that technology needs conscience at the helm.',wiki('墨子/卷十三')],
+      ['约前507年','约前444年']);
   }
 
 

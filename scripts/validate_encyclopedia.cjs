@@ -312,7 +312,7 @@ const sampleStats=moment.coverage([{key:'a',fromYear:-3,toYear:2},{key:'b',fromY
 assert.deepEqual(sampleStats.map(s=>[s.count,s.total,s.peak,s.longest]),[[1,4,1,3],[1,2,2,1]]);
 const fullStats=moment.coverage(window.DYNASTY_DATA,[...people.values()],new Map());
 const early=[...people.values()].filter(p=>p.dynastyKey==='chunqiu');
-assert.equal(early.length,15);
+assert.equal(early.length,27);
 assert(early.every(p=>p.siteMap&&p.stops.every(e=>e.year < -403)));
 assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,138);
-assert.equal(nine.bios.length,443);
+assert.equal(nine.paths.length,141);
+assert.equal(nine.bios.length,455);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,575);
+assert.equal(people.size,587);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,575);
+assert.equal(people.size,587);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1124,6 +1124,26 @@ for(const frames of [sx34.wumen,sx34.shixue]){
       assert(label&&english&&x>=102&&x<=122&&y>=22&&y<=41);
       assert(z&&e);
       link(sx34.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/shangzhou.js');
+const sz35=window.ATLAS_SHANGZHOU;
+const sz35Part=nine.parts.find(p=>p.shangzhou);
+assert.deepEqual([sz35Part.route,sz35Part.portrait],[138,443]);
+assert.deepEqual(nine.paths.slice(138,141).map(p=>p.keys.length),[4,4,4]);
+assert.deepEqual(sz35.shangzhou.map(f=>f[0]),['mingtiao','fuhao','muye','luoyi','wuba']);
+assert.deepEqual(sz35.kongmen.map(f=>f[0]),['xingtan','zigong','huansha','qintai','gongshu']);
+for(const frames of [sz35.shangzhou,sz35.kongmen]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=sz35.places[place];
+      assert(label&&english&&x>=107&&x<=121&&y>=29&&y<=37);
+      assert(z&&e);
+      link(sz35.sources[ref][2]);
     }
   }
 }

@@ -1222,5 +1222,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Chen Yuan at Fu Jen University and Chen Yinke at Tsinghua corresponded for decades, celebrated together as the “Two Chens” of modern Chinese historiography.',url:'https://zh.wikipedia.org/wiki/%E9%99%88%E5%9E%A3'},
   {year:1934,who:['gujiegang','tanqixiang'],kind:'禹贡',title:'北平《禹贡》学会：顾颉刚与谭其骧奠基历史地理学',
     body:'1934年顾颉刚与青年弟子谭其骧在北平共同创立《禹贡》学会并创办《禹贡》半月刊，将传统沿革地理推升为现代历史地理学，开启后来编绘《中国历史地图集》的宏伟事业。',
-    en:'In 1934 Gu Jiegang and his brilliant pupil Tan Qixiang founded the Yugong Society in Beijing, launching modern Chinese historical geography.',url:'https://zh.wikipedia.org/wiki/%E8%B0%AD%E5%85%B6%E9%AA%A7'}
+    en:'In 1934 Gu Jiegang and his brilliant pupil Tan Qixiang founded the Yugong Society in Beijing, launching modern Chinese historical geography.',url:'https://zh.wikipedia.org/wiki/%E8%B0%AD%E5%85%B6%E9%AA%A7'},
+  {year:-1046,who:['jiangziya','zhougong'],kind:'兴周',title:'牧野兴周与齐鲁分封：姜子牙与周公旦',
+    body:'约前1046年姜子牙与周公旦同辅周武王牧野克商；战后姜子牙就封齐国以工商鱼盐富强，周公旦营建洛邑制礼作乐、其子伯禽封鲁，齐鲁双翼由此奠基三千年华夏文明。',
+    en:'Around 1046 BCE Jiang Ziya and the Duke of Zhou helped overthrow Shang; Jiang’s commercial Qi and Zhou’s ritual Lu became the twin eastern pillars of Chinese civilization.',url:'https://zh.wikisource.org/wiki/史記/卷032'},
+  {year:-489,who:['kongzi','yanhui','zengzi','zigong'],kind:'孔门',title:'杏坛授业与陈蔡同舟：孔子与颜回、曾子、子贡',
+    body:'孔子在曲阜杏坛设教并周游列国，颜回安贫乐道尊复圣，曾子三省吾身传宗圣，子贡纵横四国存鲁并于孔子逝后庐墓六年，师徒共铸儒家精神源头。',
+    en:'Confucius mentored Yan Hui, Zengzi and Zigong at Qufu and across the states—together forging the enduring ethical and scholarly core of Confucianism.',url:'https://zh.wikisource.org/wiki/史記/卷067'},
+  {year:-445,who:['mozi','luban'],kind:'攻防',title:'楚宫九攻九拒：墨子止楚攻宋与鲁班沙盘对决',
+    body:'约前445年鲁班为楚国造云梯欲攻宋，墨子日夜兼程赴郢都，二人解带为城、以牒为械九攻九拒，鲁班终折服于墨子“非攻”大义，使楚王罢兵止战。',
+    en:'Around 445 BCE master artisan Lu Ban built siege ladders for Chu, only for Mozi to defeat all nine of his attacks in a palace tabletop duel and halt the invasion.',url:'https://zh.wikisource.org/wiki/墨子/卷十三'}
 );
