@@ -1258,5 +1258,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'At Mt. Dingjun in 219 CE, Fa Zheng signaled the decisive moment for veteran Huang Zhong to charge downhill and slay Xiahou Yuan.',url:'https://zh.wikisource.org/wiki/三國志/卷37'},
   {year:215,who:['zhangliao','ganning'],kind:'江淮',title:'孟德有张辽，孤有甘兴霸：江淮双锐对决',
     body:'建安十八年甘宁百骑夜劫濡须口曹营不损一人，孙权盛赞“足敌张辽”；两年后张辽在合肥逍遥津以八百死士大破吴军十万，甘宁力战断后护孙权脱险，堪称江淮双雄。',
-    en:'Two years after Gan Ning’s casualty-free raid at Ruxu won comparison to Zhang Liao, the two shock commanders clashed in the dramatic 215 CE Hefei campaign.',url:'https://zh.wikisource.org/wiki/三國志/卷17'}
+    en:'Two years after Gan Ning’s casualty-free raid at Ruxu won comparison to Zhang Liao, the two shock commanders clashed in the dramatic 215 CE Hefei campaign.',url:'https://zh.wikisource.org/wiki/三國志/卷17'},
+  {year:675,who:['wangbo','yangjiong','luzhaolin','luobinwang'],kind:'四杰',title:'初唐四杰齐聚：王勃、杨炯、卢照邻与骆宾王',
+    body:'初唐诗坛王勃、杨炯、卢照邻、骆宾王齐名“初唐四杰”，一扫六朝绮靡诗风，杜甫盛赞“王杨卢骆当时体，轻薄为文哂未休；尔曹身与名俱灭，不废江河万古流”。',
+    en:'Wang Bo, Yang Jiong, Lu Zhaolin and Luo Binwang—the Four Paragons of Early Tang—swept away courtly artifice and opened the highway to High Tang poetry.',url:'https://zh.wikisource.org/wiki/舊唐書/卷190上'},
+  {year:1627,who:['fengmenglong','lingmengchu'],kind:'话本',title:'三言二拍：晚明市民白话短篇小说双峰',
+    body:'苏州冯梦龙编撰《喻世明言》《警世通言》《醒世恒言》“三言”，湖州凌濛初继以《初刻/二刻拍案惊奇》“二拍”，共同铸就中国古代白话短篇小说的最高峰。',
+    en:'Suzhou’s Feng Menglong (“Three Words”) and Huzhou’s Ling Mengchu (“Two Slaps”) together crowned China’s golden age of vernacular short fiction.',url:'https://zh.wikisource.org/wiki/初刻拍案驚奇'},
+  {year:1680,who:['wangyuyang','zhuyizun'],kind:'诗坛',title:'南朱北王：康熙诗坛与词学的双峰辉映',
+    body:'浙江嘉兴朱彝尊创浙西词派、编《词综》，山东新城王士祯倡“神韵说”主盟诗坛，二人康熙年间在京师与江南并称“南朱北王”，引领盛清文苑风气。',
+    en:'Jiaxing’s Zhu Yizun and Shandong’s Wang Shizhen—celebrated as “Southern Zhu and Northern Wang”—defined Kangxi-era poetry, ci lyrics and scholarship.',url:'https://zh.wikisource.org/wiki/清史稿/卷484'}
 );

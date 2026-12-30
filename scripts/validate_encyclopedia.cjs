@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,150);
-assert.equal(nine.bios.length,492);
+assert.equal(nine.paths.length,153);
+assert.equal(nine.bios.length,504);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,624);
+assert.equal(people.size,636);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,624);
+assert.equal(people.size,636);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1204,6 +1204,26 @@ for(const frames of [sg38.weishu,sg38.jiangdong]){
       assert(label&&english&&x>=103&&x<=121&&y>=29&&y<=42);
       assert(z&&e);
       link(sg38.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/wenren.js');
+const wr39=window.ATLAS_WENREN;
+const wr39Part=nine.parts.find(p=>p.wenren);
+assert.deepEqual([wr39Part.route,wr39Part.portrait],[150,492]);
+assert.deepEqual(nine.paths.slice(150,153).map(p=>p.keys.length),[4,4,4]);
+assert.deepEqual(wr39.mingwen.map(f=>f[0]),['sijie','shengan','yanzhou','erpai','taoan']);
+assert.deepEqual(wr39.qingwen.map(f=>f[0]),['meicun','yuyang','dongxin','tongcheng','laocan']);
+for(const frames of [wr39.mingwen,wr39.qingwen]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=wr39.places[place];
+      assert(label&&english&&x>=87&&x<=122&&y>=24&&y<=45);
+      assert(z&&e);
+      link(wr39.sources[ref][2]);
     }
   }
 }

@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang||v.parts?.at(-1)?.wenren),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5671,6 +5671,157 @@
        [215,'合肥','合肥之战断后护孙权转危为安','Holding the rear at Hefei','逍遥津危急之际力战断后，令军士引弓发矢保孙权脱险，官至折冲将军，约220年卒。','Fought a valiant rearguard action during the Hefei crisis to shield Sun Quan’s retreat.',['215年 · 合肥断后护主','215 CE; Hefei']]],
       [213,'史','锦帆游侠与百骑劫曹营：江东最炽烈的锋芒','Brocade-Sail Raider & the hundred-man raid: Wu’s sharpest blade','从长江上系铃挂锦的少年游侠，到折节读书、献策取荆蜀、百骑夜闯曹营的折冲将军，甘宁把江湖豪气与名将韬略熔成一炉，活成了东吴阵营最耀眼的一团烈火。','From flamboyant river rover to disciplined strike commander, Gan Ning fused frontier daring with strategic vision to become Eastern Wu’s brightest blade.',wiki('三國志/卷55')],
       ['约175年','约220年']);
+  }
+
+  // XXXIX. 唐宋明清文人补遗 · 初唐四杰、三言二拍与清代文坛 (12 figures -> 636 figures; 100% verified historical portraits).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,wenren:true,
+    title:['唐宋明清文人补遗 · 初唐四杰、三言二拍与清代文坛','Tang–Ming–Qing literati: Early Tang Four, late-Ming essays & Qing poetics']});
+  Object.assign(places,{
+    长安:['Xi’an (Chang’an), Shaanxi',108.94,34.26],洛阳:['Luoyang, Henan',112.45,34.62],
+    衢州:['Quzhou (Yingchuan), Zhejiang',118.87,28.97],北京:['Beijing',116.40,39.90],
+    成都:['Chengdu (Xindu), Sichuan',104.07,30.67],保山:['Baoshan (Yongchang), Yunnan',99.16,25.11],
+    太仓:['Taicang, Jiangsu',121.13,31.46],湖州:['Huzhou (Wuxing), Zhejiang',120.09,30.89],
+    徐州:['Xuzhou, Jiangsu',117.18,34.26],杭州:['Hangzhou (West Lake), Zhejiang',120.15,30.25],
+    绍兴:['Shaoxing, Zhejiang',120.58,30.00],南京:['Nanjing, Jiangsu',118.80,32.06],
+    扬州:['Yangzhou, Jiangsu',119.41,32.39],嘉兴:['Jiaxing, Zhejiang',120.75,30.75],
+    淄博:['Zibo (Xincheng), Shandong',118.05,36.81],桐城:['Tongcheng, Anhui',116.95,31.05],
+    泰安:['Tai’an (Mt. Tai), Shandong',117.10,36.26],济南:['Jinan (Daming Lake), Shandong',117.02,36.67],
+    乌鲁木齐:['Ürümqi (Dihua), Xinjiang',87.62,43.82]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('初唐四杰全员与大明才子 · 杨炯、鱼玄机、杨慎与王世贞','Early Tang Four, Yu Xuanji & Ming literary leaders (675–1590)','杨炯补齐初唐四杰全部四人、鱼玄机晚唐孤咏、杨慎大礼议谪戍云南赋《滚滚长江东逝水》、王世贞太仓主盟明代文坛二十年。','Yang Jiong completing the Early Tang Four, Yu Xuanji, Yang Shen’s immortal lyric and Wang Shizhen’s literary leadership.');
+    life('yangjiong','杨炯','Yang Jiong','tang',650,693,'杨盈川 · 初唐四杰 · 《从军行》','Early Tang poet completing the Four Paragons & pioneer of Tang frontier verse',['杨盈川'],
+      ['《旧唐书·文苑传》',wiki('舊唐書/卷190上')],wiki('從軍行_(楊炯)'),print('Yang_Chiung.jpg',175,15,185,754,800),
+      '杨炯，弘农华阴（今陕西华阴）人，初唐著名诗人、文学家，与王勃、卢照邻、骆宾王并称“初唐四杰”。十一岁举神童科授校书郎，以才名冠长安，自云“愧在卢前，耻居王后”。其五言律诗雄浑激昂，名作《从军行》“烽火照西京，心中自不平……宁为百夫长，胜作一书生”一扫六朝绮靡柔弱之风，直接开启盛唐边塞诗派先声。晚年出任盈川令（今浙江衢州），为政严谨、卒于官，世称“杨盈川”。自此“初唐四杰”全员齐聚青衫舆图！',
+      'Early Tang prodigy and poet (650–693 CE) who completes the Four Paragons of Early Tang in the atlas, famed for his spirited Marching Song that broke with Six Dynasties delicacy to herald High Tang frontier verse.',
+      '杨炯说“愧在卢前，耻居王后”，他对“初唐四杰”的排名怎么看？','世人习惯排“王杨卢骆”，杨炯却谦虚又傲气地说：让我排在卢照邻前面我感到惭愧，但让我排在王勃后面我又不服气！足见初唐四杰之间既惺惺相惜又意气风发的少年才气。','Ranked second in “Wang, Yang, Lu, Luo,” he quipped he felt ashamed to precede Lu Zhaolin yet too proud to trail Wang Bo—capturing the spirited camaraderie of Early Tang’s young geniuses.',
+      [[661,'长安','十一岁举神童授校书郎名动长安','Child prodigy in Chang’an','显庆六年以十一岁神童登科待制弘文馆，与王勃、卢照邻、骆宾王齐名“初唐四杰”。','Passed the child-prodigy exam at eleven in Chang’an, joining the Four Paragons of Early Tang.'],
+       [681,'洛阳','作《从军行》开启盛唐边塞豪情','Marching Song & frontier spirit','任崇文馆学士，写下“宁为百夫长，胜作一书生”，将边塞建功气象带入五言律诗（标洛阳）。','Composed his celebrated Marching Song, infusing regulated verse with frontier heroism.',['约681年 · 作《从军行》（标洛阳）','c. 681 CE; Luoyang']],
+       [692,'衢州','出任盈川令为政严谨卒于任上','Magistrate of Yingchuan','天授年间出任浙江盈川令，严明勤政，次年卒于官，世称“杨盈川”（标衢州）。','Served rigorously as magistrate of Yingchuan in Zhejiang until his death in 693 CE.']],
+      [681,'文','“宁为百夫长，胜作一书生”：补齐初唐四杰最后一块拼图','Better a commander of a hundred than a mere bookman: completing the Early Tang Four','随着杨炯入图，王勃、杨炯、卢照邻、骆宾王四位初唐奇才已在青衫舆图全员聚首。正是他们用清刚健朗的五律与歌行，替后来的盛唐星河推开了第一扇大门。','With Yang Jiong joining Wang Bo, Lu Zhaolin and Luo Binwang, all Four Paragons of Early Tang now unite in the atlas—having flung open the gates to the High Tang golden age.',wiki('舊唐書/卷190上')],
+      ['650年','693年']);
+    life('yuxuanji','鱼玄机','Yu Xuanji','tang',844,868,'幼微 · 蕙兰 · 晚唐女诗人 · 咸宜观','Famed late-Tang woman poet of Chang’an’s Xianyi Daoist Abbey',['鱼幼微','鱼蕙兰'],
+      ['《唐才子传·鱼玄机》',wiki('唐才子傳/卷08')],wiki('贈鄰女'),print('魚玄機.jpg',145,45,215,598,800),
+      '鱼玄机，字幼微，一字蕙兰，长安人，晚唐最富传奇色彩的杰出女诗人，与薛涛、李冶、刘采春并称“唐代四大女诗人”。早年受晚唐名士温庭筠赏识指点诗艺，曾嫁补阙李亿为妾，遭正妻排挤流落长安咸宜观出家为女道士。她才华横溢、不甘沦落，曾在崇真观题诗叹“自恨罗衣掩诗句，举头空羡榜中名”，其《赠邻女》“易求无价宝，难得有心郎”成为千古名句。咸通九年（868年）因笞杀侍女绿翘案获罪遇害，年仅二十余岁，留《鱼玄机诗》一卷传世。',
+      'Brilliant, fiercely independent late-Tang poetess of Chang’an (c. 844–868 CE), mentored by Wen Tingyun, whose Daoist-abbey verses lamented women’s exclusion from imperial exams and coined “A priceless jewel is easy to find; a true heart is hard.”',
+      '鱼玄机“自恨罗衣掩诗句，举头空羡榜中名”表达了什么？','这是她游长安崇真观看见新科进士题名墙时写下的千古呐喊：若不是身为女儿身被罗衣束缚、不得参加科举，凭我的诗才又岂会输给金榜题名的男子！','Standing before the wall of newly minted jinshi scholars in Chang’an, she voiced a blazing protest against a world that barred women of equal brilliance from the civil exams.',
+      [[859,'长安','受温庭筠指点诗艺初露锋芒','Mentored by Wen Tingyun','少年聪慧好学，在长安得晚唐大诗人温庭筠赏识切磋，诗才渐显。','Studied poetry in Chang’an with the encouragement of late-Tang master Wen Tingyun.',['约859年 · 长安问诗','c. 859 CE; Chang’an']],
+       [865,'长安','入咸宜观为女冠作《赠邻女》','Xianyi Abbey & timeless lyrics','遭李亿遗弃后入长安咸宜观为女道士，写下“易求无价宝，难得有心郎”等名篇。','Entered Xianyi Daoist Abbey and wrote her most piercing lyrics of longing and independence.',['约865年 · 咸宜观赋诗','c. 865 CE; Chang’an']],
+       [868,'长安','因绿翘案获罪遇害年仅二十余岁','Tragic end in Chang’an','咸通九年因侍女绿翘案下狱遇害，留存诗作五十首，成为晚唐女性诗声绝响。','Executed in 868 CE in her mid-twenties, leaving fifty vivid poems that endure to this day.']],
+      [865,'文','“易求无价宝，难得有心郎”：晚唐女冠的孤傲诗声','Easy to find a priceless jewel, hard to find a true heart: Yu Xuanji','在礼教森严的晚唐长安，鱼玄机把才华、爱恨与不甘全都坦率地写进了诗行。她望着进士题名壁发出的那声叹息，跨越一千一百多年依然直击人心。','In late-Tang Chang’an, Yu Xuanji poured ambition, grief and defiance straight onto silk—her longing before the exam laureates’ wall still resonates eleven centuries later.',wiki('唐才子傳/卷08')],
+      ['约844年','约868年']);
+    life('yangshen','杨慎','Yang Shen','ming',1488,1559,'用修 · 升庵 · 明代三才子之首 · 《临江仙》','Ming top exam laureate exiled 35 years to Yunnan & author of the Romance of the Three Kingdoms opening lyric',['杨升庵','杨用修'],
+      ['《明史·杨慎传》',wiki('明史/卷192')],wiki('臨江仙_(楊慎)'),print('楊慎.jpg',160,155,225,585,800),
+      '杨慎，字用修，号升庵，四川新都（今成都新都）人，明代第一学者型文学家，与解缙、徐渭并称“明代三才子”，正德六年（1511年）殿试状元。嘉靖三年（1524年）“大礼议”之争中，杨慎率二百余名朝臣撼左顺门痛哭直谏，两度惨遭廷杖几乎毙命，被永久谪戍云南永昌卫（今云南保山）。他在滇南流放长达三十五年，读书著述四百余种，遍及经史、音韵、金石、地理与诗词曲赋。他所作《廿一史弹词》第三段开篇词《临江仙》“滚滚长江东逝水，浪花淘尽英雄……古今多少事，都付笑谈中”，后被毛宗岗评本置于《三国演义》卷首，成为家喻户晓的千古绝唱！',
+      'Top 1511 exam laureate and foremost of the Three Ming Talents (1488–1559), brutally flogged and exiled to Yunnan for thirty-five years during the Great Rites Controversy, where he wrote over 400 works including “The Yangtze rolls ever eastward.”',
+      '“滚滚长江东逝水”不是罗贯中写的，而是杨慎写的吗？','千真万确！罗贯中写《三国演义》时并没有这首词；它是明代状元杨慎流放云南时为《廿一史弹词》写的一首《临江仙》，一百多年后清初毛纶、毛宗岗父子评改《三国演义》时慧眼识珠把它放在全书第一回开头，从此传唱天下！','Yes—it was not written by Luo Guanzhong, but by exiled Ming laureate Yang Shen in Yunnan; a century later, Qing editors Mao Lun and Mao Zonggang placed it at the opening of Romance of the Three Kingdoms.',
+      [[1511,'北京','二十四岁殿试状元入翰林院','Top imperial exam laureate in Beijing','正德六年殿试第一授翰林院修撰，才学冠绝京师，为首辅杨廷和之子。','Ranked first in the 1511 palace examination at twenty-three and entered the Hanlin Academy.'],
+       [1524,'北京','大礼议撼门哭谏受廷杖谪戍云南','Great Rites protest & exile','嘉靖三年因“大礼议”率百官跪哭左顺门，两受廷杖死而复苏，长戍云南永昌卫。','Survived two brutal court floggings during the Great Rites Controversy before permanent exile to Yunnan.'],
+       [1559,'保山','谪戍滇南三十五年著书四百种卒','35 years in Baoshan & passing','寓居云南保山、昆明三十五载，写下《临江仙》与四百余部著作，终老戍所年七十二。','Spent thirty-five prolific years in Baoshan and Yunnan before dying in exile at seventy-one.']],
+      [1524,'文','“滚滚长江东逝水”：三十五年滇南流放炼出的千古开篇','The Yangtze rolls ever eastward: forged in 35 years of Yunnan exile','二十四岁高中状元，三十七岁险死廷杖，此后三十五年再没能回到故乡。唯有经历过从云端跌落边荒的漫长孤寂，杨慎才能在云南的晚风里写下那句看透兴亡的“古今多少事，都付笑谈中”。','Falling from top palace laureate to thirty-five years of frontier exile gave Yang Shen the cosmic calm to pen China’s most famous meditation on rising and falling empires.',wiki('明史/卷192')],
+      ['1488年','1559年']);
+    life('wangshizhen','王世贞','Wang Shizhen','ming',1526,1590,'元美 · 凤洲 · 弇州山人 · 后七子盟主','Leader of the Ming Later Seven Masters & towering literary arbiter for 20 years',['王元美','王弇州'],
+      ['《明史·文苑传》',wiki('明史/卷287')],wiki('藝苑卮言'),print('Wang_Shizhen.jpg',130,115,355,621,800),
+      '王世贞，字元美，号凤洲，又号弇州山人，南直隶太仓（今江苏太仓）人，明代嘉靖至万历年间最负盛名的文学家、史学家与书画鉴藏家，“后七子”核心领袖。嘉靖二十六年（1547年）进士，任刑部主事时冒死营救弹劾严嵩的忠臣杨继盛并亲为收殓治丧，后因父王忬遭严嵩构陷冤死而辞官归乡十年。严嵩倒台后复出，官至南京刑部尚书。李攀龙卒后，王世贞独主明代文坛盟主长达二十年，海内士人求其诗文碑版者络绎不绝；著《艺苑卮言》《弇州山人四部稿》《史乘考误》，更营建太仓名园弇山园，晚岁诗文返璞归真，颇推苏轼。',
+      'Towering Ming literary leader, historian and connoisseur (1526–1590), head of the Later Seven Masters who risked death to bury martyr Yang Jisheng and guided China’s literary world from his Taicang garden for twenty years.',
+      '民间传说《金瓶梅》是王世贞为了替父亲报仇写来毒杀严世蕃的，真的吗？','那是流传甚广的明清野史趣谈！王世贞之父王忬确实遭严嵩父子陷害致死，他与严氏有杀父之仇；但学界据语言方言与文献考证，《金瓶梅》作者（兰陵笑笑生）另有其人，并非王世贞。','A famous folklore legend tied to his real blood feud with the Yan faction who framed his father, though modern scholarship confirms Jin Ping Mei was written by another hand.',
+      [[1555,'北京','冒死救杨继盛并收殓与后七子唱和','Defying Yan Song in Beijing','在京师与李攀龙等倡复古诗文称“后七子”，杨继盛遭严嵩杀害时挺身营救并经纪其丧。','Led the Later Seven Masters in Beijing and courageously handled martyr Yang Jisheng’s funeral.'],
+       [1575,'太仓','筑弇山园主盟明代文坛二十年','Presiding over Ming letters in Taicang','在故乡太仓经营弇山园，著《艺苑卮言》《四部稿》，海内文人奉为宗主二十年。','From Taicang’s Yanshan Garden, presided as China’s foremost literary arbiter for two decades.',['约1575年 · 太仓弇山园主盟文坛','c. 1575; Taicang']],
+       [1590,'南京','官至南京刑部尚书晚岁推重苏轼','Minister of Justice in Nanjing','万历间官至南京刑部尚书，晚年反思拟古流弊、手不释卷读苏轼集，万历十八年卒。','Served as Minister of Justice in Nanjing and embraced natural clarity before passing in 1590.']],
+      [1575,'文','太仓弇山园与二十年文坛盟主：大明文士的侠气与博雅','Yanshan Garden & twenty years at the helm of Ming letters','王世贞一生最动人的不止是执掌文坛牛耳二十年的显赫，更是年轻时冒着满门抄斩的风险替忠臣杨继盛收尸的血性，以及晚年敢于自我否定、回归苏轼自然本色的胸襟。','More enduring than his twenty-year literary reign was his youthful courage in burying a persecuted martyr and his late-life humility in turning back toward Su Shi’s naturalness.',wiki('明史/卷287')],
+      ['1526年','1590年']);
+
+    path('三言二拍、陶庵梦忆与清初诗史 · 凌濛初、张岱、吴伟业与王士祯','Late-Ming tales, West Lake essays & Qing poetics (1627–1711)','凌濛初《二拍》补齐三言二拍、张岱《湖心亭看雪》成晚明小品绝唱、吴伟业《圆圆曲》写易代沧桑、王士祯倡神韵说主盟清代诗坛。','Ling Mengchu completing “Three Words & Two Slaps,” Zhang Dai’s West Lake snow, Wu Weiye’s Song of Yuanyuan and Wang Shizhen.');
+    life('lingmengchu','凌濛初','Ling Mengchu','ming',1580,1644,'玄房 · 初成 · 即空观主人 · 《二拍》','Late-Ming vernacular fiction master who authored the twin Amazement collections (“Two Slaps”)',['凌初成','即空观主人'],
+      ['《初刻拍案惊奇》与明末吴兴志',wiki('初刻拍案驚奇')],wiki('二刻拍案驚奇'),print('凌濛初.jpg',80,125,405,565,800),
+      '凌濛初，字玄房，号初成，别号即空观主人，浙江乌程（今浙江湖州）人，明末杰出通俗小说家、戏曲家与刻书家。出身雕版印书世家，早年屡试不第而专心著述刻书。见好友冯梦龙《喻世明言》《警世通言》《醒世恒言》（“三言”）风行海内，遂于天启、崇祯年间独立创作并刊行《初刻拍案惊奇》与《二刻拍案惊奇》（合称“二拍”），共八十卷，与冯梦龙并称“三言二拍”，将中国古代白话短篇小说推向巅峰。崇祯年间出任上海县丞、徐州判官，1644年明亡之际在房村守城抗敌、忧愤呕血而卒。',
+      'Late-Ming master of vernacular short fiction and book publishing from Huzhou (1580–1644), whose twin Amazement collections (“Two Slaps”) paired with Feng Menglong’s “Three Words” to crown Chinese short storytelling.',
+      '凌濛初的“二拍”和冯梦龙的“三言”有什么不一样？','冯梦龙“三言”重在搜集整理宋元明民间旧话本；凌濛初“二拍”则是文人**独立创作**的拟话本巅峰，他笔下《转运汉遇巧洞庭红》写苏州商人在海外奇遇发家，把晚明海上贸易与市民追求幸福的活气写得淋漓尽致！','Where Feng Menglong compiled and edited earlier folk tales, Ling Mengchu wrote original stories brimming with late-Ming maritime merchants, courtroom twists and vibrant urban ambition.',
+      [[1627,'湖州','刊行《初刻拍案惊奇》开“二拍”之峰','Publishing First Collection of Amazement','在湖州乌程与苏杭书坊间完成并刊行《初刻拍案惊奇》，一时风行天下。','Published his First Collection of Slapping the Table in Amazement, captivating late-Ming readers.'],
+       [1632,'杭州','续成《二刻拍案惊奇》齐名“三言二拍”','Completing Second Collection in Hangzhou','于杭州尚友堂刊行《二刻拍案惊奇》，与冯梦龙“三言”并称明代白话短篇双绝。','Completed his Second Collection in Hangzhou, cementing the immortal “Three Words and Two Slaps.”'],
+       [1644,'徐州','任徐州判官守御房村忧愤呕血卒','Dying at his post in Xuzhou (1644)','崇祯十五年任徐州判官署房村防务，崇祯十七年乱军压境时誓死坚守、呕血卒于任。','Defended his Xuzhou post during the turbulent 1644 collapse until dying of exhaustion and grief.']],
+      [1627,'文','从《转运汉》到徐州孤城：“三言二拍”终在青衫舆图齐聚','From lucky merchants to Xuzhou’s last stand: completing Three Words & Two Slaps','凌濛初既能用妙趣横生的白话写透大明市井的烟火气与航海梦，又能在崇祯十七年的乱世烽火里死守徐州房村绝不退缩——这正是晚明文人最让人动容的双重底色。','Equally at home painting lively late-Ming marketplaces and holding a doomed garrison in 1644, Ling Mengchu completes “Three Words and Two Slaps” in the atlas.',wiki('初刻拍案驚奇')],
+      ['1580年','1644年']);
+    life('zhangdai','张岱','Zhang Dai','ming',1597,1689,'宗子 · 陶庵 · 《陶庵梦忆》《湖心亭看雪》','Supreme late-Ming essayist of West Lake snow & chronicler of a vanished world',['张宗子','张陶庵'],
+      ['《陶庵梦忆》与《清史稿·文苑传》',wiki('陶庵夢憶')],wiki('湖心亭看雪'),print('張岱小像.jpg',130,270,295,566,800),
+      '张岱，字宗子，又字石公，号陶庵、蝶庵居士，浙江山阴（今浙江绍兴）人，明末清初中国散文史最耀眼的大家。早年出身显赫世家，精于品茶、赏雪、听戏、评画与游山玩水，尝自谓“少为纨绔子弟，极爱繁华”。崇祯五年（1632年）冬在杭州西湖写下百余字的散文绝唱《湖心亭看雪》，“雾凇沆砀，天与云与山与水，上下一白”，独步千古。1644年明亡后家破人散，他披发入山隐居绍兴，忍饥挨饿潜心撰写明史巨著《石匮书》，并用追忆笔法写下《陶庵梦忆》《西湖梦寻》，把大明最后一段人间烟火凝成永恒琥珀。享年约九十余岁。',
+      'Supreme essayist of the Ming–Qing transition (1597–c. 1689) who traded youthful splendor for austere mountain exile in Shaoxing, immortalizing late-Ming culture in Dream Reminiscences of Tao’an and Snow at Mid-Lake Pavilion.',
+      '《湖心亭看雪》全文只有一百六十多字，为什么被公认中国小品文第一？','全篇不发一句空洞议论，只用“大雪三日”“独往湖心亭”“上下一白”“湖上影子，惟长堤一痕、湖心亭一点、与余舟一芥、舟中人两三粒而已”几笔白描，就把天地的苍茫、古人的痴情与明亡后的故国追思全融进了西湖漫天大雪里！','In just 160 characters of crystalline brushwork—a streak of dike, a dot of pavilion, a mustard-seed boat—he captured both cosmic stillness and poignant nostalgia for a vanished dynasty.',
+      [[1632,'杭州','崇祯五年冬独往西湖写《湖心亭看雪》','Snow at West Lake’s Mid-Lake Pavilion','大雪三日后独拥毳衣炉火泛舟西湖，留下中国古代写景小品文最高峰。','Rowed through three days of snow on West Lake to write China’s most beloved short lyric essay.'],
+       [1646,'绍兴','明亡后披发入山隐居绍兴著《石匮书》','Mountain exile & Ming history in Shaoxing','国变后散尽家财避居绍兴山中，寒灯粗食仍坚持编纂明史巨著《石匮书》。','Refused Qing service and lived in austere Shaoxing exile to compile his monumental Ming history.'],
+       [1665,'绍兴','撰成《陶庵梦忆》《西湖梦寻》自铭墓志','Completing Dream Reminiscences of Tao’an','以如梦初醒的深情写下晚明风物与人物剪影，约九十余岁卒于山阴故里。','Preserved the sights, theaters and tea-houses of vanished Ming China before passing around age ninety.',['约1665年 · 著《陶庵梦忆》','c. 1665; Shaoxing']]],
+      [1632,'文','“天与云与山与水，上下一白”：把整个大明梦装进西湖大雪','Sky, clouds, hills and water all one white: Zhang Dai’s Ming dream','繁华落尽之后，别人留下的多是怨怼，张岱留下的却是一盏清茶、一场西湖大雪和一部温柔克制的《陶庵梦忆》——他用文字替逝去的时代保留了最体面的告别。','When his world vanished, Zhang Dai left not bitterness but snow on West Lake and a tender, luminous portrait of Ming everyday life.',wiki('陶庵夢憶')],
+      ['1597年','约1689年']);
+    life('wuweiye','吴伟业','Wu Weiye','qing',1609,1672,'骏公 · 梅村 · 江左三大家 · 《圆圆曲》','Foremost early-Qing narrative poet famed for Song of Yuanyuan',['吴梅村','吴骏公'],
+      ['《清史稿·文苑传》',wiki('清史稿/卷484')],wiki('圓圓曲'),print('Wu_Weiye.jpg',170,25,185,521,800),
+      '吴伟业，字骏公，号梅村，江苏太仓人，明末清初杰出诗人、剧作家，与钱谦益、龚鼎孳并称“江左三大家”，开“梅村体”七言歌行一代诗风。崇祯四年（1631年）会元、殿试榜眼，曾任东宫讲官。1644年明亡后隐居太仓梅村，作传世长诗《圆圆曲》，“恸哭六军俱缟素，冲冠一怒为红颜”，将吴三桂开关与明清易代的巨变写得波澜壮阔、哀婉苍凉。顺治十年（1653年）迫于清廷严命出仕任国子监祭酒，旋即辞归，终身自责失节，病逝前遗命墓碑不书清官衔，仅题“诗人吴梅村之墓”。',
+      'Brilliant Ming–Qing transition poet from Taicang (1609–1672), ranked second in the 1631 palace exam, who chronicled the dynasty’s fall in his famous ballad Song of Yuanyuan and asked his grave to record only “Poet Wu Meicun.”',
+      '吴三桂当年真的曾派人重金求吴伟业删掉《圆圆曲》吗？','清人笔记多载吴三桂镇守云南时曾遣使携重金请删《圆圆曲》中“冲冠一怒为红颜”等句，吴伟业坚决拒绝！这首以白居易《长恨歌》笔法写成的七言歌行，也成了记录甲申巨变最著名的诗史名篇。','Qing anecdotes record Wu Sangui offering hefty sums to have Song of Yuanyuan suppressed—an offer Wu Weiye firmly refused, ensuring the ballad became the defining poem of 1644.',
+      [[1631,'北京','二十三岁中崇祯辛未科会元榜眼','Second in the 1631 Ming palace exam','崇祯四年殿试榜眼授翰林院编修，年少得意，深得崇祯帝器重。','Ranked first in the metropolitan exam and second in the palace exam at twenty-two.'],
+       [1651,'太仓','隐居太仓梅村写就千古诗史《圆圆曲》','Writing Song of Yuanyuan in Taicang','国变后退隐太仓梅村，作《圆圆曲》《永和宫词》抒发家国兴亡之痛。','Composed Song of Yuanyuan in Taicang seclusion, immortalizing the fall of Ming in sweeping verse.',['约1651年 · 太仓作《圆圆曲》','c. 1651; Taicang']],
+       [1671,'太仓','遗命墓碑唯题“诗人吴梅村之墓”','Final testament as “Poet Wu Meicun”','自悔顺治间被迫出仕，临终叮嘱敛以僧装、碑题“诗人吴梅村之墓”，次年初卒。','Haunted by brief reluctant Qing service, requested burial simply as “Poet Wu Meicun.”']],
+      [1651,'文','“冲冠一怒为红颜”与“诗人吴梅村之墓”','Rage bristling his cap for a beauty: Wu Weiye’s poetic history','吴伟业没有史可法赴死的刚烈，却把一代江南士人在易代夹缝中的挣扎、愧痛与深情毫不掩饰地写进了“梅村体”歌行里，让后人读懂了历史转折处最真实的人性重量。','Without hiding his own anguish at surviving the Ming’s fall, Wu Weiye turned personal remorse into the most haunting narrative poetry of early Qing.',wiki('清史稿/卷484')],
+      ['1609年','1672年']);
+    life('wangyuyang','王士祯','Wang Shizhen (Yuyang)','qing',1634,1711,'子真 · 阮亭 · 渔洋山人 · 神韵说','Leading early-Qing poet & critic who founded the “Spiritual Resonance” school',['王士禛','王渔洋','王阮亭'],
+      ['《清史稿·王士禛传》',wiki('清史稿/卷266')],wiki('池北偶談'),print('王士禎.jpg',155,50,305,603,800),
+      '王士祯（后因避雍正帝讳改称王士禛，乾隆时改回士祯），字子真，号阮亭，自号渔洋山人，山东新城（今山东淄博桓台）人，康熙年间清代诗坛绝对宗主，与朱彝尊并称“南朱北王”。顺治十五年（1658年）进士，初任扬州推官五年，清慎决狱并广结江南名士，于扬州红桥修禊唱和、赋《秋柳》四首轰动诗坛。后历官至刑部尚书。他提倡诗歌“神韵说”，主张不着一字、尽得风流的清空含蓄之美，主盟清代诗坛长达五十余年，著《带经堂集》《池北偶谈》《渔洋诗话》。',
+      'Supreme poet and critic of Kangxi’s reign (1634–1711), paired with Zhu Yizun as “Southern Zhu and Northern Wang,” who pioneered “Spiritual Resonance” poetics and rose from Yangzhou judge to Minister of Justice.',
+      '为什么王士祯的名字有时写成“王士禛”？','因为雍正皇帝名胤禛，雍正即位后为避帝讳把王士祯改写作“王士正”，乾隆年间又特诏赐改“王士禛”——读清代诗集见到王士祯、王士禛、王渔洋，其实都是同一位康熙诗坛盟主！','Imperial naming taboos under the Yongzheng emperor altered his given name to Shizheng and later an alternate character for Shizhen—all referring to the same Kangxi poetic arbiter.',
+      [[1660,'扬州','任扬州推官红桥修禊诗名满江南','Yangzhou judge & Red Bridge gatherings','顺治十七年赴任扬州推官，五年平反冤狱、与江南名士红桥唱和，《秋柳》诗倾动海内。','Served five years in Yangzhou, combining fair justice with dazzling literary gatherings at Red Bridge.'],
+       [1699,'北京','官至刑部尚书主盟清代诗坛五十年','Minister of Justice & poetic arbiter','历任左都御史、刑部尚书，以“神韵说”与《唐贤三昧集》引领康熙诗风半个世纪。','Rose to Minister of Justice in Beijing while shaping Qing poetry for fifty years with “Spiritual Resonance.”'],
+       [1711,'淄博','晚归山东新城故里著《池北偶谈》卒','Retiring to Shandong & passing','康熙四十三年罢归新城故里，著《池北偶谈》等笔记传世，康熙五十年卒，谥文简。','Retired to his Shandong homeland to complete his famous literary miscellanies before passing in 1711.']],
+      [1660,'文','扬州红桥与“神韵说”：康熙盛世的清雅诗风','Yangzhou’s Red Bridge & Spiritual Resonance: Kangxi’s poetic voice','当明清易代的硝烟渐渐散去，二十七岁的王士祯在扬州红桥烟柳间推开了清诗温润含蓄、意在言外的“神韵”新境，撑起康熙诗坛半壁江山。','As dynastic turmoil settled, young Wang Shizhen ushered in a serene, evocative Qing aesthetic of “spiritual resonance” from Yangzhou’s willow-lined canals.',wiki('清史稿/卷266')],
+      ['1634年','1711年']);
+
+    path('浙西词派、扬州八怪、桐城古文与晚清奇才 · 朱彝尊、金农、姚鼐与刘鹗','Qing ci, Yangzhou Eccentrics, Tongcheng prose & Lao Can (1679–1909)','朱彝尊嘉兴曝书亭开浙西词派、金农漆书领衔扬州八怪、姚鼐《登泰山记》集桐城派大成、刘鹗写《老残游记》并首印甲骨文《铁云藏龟》。','Zhu Yizun’s Western Zhejiang ci, Jin Nong leading the Yangzhou Eight, Yao Nai’s Tongcheng prose and Liu E’s Lao Can & oracle-bone pioneering.');
+    life('zhuyizun','朱彝尊','Zhu Yizun','qing',1629,1709,'锡鬯 · 竹垞 · 浙西词派开山 · 曝书亭','Founder of the Western Zhejiang ci school, Kangxi scholar & Beijing historian',['朱竹垞','朱锡鬯'],
+      ['《清史稿·文苑传》',wiki('清史稿/卷484')],wiki('詞綜'),print('朱彝尊1.jpg',165,115,180,526,800),
+      '朱彝尊，字锡鬯，号竹垞，又号小长芦钓鱼师，浙江秀水（今浙江嘉兴）人，清代杰出词人、诗人、经学家与藏书家，“浙西词派”开山宗师，与王士祯并称“南朱北王”。早年不求科举、漫游南北考察金石古迹，康熙十八年（1679年）以布衣召试博学鸿词科入选，授翰林院检讨、入直南书房，参与纂修《明史》。他在词学上尊崇南宋姜夔、张炎的清空醇雅，编纂《词综》三十六卷影响清代词坛二百年；又撰《日下旧闻》四十二卷详考北京历史地理，晚归嘉兴筑“曝书亭”藏书八万卷，著《经义考》《曝书亭集》。',
+      'Leading Qing lyricist, historian and bibliophile from Jiaxing (1629–1709) who entered the Hanlin Academy via the 1679 special exam, founded the Western Zhejiang ci school, and built the famed 80,000-volume Book-Airing Pavilion.',
+      '朱彝尊的《日下旧闻》写的是哪座城市的历史？','写的就是**北京**！“日下”指帝都京师；朱彝尊在京任职期间博览千余种古籍并实地踏访京郊古迹，写成《日下旧闻》四十二卷（乾隆时扩修为《日下旧闻考》），至今仍是研究北京历史地理最权威的经典！','Beijing! Drawing on over a thousand texts and personal field surveys around the capital, his Old Matters Heard Under the Sun remains the foundational reference on Beijing’s historical geography.',
+      [[1679,'北京','以布衣中博学鸿词科入翰林修《明史》','Special 1679 exam & Ming History','康熙十八年以布衣身份中博学鸿词科授检讨，参与修《明史》，并编撰《日下旧闻》。','Passed the prestigious 1679 special exam as a commoner to help compile the History of Ming in Beijing.'],
+       [1690,'嘉兴','归乡筑曝书亭藏书八万卷开浙西词派','Book-Airing Pavilion in Jiaxing','归隐嘉兴王店筑“曝书亭”藏书八万卷，以《词综》与《江湖载酒集》确立浙西词派宗风。','Built his 80,000-volume Book-Airing Pavilion in Jiaxing and anchored the Western Zhejiang ci school.',['约1690年 · 嘉兴曝书亭','c. 1690; Jiaxing']],
+       [1709,'嘉兴','完成《经义考》卒于康熙四十八年','Completing Jingyi Kao & passing','晚年潜心完成考据巨著《经义考》三百卷，年八十一卒于嘉兴。','Completed his monumental 300-juan bibliography of classical exegesis before passing at eighty in 1709.']],
+      [1679,'文','嘉兴曝书亭与“南朱北王”：词综与考据的双料宗师','Book-Airing Pavilion: master of both ci lyrics and scholarship','一介布衣凭借真才实学直入南书房，归乡后又守着八万卷藏书把词学、经学与北京史地都做到极致。朱彝尊正是清代“以学入词、诗学兼通”的典范。','Rising from commoner to imperial scholar before retiring among 80,000 books in Jiaxing, Zhu Yizun united poetic grace with encyclopedic historical rigor.',wiki('清史稿/卷484')],
+      ['1629年','1709年']);
+    life('jinnong','金农','Jin Nong','qing',1687,1763,'寿门 · 冬心先生 · 扬州八怪之首 · 漆书','Leader of the Eight Eccentrics of Yangzhou, inventor of lacquer script & ink-plum master',['金冬心','金寿门'],
+      ['《清史稿·艺术传》',wiki('清史稿/卷504')],wiki('冬心先生集'),print('PortraitOfMrDongxinByLuoPingCa1762to1763.jpg',115,190,190,417,800),
+      '金农，字寿门，号冬心先生，又号稽留山民、曲江外史，浙江仁和（今浙江杭州）人，清代杰出书画家、诗人、金石鉴藏家，“扬州八怪”之首。他一生布衣未仕，乾隆元年（1736年）荐举博学鸿词科不第后彻底绝意科场，晚年长期寓居繁华的扬州卖画鬻字为生。金农学养深厚、性情孤傲，五十余岁始涉丹青便独辟蹊径，所画墨梅、墨竹、佛像古拙奇逸；书法融汉隶与北碑独创横粗竖细、乌黑发亮的“漆书”，题画诗文尤见奇趣。高足罗聘为其所绘《冬心先生像》堪称清代人物肖像画绝品。乾隆二十八年（1763年）卒于扬州。',
+      'Leader of the Eight Eccentrics of Yangzhou (1687–1763), lifelong commoner who began painting past fifty, invented bold flat-brush “lacquer calligraphy,” and inspired Luo Ping’s celebrated portrait.',
+      '金农五十多岁才开始学画，怎么一跃成了“扬州八怪”之首？','他前半生走遍大江南北搜集了上千通汉魏金石碑拓、读破万卷诗书，审美眼界早已站在顶峰——五十岁拿起画笔时摒弃一切匠气陈规，直接用写金石碑刻的笔法画梅画竹，反而一举开宗立派！','After fifty years of collecting ancient stone rubbings and mastering poetry, he brought epigraphic boldness straight to ink plum blossoms, bypassing academic clichés altogether.',
+      [[1736,'北京','赴京应博学鸿词科不第绝意仕途','Declining officialdom after 1736 exam','乾隆元年应荐赴京试博学鸿词不第，归而游历南北，专以金石书画自娱。','Failed the 1736 special Beijing exam and turned permanently away from officialdom toward art.'],
+       [1750,'扬州','寓居扬州创“漆书”领衔扬州八怪','Lacquer script & Yangzhou Eight','定居扬州卖画鬻字，以独创“漆书”与清奇墨梅位列“扬州八怪”之首，广交郑板桥等名士。','Settled in Yangzhou, pioneering “lacquer calligraphy” and leading the Eight Eccentrics alongside Zheng Banqiao.',['约1750年 · 扬州鬻画创漆书','c. 1750; Yangzhou']],
+       [1763,'扬州','罗聘绘《冬心先生像》同年卒于扬州','Luo Ping’s portrait & passing','乾隆二十七至二十八年弟子罗聘为绘《冬心先生像》，同年秋卒于扬州三祝庵，年七十七。','Immortalized by disciple Luo Ping’s famous portrait shortly before passing in Yangzhou at seventy-six.']],
+      [1750,'文','五十岁学画成宗师：冬心漆书与扬州八怪的自由风神','Starting painting past fifty: Jin Nong & the Yangzhou Eight','在乾隆盛世商业繁荣的扬州城里，金农、郑板桥这批“扬州八怪”第一次堂堂正正靠独立卖画立身，用古拙奇崛的漆书与墨梅打破了清初正统画坛的沉闷。','In prosperous Qing Yangzhou, Jin Nong and the Eight Eccentrics forged an independent artistic livelihood, jolting orthodox painting awake with lacquer-black ink and fearless originality.',wiki('清史稿/卷504')],
+      ['1687年','1763年']);
+    life('yaonai','姚鼐','Yao Nai','qing',1731,1815,'姬传 · 惜抱先生 · 桐城派集大成 · 《登泰山记》','Culminating master of the Tongcheng prose school & author of Ascending Mount Tai',['姚姬传','姚惜抱'],
+      ['《清史稿·文苑传》',wiki('清史稿/卷485')],wiki('登泰山記'),print('姚鼐.jpg',195,55,170,550,800),
+      '姚鼐，字姬传，号梦谷，世称惜抱先生，安徽桐城人，清代最负盛名的散文家与文学理论家，上承方苞、刘大櫆，为“桐城派”古文集大成者。乾隆二十八年（1763年）进士，选庶吉士，曾任《四库全书》纂修官，乾隆三十九年（1774年）辞官南归途经山东，冒大雪登泰山写下传世游记名篇《登泰山记》，“苍山负雪，明烛天南”气韵高洁。此后主讲扬州梅花书院、南京钟山书院等江南名院四十余年，提出学问当求“义理、考据、辞章”三者兼备，编选《古文辞类纂》七十五卷，使桐城派成为统治清代中后期二百年的正统散文大宗。',
+      'Culminating master of the Tongcheng prose school (1731–1815), former Siku Quanshu editor who penned the luminous winter travelogue A Record of Ascending Mount Tai and directed Nanjing’s Zhongshan Academy for over forty years.',
+      '姚鼐《登泰山记》里“苍山负雪，明烛天南”写的是什么景象？','那是乾隆三十九年腊月除夕前，姚鼐与好友朱孝纯冒着冰雪登上泰山日观峰后看到的奇观：青黑色的群山披着皑皑白雪，雪光映照得南面半边天空都一片明亮！寥寥八字写活了中国冬日山河的壮丽！','From Mt. Tai’s Sun-Viewing Peak in deep winter 1774, he watched snow-mantled dark peaks reflect light across the entire southern sky—distilled into eight unforgettable characters.',
+      [[1773,'北京','任《四库全书》纂修官翌年辞官南归','Siku Quanshu editor in Beijing','以刑部郎中充《四库全书》纂修官，因志在古文辞章，翌年毅然乞养辞官。','Served as an editor on the imperial Siku Quanshu before resigning to devote himself to teaching and prose.'],
+       [1774,'泰安','冬日冒雪登泰山写就名篇《登泰山记》','Climbing snowy Mt. Tai','南归途中与泰安知府朱孝纯踏雪登泰山观日出，成清代山水游记第一名篇《登泰山记》。','Climbed snowbound Mt. Tai in winter 1774 to compose Qing China’s most celebrated mountain essay.'],
+       [1815,'南京','主讲钟山书院四十余年编《古文辞类纂》','40 years at Zhongshan Academy & passing','于南京钟山书院、桐城故里讲学四十余载，编成《古文辞类纂》，嘉庆二十年卒于钟山书院，年八十五。','Directed Nanjing’s Zhongshan Academy for four decades and compiled the Tongcheng anthology before passing at eighty-four.']],
+      [1774,'文','“苍山负雪，明烛天南”：桐城派宗师的泰山冰雪之约','Dark peaks bearing snow, brightening the southern sky: Yao Nai on Mt. Tai','辞去京官的姚鼐没有急着回家，而是冒着寒冬大雪爬上了泰山之巅。那场日出不仅照亮了《登泰山记》的字句，也照亮了他随后在钟山书院坚守四十余年的清雅文脉。','Resigning from Beijing, Yao Nai climbed icy Mt. Tai at year’s end—capturing a sunrise whose clarity guided his forty-year stewardship of Tongcheng prose.',wiki('清史稿/卷485')],
+      ['1731年','1815年']);
+    life('liue','刘鹗','Liu E','qing',1857,1909,'铁云 · 洪都百炼生 · 《老残游记》 · 《铁云藏龟》','Late-Qing novelist of The Travels of Lao Can & publisher of the first oracle-bone book',['刘铁云','洪都百炼生'],
+      ['《老残游记》与《铁云藏龟》',wiki('老殘遊記')],wiki('鐵雲藏龜'),print('老殘游記的作者劉鉄雲先生.jpg',115,115,365,599,800),
+      '刘鹗，字铁云，笔名洪都百炼生，江苏丹徒（今江苏镇江）人，久居淮安，晚清最具跨界奇才的作家、水利实业家与甲骨文拓荒先驱。他通算学、医道、水利与实业，光绪十四年（1888年）郑州黄河决口时身着短衣亲赴前线参与堵口立功，后绘制《历代黄河变迁图考》。1903年倾资收购王懿荣遗藏及各地殷墟甲骨五千余片，石印出版中国历史上第一部甲骨文著录《铁云藏龟》，首次使三千年前商代文字公之于世！同年起连载长篇小说《老残游记》，写济南大明湖听书、黄河冰封与“清官之害甚于赃官”，被鲁迅列为晚清四大谴责小说。因庚子年私购太仓粮赈济京城饥民遭政敌诬陷，1908年流放新疆迪化（今乌鲁木齐），次年病逝。',
+      'Extraordinary late-Qing polymath (1857–1909): Yellow River engineer, novelist of The Travels of Lao Can, and publisher of China’s very first book of Shang oracle-bone inscriptions (Tieyun’s Tortoise Shells, 1903) before dying in Xinjiang exile.',
+      '写《老残游记》的刘鹗，怎么同时又是甲骨文出版第一人？','刘鹗是晚清罕见的百科全书式奇才！1900年庚子之变中甲骨文发现者王懿荣殉国，1903年刘鹗慧眼倾资收齐其五千余片甲骨，并请罗振玉作序石印出版《铁云藏龟》——没有他的抢救与出版，甲骨学研究不知要推迟多少年！','When oracle-bone discoverer Wang Yirong died in 1900, polymath Liu E bought over 5,000 fragments and published Tieyun’s Tortoise Shells in 1903—making Shang script accessible to scholars worldwide.',
+      [[1888,'济南','参与黄河治水绘河图寓居济南大明湖','Yellow River flood control & Jinan','投身郑州与山东黄河治水立功，长期往来济南大明湖，为《老残游记》积累鲜活素材。','Helped stem Yellow River floods and spent years around Jinan’s Daming Lake, inspiring Lao Can.'],
+       [1903,'北京','出版首部甲骨文专著《铁云藏龟》与《老残游记》','First oracle-bone book & Lao Can','光绪二十九年石印中国首部甲骨文著录《铁云藏龟》，同年起连载名著《老残游记》。','Published China’s first oracle-bone anthology in 1903—the same year he began serializing The Travels of Lao Can.'],
+       [1909,'乌鲁木齐','因庚子买粮赈饥遭诬流放迪化病逝','Exile & death in Ürümqi','因1900年向俄军购太仓米平价救济京民遭政敌罗织流放新疆迪化，宣统元年卒于边塞。','Exiled to Ürümqi on fabricated charges after feeding starving Beijingers in 1900, dying there in 1909.']],
+      [1903,'文','1903年的双重奇迹：一手《老残游记》，一手《铁云藏龟》','1903’s twin miracle: The Travels of Lao Can & first oracle bones','同一位晚清奇士，在1903年既用绝美文字写活了济南大明湖的白妞说书与时代沉痛，又亲手把三千年前商代甲骨文第一次印成书册推向世界——刘鹗的人生本身，就是一部比小说更跌宕的晚清史诗。','In the single year 1903, Liu E brought Jinan’s willow-shaded springs to literary life and published humanity’s first book of 3,000-year-old Shang oracle bones—a true late-Qing renaissance mind.',wiki('老殘遊記')],
+      ['1857年','1909年']);
   }
 
 
