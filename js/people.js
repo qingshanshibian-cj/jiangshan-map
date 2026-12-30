@@ -389,7 +389,7 @@
       ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
       ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
       ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries'],
-      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin']
+      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms']
     ];
     const partBands=[
       ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
@@ -406,6 +406,7 @@
       [...parts.children].forEach((b,j)=>{b.hidden=j<lo||j>hi;});
     }
     const grove=el('details','cj-poem cj-grove');
+    const sanguo38Group=el('details','cj-poem cj-grove');
     const hanjinGroup=el('details','cj-poem cj-grove');
     const zhanguo600Group=el('details','cj-poem cj-grove');
     const shangzhouGroup=el('details','cj-poem cj-grove');
@@ -467,7 +468,8 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang);
+        sanguo38Group.hidden=!start.sanguojiang;
         hanjinGroup.hidden=!start.hanjin;
         zhanguo600Group.hidden=!start.zhanguobaijia;
         shangzhouGroup.hidden=!start.shangzhou;
@@ -489,7 +491,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -524,6 +526,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.sanguojiang){
+        topicLinks.replaceChildren(chronicleLink(a,'weishu'),chronicleLink(a,'jiangdong'));
+        const sg38=[['xunyu-200','guojia-207','caocao-208'],['zhugeliang-227','guanyu-219','zhaoyun-208'],['zhouyu-208','lusu-208','luxun-222']];
+        for(const id of sg38[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.hanjin){
         topicLinks.replaceChildren(chronicleLink(a,'hanfeng'),chronicleLink(a,'weijin'));
         const hj37=[['xiaohe--202','zhoubo--180','suwu--100'],['zhangqian--138','banchao-73','mayuan-42'],['zhengxuan-158','zuchongzhi-462','jikang-262']];
@@ -769,6 +779,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [sanguo38Group,tr('前后合读 · 三国君臣、五虎与赤壁群英','Related lives · Three Kingdoms lords, generals & advisors'),['caocao','liubei','sunquan','zhugeliang','zhouyu','lusu','luxun','guanyu','zhangfei','zhaoyun','xunyu','guojia','simayi','jiangwei','dengai']],
         [hanjinGroup,tr('前后合读 · 两汉将相、丝路使节与魏晋风度','Related lives · Han statesmen, Silk Road & Wei–Jin'),['xiaohe','zhangliang','zhoubo','jiayi','weiqing','huoqubing','suwu','zhangqian','banchao','mayuan','zhengxuan','caocao','liubei','zuchongzhi','jikang','wangxizhi']],
         [zhanguo600Group,tr('前后合读 · 战国将相、百家诸子与大秦一统','Related lives · Warring States generals, thinkers & Qin'),['shangyang','wuqi','sunbin','zhuangzi','mengzi','xunzi','hanfei','suqin','zhangyi','yueyi','baiqi','xinlingjun','lianpo','linxiangru','qinshihuang']],
         [shangzhouGroup,tr('前后合读 · 春秋五霸、孔墨诸子与吴越','Related lives · Spring & Autumn hegemons, Confucius & Mozi'),['qihuangong','guanzhong','jinwengong','chuzhuangwang','kongzi','laozi','mozi','sunwuqi','fanli','goujian','fuchai']],
@@ -1806,7 +1817,9 @@
     sigongzi:{script:['js/zhanguobaijia.js','vZhanguobaijia','ATLAS_ZHANGUOBAIJIA'],people:['yurang','likui','xinlingjun','yanzhaowang','tiandan','mengchangjun','pingyuanjun','chunshenjun','qinzhaoxiangwang','linxiangru','qinshihuang'],title:['战国四公子、变法与复齐风云图','Four Lords of Warring States, Li Kui & Tian Dan'],seal:['四公','LORD'],peer:'baijia',tabs:{jinyang:['分晋·法经','453–400 BCE'],yanzhao:['黄金台·火牛','284–279 BCE'],handan:['邯郸救赵','257 BCE'],huangpu:['春申黄浦','248–238 BCE'],qinzhao:['远交近攻','306–251 BCE']},intro:['前453—前238 · 串联晋阳、安邑、蓟城、即墨、邯郸、薛城、上海黄浦与咸阳，看战国四公子全员聚首与火牛复齐、秦昭王五十六年大局。','Five Warring States chapters uniting all Four Lords alongside Li Kui, Tian Dan’s fire-oxen and King Zhaoxiang of Qin.']},
     baijia:{script:['js/zhanguobaijia.js','vZhanguobaijia','ATLAS_ZHANGUOBAIJIA'],people:['zhouwenwang','zhouwuwang','zhougong','guiguzi','zhangyi','suqin','huishi','zhuangzi','gongsunlong','pingyuanjun','hanfei'],title:['文武兴周与纵横名家辩论图','Zhou founders, Guiguzi & School of Names'],seal:['百家','LOGIC'],peer:'sigongzi',tabs:{youli:['羑里演易','c. 1060 BCE'],muye2:['牧野克商','c. 1046 BCE'],guigu:['鬼谷纵横','4th c. BCE'],haoliang:['濠梁观鱼','c. 330 BCE'],baima:['白马非马','c. 280 BCE']},intro:['约前1060—前260 · 沿着岐山、羑里、镐京、牧野、阳城鬼谷、濠梁与邯郸，读周文王、周武王、鬼谷子、惠施与公孙龙（600人里程碑）。','Five intellectual milestones from King Wen’s Book of Changes and King Wu at Muye to Guiguzi, Hui Shi and Gongsun Long.']},
     hanfeng:{script:['js/hanjin.js','vHanjin','ATLAS_HANJIN'],people:['caoshen','lujia','zhouyafu','jian','sanghongyang','huoguang','suwu','gengyan','genggong'],title:['两汉治道与西域孤忠图','Han governance, Salt-Iron & Frontier Loyalty'],seal:['汉风','HAN'],peer:'weijin',tabs:{hanchu:['南越·萧曹','196–190 BCE'],xiliu:['细柳·七国','158–154 BCE'],yantie:['汲黯·盐铁','135–81 BCE'],qilin:['麒麟中兴','87–68 BCE'],yumen:['疏勒·玉门','29–76 CE']},intro:['前196—76 · 从番禺南越、长安细柳营、河南官仓到天山北麓疏勒城与玉门关，读曹参、陆贾、周亚夫、汲黯、桑弘羊、霍光与耿弇耿恭。','Five Han chapters spanning Panyu, Xiliu Camp, Chang’an’s Salt-Iron Debates, Qilin Pavilion and Geng Gong’s thirteen survivors at Yumen Pass.']},
-    weijin:{script:['js/hanjin.js','vHanjin','ATLAS_HANJIN'],people:['luzhi','liuhui','wangbi','guopu','lujia'],title:['东汉经学、曹魏算学与魏晋玄风图','Han classics, Liu Hui’s math & Wei–Jin Xuanxue'],seal:['玄风','JIN'],peer:'hanfeng',tabs:{zhuojun:['涿郡·广宗','175–192 CE'],geyuan:['九章割圆','263 CE'],zhengshi:['正始玄风','244–249 CE'],youxian:['山海·游仙','307–324 CE'],fenggu:['汉晋风骨','Across Eras']},intro:['175—324 · 串联涿郡、广宗、淄川、洛阳与东晋建康，看大儒卢植抗董卓、刘徽割圆术求徽率、王弼二十四岁开玄学与郭璞注《山海经》。','Five intellectual landmarks tracing Lu Zhi, mathematician Liu Hui, Xuanxue prodigy Wang Bi and Eastern Jin commentator-poet Guo Pu.']}
+    weijin:{script:['js/hanjin.js','vHanjin','ATLAS_HANJIN'],people:['luzhi','liuhui','wangbi','guopu','lujia'],title:['东汉经学、曹魏算学与魏晋玄风图','Han classics, Liu Hui’s math & Wei–Jin Xuanxue'],seal:['玄风','JIN'],peer:'hanfeng',tabs:{zhuojun:['涿郡·广宗','175–192 CE'],geyuan:['九章割圆','263 CE'],zhengshi:['正始玄风','244–249 CE'],youxian:['山海·游仙','307–324 CE'],fenggu:['汉晋风骨','Across Eras']},intro:['175—324 · 串联涿郡、广宗、淄川、洛阳与东晋建康，看大儒卢植抗董卓、刘徽割圆术求徽率、王弼二十四岁开玄学与郭璞注《山海经》。','Five intellectual landmarks tracing Lu Zhi, mathematician Liu Hui, Xuanxue prodigy Wang Bi and Eastern Jin commentator-poet Guo Pu.']},
+    weishu:{script:['js/sanguojiang.js','vSanguojiang','ATLAS_SANGUOJIANG'],people:['xunyou','jiaxu','xunyu','machao','pangtong','fazheng','huangzhong','xuhuang','lvmeng','liubei','zhugeliang'],title:['曹魏谋主与蜀汉定军山图','Wei strategists, Sichuan & Mt. Dingjun'],seal:['魏蜀','SHU'],peer:'jiangdong',tabs:{guandu:['官渡奇谋','200 CE'],tongguan:['潼关离间','211 CE'],yizhou:['凤雏入蜀','211–214 CE'],dingjun:['定军斩渊','219 CE'],fancheng:['徐晃解樊','219 CE']},intro:['200—219 · 串联官渡、许昌、潼关、广汉雒城、汉中定军山与襄阳樊城，读荀攸、贾诩、庞统、法正、马超、黄忠与徐晃。','Five pivotal Wei–Shu campaigns from Guandu and Tongguan to Pang Tong’s Sichuan march, Mt. Dingjun and Fancheng.']},
+    jiangdong:{script:['js/sanguojiang.js','vSanguojiang','ATLAS_SANGUOJIANG'],people:['taishici','huanggai','zhouyu','ganning','zhangliao','lvmeng'],title:['赤壁火攻、合肥逍遥津与白衣渡江图','Red Cliffs, Xiaoyao Ford & White-Robe Crossing'],seal:['江东','WU'],peer:'weishu',tabs:{shenting:['神亭酣战','193–206 CE'],chibi:['赤壁火船','208 CE'],ruxu:['百骑劫营','213 CE'],xiaoyao:['逍遥止啼','207–215 CE'],baiyi:['白衣渡江','219 CE']},intro:['193—219 · 沿着北海、神亭岭、赤壁、濡须口、合肥逍遥津与荆州江陵，看太史慈、黄盖、甘宁、张辽与吕蒙的经典战局。','Five dramatic Yangtze–Huai campaigns uniting Taishi Ci, Huang Gai’s fire-ships, Gan Ning’s raid, Zhang Liao at Xiaoyao Ford and Lü Meng.']}
   };
   function chronicleLink(a,key,at=0,stop=0,focusPerson=null,focusYear=null){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop,focusPerson,focusYear));
@@ -2415,6 +2428,8 @@
     {id:'zhanguo',cat:'war'},
     {id:'sigongzi',cat:'war'},
     {id:'hanfeng',cat:'war'},
+    {id:'weishu',cat:'war'},
+    {id:'jiangdong',cat:'war'},
     {id:'feishui',cat:'war'},
     {id:'liaodong',cat:'war'},
     {id:'jiashen',cat:'war'},

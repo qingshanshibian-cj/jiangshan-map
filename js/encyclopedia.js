@@ -1249,5 +1249,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'As Xiongnu forces struck back across the Western Regions in 75 CE, Geng Gong held out north of the Tianshan while Ban Chao anchored Han influence along the southern rim.',url:'https://zh.wikisource.org/wiki/後漢書/卷19'},
   {year:175,who:['luzhi','liubei'],kind:'师徒',title:'涿郡受业：大儒卢植与少年刘备',
     body:'东汉经学名儒卢植返乡涿郡讲学，少年刘备与公孙瓒同拜其门下；后来刘备颠沛乱世始终敬重师礼，卢植则以孤身抗辩董卓废帝成为汉末士林楷模。',
-    en:'Before the chaos of the late Han, young Liu Bei and Gongsun Zan studied the classics under renowned scholar-general Lu Zhi in Zhuozhou.',url:'https://zh.wikisource.org/wiki/後漢書/卷64'}
+    en:'Before the chaos of the late Han, young Liu Bei and Gongsun Zan studied the classics under renowned scholar-general Lu Zhi in Zhuozhou.',url:'https://zh.wikisource.org/wiki/後漢書/卷64'},
+  {year:200,who:['xunyu','xunyou'],kind:'叔侄',title:'颍川双璧：荀彧与荀攸的许昌官渡协同',
+    body:'叔父荀彧坐镇许昌保障后方粮草与朝政，年长六岁的侄儿荀攸随曹操亲征官渡献策斩颜良、袭乌巢，叔侄一内一外奠定曹魏平定北方基业。',
+    en:'Uncle Xun Yu managed Xuchang’s statecraft while nephew Xun You planned battlefield stratagems at Guandu—together anchoring Cao Cao’s rise.',url:'https://zh.wikisource.org/wiki/三國志/卷10'},
+  {year:219,who:['fazheng','huangzhong'],kind:'汉中',title:'定军山决胜：法正奇谋与黄忠斩夏侯渊',
+    body:'建安二十四年汉中决战之际，法正率刘备军抢占定军山高地并精准举旗示警，老将黄忠推锋必进阵斩夏侯渊，一战奠定蜀汉鼎立根基。',
+    en:'At Mt. Dingjun in 219 CE, Fa Zheng signaled the decisive moment for veteran Huang Zhong to charge downhill and slay Xiahou Yuan.',url:'https://zh.wikisource.org/wiki/三國志/卷37'},
+  {year:215,who:['zhangliao','ganning'],kind:'江淮',title:'孟德有张辽，孤有甘兴霸：江淮双锐对决',
+    body:'建安十八年甘宁百骑夜劫濡须口曹营不损一人，孙权盛赞“足敌张辽”；两年后张辽在合肥逍遥津以八百死士大破吴军十万，甘宁力战断后护孙权脱险，堪称江淮双雄。',
+    en:'Two years after Gan Ning’s casualty-free raid at Ruxu won comparison to Zhang Liao, the two shock commanders clashed in the dramatic 215 CE Hefei campaign.',url:'https://zh.wikisource.org/wiki/三國志/卷17'}
 );

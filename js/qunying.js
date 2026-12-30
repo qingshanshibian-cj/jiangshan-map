@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5522,6 +5522,155 @@
        [324,'建康','直言斥王敦谋逆从容就义于南冈','Martyrdom defying Wang Dun','王敦起兵叛乱命其占卜，郭璞正言答“无成”，并坦然受刑于建康南冈，王敦平后追赠弘农太守。','Refused to flatter rebel Wang Dun with a favorable omen, calmly accepting execution in Jiankang in 324 CE.']],
       [324,'文','注《山海经》与斥王敦：游仙诗人背后的铮铮铁骨','Annotating ancient myths & defying a warlord: Guo Pu’s iron spine','世人读郭璞《游仙诗》常以为他只爱神仙方术与山水隐逸，殊不知在权臣王敦的屠刀面前，正是这位貌似飘逸的文士毫不退缩地喊出“祸将不久”，用四十九岁的鲜血守护了东晋士人的最后尊严。','Far from an escapist dreamer of immortals, Guo Pu looked warlord Wang Dun in the eye and spoke fatal truth—matching encyclopedic erudition with steel courage.',wiki('晉書/卷072')],
       ['276年','324年']);
+  }
+
+  // XXXVIII. 三国蜀魏吴名臣名将补遗 (12 figures -> 624 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,sanguojiang:true,
+    title:['三国蜀魏吴名臣名将补遗','Three Kingdoms strategists & generals of Wei, Shu & Wu']});
+  Object.assign(places,{
+    官渡:['Zhongmu (Guandu), Henan',114.02,34.72],许昌:['Xuchang, Henan',113.85,34.03],
+    潼关:['Tongguan, Shaanxi',110.25,34.55],襄阳:['Xiangyang, Hubei',112.14,32.04],
+    广汉:['Guanghan (Luocheng), Sichuan',104.28,30.98],成都:['Chengdu, Sichuan',104.07,30.67],
+    汉中:['Hanzhong (Mt. Dingjun), Shaanxi',106.67,33.12],潍坊:['Weifang (Beihai), Shandong',119.10,36.71],
+    镇江:['Zhenjiang (Shenting), Jiangsu',119.45,32.00],赤壁:['Chibi, Hubei',113.90,29.87],
+    濡须口:['Wuwei (Ruxu Estuary), Anhui',117.91,31.42],合肥:['Hefei (Xiaoyao Ford), Anhui',117.28,31.86],
+    白狼山:['Kazuo (Mt. Bailang), Liaoning',119.74,41.12],江陵:['Jingzhou (Jiangling), Hubei',112.20,30.35],
+    建业:['Nanjing (Jianye), Jiangsu',118.80,32.06]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('曹魏谋主与五子良将 · 荀攸、贾诩、张辽与徐晃','Cao Wei strategists & elite generals (200–227 CE)','荀攸十二奇策定官渡、贾诩离间破马超、张辽合肥逍遥津八百破十万、徐晃长驱解樊城获赞有周亚夫之风。','Xun You’s twelve stratagems, Jia Xu’s foresight, Zhang Liao at Xiaoyao Ford and Xu Huang relieving Fancheng.');
+    life('xunyou','荀攸','Xun You','sanguo',157,214,'公达 · 曹魏谋主 · 十二奇策','Cao Cao’s chief battlefield strategist famed for his Twelve Stratagems',['荀公达'],
+      ['《三国志·魏书·荀攸传》',wiki('三國志/卷10')],wiki('三國志/卷01'),print('荀攸_(cropped).jpg',240,105,205,562,800),
+      '荀攸，字公达，颍川颍阴（今河南许昌）人，荀彧之侄（年长于荀彧），曹操帐下最重要的随军“谋主”。早年曾密谋刺杀董卓未果下狱，出狱后归曹操任军师。征张绣、水淹下邳擒吕布、官渡之战声东击西斩颜良、饵敌斩文丑、力主迎降许攸夜袭乌巢、计降张郃，几乎每场改变北方战局的大战皆出其奇谋。曹操盛赞其“外愚内智，外怯内勇，外弱内强，不伐善，无施劳”，推为“吾之谋主”。建安十九年（214年）随曹操征孙权途中病逝，魏文帝曹丕追叹其“十二奇策”唯钟繇知之。',
+      'Cao Cao’s chief military strategist (157–214 CE) and nephew of Xun Yu who orchestrated victories over Lü Bu and Yuan Shao at Guandu through twelve celebrated stratagems while remaining legendarily modest.',
+      '荀攸明明是荀彧的侄子，为什么比叔叔还大六岁？','因为汉末颍川荀氏家族庞大、辈分交叉，荀攸（157年生）确实比叔父荀彧（163年生）年长六岁！叔侄二人一内一外：荀彧坐镇许昌管战略后勤，荀攸随曹操行军定临阵奇谋，堪称三国最强搭档。','In the sprawling Xun clan of Yingchuan, nephew Xun You was six years older than his uncle Xun Yu—together forming Cao Cao’s unmatched pairing of grand strategy and tactical brilliance.',
+      [[198,'许昌','献策水淹下邳助曹操生擒吕布','Capturing Lü Bu & serving at Xuchang','劝阻曹操退兵，与郭嘉合力决沂泗二水灌下邳城，生擒吕布平定徐州（标许昌）。','Advised flooding Xiapi to capture Lü Bu and stabilize Cao Cao’s eastern flank.',['198年 · 献策平吕布（标许昌）','198 CE; Xuchang']],
+       [200,'官渡','官渡声东击西斩颜良力主袭乌巢','Mastermind of the Battle of Guandu','官渡之战连出奇谋破颜良、文丑，并在许攸来降时力主曹操亲率轻骑夜袭乌巢大胜袁绍。','Devised the decisive ambushes and championed the midnight raid on Wuchao that won Guandu.'],
+       [214,'许昌','升魏国尚书令随军南征病逝','Wei Secretariat Director & passing','建安十八年任魏国首任尚书令，次年随征孙权道卒，曹操每念辄流涕（标许昌）。','Appointed Wei’s first Secretariat Director before dying on campaign in 214 CE.']],
+      [200,'史','“外愚内智”的曹魏谋主：十二奇策定官渡','Outwardly modest, inwardly razor-sharp: Xun You at Guandu','在谋士云集的曹魏阵营里，郭嘉以决断闻名，荀彧以王佐著称，而真正陪伴曹操走过下邳、官渡、冀州、赤壁几乎每一场恶战、却深藏功与名的，正是被曹操亲封为“谋主”的荀攸。','Quietly standing beside Cao Cao through almost every major campaign from Xiapi to Guandu, Xun You won the highest title Cao Cao ever gave an advisor: “my master of strategy.”',wiki('三國志/卷10')],
+      ['157年','214年']);
+    life('jiaxu','贾诩','Jia Xu','sanguo',147,223,'文和 · 算无遗策 · 曹魏太尉','Master strategist of Late Han & Cao Wei famed for unerring foresight',['贾文和','太尉'],
+      ['《三国志·魏书·贾诩传》',wiki('三國志/卷10')],wiki('後漢書/卷72'),print('Jia_Xu2.jpg',215,100,195,520,800),
+      '贾诩，字文和，凉州姑臧（今甘肃武威）人，三国时期洞察人心最深邃的战略家，官至曹魏太尉、封魏寿乡侯。他深谙乱世自保与决胜之道：官渡之战前力排众议劝张绣舍袁绍而归曹操，一语道破“夫挟天子以令天下者一也，绍强盛我以少众从之必不以我为重二也”；建安十六年（211年）渭南潼关之战中献“离间计”，以涂改书信瞬间瓦解马超、韩遂十万关中联军；又在曹操犹豫立储时以“思袁本初、刘景升父子也”一句定曹丕太子之位。晚年闭门自守、不结私交，享年七十七岁善终，陈寿将其与荀彧、荀攸合传。',
+      'Famed strategist from Liangzhou (147–223 CE) who guided Zhang Xiu to join Cao Cao, shattered Ma Chao’s coalition at Tongguan via a forged-letter ruse, settled Cao Pi’s succession with one sentence, and retired unscathed as Grand Commandant.',
+      '曹操问该立曹丕还是曹植为太子，贾诩为什么只说了一句话就一锤定音？','曹操屏退左右问立储，贾诩默然不答，曹操追问在想什么，贾诩淡淡说：“思袁本初（袁绍）、刘景升（刘表）父子也！”曹操大笑——袁绍、刘表皆因废长立幼而家破国亡，一句话胜过千言万语！','Asked privately whom to name heir, Jia Xu simply said he was thinking of Yuan Shao and Liu Biao—both ruined by passing over their eldest sons. Cao Cao laughed and immediately confirmed Cao Pi.',
+      [[199,'许昌','力劝张绣归降曹操官渡坚主迎战','Joining Cao Cao before Guandu','洞察袁绍不能容人、曹操志在天下，力劝张绣归曹，曹操握其手曰“使我信重于天下者，子也”。','Guided Zhang Xiu to surrender to Cao Cao on the eve of Guandu, earning Cao Cao’s lasting trust.'],
+       [211,'潼关','渭南潼关献离间计破马超韩遂','Dividing Ma Chao & Han Sui at Tongguan','建安十六年关中大战僵持之际，献离间计令马超与韩遂互相猜忌，一战平定关中。','Engineered the forged-letter stratagem at Tongguan that split Ma Chao and Han Sui and won the northwest.'],
+       [220,'洛阳','定策立曹丕为嗣官至曹魏太尉','Grand Commandant of Cao Wei','曹丕即位拜太尉、封魏寿乡侯，虽曾谏阻伐吴未纳而仍全终始，223年卒年七十七（标洛阳）。','Elevated to Grand Commandant under Cao Pi and died peacefully at seventy-seven in 223 CE.']],
+      [211,'史','一纸涂改书信定关中：算无遗策的乱世明哲','One altered letter wins the northwest: Jia Xu’s unerring foresight','史家常争论贾诩的“奇谋”近于冷峻功利，但没人能否认他对人性与时势的恐怖精准——从劝降张绣、潼关离间到一语定储，他把乱世博弈的每一步都算到了尽头。','Whether dividing rival warlords at Tongguan or settling an imperial succession in ten words, Jia Xu read human nature with chilling precision.',wiki('三國志/卷10')],
+      ['147年','223年']);
+    life('zhangliao','张辽','Zhang Liao','sanguo',169,222,'文远 · 五子良将之首 · 逍遥津威震江东','Foremost of Cao Wei’s Five Elite Generals, hero of Mt. Bailang & Xiaoyao Ford',['张文远','晋阳侯'],
+      ['《三国志·魏书·张辽传》',wiki('三國志/卷17')],wiki('三國志/卷47'),print('Zhang_Liao_Portrait.jpg',75,115,235,574,800),
+      '张辽，字文远，雁门马邑（今山西朔州）人，三国曹魏最负盛名的军事家，“五子良将”之首。早年从吕布，下邳城破归降曹操，迅速以智勇双全脱颖而出：207年白狼山之战力劝曹操果断登高突击，亲率先锋阵斩乌桓单于蹋顿；215年孙权亲率十万大军猛攻合肥，守军仅七千余人，张辽遵曹操密信连夜招募八百死士，次日平明披甲持戟冲入吴军大营连斩二将、直逼孙权麾下，撤兵时更于逍遥津追击险些生擒孙权！此战后“张辽止啼”威震江东。222年抱病赴江都抵御吕范，孙权闻其病仍戒诸将“张辽虽病，不可当也”，同年病逝。',
+      'Foremost of Cao Wei’s Five Elite Generals (169–222 CE) who slew Wuhuan chieftain Tadun at Mt. Bailang and led 800 volunteers at Hefei in 215 to rout Sun Quan’s 100,000-man army at Xiaoyao Ford.',
+      '“八百破十万”的合肥逍遥津之战，是《三国演义》夸张还是正史真事？','千真万确载于陈寿《三国志·张辽传》！当时合肥守军仅七千人，张辽果断趁吴军初至立足未稳，率八百死士平明突击“折其盛势，以安众心”，大挫十万吴军锐气，又于吴军撤退过逍遥津桥时绝杀反击，堪称中国古代以弱胜强教科书！','Fully documented in the official Records of the Three Kingdoms: facing 100,000 Wu troops with only 7,000 men, Zhang Liao launched a dawn strike with 800 volunteers to shatter Wu morale and nearly captured Sun Quan at Xiaoyao Ford.',
+      [[207,'白狼山','白狼山奇袭大破乌桓阵斩蹋顿','Victory & slaying Tadun at Mt. Bailang','随曹操北征乌桓，遇敌主力主张抢占先机，身先士卒冲破胡骑、斩单于蹋顿。','Urged an immediate uphill charge at Mt. Bailang, smashing the Wuhuan and slaying chieftain Tadun.'],
+       [215,'合肥','逍遥津八百死士破孙权十万大军','800 against 100,000 at Xiaoyao Ford','募八百壮士平明破吴营，复于逍遥津断桥追击险擒孙权，自此“张辽止啼”威震江东。','Led 800 volunteers into Sun Quan’s camp at dawn and ambushed his retreat at Xiaoyao Ford.'],
+       [222,'合肥','抱病江都慑服孙权同年病逝','Final campaign & passing','黄初三年抱病仍率军抵御吴将吕范，孙权叹“张辽虽病不可当也”，同年卒于江都（标江淮合肥）。','Even gravely ill in 222 CE, his mere presence deterred Sun Quan before he passed away.',['222年 · 抱病临阵卒于江都（标合肥）','222 CE; Huainan']]],
+      [215,'史','逍遥津的八百死士：威震江东的“张辽止啼”','800 volunteers at Xiaoyao Ford: the name that stopped crying children','面对十倍于己的强敌，死守孤城往往坐以待毙；张辽却在黎明前用八百把长戟狠狠撕开十万大军的阵线，打出了冷兵器时代最酣畅淋漓的战术闪电战。','Rather than waiting behind walls against ten-to-one odds, Zhang Liao tore through an army of 100,000 at dawn with 800 volunteers—a timeless masterpiece of shock tactics.',wiki('三國志/卷17')],
+      ['169年','222年']);
+    life('xuhuang','徐晃','Xu Huang','sanguo',169,227,'公明 · 五子良将 · 长驱解樊城','Cao Wei Five Elite General praised by Cao Cao as rivaling Zhou Yafu',['徐公明','阳平侯'],
+      ['《三国志·魏书·徐晃传》',wiki('三國志/卷17')],wiki('三國志/卷36'),print('Xu_Huang_Portrait.jpg',245,20,200,537,800),
+      '徐晃，字公明，河东杨县（今山西洪洞）人，曹魏“五子良将”之一，以治军严明、善用奇兵著称。初从杨奉，后归曹操，官渡之战奇袭焚烧袁绍运粮车数千乘，又在潼关之战冒险抢渡蒲阪津为曹操打开关中通道。建安二十四年（219年）关羽水淹七军、生擒于禁、围困樊城，中原震动；徐晃率多为新兵的援军抵前线后先稳扎稳打，继而扬言攻围头却暗袭四冢，趁势长驱直入连破关羽十重鹿角，一举解樊城之围！曹操亲自出迎，见徐晃营垒军阵纹丝不动，盛赞“徐将军可谓有周亚夫之风矣”。太和元年（227年）卒，谥壮侯。',
+      'Disciplined Cao Wei general (d. 227 CE), one of the Five Elite Generals, who burned Yuan Shao’s supply wagons at Guandu, seized the Puban crossing at Tongguan, and broke Guan Yu’s siege of Fancheng in 219 CE.',
+      '徐晃跟关羽原本是老乡好友，樊城阵前真的喊话了吗？','《三国志·徐晃传》裴注引《蜀记》明确记载：徐晃与关羽旧日相善，阵前遥相叙旧唯谈平生不及军事，话音刚落徐晃随即下令“得关云长头，赏金千斤”——私交归私交、军令如山，正是名将本色！','Records note they chatted warmly as old friends across the lines—until Xu Huang instantly proclaimed a bounty of a thousand gold for Guan Yu’s head, placing duty cleanly above friendship.',
+      [[200,'官渡','官渡焚袁绍数千粮车立大功','Burning Yuan Shao’s supply train at Guandu','与史涣奇袭故市，一把火烧毁袁绍军粮车数千乘，动摇袁军补给根基。','Raided Yuan Shao’s supply convoy during Guandu, torching thousands of grain wagons.'],
+       [211,'潼关','抢渡蒲阪津为曹操打开关中通道','Seizing Puban Crossing near Tongguan','率四千步骑率先北渡黄河据守蒲阪津，助曹操主力顺利西渡击破关中联军。','Led 4,000 troops across the Yellow River at Puban to establish Cao Cao’s western bridgehead.'],
+       [219,'襄阳','长驱直入破十重鹿角解樊城之围','Relieving Fancheng against Guan Yu','以声东击西计长驱攻入关羽围城十重鹿角，解樊城之围，曹操赞“有周亚夫之风”。','Shattered Guan Yu’s ten-layered siege lines at Fancheng, earning Cao Cao’s highest praise for military discipline.']],
+      [219,'史','“有周亚夫之风”：长驱直入解樊城的铁纪名将','The spirit of Zhou Yafu: breaking the siege of Fancheng','在关羽水淹七军、连曹操都动了迁都念头的至暗时刻，徐晃带着一支新募之师步步为营、一战解樊。打完胜仗连庆功时全军都纹丝不动，无怪曹操脱口赞出“周亚夫之风”！','When Guan Yu’s victories had Cao Cao mulling evacuation, Xu Huang turned raw recruits into an iron wedge that broke the siege of Fancheng.',wiki('三國志/卷17')],
+      ['约169年','227年']);
+
+    path('蜀汉卧龙凤雏与五虎全员 · 庞统、法正、马超与黄忠','Completing Shu’s strategists & Five Tiger Generals (211–222 CE)','庞统献策取西川、法正奇谋定汉中、马超威震西凉迫成都降、黄忠定军山斩夏侯渊——自此“卧龙凤雏”与“五虎上将”全部集齐青衫舆图！','Pang Tong, Fa Zheng, Ma Chao and Huang Zhong—completing all Five Tiger Generals and both Dragon & Phoenix in the atlas.');
+    life('pangtong','庞统','Pang Tong','sanguo',179,214,'士元 · 凤雏 · 蜀汉军师中郎将','Shu Han master strategist hailed alongside Zhuge Liang as “Fledgling Phoenix”',['庞士元','凤雏'],
+      ['《三国志·蜀书·庞统传》',wiki('三國志/卷37')],wiki('三國志/卷32'),print('PangTong.jpg',100,10,180,470,800),
+      '庞统，字士元，襄阳（今湖北襄阳）人，东汉末年著名谋士，司马徽赞其为南州士之冠冕，与诸葛亮并称“卧龙、凤雏”。赤壁战后初任周瑜功曹，后归刘备，虽初仅授耒阳县令却半日理清百日积案，经鲁肃与诸葛亮力荐受任治中从事、军师中郎将，与诸葛亮同为刘备左右股肱。建安十六年（211年）随刘备入益州，力陈取蜀上中下三策，刘备采其中策进据涪城；建安十九年（214年）进围广汉雒城时，庞统身先士卒督战，不幸中流矢殉国，年仅三十六岁。刘备痛惜不已，每言及辄流涕，追谥靖侯。',
+      'Famed Xiangyang strategist (179–214 CE) paired with Zhuge Liang as “Fledgling Phoenix,” who mapped Liu Bei’s conquest of Sichuan before falling to a stray arrow during the 214 CE siege of Luocheng at age thirty-five.',
+      '正史里庞统真的死在“落凤坡”吗？','《三国志·庞统传》记载庞统是“进围雒县（今四川广汉），统率众攻城，为流矢所中，卒，时年三十六”，并无“落凤坡”之名——今日德阳罗江白马关的落凤坡系后世结合《三国演义》纪念凤雏的风景名胜，正史与演义正好互参！','The official Records state he died of a stray arrow while directing the siege of Luocheng (modern Guanghan); “Fallen Phoenix Slope” is a later commemorative tradition popularized by the novel.',
+      [[209,'襄阳','襄阳名士齐名卧龙凤雏归附刘备','Fledgling Phoenix of Xiangyang','早年受水镜先生司马徽与庞德公盛赞，得鲁肃、诸葛亮力荐出任刘备军师中郎将。','Hailed alongside Zhuge Liang in Xiangyang before joining Liu Bei as top field advisor.'],
+       [211,'成都','随刘备入蜀献上中下三策谋益州','Three-tier plan for Yi Province','随刘备西入益州，精准献出袭成都（上策）、取白水关（中策）方略奠定蜀汉基业（标成都）。','Mapped the three-tier strategy for seizing Sichuan to give Liu Bei a permanent base.',['211年 · 随刘备入蜀定策（标成都）','211 CE; Sichuan']],
+       [214,'广汉','进围雒城亲冒矢石中流矢殉国','Falling at the siege of Luocheng','建安十九年率军攻打雒城时亲临前线督战，中流矢壮烈殉国，年仅三十六岁。','Struck by a stray arrow while directing the assault on Luocheng in 214 CE at age thirty-five.']],
+      [214,'史','三十六岁陨落雒城：若凤雏不死，三国何如？','Fallen at Luocheng at thirty-five: what if the Phoenix had lived?','诸葛亮长于治国安邦与长远规划，庞统长于临阵奇谋与果断决胜。一龙一凤刚要携手撑起蜀汉江山，凤雏却在雒城箭雨中骤然折翼，成了三国史上最令人扼腕的叹息之一。','Where Zhuge Liang excelled in statecraft, Pang Tong mastered daring field coups—his sudden death at Luocheng remained one of the Three Kingdoms’ greatest “what ifs.”',wiki('三國志/卷37')],
+      ['179年','214年']);
+    life('fazheng','法正','Fa Zheng','sanguo',176,220,'孝直 · 蜀汉第一谋主 · 定军山奇谋','Liu Bei’s foremost tactical advisor & architect of the Hanzhong victory',['法孝直','翼侯'],
+      ['《三国志·蜀书·法正传》',wiki('三國志/卷37')],wiki('三國志/卷32'),print('FaZheng.jpg',55,10,180,379,800),
+      '法正，字孝直，右扶风郿县（今陕西眉县）人，蜀汉建国时期最受刘备倚重的首席战略谋主，陈寿评价其奇谋可比魏之程昱、郭嘉。早年仕刘璋不得志，遂与张松密谋迎刘备入蜀，内外呼应助刘备平定益州，受任蜀郡太守、扬武将军。建安二十二年（217年）力劝刘备北争汉中，并于建安二十四年（219年）亲自随军献策抢占定军山高地，趁夏侯渊分兵补鹿角之机举旗示警，助黄忠阵斩夏侯渊、大破曹操，成就刘备一生最辉煌的军事胜利！次年（220年）病逝，年仅四十五岁，谥翼侯。夷陵兵败后，诸葛亮痛叹“法孝直若在，则能制主上，令不东行”。',
+      'Liu Bei’s brilliant chief strategist (176–220 CE), compared by Chen Shou to Guo Jia, who helped bring Liu Bei into Sichuan and engineered the landmark 219 CE victory at Mt. Dingjun before dying at forty-four.',
+      '诸葛亮为什么说只有法正能拦住刘备发动夷陵之战？','法正虽性格睚眦必报，却深通军事且最得刘备信任与听从——刘备拿下汉中全靠法正临阵决胜。220年法正早逝后，朝中再无人在军略上敢并能说动刘备，诸葛亮才在夷陵惨败后发出千古痛叹！','Deeply trusted by Liu Bei for delivering both Sichuan and Hanzhong, Fa Zheng was the one voice who could have swayed Liu Bei against the disastrous 222 CE campaign at Yiling.',
+      [[214,'成都','里应外合助刘备平定益州任蜀郡太守','Securing Chengdu & Yi Province','先与张松密迎刘备入蜀，后致书刘璋陈说利害促其投降，平定益州后外统都畿、内为谋主。','Helped guide Liu Bei into Sichuan and persuaded Liu Zhang to surrender Chengdu.'],
+       [219,'汉中','定军山献奇谋助黄忠斩夏侯渊','Architect of victory at Mt. Dingjun','亲随刘备北伐汉中，于定军山精准捕捉战机举旗指挥，一战斩夏侯渊夺取汉中重镇。','Directed the tactical ambush at Mt. Dingjun that slew Xiahou Yuan and won Hanzhong.'],
+       [220,'成都','拜尚书令护军将军病逝谥翼侯','Secretariat Director & early death','刘备进位汉中王后任尚书令，建安二十五年病逝，年四十五，刘备为之流涕连日。','Named Secretariat Director upon Liu Bei’s ascension as King of Hanzhong before passing in 220 CE.']],
+      [219,'史','定军山一旗定汉中与“法孝直若在”的千古长叹','One signal flag wins Hanzhong: Zhuge Liang’s lament for Fa Zheng','公元219年是蜀汉国运最耀眼的顶点：法正的冷峻奇谋配上黄忠的雷霆冲锋，在定军山从曹操手里硬生生夺下汉中。只可惜天不假年，次年法正病逝，蜀汉从此再也无人能替刘备踩住夷陵东征的刹车。','In 219 CE Fa Zheng’s razor-sharp tactics paired with Huang Zhong’s charge to wrest Hanzhong from Cao Cao—making his death a year later an irreparable blow to Shu.',wiki('三國志/卷37')],
+      ['176年','220年']);
+    life('machao','马超','Ma Chao','sanguo',176,222,'孟起 · 锦马超 · 蜀汉五虎上将','Famed northwestern cavalry general & Shu Han Five Tiger General',['马孟起','斄乡侯'],
+      ['《三国志·蜀书·马超传》',wiki('三國志/卷36')],wiki('三國志/卷01'),print('MaChao.jpg',150,40,175,479,800),
+      '马超，字孟起，右扶风茂陵（今陕西兴平）人，东汉名将马援后裔、军阀马腾长子，蜀汉“五虎上将”之一。少年勇冠西凉，深得羌胡诸部敬服。建安十六年（211年）联合韩遂等关中诸将率十万大军于潼关、渭南抗击曹操，亲率精骑突袭几乎生擒曹操，曹操叹曰“马儿不死，吾无葬地也”，终靠贾诩离间计方破关中联军。后马超辗转陇右、汉中，建安十九年（214年）率部归附刘备并进兵成都城下，益州牧刘璋震恐不出十日即开城投降！刘备称帝后拜骠骑将军、领凉州牧、封斄乡侯，章武二年（222年）病逝，年四十七。',
+      'Famed cavalry commander from northwestern China (176–222 CE) and Shu Han Five Tiger General who nearly captured Cao Cao at Tongguan in 211 CE and triggered Chengdu’s surrender upon joining Liu Bei in 214 CE.',
+      '马超归附刘备时，为什么还没开打就把成都吓投降了？','当时益州已激战三年、成都城中仍有精兵三万与一年粮草；但马超威震西凉羌胡的赫赫凶名一到城下，刘璋与益州士民彻底心理崩盘，不到十天便开城出降——堪称三国最著名的“不战而屈人之兵”！','Chengdu still held 30,000 troops and a year’s grain, yet Ma Chao’s fearsome northwestern reputation shattered morale on sight—forcing Liu Zhang’s surrender within ten days.',
+      [[211,'潼关','潼关渭南率西凉铁骑几乎生擒曹操','Nearly capturing Cao Cao at Tongguan','联合韩遂起兵关中，渭南之战以精锐步骑猛袭曹营，逼得曹操叹“马儿不死，吾无葬地”。','Led northwestern cavalry at Tongguan and the Wei River, coming within inches of capturing Cao Cao.'],
+       [214,'成都','归附刘备兵临成都迫刘璋十日开城','Forcing Chengdu’s surrender','密书归附刘备，率军直抵成都城北，益州震恐，刘璋不战开城出降。','Joined Liu Bei and marched to Chengdu’s gates, terrifying Liu Zhang into immediate capitulation.'],
+       [222,'成都','封骠骑将军斄乡侯临终托孤从弟马岱','General of Agile Cavalry & passing','蜀汉建国后拜骠骑将军、领凉州牧，章武二年病逝，临终上疏以从弟马岱托付刘备。','Named General of Agile Cavalry before passing in 222 CE, entrusting his cousin Ma Dai to Liu Bei.']],
+      [211,'史','渭南铁骑与城下威名：补齐蜀汉“五虎上将”','Iron cavalry at the Wei River: completing the Five Tiger Generals','从潼关渭南杀得一代枭雄曹操心惊胆战，到成都城下凭赫赫威名十日定益州，马超一生充满西凉铁骑的苍凉与锋芒。随着马超与黄忠入图，关、张、赵、马、黄“五虎上将”终于在青衫舆图全部聚首！','From terrifying Cao Cao along the Wei River to winning Chengdu by reputation alone, Ma Chao’s arrival alongside Huang Zhong completes all Five Tiger Generals in the atlas.',wiki('三國志/卷36')],
+      ['176年','222年']);
+    life('huangzhong','黄忠','Huang Zhong','sanguo',145,220,'汉升 · 老当益壮 · 定军山斩夏侯渊','Veteran Shu Han Five Tiger General who slew Xiahou Yuan at Mt. Dingjun',['黄汉升','刚侯'],
+      ['《三国志·蜀书·黄忠传》',wiki('三國志/卷36')],wiki('三國志/卷32'),print('Huang_Zhong_Portrait.jpg',105,65,190,464,800),
+      '黄忠，字汉升，南阳（今河南南阳）人，蜀汉“五虎上将”之一，中国历史上“老当益壮”最家喻户晓的化身。早年任刘表部下中郎将镇守长沙攸县，赤壁战后随长沙太守韩玄归附刘备。随刘备入蜀作战时“常先登陷阵，勇毅冠三军”，平定益州后拜讨虏将军。建安二十四年（219年）汉中决战之际，年逾花甲的黄忠在定军山奉法正信号，居高临下鼓噪雷动、推锋必进，一举阵斩曹魏征西将军夏侯渊，大破曹军主力，直接奠定刘备进位汉中王的决定性胜利！刘备特迁其为后将军，与关羽、张飞、马超同列，次年（220年）病逝，追谥刚侯。',
+      'Legendary veteran commander (d. 220 CE) and Shu Han Five Tiger General who led assaults into Sichuan and charged down Mt. Dingjun in 219 CE to slay Wei commander Xiahou Yuan, securing Hanzhong for Liu Bei.',
+      '关羽听说黄忠和自己并列后将军，真的说过“大丈夫终不与老兵同列”吗？','《三国志·费诗传》明载：关羽起初确实不服，脱口怒言“大丈夫终不与老兵同列”，直到费诗举汉高祖拜韩信、萧何曹参不争高下之例劝解，关羽才幡然感悟拜受印绶——这恰恰反衬出黄忠凭实打实的定军山首功赢得了最高军阶！','Yes—the Records note Guan Yu initially bristled at sharing rank with “an old soldier,” until envoy Fei Shi reminded him that loyalty outweighs seniority, highlighting just how monumental Huang Zhong’s triumph at Mt. Dingjun was.',
+      [[209,'长沙','长沙归附刘备老当益壮勇冠三军','Joining Liu Bei in Changsha','原镇守长沙攸县，赤壁战后归附刘备，虽年事已高仍保持惊人武勇（标长沙）。','Entered Liu Bei’s service in Changsha after Red Cliffs, famed for undimmed vigor in advanced years.',['209年 · 长沙归刘备','209 CE; Changsha']],
+       [214,'成都','随刘备入蜀常先登陷阵平定益州','Leading assaults in Sichuan','随军攻取益州葭萌、涪城、绵竹诸城，每战皆身先士卒冲锋陷阵，封讨虏将军（标成都）。','Spearheaded frontline assaults throughout the Sichuan campaign to help secure Chengdu.',['214年 · 入蜀先登（标成都）','214 CE; Chengdu']],
+       [219,'汉中','定军山推锋必进阵斩夏侯渊','Slaying Xiahou Yuan at Mt. Dingjun','建安二十四年于定军山乘高鼓噪冲破曹阵，阵斩夏侯渊定鼎汉中，迁后将军，次年卒。','Charged down Mt. Dingjun in 219 CE to slay Xiahou Yuan, winning Hanzhong and promotion to General of the Rear.']],
+      [219,'史','定军山的一声雷霆：把“老当益壮”写进正史的名将','Thunder at Mt. Dingjun: turning old age into immortal glory','许多名将功成于少年意气，黄忠却在头发花白之际才迎来人生最炽热的一战。公元219年定军山那场居高临下的雷霆冲锋，证明了只要胸中壮志未冷，任何年纪都可以成为传奇。','While most heroes peak in youth, gray-haired Huang Zhong waited until Mt. Dingjun in 219 CE to deliver his thunderous masterpiece.',wiki('三國志/卷36')],
+      ['约145年','220年']);
+
+    path('江东虎臣与赤壁白衣 · 黄盖、太史慈、吕蒙与甘宁','Eastern Wu legends: Chibi, Shenting, Ruxu & Jiangling (193–220 CE)','黄盖赤壁献火攻破曹、太史慈神亭酣战孙策、甘宁百骑劫曹营足敌张辽、吕蒙刮目相待白衣渡江取荆州。','Huang Gai’s fire-ships at Red Cliffs, Taishi Ci’s honor, Gan Ning’s midnight raid and Lü Meng’s white-robed capture of Jiangling.');
+    life('huanggai','黄盖','Huang Gai','sanguo',154,215,'公覆 · 东吴三世老臣 · 赤壁火攻首功','Three-generation Eastern Wu veteran & mastermind of the fire-ship attack at Red Cliffs',['黄公覆'],
+      ['《三国志·吴书·黄盖传》',wiki('三國志/卷55')],wiki('三國志/卷54'),print('HuangGai.jpg',115,25,180,378,800),
+      '黄盖，字公覆，零陵泉陵（今湖南永州）人，历经孙坚、孙策、孙权三世的东吴元老名将，性情刚毅严明、治郡有方，“当官决断，事无留滞”。建安十三年（208年）曹操大军南下压境赤壁，黄盖敏锐看出曹军将战船首尾相连的致命弱点，主动向周瑜献上火攻之计，并亲写诈降书麻痹曹操。决战之日，黄盖准备十艘蒙冲斗舰，内装干荻枯柴、灌满膏油，外蒙赤幔伪装运粮降船，尾系轻捷走舸；趁东南风大起扬帆疾驶曹军水寨，临近二里同时发火，火烈风猛延烧北岸曹营，一举奠定赤壁大捷！战中黄盖中流矢落水，险些遇难幸被救起。后任武陵太守平定蛮夷，卒于官。',
+      'Veteran Eastern Wu general (d. c. 215 CE) who served three generations of the Sun clan and conceived and led the decisive fire-ship attack that shattered Cao Cao’s chained fleet at Red Cliffs in 208 CE.',
+      '历史上的赤壁之战，真的有“周瑜打黄盖——苦肉计”吗？','《三国志·黄盖传》记载了黄盖献火攻计、写诈降书、亲率十艘火船冲阵的完整英勇史实，但正史里并没有周瑜杖打黄盖的“苦肉计”——那是宋元说书人与《三国演义》为增强戏剧张力添上的经典演绎！','The official Records confirm Huang Gai’s fire-ship stratagem and fake surrender letter, but the famous “flogging ruse” was a later theatrical invention popularized by Romance of the Three Kingdoms.',
+      [[195,'建业','追随孙坚孙策平定江东治理难县','Serving three Sun lords in Jiangdong','早年从孙坚起兵，孙策、孙权时屡任难治山越县令，严明果断令盗贼绝迹（标建业）。','Served Sun Jian and Sun Ce across Jiangdong, restoring order to unruly counties.',['约195年 · 辅佐孙氏定江东（标建业）','c. 195 CE; Jiangdong']],
+       [208,'赤壁','献火攻计亲率十艘火船大破曹军','Fire-ship assault at Red Cliffs','建安十三年赤壁决战，亲率满载膏油枯柴的十艘战船诈降纵火，烈焰烧尽曹军连船。','Led ten oil-soaked fire-ships under a southeast wind straight into Cao Cao’s chained fleet at Red Cliffs.'],
+       [212,'长沙','任武陵太守平定巴醴蛮夷卒于官','Governor of Wuling & passing','赤壁功成后加偏将军、领武陵太守，五百守兵大破蛮夷叛军，晚年卒于任上（标湘地长沙）。','Pacified Wuling commandery with just 500 garrison troops before dying in office.',['约212年 · 治武陵平蛮（标湖南）','c. 212 CE; Hunan']]],
+      [208,'史','十艘火船照亮长江：正史里的赤壁首功老将','Ten fire-ships lighting the Yangtze: the true hero of Red Cliffs','不需要演义里的苦肉计衬托，五十多岁的黄盖亲身站在装满膏油与枯柴的火船船头、迎着漫天箭雨冲向曹操数十万大军的铁索战舰，本身就是三国战争史上最滚烫的胆魄。','Even without the novel’s flogging scene, gray-haired Huang Gai standing atop an oil-soaked fire-ship charging into Cao Cao’s fleet remains pure, unforgettable courage.',wiki('三國志/卷55')],
+      ['约154年','约215年']);
+    life('taishici','太史慈','Taishi Ci','sanguo',166,206,'子义 · 东莱信义名将 · 神亭岭战孙策','Eastern Wu archer-general famed for filial loyalty & dueling Sun Ce at Shenting',['太史子义'],
+      ['《三国志·吴书·太史慈传》',wiki('三國志/卷49')],wiki('三國志/卷46'),print('Taishi_Ci_Qing_illustration.jpg',215,85,195,591,800),
+      '太史慈，字子义，东莱黄县（今山东龙口）人，东汉末年至东吴著名武将，以猿臂善射、重信守义名垂青史。早年受北海相孔融厚待其老母，黄巾围北海之际，太史慈单骑突围射杀敌骑，日夜兼程赴平原向刘备请来三千援兵解北海之围。后南下投刘繇，在曲阿神亭岭单枪匹马与孙策酣战，互夺兜鍪手戟不分胜负；归降孙策后自请往抚刘繇散卒，众人皆疑其一去不返，唯有孙策深信不疑，太史慈果然如期率众归来！建安十一年（206年）早逝，年仅四十一岁，临终长叹“丈夫生世，当带七尺之剑，以升天子之阶，今所志未从，奈何而死乎”。',
+      'Renowned archer and Eastern Wu general (166–206 CE) who broke through a siege at Beihai to repay Kong Rong, dueled Sun Ce to a draw at Shenting Ridge, and honored Sun Ce’s trust by returning with surrendered troops.',
+      '太史慈“一诺千金”归降孙策后，为什么所有人都不信他会回来？','太史慈刚从敌营被俘不久就主动请缨去招抚旧主刘繇残部，诸将都觉得这是放虎归山；但孙策看穿太史慈“青州名士、以信义为先”的本色，亲自送别相约六十日，结果太史慈真的如期率兵而归，成为乱世君臣互信佳话！','Everyone warned Sun Ce not to let a newly captured enemy ride off to rally his old comrades—yet Sun Ce trusted Taishi Ci’s legendary honor, and he returned right on the sixtieth day as promised.',
+      [[193,'潍坊','北海单骑突围请刘备援兵救孔融','Breaking the siege of Beihai for Kong Rong','为报孔融赡养其母之恩，于黄巾重围中单骑杀出北海，请得刘备援军解围（标潍坊）。','Rode alone through Yellow Turban lines at Beihai to fetch Liu Bei’s relief force for Kong Rong.'],
+       [195,'镇江','曲阿神亭岭单挑孙策棋逢对手','Dueling Sun Ce at Shenting Ridge','随刘繇侦察遇孙策，二人于神亭岭纵马单挑互夺兜鍪手戟，英雄相惜终归东吴。','Matched Sun Ce blow for blow in a legendary duel at Shenting Ridge before entering Wu service.'],
+       [206,'建业','镇抚南疆如期履约早逝年四十一','Loyalty & untimely death at 41','历任建昌都尉拒刘磐、曹操亲书赠当归欲招之而不动，建安十一年病逝于江东（标建业）。','Rejected Cao Cao’s overtures and held Wu’s southern frontier before dying at forty-one in 206 CE.',['206年 · 卒于江东（标建业）','206 CE; Jiangdong']]],
+      [195,'史','神亭岭的英雄相惜与“当带七尺之剑”的壮志','Hero meets hero at Shenting Ridge: Taishi Ci’s honor','在尔虞我诈、朝秦暮楚的三国乱世里，太史慈像一道清冽的剑光：救孔融是报恩，战孙策是豪气，如期归营是信义。纵使四十一岁英年早逝，那句“带七尺之剑，以升天子之阶”仍激荡千年。','In an age of shifting loyalties, Taishi Ci shone with rare clarity—repaying kindness at Beihai, honoring his word to Sun Ce, and leaving a timeless rallying cry of heroic ambition.',wiki('三國志/卷49')],
+      ['166年','206年']);
+    life('lvmeng','吕蒙','Lü Meng','sanguo',178,219,'子明 · 刮目相待 · 白衣渡江取荆州','Eastern Wu Grand Commander famed for self-education & the White-Robe capture of Jiangling',['吕子明','吴下阿蒙'],
+      ['《三国志·吴书·吕蒙传》',wiki('三國志/卷54')],wiki('資治通鑑/卷068'),print('Lu_Meng.jpg',140,45,190,591,800),
+      '吕蒙，字子明，汝南富陂（今安徽阜南）人，继周瑜、鲁肃之后东吴第三任大都督。少年贫苦从军，虽勇猛过人却未曾读书；孙权劝其涉猎史书后，吕蒙发愤苦读《孙子》《左传》《史记》《汉书》，学识竟令儒将鲁肃惊叹“非复吴下阿蒙”，吕蒙笑答“士别三日，即更刮目相待”！建安二十四年（219年）关羽北伐襄樊之际，吕蒙巧妙装病回建业令年轻的陆逊接任以麻痹关羽，随即率精兵穿白衣摇橹伪装商船潜渡长江，一夜袭取荆州公安、江陵！入城后秋毫无犯、优抚关羽将士家眷，令关羽大军不战瓦解。未及受封即病逝，年仅四十二岁。',
+      'Eastern Wu’s third Grand Commander (178–219 CE) who transformed from an unlettered fighter into a scholar-general (“look with new eyes after three days apart”) and seized Jing Province via his 219 CE White-Robe Crossing.',
+      '“吴下阿蒙”和“士别三日，即更刮目相待”最初是吕蒙和谁的对话？','正是吕蒙与鲁肃！鲁肃原本把吕蒙当成一介武夫，过寻阳拜访时与吕蒙纵论荆州战略，吕蒙随口提出五条奇策，惊得鲁肃拍着他的背大叹“非复吴下阿蒙”，吕蒙便回敬了这句激励千年的学习名言！','It was a conversation with Lu Su—astonished when the formerly unlettered Lü Meng rattled off five masterstrokes for Jing Province, Lu Su exclaimed he was no longer “the old A-Meng of Wu.”',
+      [[210,'建业','听孙权劝学发愤苦读令鲁肃刮目','Scholarly transformation praised by Lu Su','虚心接受孙权劝学，博览经史兵书，鲁肃过寻阳论政惊叹“非复吴下阿蒙”（标建业）。','Studied classics and military history relentlessly at Sun Quan’s urging, astounding Lu Su.',['约210年 · 发愤劝学（标建业）','c. 210 CE; Jiangdong']],
+       [214,'濡须口','力筑濡须坞助孙权屡拒曹操大军','Building Ruxu Fortress against Cao Cao','力排众议抢筑濡须坞水寨，助孙权屡次稳守江防、抵挡曹操数十万大军南下。','Built the fortified naval base at Ruxu Estuary that repeatedly blunted Cao Cao’s southern invasions.'],
+       [219,'江陵','伪病麻痹关羽白衣渡江袭取荆州','White-Robe Crossing & taking Jiangling','与陆逊配合麻痹关羽，率精兵白衣摇橹夜袭江陵、严纪安民全取荆州，同年冬病逝。','Disguised troops as white-robed merchants to capture Jiangling bloodlessly before dying of illness at forty-two.']],
+      [219,'史','从“吴下阿蒙”到白衣渡江：一场逆袭改写三国版图','From unlettered fighter to White-Robe Crossing: rewriting the map','吕蒙用一生证明了“读书改变格局”的极致力量：不仅从冲锋陷阵的勇将蜕变为统揽全局的大都督，更用一场几乎不流血的心理战与白衣奇袭，替东吴拿下了决定后半段国运的荆州。','Lü Meng proved how self-education can transform a warrior into a grand strategist—winning strategic Jing Province with minimal bloodshed through deception and iron discipline.',wiki('三國志/卷54')],
+      ['178年','219年']);
+    life('ganning','甘宁','Gan Ning','sanguo',175,220,'兴霸 · 锦帆贼 · 百骑劫曹营','Dashing Eastern Wu raider hailed by Sun Quan as equal to Zhang Liao',['甘兴霸','锦帆游侠'],
+      ['《三国志·吴书·甘宁传》',wiki('三國志/卷55')],wiki('三國志/卷54'),print('GanNing.jpg',130,35,180,416,800),
+      '甘宁，字兴霸，巴郡临江（今重庆忠县）人，东吴最具传奇色彩的猛将。少年任侠好游，常率轻侠腰悬铜铃、以锦绣为船帆横行长江，人称“锦帆贼”；二十余岁幡然折节读书，经周瑜、吕蒙力荐归附孙权，一见即献“先取黄祖、再图巴蜀”的宏阔战略！建安十三年破黄祖、赤壁追击曹操、南郡先登夷陵力守孤城；建安十八年（213年）曹操号称四十万大军压境濡须口，甘宁受孙权赐酒米，精选百余死士半夜衔枚潜入曹营斩首数十级，不损一兵一卒鼓吹而还！孙权抚掌盛赞“孟德有张辽，孤有甘兴霸，足相敌也”。约建安二十五年（220年）卒。',
+      'Charismatic Sichuan-born Eastern Wu commander (d. c. 220 CE), once the flamboyant “Brocade-Sail Raider,” who led a hundred-man midnight raid into Cao Cao’s Ruxu camp without a single casualty.',
+      '“百骑劫曹营”之后，孙权为什么拿甘宁跟张辽作对比？','当时曹操阵营最令江东头疼的王牌突击将领就是张辽，而甘宁用一百名死士在四十万曹军大营里来去自如、零伤亡满载而归，证明东吴同样拥有敢死突袭的顶尖战神！','Because Zhang Liao was Cao Cao’s feared shock commander—and Gan Ning’s casualty-free hundred-man raid into a 400,000-strong Wei camp proved Eastern Wu had an equally daring strike general.',
+      [[208,'赤壁','归附孙权破黄祖随周瑜赤壁破曹','Joining Sun Quan & fighting at Red Cliffs','得周瑜、吕蒙举荐归东吴，先破夏口黄祖、继随周瑜大破曹操于赤壁并急袭夷陵。','Joined Sun Quan via Zhou Yu and Lü Meng, helping win Xiakou, Red Cliffs and Yiling.'],
+       [213,'濡须口','百骑夜劫曹营不损一人孙权盛赞','Hundred-man midnight raid at Ruxu','率百余死士夜袭濡须口曹军大营斩首数十且全员生还，孙权赞“足敌张辽”。','Led 100 raiders into Cao Cao’s Ruxu camp at midnight and returned without losing a single man.'],
+       [215,'合肥','合肥之战断后护孙权转危为安','Holding the rear at Hefei','逍遥津危急之际力战断后，令军士引弓发矢保孙权脱险，官至折冲将军，约220年卒。','Fought a valiant rearguard action during the Hefei crisis to shield Sun Quan’s retreat.',['215年 · 合肥断后护主','215 CE; Hefei']]],
+      [213,'史','锦帆游侠与百骑劫曹营：江东最炽烈的锋芒','Brocade-Sail Raider & the hundred-man raid: Wu’s sharpest blade','从长江上系铃挂锦的少年游侠，到折节读书、献策取荆蜀、百骑夜闯曹营的折冲将军，甘宁把江湖豪气与名将韬略熔成一炉，活成了东吴阵营最耀眼的一团烈火。','From flamboyant river rover to disciplined strike commander, Gan Ning fused frontier daring with strategic vision to become Eastern Wu’s brightest blade.',wiki('三國志/卷55')],
+      ['约175年','约220年']);
   }
 
 
