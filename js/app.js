@@ -1867,44 +1867,99 @@
       return `${rMask}:${lMask}:${tMask}`;
     }
 
+    _smoothClosedRingPath(ring) {
+      if (!Array.isArray(ring) || ring.length < 3) return '';
+      const pts = [];
+      for (let i = 0; i < ring.length; i++) {
+        const [px, py] = this.projector.toScreen(ring[i][0], ring[i][1]);
+        if (pts.length) {
+          const prev = pts[pts.length - 1];
+          if (Math.hypot(px - prev[0], py - prev[1]) < 0.08) continue;
+        }
+        pts.push([px, py]);
+      }
+      if (pts.length >= 2) {
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        if (Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.15) pts.pop();
+      }
+      const n = pts.length;
+      if (n < 3) return '';
+      const k = 1 / 6;
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % n];
+        const p3 = pts[(i + 2) % n];
+        const cp1x = p1[0] + (p2[0] - p0[0]) * k;
+        const cp1y = p1[1] + (p2[1] - p0[1]) * k;
+        const cp2x = p2[0] - (p3[0] - p1[0]) * k;
+        const cp2y = p2[1] - (p3[1] - p1[1]) * k;
+        d += `C${cp1x.toFixed(1)} ${cp1y.toFixed(1)},${cp2x.toFixed(1)} ${cp2y.toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d + 'Z';
+    }
+
+    _smoothOpenLinePath(line) {
+      if (!Array.isArray(line) || line.length < 2) return '';
+      const pts = [];
+      for (let i = 0; i < line.length; i++) {
+        const [px, py] = this.projector.toScreen(line[i][0], line[i][1]);
+        if (pts.length) {
+          const prev = pts[pts.length - 1];
+          if (Math.hypot(px - prev[0], py - prev[1]) < 0.08) continue;
+        }
+        pts.push([px, py]);
+      }
+      const n = pts.length;
+      if (n < 2) return '';
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      if (n === 2) {
+        return d + `L${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+      }
+      const k = 1 / 6;
+      for (let i = 0; i < n - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(n - 1, i + 2)];
+        const cp1x = p1[0] + (p2[0] - p0[0]) * k;
+        const cp1y = p1[1] + (p2[1] - p0[1]) * k;
+        const cp2x = p2[0] - (p3[0] - p1[0]) * k;
+        const cp2y = p2[1] - (p3[1] - p1[1]) * k;
+        d += `C${cp1x.toFixed(1)} ${cp1y.toFixed(1)},${cp2x.toFixed(1)} ${cp2y.toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    }
+
     _buildTerrainRivers() {
       if (!this.grpRivers || !this.hydroData) return;
       this.activeHydroMask = this._hydroMask(this.year);
       this.grpRivers.innerHTML = '';
 
-      // 1. Render lakes first (underneath river inflows/outflows)
+      // 1. Render lakes first (underneath river inflows/outflows) with smooth cubic splines
       for (const lk of this.hydroData.lakes || []) {
         if (!this._isHydroVisible(lk, this.year)) continue;
-        const d = (lk.rings || []).map((r) => this.projector.ringToSvgPath(r)).join('');
+        const d = (lk.rings || []).map((r) => this._smoothClosedRingPath(r)).join('');
         if (!d) continue;
-        const lkCls = lk.rank <= 2 ? 'hydro-lake rank-major' : 'hydro-lake';
+        const paleoCls = lk.vanish ? ' is-paleo' : '';
+        const lkCls = (lk.rank <= 2 ? 'hydro-lake rank-major' : 'hydro-lake') + paleoCls;
         this._svgNode('path', { d, class: lkCls }, this.grpRivers);
       }
 
       // 2. Render subtle parchment casing under trunk rivers (Yangtze, Yellow, Huai)
       for (const riv of this.hydroData.rivers || []) {
         if (riv.rank !== 1 || !this._isHydroVisible(riv, this.year)) continue;
-        let d = '';
-        for (const line of riv.lines || []) {
-          for (let i = 0; i < line.length; i++) {
-            const [px, py] = this.projector.toScreen(line[i][0], line[i][1]);
-            d += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1);
-          }
-        }
+        const d = (riv.lines || []).map((line) => this._smoothOpenLinePath(line)).join('');
         if (!d) continue;
         this._svgNode('path', { d, class: 'hydro-river-casing' }, this.grpRivers);
       }
 
-      // 3. Render river strokes by rank hierarchy
+      // 3. Render river strokes by rank hierarchy with smooth cubic splines
       for (const riv of this.hydroData.rivers || []) {
         if (!this._isHydroVisible(riv, this.year)) continue;
-        let d = '';
-        for (const line of riv.lines || []) {
-          for (let i = 0; i < line.length; i++) {
-            const [px, py] = this.projector.toScreen(line[i][0], line[i][1]);
-            d += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1);
-          }
-        }
+        const d = (riv.lines || []).map((line) => this._smoothOpenLinePath(line)).join('');
         if (!d) continue;
         const rankCls =
           riv.rank === 1
@@ -1978,6 +2033,11 @@
         forceState !== undefined ? Boolean(forceState) : !this.satelliteMode;
       if (this.svg) {
         this.svg.classList.toggle('satellite-active', this.satelliteMode);
+        if (this.svg.style && this.svg.style.setProperty) {
+          const z = 1000 / ((this.camera && this.camera.w) || 1000);
+          const satHydroFade = z <= 1.65 ? 1 : z >= 3.6 ? 0 : (3.6 - z) / (3.6 - 1.65);
+          this.svg.style.setProperty('--sat-hydro-fade', satHydroFade.toFixed(3));
+        }
       }
       if (this.grpSatellite) {
         this.grpSatellite.classList.toggle('is-hidden', !this.satelliteMode);
@@ -9921,6 +9981,12 @@
       this._lastViewportWidth = vw;
       this._typoDirty = false;
       const z = 1000 / this.camera.w;
+      if (this.svg && this.svg.style && this.svg.style.setProperty) {
+        // In satellite mode, smoothly fade coarse vector rivers & modern lakes as zoom increases
+        // so real high-res satellite shorelines (Yangtze, Dongting, Poyang, Taihu) shine through cleanly.
+        const satHydroFade = z <= 1.65 ? 1 : z >= 3.6 ? 0 : (3.6 - z) / (3.6 - 1.65);
+        this.svg.style.setProperty('--sat-hydro-fade', satHydroFade.toFixed(3));
+      }
       const isNarrowMobile = vw <= 640;
       const isMobile = vw <= 900;
       const mobileTypoBoost = isNarrowMobile ? 1.46 : isMobile ? 1.22 : 1.0;

@@ -551,16 +551,34 @@ h2 {
   stroke: rgba(255, 242, 206, 0.78);
 }
 #atlas-svg.satellite-active .hydro-river {
-  stroke: #6fd3ff;
-  stroke-opacity: 0.88;
+  stroke: #7cd8ff;
+  stroke-opacity: calc(0.62 * var(--sat-hydro-fade, 1));
+  transition: stroke-opacity 0.16s ease;
 }
 #atlas-svg.satellite-active .hydro-river-casing {
-  stroke: rgba(8, 22, 36, 0.55);
+  stroke: rgba(8, 22, 36, 0.44);
+  stroke-opacity: calc(0.54 * var(--sat-hydro-fade, 1));
+  transition: stroke-opacity 0.16s ease;
 }
 #atlas-svg.satellite-active .hydro-lake {
-  fill: #4eb8f0;
-  fill-opacity: 0.55;
-  stroke: #8be0ff;
+  fill: #5cc4f5;
+  fill-opacity: calc(0.28 * var(--sat-hydro-fade, 1));
+  stroke: #9be4ff;
+  stroke-opacity: calc(0.48 * var(--sat-hydro-fade, 1));
+  transition: fill-opacity 0.16s ease, stroke-opacity 0.16s ease;
+}
+#atlas-svg.satellite-active .hydro-lake.is-paleo {
+  fill: #5cc4f5;
+  fill-opacity: 0.18;
+  stroke: #b5ecff;
+  stroke-opacity: 0.72;
+  stroke-dasharray: 4 3;
+}
+#atlas-svg.satellite-active .hydro-label {
+  fill: #d8f4ff;
+  stroke: rgba(6, 18, 30, 0.92);
+  stroke-width: 2.8px;
+  paint-order: stroke fill;
 }
 #atlas-svg.satellite-active .settlement-label,
 #atlas-svg.satellite-active .polity-label,
