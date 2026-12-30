@@ -2704,7 +2704,13 @@
         if(sm.reopen)bar.append(button(t(a,'‹ 返回专题弹窗','‹ Back to modal'),'cj-link',()=>sm.reopen()));
         if(sm.toggle)bar.append(button(sm.phaseOnly?t(a,'展开全专题（'+sm.totalPhases+' 幕）','Show all '+sm.totalPhases+' phases'):t(a,'仅看本幕','Current phase only'),'cj-link',()=>sm.toggle()));
         const routesOn=a.showSpecialRoutes!==false;
-        bar.append(button(routesOn?t(a,'隐藏路线箭头','Hide route arrows'):t(a,'显示路线箭头','Show route arrows'),'cj-link'+(routesOn?' is-active':''),()=>a.toggleSpecialRoutes()));
+        const routeBtn=button(routesOn?t(a,'隐藏路线箭头','Hide route arrows'):t(a,'显示路线箭头','Show route arrows'),'cj-link'+(routesOn?' is-active':''),()=>{
+          a.toggleSpecialRoutes();
+          const on=a.showSpecialRoutes!==false;
+          routeBtn.textContent=on?t(a,'隐藏路线箭头','Hide route arrows'):t(a,'显示路线箭头','Show route arrows');
+          routeBtn.classList.toggle('is-active',on);
+        });
+        bar.append(routeBtn);
         bar.append(button(t(a,'专题总览馆 · '+specialMapsCatalog.length+' 幅','All '+specialMapsCatalog.length+' maps'),'cj-link',()=>showMapsHub(a)));
         lore.prepend(bar);
         if(p.stops?.some(e=>e.period))lore.append(el('small','cj-disclaimer',t(a,
