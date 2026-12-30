@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5219,6 +5219,161 @@
        [-444,'曲阜','技艺传世尊中华土木百工祖师','Legacy of Chinese craftsmanship','晚年归鲁传艺，其榫卯木构与精密机械精神影响中华营造两千余年。','Passed his craft down in Lu, inspiring over two millennia of Chinese timber architecture and engineering.',['约前444年 · 传艺终老','c. 444 BCE; Lu']]],
       [-445,'史','楚宫九攻九拒：百工巧艺与“非攻”大义的世纪对话','Nine attacks, nine defenses: ingenuity meets the ethics of peace','在楚王宫那场著名的沙盘推演里，鲁班代表了先秦机械工程的最高峰，墨子则代表了和平防御的道德高度。当鲁班最终放下云梯，中国科技史便留下了最动人的一课：技艺越精巧，越需要仁心掌舵。','In Chu’s palace, Lu Ban embodied peak engineering and Mozi embodied defensive ethics—leaving a timeless lesson that technology needs conscience at the helm.',wiki('墨子/卷十三')],
       ['约前507年','约前444年']);
+  }
+
+  // XXXVI. 西周双圣、战国四公子与百家补遗 (13 figures -> 600-figure grand milestone; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,zhanguobaijia:true,
+    title:['西周双圣、战国四公子与百家补遗','Zhou founders, Four Lords of Warring States & School of Names (600 milestone)']});
+  Object.assign(places,{
+    岐山:['Qishan (Zhouyuan), Shaanxi',107.62,34.44],羑里:['Youli (Tangyin), Henan',114.36,35.87],
+    安邑:['Anyi (Xiaxian), Shanxi',111.22,35.14],薛城:['Xue (Tengzhou), Shandong',117.16,35.09],
+    即墨:['Jimo (Pingdu), Shandong',120.23,36.68],登封:['Dengfeng (Guigu), Henan',113.05,34.45],
+    濠梁:['Haoliang (Fengyang), Anhui',117.56,32.87]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('西周双圣与战国变法死义 · 周文王、周武王、李悝与豫让','Zhou founders, Li Kui’s law & Yu Rang (c. 1060–395 BCE)','周文王羑里演《周易》、周武王牧野克商、豫让晋阳死义、李悝著《法经》开启战国变法第一声春雷。','King Wen, King Wu, assassin Yu Rang and legal reformer Li Kui.');
+    life('zhouwenwang','周文王','King Wen of Zhou','chunqiu',-1152,-1056,'姬昌 · 西伯 · 羑里演《周易》','Sage-ruler of early Zhou who laid the moral foundation of the dynasty',['姬昌','西伯昌'],
+      ['《史记·周本纪》与《尚书·无逸》',wiki('史記/卷004')],wiki('周易'),print('King_Wen_of_Zhou_(cropped).jpg',205,180,355,745,800),
+      '周文王，姬姓，名昌，商末周族领袖（西伯）。他在位五十年治理岐山周原，敬老慈幼、礼贤下士，遇虞芮争田而感化自息，天下诸侯归心者三分有二。商纣王忌其贤德，将其囚于羑里（今河南汤阴）七年，司马迁《报任安书》记“文王拘而演《周易》”，相传推演六十四卦卦辞。获释后献洛西之地请除炮烙之刑，渭水礼聘姜子牙为太师，迁都丰邑，为儿子周武王灭商建周奠定决定性根基。',
+      'Leader of the Zhou state (c. 1152–1056 BCE) who won two-thirds of the realm through humane governance at Qishan, expanded the Book of Changes during imprisonment at Youli, and recruited Jiang Ziya.',
+      '“文王拘而演《周易》”是怎么一回事？','《史记》载周文王被商纣王囚禁在河南汤阴羑里七年，在逆境中把伏羲八卦重演为六十四卦并作卦辞；司马迁在《报任安书》里把它列为“圣贤发愤著书”的千古第一例。','Imprisoned by King Zhou of Shang at Youli for seven years, King Wen expanded the eight trigrams into the 64 hexagrams of the Book of Changes—Sima Qian’s supreme model of turning adversity into wisdom.',
+      [[-1080,'岐山','治理周原礼贤下士感化虞芮','Humane rule at Qishan','在岐山周原推行仁政，虞芮二国争田入周境见耕者让畔惭愧自解。','Governed Qishan so humanely that neighboring states settled disputes out of shame upon seeing Zhou customs.',['约前1080年 · 岐山周原','c. 1080 BCE; Qishan']],
+       [-1060,'羑里','囚于羑里七年推演《周易》','Book of Changes at Youli','遭崇侯虎谗言被商纣囚禁羑里，于逆境中研易演卦，后获散宜生营救归周。','Imprisoned at Youli, where tradition holds he composed the hexagram judgments of the Book of Changes.',['约前1060年 · 羑里演易','c. 1060 BCE; Youli']],
+       [-1056,'长安','渭水得姜子牙迁丰邑奠灭商基业','Recruiting Jiang Ziya & Feng','礼聘姜子牙、伐崇侯虎营建丰邑，病逝前嘱太子姬发继志兴周（标长安丰镐）。','Recruited Jiang Ziya and built Feng near Xi’an before passing the Zhou mission to King Wu.',['约前1056年 · 丰邑病逝（标长安）','c. 1056 BCE; Feng']]],
+      [-1060,'文','羑里演《周易》：中华人文理性的第一座灯塔','Youli and the Book of Changes: beacon of Chinese humanism','七年囚禁没有磨灭姬昌的仁心，反倒淬炼出《周易》“天行健，君子以自强不息”的民族脊梁。孔子感叹“文王既没，文不在兹乎”，正因周文王把德政与人文刻进了华夏基因。','Seven years of captivity forged the resilient wisdom of the Book of Changes—a moral anchor revered by Confucius and every later dynasty.',wiki('史記/卷004')],
+      ['商末 · 约前1152—前1056','Late Shang, c. 1152–1056 BCE']);
+    life('zhouwuwang','周武王','King Wu of Zhou','chunqiu',-1087,-1043,'姬发 · 牧野克商 · 西周开国之君','Founder of the Western Zhou dynasty & victor at the Battle of Muye',['姬发'],
+      ['《史记·周本纪》与《尚书·牧誓》',wiki('史記/卷004')],wiki('尚書/牧誓'),print('King_Wu_of_Zhou.jpg',130,260,120,362,800),
+      '周武王，姬姓，名发，周文王次子，西周王朝开国君主。即位后定都镐京（今西安长安区），尊姜子牙为师尚父、任周公旦辅政。观兵孟津后，约前1046年（夏商周断代工程定年）率庸、蜀、羌、髳、微、卢、彭、濮等八国联军东进，于牧野（今河南新乡）誓师作《牧誓》，一战击溃商纣王，建立延续近八百年的周朝。克商后他散鹿台之财、发巨桥之粟赈济百姓，推行分封制安抚天下，克商后不久病逝，托孤于周公旦。',
+      'Founder of the Western Zhou dynasty (r. c. 1046–1043 BCE) who united western allies at the Battle of Muye to overthrow Shang, redistributed royal granaries, and established the Zhou feudal order.',
+      '出土青铜器“利簋”怎么证实了武王伐纣的具体时间？','1976年陕西临潼出土的西周早期青铜器“利簋”底部铸有33字铭文：“武王征商，唯甲子朝，岁鼎，克昏夙有商”——与《尚书·牧誓》“时甲子昧爽”完全吻合，成为夏商周断代工程定年前1046年的关键铁证！','Unearthed in 1976, the Li Gui bronze vessel carries a 33-character inscription recording King Wu’s victory on a jiazi dawn—matching the Classic of Documents verbatim and anchoring 1046 BCE.',
+      [[-1050,'长安','定都镐京尊姜尚周公整军备战','Preparing at Haojing','继周文王遗志营建镐京，以姜子牙为师尚父、周公旦为辅，蓄势待发。','Established Haojing near Xi’an and rallied Jiang Ziya and the Duke of Zhou.',['约前1050年 · 镐京蓄势','c. 1050 BCE; Haojing']],
+       [-1046,'牧野','甲子昧爽牧野誓师克商建周','Battle of Muye (c. 1046 BCE)','率诸侯联军于牧野大破商军，铭文见利簋“武王征商，唯甲子朝”，西周建立。','Defeated Shang at Muye on a jiazi dawn—corroborated by the Li Gui bronze—founding the Zhou dynasty.',['约前1046年 · 牧野之战','c. 1046 BCE; Muye']],
+       [-1043,'长安','分封诸侯定鼎中原病逝镐京','Enfeoffment & passing','克商后分封齐鲁燕卫宋等国、放马华山，克商后不久病逝镐京，周公摄政。','Enfeoffed Qi, Lu and other states before dying in Haojing and entrusting young King Cheng to the Duke of Zhou.',['约前1043年 · 镐京病逝','c. 1043 BCE; Haojing']]],
+      [-1046,'史','利簋铭文与《牧誓》：公元前1046年的甲子黎明','The Li Gui bronze and Muye: dawn of the Zhou dynasty','三千多年前那个甲子日的黎明，牧野战场上的战车尘烟不仅终结了残酷的人祭商代，更开启了礼乐文明与“天命靡常、唯德是辅”的八百年周代纪元。','On that jiazi morning in c. 1046 BCE, victory at Muye ended Shang human sacrifice and inaugurated eight centuries of Zhou ritual civilization.',wiki('史記/卷004')],
+      ['商末周初 · 约前1087—前1043','Early Western Zhou, c. 1087–1043 BCE']);
+    life('yurang','豫让','Yu Rang','chunqiu',-490,-448,'晋国义士 · 士为知己者死','Early Warring States assassin famed for “A true knight dies for one who knows him”',['晋豫让'],
+      ['《史记·刺客列传》与《战国策·赵策一》',wiki('史記/卷086')],wiki('戰國策/趙策一'),print('Yu_Rang_cuts_the_robe,_ascribed_Nobukazu.jpg',150,255,155,800,590),
+      '豫让，春秋战国之交晋国人，司马迁《史记·刺客列传》五大刺客之一。早年曾事范氏、中行氏而默默无闻，后归智伯瑶，深得智伯“以国士遇我”之礼重。前453年晋阳之战，赵襄子联合韩、魏两家灭智伯并漆其头为饮器，成为“三家分晋”开端。豫让遁入山中立誓：“嗟乎！士为知己者死，女为悦己者容！”他先化名刑徒入厕行刺未遂，被赵襄子义释；继而漆身为厉、吞炭为哑令妻子亦不相识，伏于桥下再刺仍败，临死请击赵襄子衣三跃以报智伯，随后伏剑自刎。',
+      'Famed knight-errant of Jin (5th c. BCE) who scarred his skin with lacquer and swallowed hot charcoal to disguise himself in his quest to avenge patron Zhi Bo, declaring “A knight dies for one who truly knows him.”',
+      '“士为知己者死”这句话为什么穿越两千四百年依然震撼人心？','豫让曾解释：范氏、中行氏待我如普通众人，故以众人报之；智伯待我如国士，故必以国士报之！这无关盲从愚忠，而是先秦“士”阶层把人格尊严与知遇之恩看得重于生命的极致体现。','He explained that he repaid ordinary masters ordinarily, but repaid Zhi Bo—who treated him as a peerless statesman—with his life, crystallizing pre-Qin personal honor.',
+      [[-453,'晋阳','晋阳之战智伯败亡立誓报恩','Fall of Zhi Bo at Jinyang','赵韩魏三家水灌晋阳灭智伯，豫让遁山誓言“士为知己者死”。','After Zhi Bo fell in the 453 BCE flood siege of Jinyang, Yu Rang vowed to avenge his patron.'],
+       [-450,'晋阳','漆身为厉吞炭为哑伏桥刺赵襄子','Lacquer & charcoal disguise','不惜毁容变声伏于赤桥下再刺赵襄子，马惊败露被擒。','Disfigured his face with lacquer and ruined his voice with charcoal before his ambush beneath the bridge failed.',['约前450年 · 晋阳赤桥','c. 450 BCE; Jinyang']],
+       [-448,'晋阳','三击襄子衣报智伯伏剑自刎','Striking the robe & suicide','赵襄子感其义气脱衣与之，豫让拔剑三跃击衣曰“吾可以下报智伯矣”，遂自刎。','Granted Zhao Xiangzi’s robe out of respect, he struck it thrice in fulfillment of his vow and fell on his sword.',['约前448年 · 击衣自刎','c. 448 BCE; Jinyang']]],
+      [-453,'史','漆身吞炭与击衣三跃：三家分晋阴影下的国士之风','Lacquer, charcoal and three strikes: honor amid Jin’s partition','三家分晋拉开了战国兼并的血腥序幕，豫让却用“拔剑三跃击衣”为那个尚重信义的时代留下了最悲壮的一笔——连他的死敌赵襄子也由衷赞叹其为“义士”。','As the partition of Jin ushered in ruthless Warring States politics, Yu Rang’s fierce fidelity moved even his intended target to honor him as a righteous knight.',wiki('史記/卷086')],
+      ['春秋战国之交 · 约前490—前448','Jin transition, c. 490–448 BCE']);
+    life('likui','李悝','Li Kui','zhanguo',-455,-395,'战国变法鼻祖 · 《法经》作者','Pioneer of Warring States reform & author of China’s first systematic legal code',['李克'],
+      ['《汉书·食货志》与《晋书·刑法志》',wiki('漢書/卷024上')],wiki('晉書/卷030'),print('Li_Kui.jpg',165,30,195,526,800),
+      '李悝，战国初期魏国著名政治家、法家先驱，曾任魏文侯相（前422年前后起主持变法），比商鞅变法早约六十年，被公认为“战国变法第一人”。他在魏国废除旧贵族世卿世禄、推行“食有劳而禄有功”；创行“尽地力之教”精耕细作与“平籴法”——丰年官府平价收购余粮、荒年平价抛售，既护农民又稳粮价；更汇集列国刑律编撰中国历史上第一部系统成文法典《法经》六篇（盗、贼、囚、捕、杂、具），后来商鞅正是携带《法经》入秦变法，直接奠定秦汉律令体系。',
+      'Chief minister of Marquis Wen of Wei (455–395 BCE) and pioneer of Warring States reform sixty years before Shang Yang, who invented state grain-price stabilization and authored the six-chapter Canon of Laws.',
+      '李悝的“平籴法”在两千四百年前有多超前？','他精准算过五口之家耕百亩的收支账，发现粮价太贱伤农、太贵伤民，于是设计国家粮仓按大熟、中熟、小熟分级收储，遇荒年按原价投放——堪称世界最早的现代宏观农产品平准基金！','Calculating a five-person farm’s exact annual budget, he built state granaries that bought surplus in bumper years and sold at par in famines—one of the world’s earliest macroeconomic price-stabilization systems.',
+      [[-403,'安邑','辅魏文侯推行尽地力与平籴法','Reforms under Marquis Wen','在魏都安邑推行废世禄、尽地力、平籴法，使魏国成为战国初年第一强国。','Enacted meritocratic appointments, intensive farming and grain stabilization in Wei’s capital Anyi.',['前403年前后 · 魏都安邑变法','c. 403 BCE; Anyi']],
+       [-400,'安邑','集列国刑律撰成首部法典《法经》','Compiling the Canon of Laws','总结各国律令编成《法经》六篇，为商鞅入秦改法为律提供蓝本。','Synthesized interstate statutes into China’s first systematic legal code, the six-part Canon of Laws.',['约前400年 · 撰成《法经》','c. 400 BCE; Anyi']],
+       [-395,'安邑','魏国首霸中原卒于安邑','Wei’s early hegemony & passing','魏国在李悝、吴起文武协同下称雄战国初年，约前395年卒。','Left Wei as the premier power of the early Warring States before passing around 395 BCE.',['约前395年 · 卒于魏','c. 395 BCE; Wei']]],
+      [-400,'政','《法经》与平籴法：比商鞅早六十年的战国第一变法','The Canon of Laws & grain stabilization: China’s first Warring States reform','后来商鞅入秦变法，行囊里揣着的正是李悝写的《法经》。从废除血缘特权到用平籴法稳住五口之家的米缸，李悝在安邑点燃了改变战国走向的第一把制度之火。','Sixty years before Shang Yang carried the Canon of Laws into Qin, Li Kui ignited the institutional revolution that transformed Warring States China.',wiki('漢書/卷024上')],
+      ['前455年','前395年']);
+
+    path('战国四公子全员与强秦复齐 · 孟尝君、平原君、春申君、燕昭王、田单与秦昭襄王','Four Lords, Yan–Qi wars & King Zhaoxiang (284–238 BCE)','孟尝君、平原君、春申君补齐战国四公子全部四人；燕昭王黄金台破齐、田单火牛阵复齐、秦昭襄王五十六年奠一统大局。','Completing all Four Lords alongside King Zhao of Yan, Tian Dan’s fire-oxen and King Zhaoxiang of Qin.');
+    life('mengchangjun','孟尝君','Lord Mengchang','zhanguo',-330,-279,'田文 · 战国四公子 · 鸡鸣狗盗','Lord of Xue & one of the Four Lords of the Warring States',['田文'],
+      ['《史记·孟尝君列传》与《战国策·齐策》',wiki('史記/卷075')],wiki('戰國策/齊策四'),print('孟尝君.png',295,215,140,536,800),
+      '孟尝君，姓田名文，齐威王之孙、靖郭君田婴之子，战国四公子之一。他在封邑薛（今山东滕州）不问贵贱广纳天下宾客，食客常达三千人。前299年应秦昭襄王之邀入秦为相，旋即遭谗软禁将杀，靠门客装狗盗狐白裘献秦王宠姬、效鸡鸣骗开函谷关才惊险逃脱，史称“鸡鸣狗盗”。归齐后力促齐韩魏三国合纵攻破函谷关。其门客冯谖更在薛地替他焚毁债券为民“市义”，经营“狡兔三窟”，使孟尝君终生稳立乱世。',
+      'Tian Wen of Qi (d. 279 BCE), one of the Four Lords of the Warring States, who hosted 3,000 retainers at Xue, escaped Qin through Hangu Pass via “cock-crow and dog-theft,” and earned public loyalty through Feng Xuan’s debt-burning.',
+      '“狡兔三窟”里，冯谖帮孟尝君营造了哪三窟？','第一窟是赴薛城替孟尝君当众烧毁债契收买民心（市义）；第二窟是游说梁惠王高聘孟尝君逼齐王复相；第三窟是请立齐国先王宗庙于薛城，确保薛地永固无忧！','First, burning debt tallies in Xue to win popular devotion; second, leveraging a rival job offer from Wei to restore his Qi ministry; third, housing Qi’s royal ancestral temple in Xue to guarantee its safety.',
+      [[-299,'咸阳','入秦为相靠“鸡鸣狗盗”脱险函谷关','Escape from Qin via Hangu Pass','应秦昭王聘入秦为相，遭忌被囚，赖门客盗白裘、学鸡鸣出函谷关归齐。','Imprisoned while serving as Qin chancellor, escaped Hangu Pass thanks to retainers skilled in stealth and rooster mimicry.'],
+       [-296,'临淄','合纵齐韩魏攻入函谷关迫秦割地','Three-state coalition against Qin','归齐为相，合纵韩魏三国联军攻入函谷关，一度迫使强秦屈服。','Returned as Qi chancellor and led a Qi–Han–Wei coalition through Hangu Pass against Qin.'],
+       [-279,'薛城','薛地养士三千冯谖市义终老','Retainers & debt-burning at Xue','封于薛城养士三千，得冯谖烧券市义经营三窟，前279年卒于薛。','Maintained 3,000 retainers at Xue until his death in 279 BCE, remembered for Feng Xuan’s debt-burning.']],
+      [-299,'史','鸡鸣狗盗与烧券市义：不拘一格的战国养士风云','Cock-crow, dog-theft & burning debts: the art of hosting talent','世人常轻视“鸡鸣狗盗”乃雕虫小技，却忘了孟尝君在咸阳险境中救命的正是这些被名门看不起的小人物；而冯谖替他烧掉的那些债契，更道破了乱世最稳固的城墙永远是人心。','Mocked as petty tricks, the humble talents of his retainers saved his life at Hangu Pass—while burning peasants’ debts proved popular goodwill is the strongest fortress.',wiki('史記/卷075')],
+      ['约前330年','前279年']);
+    life('pingyuanjun','平原君','Lord Pingyuan','zhanguo',-308,-251,'赵胜 · 战国四公子 · 毛遂自荐','Prince Zhao Sheng of Zhao & one of the Four Lords of the Warring States',['赵胜'],
+      ['《史记·平原君虞卿列传》',wiki('史記/卷076')],wiki('戰國策/趙策三'),print('NJlib-0026095-0001_東周列國志二十七卷一百八回圖二卷_(平原君).jpg',275,165,140,577,800),
+      '平原君，嬴姓赵氏，名胜，赵武灵王之子、赵惠文王之弟，战国四公子之一。他喜宾客、三任赵相，门下食客数千人，礼待公孙龙等名士，甚至曾应门客之谏斩杀嘲笑跛足贤士的爱妾以示诚意。前257年长平惨败后秦军兵临邯郸，赵国危在旦夕，平原君挑选二十位门客赴楚求救，下客毛遂挺身“毛遂自荐”，在楚廷按剑促成合纵救赵；同时平原君倾尽家财犒军、散家仆入行伍，又致书姻亲魏信陵君终迎救兵解邯郸之围。',
+      'Prince Zhao Sheng of Zhao (c. 308–251 BCE), one of the Four Lords, who took volunteer retainer Mao Sui to forge a rescue alliance with Chu and rallied Handan’s citizens during the desperate 257 BCE Qin siege.',
+      '成语“脱颖而出”和“毛遂自荐”就发生在平原君府上吗？','正是！平原君说贤士如锥处囊中，其末立见；毛遂朗声回答：“臣乃今日请处囊中耳，使遂蚤得处囊中，乃颖脱而出，非特其末见而已！”随后果然在楚王殿上按剑促成楚赵合纵！','Yes—when Lord Pingyuan said real talent pokes through a bag like an awl’s tip, Mao Sui replied that once placed in the bag he would burst out hilt and all—then proved it at the Chu court.',
+      [[-298,'邯郸','三任赵相邯郸广招天下食客','Three-time Chancellor in Handan','受封平原君，在邯郸喜宾客、礼遇公孙龙与虞卿，食客常达数千。','Served thrice as Zhao chancellor in Handan, hosting thousands of retainers and philosophers.'],
+       [-257,'寿春','携“毛遂自荐”赴楚定合纵救赵','Forging the Chu alliance with Mao Sui','秦围邯郸之际率毛遂等二十人赴楚，毛遂按剑说服楚考烈王发兵救赵（标楚地）。','Led Mao Sui to the Chu court, securing vital military aid for besieged Handan.',['前257年 · 携毛遂使楚（标楚地）','257 BCE; Chu court']],
+       [-257,'邯郸','倾尽家财守邯郸迎信陵春申解围','Defending Handan to victory','听李同之计散家财编妻妾入卒伍死守邯郸，终迎魏楚联军大破秦师，前251年卒。','Emptied his treasury to rally Handan’s defenders until Wei and Chu armies broke the Qin siege.']],
+      [-257,'史','毛遂自荐与倾家守邯郸：长平劫后的绝境自救','Mao Sui & the defense of Handan: survival after Changping','长平之战赵国痛失四十万壮丁，换作常人早已绝望降秦；平原君却在邯郸绝境中既能听进毛遂的自荐、又能散尽家财与百姓共守危城，硬生生替赵国续命近三十年。','After Changping cost Zhao 400,000 men, Lord Pingyuan listened to an overlooked retainer and emptied his own estate to save Handan, extending Zhao’s life by three decades.',wiki('史記/卷076')],
+      ['约前308年','前251年']);
+    life('chunshenjun','春申君','Lord Chunshen','zhanguo',-314,-238,'黄歇 · 战国四公子 · 上海“申城”由来','Chu Chancellor Huang Xie, last of the Four Lords & namesake of Shanghai',['黄歇'],
+      ['《史记·春申君列传》',wiki('史記/卷078')],wiki('戰國策/楚策四'),print('春申君.png',200,190,145,538,800),
+      '春申君，黄姓，名歇，楚国江夏人，战国四公子之一，楚考烈王时期执政二十余年的楚相。前263年他陪同楚太子完入秦为质，闻楚顷襄王病笃，冒死设计让太子乔装逃归楚国即位，自己独留咸阳面对秦昭王震怒，终以忠勇感化秦王安全返楚。出任楚相后封淮北十二县，后自请改封江东吴地（今苏州、上海一带），大兴水利、疏浚黄歇浦（今黄浦江），上海简称“申”与“申城”即由此而来。前257年发兵救赵、前241年统五国合纵最后一次攻秦。前238年遭李园伏杀于寿春棘门。',
+      'Chu’s long-serving chancellor Huang Xie (314–238 BCE), completing the Four Lords, who risked death in Qin to return his prince home, led the last five-state coalition against Qin, and dredged waterways that gave Shanghai its nickname “Shen.”',
+      '上海的简称“申”和黄浦江真的都来自春申君黄歇吗？','正是！史载春申君受封江东吴地时大力整治太湖下游水患，开凿疏浚的大河被百姓纪念为“黄歇浦”“春申江”（即今日黄浦江），上海至今保留简称“申”及“申城”美誉。','Yes—his flood-control dredging in his Jiangnan fief earned the Huangpu River the name “Huang Xie’s Creek” and gave modern Shanghai its enduring abbreviation “Shen.”',
+      [[-263,'咸阳','冒死遣楚太子完逃归独留咸阳','Risking life in Xianyang','质秦期间设计助楚太子完逃归继位，自留咸阳坦然面对秦王，以忠义获释归楚。','Helped the Chu heir escape captivity in Xianyang while staying behind to face King Zhaoxiang’s wrath.'],
+       [-248,'上海','改封江东兴修水利留“黄歇浦”','Dredging waterways in Jiangnan','自请改封江东吴地，筑城治水惠泽江南，黄浦江与上海简称“申”由此传世。','Resettled his fief in Jiangnan, building floodworks that gave Shanghai its name “Shen.”'],
+       [-238,'寿春','主持末次五国合纵后遇害寿春','Last coalition & ambush in Shouchun','前241年率楚赵魏韩卫五国最后合纵攻秦，前238年楚考烈王崩时遭李园伏杀于寿春。','Led the final five-state coalition against Qin in 241 BCE before falling to a palace ambush in Shouchun.']],
+      [-248,'史','从江东黄歇浦到五国末次合纵：战国四公子全员齐聚','From Shanghai’s Huangpu to the last coalition: completing the Four Lords','随着春申君、孟尝君、平原君齐聚青衫舆图，战国四公子（齐孟尝、赵平原、魏信陵、楚春申）已全员入列。当今日黄浦江潮水拍岸，两千二百年前黄歇治水江东的回响依然清晰。','With Lord Chunshen, Lord Mengchang and Lord Pingyuan joining Lord Xinling, all Four Lords now stand together in the atlas—their legacy still flowing through Shanghai’s Huangpu River.',wiki('史記/卷078')],
+      ['前314年','前238年']);
+    life('yanzhaowang','燕昭王','King Zhao of Yan','zhanguo',-335,-279,'姬职 · 黄金台千金市骨 · 任乐毅破齐','King of Yan (r. 311–279 BCE) who built the Golden Terrace & humbled Qi',['姬职'],
+      ['《史记·燕召公世家》与《战国策·燕策一》',wiki('史記/卷034')],wiki('戰國策/燕策一'),print('King_Zhao_of_Yan.jpg',170,70,175,423,800),
+      '燕昭王，姬姓，名职，战国时期燕国最具雄才大略的君主（前311—前279年在位）。前314年齐宣王趁燕国“子之之乱”攻破燕都，燕国几近亡国。燕昭王于残破之际即位，卑身厚币求贤雪耻，听从郭隗“千金买千里马骨”之喻，“请自隗始”筑黄金台礼敬贤才，引得乐毅自魏、邹衍自齐、剧辛自赵纷至沓来。苦心经营二十八年后，前284年拜乐毅为上将军统领燕秦韩赵魏五国联军攻入齐都临淄，连下七十余城，将燕国推向历史最盛巅峰。',
+      'Visionary King of Yan (r. 311–279 BCE) who rebuilt a shattered kingdom after Qi’s invasion, erected the Golden Terrace on Guo Wei’s “buy horse bones for a thousand gold” advice, and sent Yue Yi to conquer seventy Qi cities.',
+      '李白诗里常写的“黄金台”就是燕昭王建的吗？','正是！燕昭王为郭隗筑宫师事之（后世称黄金台，在今北京一带），陈子昂《登幽州台歌》、李贺《雁门太守行》“报君黄金台上意”皆用此典，成为中国历史上礼贤下士的最高象征。','Yes—from Chen Zi’ang’s Youzhou Terrace to Li He’s “repaying the lord’s grace atop Golden Terrace,” King Zhao’s pavilion became China’s timeless emblem of honoring talent.',
+      [[-311,'蓟','破国之际即位筑黄金台“千金市骨”','Building the Golden Terrace','子之乱后于残破燕都即位，听郭隗计筑黄金台求贤，乐毅、邹衍、剧辛云集。','Took a ruined throne in Ji and erected the Golden Terrace, drawing Yue Yi and Zou Yan to Yan.'],
+       [-284,'临淄','拜乐毅合五国之师破齐七十余城','Conquering seventy Qi cities','隐忍蓄力二十八年，遣乐毅统五国联军攻克齐都临淄，连下七十余城雪耻。','After twenty-eight years of preparation, sent Yue Yi and five allies to capture Linzi and seventy Qi cities.'],
+       [-279,'蓟','推燕国至极盛前279年薨','Zenith of Yan & passing','又任秦开北破东胡拓地千里、置上谷至辽东五郡，前279年薨于燕。','Expanded Yan a thousand li northeast before passing at the height of Yan’s power in 279 BCE.']],
+      [-311,'政','“请自隗始”与黄金台：弱国逆袭二十八年的用人之道','Start with Guo Wei: twenty-eight years from ruin to triumph','几乎亡国的弱燕之所以能一举击溃东方霸主齐国，秘诀全在燕昭王二十八年如一日的隐忍、尊贤与信任——他把兵权毫无保留地交给外来客卿乐毅，换来了燕国历史上最耀眼的高光时刻。','Rising from near extinction to humble mighty Qi took twenty-eight years of patience and absolute trust in outsider talent like Yue Yi.',wiki('史記/卷034')],
+      ['约前335年','前279年']);
+    life('tiandan','田单','Tian Dan','zhanguo',-315,-250,'安平君 · 即墨火牛阵 · 复齐七十城','Qi commander who used a thousand fire-oxen at Jimo to recover seventy cities',['安平君'],
+      ['《史记·田单列传》',wiki('史記/卷082')],wiki('戰國策/齊策六'),print('田单彩像（清人绘）.jpg',185,205,395,729,800),
+      '田单，战国中后期齐国杰出军事家，原为临淄负责市场管理的小吏（市掾）。前284年燕将乐毅攻破临淄、连下齐七十余城，唯余莒与即墨（今山东平度东南）两座孤城，田单被即墨军民推为统帅坚守五年。前279年燕昭王死、燕惠王立，田单巧施反间计诱使燕王临阵以骑劫取代乐毅，又借“神师”与掘墓之计激怒齐军斗志，遂于深夜驱千余头披五彩龙纹、角绑利刃、尾缚油脂苇束的“火牛阵”猛冲燕营，大破燕军、阵斩骑劫，数月间尽复齐国七十余城，封安平君。',
+      'Low-ranking Qi market clerk turned brilliant general who held besieged Jimo for five years, tricked Yan into dismissing Yue Yi, and unleashed a night stampede of 1,000 fire-oxen in 279 BCE to recover all seventy Qi cities.',
+      '田单复齐的“火牛阵”只是靠动物冲锋吗？','绝非蛮干！火牛阵只是最后临门一脚：之前他先用反间计除掉劲敌乐毅，再用假降麻痹燕将骑劫，又故意引燕军割齐降卒鼻子、掘齐人祖坟彻底激起全城死战怒火，一套心理战组合拳无懈可击！','The fire-oxen were only the climax of a masterclass in psychological warfare—first removing Yue Yi by rumor, then lulling the new commander with fake surrender talks while stoking fierce resolve inside Jimo.',
+      [[-284,'临淄','燕破临淄率族人截车轴铁笼脱险','Escaping Linzi with iron-capped axles','乐毅破齐都时命族人锯短车轴包铁护轮，率众安然突围退守即墨。','Foresaw axle collisions during the panicked flight from Linzi, safeguarding his clan to reach Jimo.'],
+       [-279,'即墨','反间去乐毅夜纵火牛阵大破燕军','Battle of Jimo & fire-oxen','坚守即墨五年后施反间计去乐毅，夜纵千头火牛率五千壮士大破燕军、斩骑劫。','Used counterintelligence to oust Yue Yi, then shattered the Yan camp with a night fire-oxen charge.'],
+       [-278,'临淄','尽复齐国七十余城迎齐襄王返都','Recovering all seventy Qi cities','乘胜追击数月尽复失地七十余城，迎齐襄王还临淄，封安平君，后曾相赵。','Reclaimed every lost city within months, restoring King Xiang to Linzi as Lord Anping.']],
+      [-279,'史','孤城五年与即墨火牛阵：绝境反杀的战争心理学','Five years besieged & fire-oxen at Jimo: mastery of wartime psychology','从临淄菜市场小官到挽狂澜于既倒的复国名将，田单在即墨孤城里把反间计、激将法、佯降术与火牛奇兵环环相扣，写下了中国战争史上最荡气回肠的绝地反击。','From minor market clerk to national savior, Tian Dan wove counterintelligence, morale and shock tactics into China’s most dramatic wartime comeback.',wiki('史記/卷082')],
+      ['约前315年','约前250年']);
+    life('qinzhaoxiangwang','秦昭襄王','King Zhaoxiang of Qin','zhanguo',-325,-251,'嬴稷 · 在位五十六年 · 奠秦一统基业','Longest-reigning King of Qin (r. 306–251 BCE) who broke the six states’ power',['嬴稷','秦昭王'],
+      ['《史记·秦本纪》',wiki('史記/卷005')],wiki('戰國策/秦策三'),print('Heshibi_完璧归赵武氏祠_金石索3.jpg',245,105,165,800,753),
+      '秦昭襄王，嬴姓赵氏，名稷，秦惠文王之子、秦始皇曾祖父，在位长达五十六年（前306—前251年），是秦国历史上在位最久、对统一六国奠基最深的国君。早年由宣太后与穰侯魏冉辅政，前266年听从客卿范雎“远交近攻”与“强干弱枝”之策，收归王权并确立逐个蚕食韩魏赵的大战略；在军事上重用战神白起于伊阙、鄢郢、长平大破强敌，前256年攻灭西周公、迁周室九鼎入咸阳，前251年卒时东方六国已再无力与秦匹敌。',
+      'Longest-reigning ruler of Qin (r. 306–251 BCE) and great-grandfather of Qin Shi Huang, who adopted Fan Ju’s “befriend the distant, attack the near” grand strategy, unleashed Bai Qi, and ended the royal Zhou domain.',
+      '为什么说秦统一六国的真正决胜期是在秦昭襄王时代？','昭襄王在位五十六年间，秦军在白起指挥下先后重创韩魏（伊阙）、攻破楚都郢（鄢郢）、歼灭赵军主力（长平），又灭西周公迁九鼎——等曾孙嬴政即位时，天下统一的大势其实已经不可逆转。','Over fifty-six years his armies broke Han and Wei at Yique, took Chu’s capital Ying, shattered Zhao at Changping, and extinguished Zhou—making his great-grandson’s final conquest virtually inevitable.',
+      [[-293,'咸阳','重用白起伊阙大破韩魏联军','Unleashing Bai Qi against Han & Wei','在位中期启用白起于伊阙斩首二十四万，彻底打破东方三晋对关中的封锁。','Backed Bai Qi’s crushing victory at Yique, breaking the eastern states’ containment of Qin.'],
+       [-266,'咸阳','拜范雎为相确立“远交近攻”战略','Adopting Fan Ju’s grand strategy','采纳范雎“远交近攻”方略并收回宣太后与四贵大权，稳步蚕食中原核心。','Appointed Fan Ju as chancellor, reclaiming royal power and launching Qin’s systematic eastward advance.'],
+       [-256,'洛阳','长平破赵后灭西周公迁九鼎入秦','Ending Zhou & seizing the Nine Tripods','长平之战重创赵国后，前256年遣军攻灭西周公、迁象征王权的九鼎入秦，前251年卒。','Following Changping, extinguished the last Zhou royal enclave at Luoyang and carried the Nine Tripods to Qin.']],
+      [-266,'政','五十六年大布局：“远交近攻”如何锁死六国命运','Fifty-six years of grand strategy: locking in Qin’s unification','秦始皇横扫六国只用了十年，背后却是曾祖父秦昭襄王整整五十六年的战略耐力。配合刚上线的卫星地形图看函谷关与中原平原，便能一眼看穿“远交近攻”如何步步把关中天险变成吞并天下的跳板。','Qin Shi Huang conquered six states in ten years only because his great-grandfather spent fifty-six years turning Guanzhong’s mountain passes into an unstoppable springboard.',wiki('史記/卷005')],
+      ['前325年','前251年']);
+
+    path('战国诸子补遗 · 鬼谷纵横与名家逻辑 · 鬼谷子、惠施与公孙龙','Warring States strategists & School of Names (c. 350–250 BCE)','鬼谷子开纵横捭阖之宗、惠施濠梁观鱼辩无穷、公孙龙“白马非马”精析名实，以第 600 位人物圆满收官先秦百家拼图！','Guiguzi’s diplomacy, Hui Shi’s paradoxes and Gongsun Long’s logic—completing our 600-figure milestone.');
+    life('guiguzi','鬼谷子','Guiguzi','zhanguo',-400,-320,'王诩 · 纵横家宗师 · 捭阖权谋','Legendary Warring States master of diplomacy & persuasion',['王诩','王禅','鬼谷先生'],
+      ['《史记·苏秦列传》与《鬼谷子》',wiki('史記/卷069')],wiki('鬼谷子'),print('仙佛奇蹤_卷一_鬼谷子.png',225,250,150,563,800),
+      '鬼谷子，相传姓王名诩（一说王禅），战国时期著名思想家、纵横家尊奉的开山宗师。《史记·苏秦列传》《张仪列传》明确记载苏秦、张仪“东事师于齐，而习之于鬼谷先生”。相传他隐居阳城鬼谷（今河南登封或淇县云梦山一带，历代地望有异说），精研国际政治心理、游说辩术与权谋韬略。传世《鬼谷子》十二篇系统总结“捭阖”“反应”“内揵”“飞箝”“揣摩”等游说方法，是中国古代最早专门探讨信息博弈与说服心理学的奇书。',
+      'Enigmatic Warring States master of diplomacy (4th c. BCE) named in the Shiji as teacher of Su Qin and Zhang Yi, linked to the treatise Guiguzi on persuasion, intelligence and strategic psychology.',
+      '传世《鬼谷子》一定是战国鬼谷子本人亲笔写的吗？','学界历来严谨辨析：唐代柳宗元曾疑其伪，清代及现代学者多认为该书核心思想源于战国纵横家（苏秦张仪一派）的实用游说秘术，经战国末至汉魏整理成篇，在古代谈判与博弈心理学史上地位独特。','Scholars debate its exact authorship—most view the surviving text as a compilation of genuine Warring States diplomatic techniques edited between late Warring States and Han–Wei times.',
+      [[-360,'登封','隐居鬼谷研习纵横捭阖之术','Secluded study in Ghost Valley','相传隐于河南阳城鬼谷山林，潜心洞察列国合纵连横与人心博弈（标登封示意）。','Tradition places his mountain retreat in Henan’s Ghost Valley, analyzing interstate rivalry and human psychology.',['战国中期 · 阳城鬼谷（传统地望）','Mid-Warring States; Ghost Valley']],
+       [-345,'登封','授徒苏秦张仪开纵横家一脉','Mentoring Su Qin & Zhang Yi','《史记》载苏秦、张仪曾从鬼谷先生受业，后分执合纵连横搅动战国风云。','The Shiji records Su Qin and Zhang Yi studying under Master Guigu before reshaping Warring States politics.',['约前345年 · 授徒纵横','c. 345 BCE; Ghost Valley']],
+       [-330,'洛阳','捭阖揣摩之术流传列国辩坛','Spread of persuasion arts','“捭阖”“揣摩”等游说心法随纵横家传遍中原列国，成《鬼谷子》思想源头。','His methods of probing and opening minds spread across Warring States courts via traveling diplomats.',['约前330年 · 纵横流传（标洛阳）','c. 330 BCE; Luoyang']]],
+      [-345,'文','《鬼谷子》与捭阖之术：两千年前的博弈与说服心理学','Guiguzi and opening/closing: ancient psychology of persuasion','在没有枪炮却步步杀机的战国宫廷里，一席游说就能改变百万人生死。《鬼谷子》把倾听、试探、捕捉对手软肋与顺势引导提炼为“捭阖”“揣摩”，至今仍是东方谈判智慧的奇峰。','In Warring States courts where a single speech could avert or ignite war, Guiguzi distilled listening, probing and persuasion into an enduring classic of strategic psychology.',wiki('史記/卷069')],
+      ['战国中期 · 约前4世纪','Mid-Warring States, c. 4th c. BCE']);
+    life('huishi','惠施','Hui Shi','zhanguo',-370,-310,'惠子 · 魏相 · 名家 · 濠梁知音','Warring States logician, Wei chancellor & closest friend of Zhuangzi',['惠子'],
+      ['《庄子·天下》与《庄子·秋水》',wiki('莊子/天下')],wiki('莊子/秋水'),print('Confucius_and_His_Disciples_Yanzi_and_Huizi_at_the_Apricot_Altar_(Huizi).jpeg',175,285,145,556,800),
+      '惠施，世称惠子，宋国人，战国中期杰出哲学家、政治家，名家“合同异”派核心代表，亦是庄子一生唯一势均力敌的知音。他曾长期担任魏惠王相国，制定魏国法律、主张齐魏“徐州相王”并联合楚齐抗秦。在思想史上，惠施学富五车（“惠施多方，其书五车”），提出著名的“历物十事”——如“至大无外，谓之大一；至小无内，谓之小一”“日方中方睨，物方生方死”“泛爱万物，天地一体也”，揭示了时空相对性与宇宙整体观。他与庄子在安徽濠梁上关于“鱼之乐”的对话，成为中国哲学最迷人的名场面。',
+      'Chancellor of Wei and leading logician of the School of Names (c. 370–310 BCE), famed for his “five cartloads of books,” Ten Theses on relativity and infinity, and the immortal “joy of fish” dialogue with Zhuangzi.',
+      '成语“学富五车”最初形容的就是惠施吗？','正是！《庄子·天下》开篇写“惠施多方，其书五车”——当时竹简笨重，能装满五辆马车的藏书与见识堪称战国百科全书式学者；而他与庄子的辩论更成就了中国哲学最温暖的友谊。','Yes—Zhuangzi wrote that Hui Shi’s learning filled “five cartloads of bamboo slips,” coining China’s favorite idiom for vast erudition.',
+      [[-334,'大梁','出任魏惠王相主持齐魏合纵','Chancellor of Wei in Daliang','在大梁辅佐魏惠王变通外交、促成齐魏相王，试图以合纵抗衡强秦。','Served King Hui of Wei in Daliang, drafting laws and building coalitions to check Qin.'],
+       [-330,'濠梁','与庄子濠梁观鱼辩“子非鱼”','Joy of fish debate at Haoliang','与挚友庄子漫步濠水石桥，展开“子非鱼，安知鱼之乐”千古哲学思辨。','Walked the bridge over the Hao River with Zhuangzi in China’s most beloved philosophical dialogue.',['约前330年 · 濠梁观鱼','c. 330 BCE; Haoliang']],
+       [-315,'大梁','倡“历物十事”与天地一体观','Ten Theses on cosmos & relativity','以“至大无外、至小无内”“泛爱万物，天地一体也”奠定先秦名家与自然哲学高峰。','Articulated his Ten Theses on infinity, relativity and cosmic unity before passing around 310 BCE.',['约前315年 · 著书论辩','c. 315 BCE; Daliang']]],
+      [-330,'文','“学富五车”与濠梁观鱼：庄子一生唯一的哲学对手','Five cartloads of books & Haoliang: Zhuangzi’s sole philosophical peer','惠施去世后，庄子路过他的坟墓，讲了“郢人运斤成风”的故事，轻叹“自夫子之死也，吾无以为质矣”。没有惠施锋利缜密的逻辑追问，庄子汪洋恣肆的哲思便少了一半光彩。','After Hui Shi died, Zhuangzi sighed beside his grave that he had lost the only partner sharp enough to test his mind—proving great philosophy thrives on spirited friendship.',wiki('莊子/天下')],
+      ['约前370年','约前310年']);
+    life('gongsunlong','公孙龙','Gongsun Long','zhanguo',-320,-250,'子秉 · 名家 · “白马非马”','Warring States logician of Zhao famed for “A white horse is not a horse”',['公孙子','龙子石'],
+      ['《史记·孟子荀卿列传》与《公孙龙子》',wiki('公孫龍子')],wiki('史記/卷074'),print('至聖先賢半身像_冊-039-公孫龍.jpg',155,305,295,568,800),
+      '公孙龙，字子秉，战国中后期赵国人，名家“离坚白”派代表人物，中国古代逻辑学与语言哲学的先驱。他长期客居赵国平原君门下，倡导“偃兵”（反对侵略战争），曾亲自游说燕昭王与赵惠文王止战息民。其代表作《公孙龙子》现存《白马论》《坚白论》《指物论》等六篇，以石破天惊的“白马非马”命题，敏锐区分了“颜色（白）”与“形体（马）”、概念外延与内涵、个别与一般之间的逻辑界限，开启中国先秦纯粹逻辑分析的先河。',
+      'Zhao logician and guest of Lord Pingyuan (c. 320–250 BCE) who advocated disarmament and pioneered formal conceptual analysis in China with his famous paradox “A white horse is not a horse.”',
+      '“白马非马”真的是无理取闹的诡辩吗？','恰恰相反！公孙龙指出：“马”指形体，“白”指颜色；你要“马”时黄马黑马都行，你要“白马”时黄马黑马就不行——可见“白马”与“马”的外延并不等同！在两千三百年前就触及集合论与概念逻辑，堪称惊人的思想超前。','Not sophistry at all: he showed that “horse” denotes shape while “white” denotes color, so the concept “white horse” has a narrower logical extension than “horse”—a remarkably early insight into formal logic.',
+      [[-295,'邯郸','客居平原君门下提“白马非马”','White Horse discourse in Handan','在赵都邯郸受平原君礼遇，撰《白马论》《坚白论》精析名实概念。','Hosted by Lord Pingyuan in Handan, where he formulated his landmark logical essays.',['约前295年 · 邯郸论辩','c. 295 BCE; Handan']],
+       [-284,'蓟','游说燕昭王与赵惠文王倡“偃兵”','Advocating peace in Yan & Zhao','奔走燕赵之间力主“偃兵”息战，希望以逻辑与道义遏制战国杀伐。','Traveled to Yan and Zhao urging rulers to lay down arms and spare common lives.',['约前284年 · 游说偃兵','c. 284 BCE; Ji']],
+       [-260,'邯郸','名家逻辑传世迎来600人里程碑','Legacy of the School of Names','《公孙龙子》六篇流传至今，作为第600位入图人物为先秦百家争鸣画上圆满句点。','His six surviving treatises anchor China’s earliest logical tradition—marking the atlas’s 600th figure!',['约前260年 · 邯郸著述','c. 260 BCE; Handan']]],
+      [-295,'文','“白马非马”与先秦逻辑之光：青衫舆图 600 人里程碑','A white horse is not a horse: pre-Qin logic & our 600-figure milestone','如果说战国是一场两千年前的思想大爆炸，儒、道、墨、法、兵、农、阴阳、纵横与名家便是交相辉映的九大星系。随着惠施、公孙龙与鬼谷子入图，青衫舆图正式跨越 600 位历史人物大关！','With Hui Shi, Gongsun Long and Guiguzi joining the pre-Qin constellation, every major school of the Hundred Schools shines on the map—crowning Qingshan Atlas’s 600-figure milestone.',wiki('公孫龍子')],
+      ['约前320年','约前250年']);
   }
 
 

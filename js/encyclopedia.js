@@ -1231,5 +1231,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Confucius mentored Yan Hui, Zengzi and Zigong at Qufu and across the states—together forging the enduring ethical and scholarly core of Confucianism.',url:'https://zh.wikisource.org/wiki/史記/卷067'},
   {year:-445,who:['mozi','luban'],kind:'攻防',title:'楚宫九攻九拒：墨子止楚攻宋与鲁班沙盘对决',
     body:'约前445年鲁班为楚国造云梯欲攻宋，墨子日夜兼程赴郢都，二人解带为城、以牒为械九攻九拒，鲁班终折服于墨子“非攻”大义，使楚王罢兵止战。',
-    en:'Around 445 BCE master artisan Lu Ban built siege ladders for Chu, only for Mozi to defeat all nine of his attacks in a palace tabletop duel and halt the invasion.',url:'https://zh.wikisource.org/wiki/墨子/卷十三'}
+    en:'Around 445 BCE master artisan Lu Ban built siege ladders for Chu, only for Mozi to defeat all nine of his attacks in a palace tabletop duel and halt the invasion.',url:'https://zh.wikisource.org/wiki/墨子/卷十三'},
+  {year:-330,who:['huishi','zhuangzi'],kind:'濠梁',title:'濠梁观鱼：惠施与庄子的千古知音之辩',
+    body:'战国中期魏相惠施与挚友庄子漫步安徽濠水石桥，展开“子非鱼，安知鱼之乐”的著名对话；惠施卒后庄子叹“吾无以为质矣”，堪称思想史上最动人的知己对手。',
+    en:'Logician Hui Shi and Daoist sage Zhuangzi debated the “joy of fish” over the Hao River bridge—the most celebrated philosophical friendship in Chinese history.',url:'https://zh.wikisource.org/wiki/莊子/秋水'},
+  {year:-284,who:['yanzhaowang','yueyi'],kind:'黄金台',title:'黄金台知遇：燕昭王拜乐毅连下齐七十余城',
+    body:'燕昭王筑黄金台招贤，魏人乐毅归附受任上将军，前284年统率燕秦韩赵魏五国联军攻入齐都临淄，连下七十余城，成就战国君臣相得传奇。',
+    en:'King Zhao of Yan built the Golden Terrace to recruit Yue Yi, who led a five-state coalition to capture seventy Qi cities in 284 BCE.',url:'https://zh.wikisource.org/wiki/史記/卷080'},
+  {year:-257,who:['pingyuanjun','xinlingjun','chunshenjun'],kind:'救赵',title:'邯郸保卫战：平原君、信陵君与春申君联手破秦',
+    body:'前257年秦军围困邯郸之际，赵平原君散家财死守并携毛遂赴楚求援，魏信陵君窃符救赵，楚春申君率师北上，三位战国公子联手在邯郸城下重创秦军。',
+    en:'In 257 BCE Lords Pingyuan, Xinling and Chunshen combined forces at besieged Handan to deal Qin a rare major defeat.',url:'https://zh.wikisource.org/wiki/史記/卷076'}
 );
