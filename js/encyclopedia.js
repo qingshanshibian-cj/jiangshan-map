@@ -1240,5 +1240,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'King Zhao of Yan built the Golden Terrace to recruit Yue Yi, who led a five-state coalition to capture seventy Qi cities in 284 BCE.',url:'https://zh.wikisource.org/wiki/史記/卷080'},
   {year:-257,who:['pingyuanjun','xinlingjun','chunshenjun'],kind:'救赵',title:'邯郸保卫战：平原君、信陵君与春申君联手破秦',
     body:'前257年秦军围困邯郸之际，赵平原君散家财死守并携毛遂赴楚求援，魏信陵君窃符救赵，楚春申君率师北上，三位战国公子联手在邯郸城下重创秦军。',
-    en:'In 257 BCE Lords Pingyuan, Xinling and Chunshen combined forces at besieged Handan to deal Qin a rare major defeat.',url:'https://zh.wikisource.org/wiki/史記/卷076'}
+    en:'In 257 BCE Lords Pingyuan, Xinling and Chunshen combined forces at besieged Handan to deal Qin a rare major defeat.',url:'https://zh.wikisource.org/wiki/史記/卷076'},
+  {year:-81,who:['sanghongyang','huoguang'],kind:'盐铁',title:'长安盐铁会议：国营财政与休养生息之辩',
+    body:'汉昭帝始元六年（前81年），执政大将军霍光主持召开盐铁会议，御史大夫桑弘羊与六十余位贤良文学围绕盐铁官营、均输平准与边防财政展开激辩，后由桓宽整理为《盐铁论》。',
+    en:'In 81 BCE regent Huo Guang convened the Salt and Iron Debates in Chang’an, where Sang Hongyang defended state monopolies against over sixty Confucian scholars.',url:'https://zh.wikisource.org/wiki/漢書/卷024下'},
+  {year:75,who:['genggong','banchao'],kind:'西域',title:'天山南北孤忠：班超与耿恭',
+    body:'东汉永平末年北匈奴反扑西域，耿恭于天山北麓车师后部疏勒城拜井出泉、十三将士血战归玉门；同期班超在天山南麓以三十六人镇抚西域，一北一南撑起东汉经营西域的铁血双峰。',
+    en:'As Xiongnu forces struck back across the Western Regions in 75 CE, Geng Gong held out north of the Tianshan while Ban Chao anchored Han influence along the southern rim.',url:'https://zh.wikisource.org/wiki/後漢書/卷19'},
+  {year:175,who:['luzhi','liubei'],kind:'师徒',title:'涿郡受业：大儒卢植与少年刘备',
+    body:'东汉经学名儒卢植返乡涿郡讲学，少年刘备与公孙瓒同拜其门下；后来刘备颠沛乱世始终敬重师礼，卢植则以孤身抗辩董卓废帝成为汉末士林楷模。',
+    en:'Before the chaos of the late Han, young Liu Bei and Gongsun Zan studied the classics under renowned scholar-general Lu Zhi in Zhuozhou.',url:'https://zh.wikisource.org/wiki/後漢書/卷64'}
 );

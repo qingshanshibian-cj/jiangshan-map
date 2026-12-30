@@ -322,8 +322,8 @@ assert.equal(Object.keys(works).length,200);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,144);
-assert.equal(nine.bios.length,468);
+assert.equal(nine.paths.length,147);
+assert.equal(nine.bios.length,480);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,600);
+assert.equal(people.size,612);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,600);
+assert.equal(people.size,612);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1164,6 +1164,26 @@ for(const frames of [zg36.sigongzi,zg36.baijia]){
       assert(label&&english&&x>=107&&x<=122&&y>=31&&y<=41);
       assert(z&&e);
       link(zg36.sources[ref][2]);
+    }
+  }
+}
+
+require('../js/hanjin.js');
+const hj37=window.ATLAS_HANJIN;
+const hj37Part=nine.parts.find(p=>p.hanjin);
+assert.deepEqual([hj37Part.route,hj37Part.portrait],[144,468]);
+assert.deepEqual(nine.paths.slice(144,147).map(p=>p.keys.length),[4,4,4]);
+assert.deepEqual(hj37.hanfeng.map(f=>f[0]),['hanchu','xiliu','yantie','qilin','yumen']);
+assert.deepEqual(hj37.weijin.map(f=>f[0]),['zhuojun','geyuan','zhengshi','youxian','fenggu']);
+for(const frames of [hj37.hanfeng,hj37.weijin]){
+  for(const [id,zh,en,rows] of frames){
+    assert(id&&zh&&en&&rows.length===3);
+    for(const [place,who,ref,z,e] of rows){
+      assert(people.has(who),who);
+      const [label,english,x,y]=hj37.places[place];
+      assert(label&&english&&x>=89&&x<=120&&y>=23&&y<=45);
+      assert(z&&e);
+      link(hj37.sources[ref][2]);
     }
   }
 }

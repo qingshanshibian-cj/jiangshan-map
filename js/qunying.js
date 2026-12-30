@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5374,6 +5374,154 @@
        [-260,'邯郸','名家逻辑传世迎来600人里程碑','Legacy of the School of Names','《公孙龙子》六篇流传至今，作为第600位入图人物为先秦百家争鸣画上圆满句点。','His six surviving treatises anchor China’s earliest logical tradition—marking the atlas’s 600th figure!',['约前260年 · 邯郸著述','c. 260 BCE; Handan']]],
       [-295,'文','“白马非马”与先秦逻辑之光：青衫舆图 600 人里程碑','A white horse is not a horse: pre-Qin logic & our 600-figure milestone','如果说战国是一场两千年前的思想大爆炸，儒、道、墨、法、兵、农、阴阳、纵横与名家便是交相辉映的九大星系。随着惠施、公孙龙与鬼谷子入图，青衫舆图正式跨越 600 位历史人物大关！','With Hui Shi, Gongsun Long and Guiguzi joining the pre-Qin constellation, every major school of the Hundred Schools shines on the map—crowning Qingshan Atlas’s 600-figure milestone.',wiki('公孫龍子')],
       ['约前320年','约前250年']);
+  }
+
+  // XXXVII. 两汉名臣、绝域孤忠与魏晋玄学 (12 figures -> 612 figures; 100% verified historical depictions).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,hanjin:true,
+    title:['两汉名臣、绝域孤忠与魏晋玄学','Han statesmen, frontier loyalty & Wei–Jin thought']});
+  Object.assign(places,{
+    长安:['Xi’an (Chang’an), Shaanxi',108.94,34.26],洛阳:['Luoyang, Henan',112.45,34.62],
+    临淄:['Zibo (Linzi), Shandong',118.31,36.82],番禺:['Guangzhou (Panyu), Guangdong',113.26,23.13],
+    徐州:['Xuzhou (Xiayi front), Jiangsu',117.18,34.26],荥阳:['Xingyang, Henan',113.38,34.79],
+    淮阳:['Zhoukou (Huaiyang), Henan',114.88,33.73],疏勒城:['Qitai (Shule Garrison), Xinjiang',89.59,44.02],
+    玉门关:['Dunhuang (Yumen Pass), Gansu',93.86,40.35],涿州:['Zhuozhou, Hebei',115.97,39.49],
+    广宗:['Weixian (Guangzong), Hebei',115.26,36.98],淄川:['Zibo (Zixiang), Shandong',117.97,36.64],
+    闻喜:['Wenxi, Shanxi',111.22,35.36],建康:['Nanjing (Jiankang), Jiangsu',118.80,32.06]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('汉初定国与中兴名臣 · 曹参、陆贾、周亚夫与霍光','Han founders, generals & regents (196–68 BCE)','曹参萧规曹随、陆贾两使南越定岭南、周亚夫细柳军威平七国、霍光托孤启昭宣中兴，勾勒西汉制度与盛世骨架。','Cao Shen’s continuity, Lu Jia’s Nanyue diplomacy, Zhou Yafu’s Xiliu discipline and Huo Guang’s Zhao–Xuan revival.');
+    life('caoshen','曹参','Cao Shen','xihan',-250,-190,'敬伯 · 平阳侯 · 萧规曹随','Han chancellor famed for Huang-Lao restraint & “Xiao’s rules, Cao’s continuity”',['曹相国','平阳侯'],
+      ['《史记·曹相国世家》',wiki('史記/卷054')],wiki('漢書/卷039'),print('Cao_Shen.jpg',100,195,280,518,800),
+      '曹参，字敬伯，沛县（今江苏沛县）人，西汉开国功臣、第二任汉相国。早年随刘邦起兵反秦，身被七十创，攻城略地战功仅次于韩信，封平阳侯。汉初任齐相九年，延请胶西隐士盖公推行黄老“清静无为”之术，使饱经战乱的齐地七十城迅速恢复生机。惠帝二年（前193年）萧何病逝，曹参入长安代任相国，完全承袭萧何所定律令而不妄加更张，日夜饮醇酒止息官员烦扰百姓，史称“萧规曹随”，为文景之治奠定了休养生息的政治基础。',
+      'Han founding general and second chancellor (d. 190 BCE) who pacified Qi with Huang-Lao restraint and preserved Xiao He’s legal framework intact in Chang’an, coining “Xiao’s rules, Cao’s continuity.”',
+      '曹参当汉相国时天天喝酒不理事，真是偷懒吗？','绝非偷懒！秦末楚汉连年大战，百姓最怕官府朝令夕改折腾生计；曹参见萧何已定下清晰法度，故意以“无为”压住下属好大喜功的折腾冲动，让天下休养生息，反倒赢得万民歌颂“载其清净，民以宁一”！','Far from laziness, his deliberate “non-action” prevented overzealous officials from disrupting war-weary farmers, earning popular praise for bringing peace and stability.',
+      [[-201,'临淄','相齐九年师从盖公行黄老治术','Nine years governing Qi in Linzi','任齐相礼聘盖公，以“治道贵清静而民自定”安抚齐地七十余城，齐国大治。','Adopted Huang-Lao non-interference in Linzi, restoring peace across seventy cities of Qi.'],
+       [-193,'长安','代萧何为汉相国留“萧规曹随”','Succeeding Xiao He in Chang’an','萧何临终举荐曹参自代，曹参入长安举事无所变更，终成“萧规曹随”千古佳话。','Succeeded Xiao He as chancellor and kept his statutes unchanged to ensure imperial stability.'],
+       [-190,'长安','卒于相国任上谥懿侯启文景休养','Passing & legacy of restraint','任相三年百姓歌颂“载其清净，民以宁一”，前190年卒，奠基汉初休养生息国策。','Passed in 190 BCE, having anchored the early Han policy of recovery that led to the Wen–Jing golden age.']],
+      [-193,'政','“萧规曹随”：大乱之后最高明的治国智慧','Xiao’s rules, Cao’s continuity: the wisdom of restraint after war','历史上最难的往往不是标新立异，而是在前人已经筑好稳固制度时克制住自我表现的冲动。曹参用九年治齐与三年相汉的清静无为，替饱经战火的大汉换来了第一口喘息之机。','Sometimes the hardest statesmanship is resisting the urge to meddle. Cao Shen’s restraint gave war-torn Han China the quiet breathing room it desperately needed.',wiki('史記/卷054')],
+      ['约前250年','前190年']);
+    life('lujia','陆贾','Lu Jia','xihan',-240,-170,'汉大中大夫 · 《新语》 · 两使南越','Han diplomat & thinker who won over Nanyue peacefully and authored Xinyu',['陆大夫'],
+      ['《史记·郦生陆贾列传》',wiki('史記/卷097')],wiki('新語'),print('陸賈.jpg',150,205,290,568,800),
+      '陆贾，楚人，西汉初年著名政治家、外交家与思想家。刘邦常轻视儒生，斥曰“乃公居马上而得之，安事《诗》《书》”，陆贾当面回敬“居马上得之，宁可以马上治之乎”，并应命撰写《新语》十二篇总结秦亡汉兴教训，每奏一篇刘邦辄称善。高祖十一年（前196年）与文帝元年（前179年），陆贾两度奉使出使南越番禺，以坦荡气度与历史大势说服南越王赵佗去帝号、称臣奉贡，不费一兵一卒稳固岭南疆土；晚年还促成陈平、周勃将相和以平定诸吕。',
+      'Early Han statesman, philosopher and envoy (c. 240–170 BCE) who reminded Liu Bang that an empire won on horseback cannot be ruled on horseback, authored Xinyu, and twice persuaded Nanyue’s Zhao Tuo to submit peacefully.',
+      '陆贾两度出使南越，靠什么让割据岭南的赵佗甘心称臣？','赵佗初见陆贾时故意箕踞傲慢试探，陆贾却从容指出：汉朝已定中原，若与天子为敌，南越数万人难敌汉军十万；不如去帝称臣、保全岭南百姓与子孙富贵。一番利害分析令赵佗立即起座谢罪，相与畅饮数月！','Rather than trading threats, Lu Jia calmly weighed Nanyue’s isolation against Han’s might, persuading Zhao Tuo that peaceful submission best protected Lingnan’s prosperity.',
+      [[-196,'番禺','初使南越番禺说服赵佗称臣归汉','First embassy to Nanyue in Panyu','奉刘邦命南下番禺，以从容辞令折服南越王赵佗受汉印绶，兵不血刃定岭南。','Traveled to Panyu under Liu Bang and persuaded Zhao Tuo to accept a Han royal seal without war.'],
+       [-195,'长安','直言“马上治天下”著《新语》十二篇','Presenting Xinyu in Chang’an','向高祖力陈仁义治国之道，著《新语》十二篇阐发秦亡汉兴之理，开启汉初文治。','Authored the twelve chapters of Xinyu in Chang’an, steering early Han away from Qin harshness.'],
+       [-179,'番禺','文帝时再使南越止岭南兵戈','Second peaceful embassy to Panyu','汉文帝即位后再遣陆贾南使，致书诚挚宽厚，赵佗遂去黄屋左纛永奉汉藩。','Returned to Panyu under Emperor Wen, persuading Zhao Tuo to renounce his imperial title once more.']],
+      [-196,'政','“居马上得之，宁可以马上治之乎”：从马上到文治的转折','Won on horseback, but can it be ruled on horseback?','大汉刚建国时，天下还带着秦末的铁血与草莽气。陆贾既敢当面顶回开国皇帝对诗书的轻蔑，又能单车南下番禺用外交化干戈为玉帛，堪称西汉从武功转向文治的第一功臣。','Daring to challenge an emperor’s disdain for learning while disarming a southern kingdom with words alone, Lu Jia guided Han from conquest to civilization.',wiki('史記/卷097')],
+      ['约前240年','约前170年']);
+    life('zhouyafu','周亚夫','Zhou Yafu','xihan',-199,-143,'绛侯 · 细柳营“真将军” · 平七国之乱','Han general famed for Xiliu Camp discipline & crushing the Seven States Rebellion',['条侯','周太尉'],
+      ['《史记·绛侯周勃世家》',wiki('史記/卷057')],wiki('漢書/卷040'),print('細柳式車.jpg',245,320,195,552,800),
+      '周亚夫，沛县人，西汉开国太尉周勃次子，汉文、景两朝最杰出的军事家。文帝后元六年（前158年）匈奴大举入边，周亚夫屯军长安西郊细柳营，军令森严：连汉文帝车驾亲临劳军亦须听将军令按辔徐行，周亚夫更以甲胄军礼长揖不拜，文帝感叹“嗟乎，此真将军矣”。景帝三年（前154年）吴楚七国之乱爆发，周亚夫任太尉率军坚壁昌邑、委梁国牵制叛军主力，同时遣轻骑奇袭截断吴楚粮道，仅用三个月便彻底平定叛乱。后升任丞相，终因刚直谏阻废太子与封降王忤怒汉景帝，前143年遭罗织下廷尉，绝食吐血而死。',
+      'Brilliant Western Han commander (199–143 BCE) hailed by Emperor Wen as a “true general” for Xiliu Camp’s iron discipline, who crushed the 154 BCE Seven States Rebellion in three months before dying on a hunger strike under Emperor Jing.',
+      '周亚夫平定七国之乱，为什么硬着心肠不立刻救梁王？','吴楚联军锋芒正盛且最缺后勤粮草；周亚夫看准叛军强攻梁国必成消耗战，果断以梁国为诱饵牵制吴楚主力，自己暗派轻骑绕后烧毁淮泗粮道——叛军断粮自溃，三个月即全线崩盘，堪称冷酷精准的战略大师。','Recognizing the rebels’ fatal supply weakness, he let Liang absorb their main assault while light cavalry cut their grain lines—collapsing the entire revolt in ninety days.',
+      [[-158,'长安','屯军细柳营获汉文帝赞“真将军”','Xiliu Camp discipline outside Chang’an','匈奴入边时驻守细柳营，治军严整不阿皇权，汉文帝劳军叹为“真将军”。','Held Xiliu Camp with unyielding discipline even during Emperor Wen’s imperial inspection.'],
+       [-154,'徐州','任太尉绝吴楚粮道三月平七国之乱','Crushing the Seven States Rebellion','率汉军赴昌邑、下邑一线坚壁不出、断吴楚粮道，三个月全歼七国叛军（标徐州前线）。','Cut rebel supply lines across the Xuzhou–Xiayi front, ending the Seven States crisis in three months.',['前154年 · 平定七国之乱（标徐州前线）','154 BCE; Xuzhou–Xiayi front']],
+       [-143,'长安','直谏忤景帝遭诬下狱绝食而卒','Hunger strike in Chang’an','因秉直反对废栗太子及封匈奴降王被景帝猜忌，遭买甲盾案牵连下狱，呕血绝食而死。','Imprisoned on trumped-up treason charges after clashing with Emperor Jing, dying in defiance by hunger strike.']],
+      [-158,'史','细柳营的军令与绝食的背影：真将军的悲剧风骨','Xiliu Camp’s iron order & a proud general’s tragic end','文帝称赞他“真将军”，景帝却说他“鞅鞅非少主臣”。同一份不肯弯腰的刚直，在危难时能替帝国力挽狂澜，在太平后却成了君王最忌惮的锋芒。','The same unbending integrity that saved the empire during invasion and civil war became intolerable to an insecure throne in peacetime.',wiki('史記/卷057')],
+      ['前199年','前143年']);
+    life('huoguang','霍光','Huo Guang','xihan',-135,-68,'子孟 · 博陆侯 · 麒麟阁首功','Western Han regent behind the Zhao–Xuan Revival & First Hero of Qilin Pavilion',['霍子孟','博陆侯'],
+      ['《汉书·霍光金日磾传》',wiki('漢書/卷068')],wiki('漢書/卷054'),print('Huo_guang.jpg',90,170,290,478,800),
+      '霍光，字子孟，河东平阳（今山西临汾）人，名将霍去病异母弟，西汉昭、宣两朝执政二十年的托孤重臣。侍奉汉武帝二十余年谨慎周密、从未有过失，前87年武帝临终赐《周公负成王朝诸侯图》，命其以大司马大将军辅佐八岁汉昭帝。执政期间力矫武帝晚年穷兵黩武之弊，召开盐铁会议、减免租赋、与民休息。前74年昭帝早逝、新君昌邑王刘贺即位二十七日荒淫失道，霍光果断奏请太后废之，迎立流落民间的武帝曾孙刘询（汉宣帝），开启“昭宣中兴”。甘露三年汉宣帝绘麒麟阁十一功臣像，独尊霍光居首且敬而不名。',
+      'Western Han regent (d. 68 BCE) and half-brother of Huo Qubing who steered the empire for twenty years after Emperor Wu, deposed the reckless Liu He in 74 BCE, enthroned Emperor Xuan, and ranked first in Qilin Pavilion.',
+      '汉宣帝为什么既把霍光排在麒麟阁第一，又灭了霍氏满门？','霍光生前权势熏天、不学无术，未能约束妻族专横（霍显竟毒杀许皇后），死后霍氏谋反事发才被宣帝彻底铲除；但宣帝仍公允肯定霍光稳固社稷、开启中兴的不世之功，所以麒麟阁画像特尊“大司马大将军博陆侯姓霍氏”而不直呼其名！','Although Emperor Xuan later crushed a coup by Huo Guang’s arrogant clan after his death, he still honored Huo Guang himself as First Hero of Qilin Pavilion—omitting his personal name out of reverence.',
+      [[-87,'长安','受汉武帝遗诏大司马辅佐昭帝','Entrusted with Emperor Zhao’s regency','武帝赐《周公负成王图》托孤，霍光总领朝政、轻徭薄赋，稳住武帝晚年危局。','Assumed regency under Emperor Wu’s will, easing taxes and stabilizing an exhausted empire.'],
+       [-74,'长安','废昌邑王迎立汉宣帝启昭宣中兴','Deposing Liu He & enthroning Emperor Xuan','行伊尹故事废荒唐昌邑王刘贺，迎立民间皇曾孙刘询为帝，开启西汉中兴盛世。','Deposed the erratic Liu He after twenty-seven days and placed Emperor Xuan on the throne.'],
+       [-68,'长安','执政二十年卒谥宣成侯冠麒麟阁','Passing & Qilin Pavilion honor','地节二年病逝，宣帝以天子仪仗厚葬；后绘麒麟阁十一功臣像，位列第一。','Died in 68 BCE after two decades of stewardship, later honored first among the Eleven Heroes of Qilin Pavilion.']],
+      [-74,'政','废立之间与麒麟阁第一：霍光撑起的昭宣中兴','Making an emperor: Huo Guang and the Zhao–Xuan Revival','汉武帝留下的是一个疆域空前辽阔、却也户口减半的疲惫帝国。霍光以二十年如履薄冰的稳健执政、加上一次惊心动魄的果断废立，硬生生把西汉从衰落边缘拉进了“昭宣中兴”的黄金时代。','Inheriting a vast yet exhausted empire from Emperor Wu, Huo Guang’s twenty-year stewardship and bold dynastic intervention steered Western Han into its second golden age.',wiki('漢書/卷068')],
+      ['约前135年','前68年']);
+
+    path('汉武风骨与东汉边塞孤忠 · 汲黯、桑弘羊、耿弇与耿恭','Han candor, statecraft & frontier valor (135 BCE–76 CE)','汲黯矫诏赈灾成社稷之臣、桑弘羊盐铁论辩充实汉武国库、耿弇齐地建功获赞有志者事竟成、耿恭疏勒拜泉十三将士归玉门。','Ji An’s fearless candor, Sang Hongyang’s fiscal statecraft, Geng Yan’s victory in Qi and Geng Gong’s thirteen survivors at Yumen.');
+    life('jian','汲黯','Ji An','xihan',-160,-112,'长孺 · 社稷之臣 · 矫诏发仓','Fearless Western Han censor famed for candidly rebuking Emperor Wu',['汲长孺','汲直'],
+      ['《史记·汲郑列传》',wiki('史記/卷120')],wiki('漢書/卷050'),print('Ji_An.png',125,230,260,517,800),
+      '汲黯，字长孺，濮阳（今河南濮阳）人，汉武帝时期最负盛名的直谏名臣。早年奉使巡视河南火灾，见沿途饥民流离、父子相食，毅然不等朝廷批复便“以便宜持节发河南仓粟以振贫民”，归朝缴还符节自请矫诏之罪，武帝反称其贤而赦之。任主爵都尉期间好黄老之术、不阿权贵，敢当面斥汉武帝“陛下内多欲而外施仁义，奈何欲效唐虞之治乎”，又在张汤、公孙弘面前直指酷吏深文周纳。连刚烈的汉武帝也叹服称其为“社稷之臣”，不戴冠不敢见之。晚年出任淮阳太守卧治清静，前112年卒于官。',
+      'Outspoken Western Han statesman (d. 112 BCE) who forged an imperial decree to open granaries for famine victims, rebuked Emperor Wu to his face, and earned the emperor’s reluctant praise as a “pillar of the state.”',
+      '汉武帝向来严酷，为什么偏偏容得下当面顶撞他的汲黯？','因为汲黯既不结党、也不贪私利，连严厉著称的武帝都清楚他句句出自公心，甚至私下感慨：“甚矣，汲黯之戆也！然古有社稷之臣，至如黯，近之矣！”','Because Ji An sought neither faction nor personal gain—even autocratic Emperor Wu admitted he was a rare, incorruptible “pillar of the state.”',
+      [[-135,'荥阳','巡视河南饥荒毅然矫诏开仓赈民','Opening Henan granaries without orders','奉使视察河内失火，见河南贫民饥困遂便宜持节开仓放粮，返京请罪获武帝赞许。','Witnessed famine across Henan and opened imperial granaries on his own authority to save starving families.',['约前135年 · 矫诏发河南仓（标荥阳）','c. 135 BCE; Henan']],
+       [-125,'长安','直谏武帝“内多欲”获称社稷之臣','Candid rebukes in Chang’an','任主爵都尉敢于面折汉武帝与酷吏张汤，武帝敬其刚正，不冠不见。','Rebuked Emperor Wu and harsh legalists in Chang’an, earning grudging imperial respect.',['约前125年 · 长安直谏','c. 125 BCE; Chang’an']],
+       [-112,'淮阳','贬守淮阳清静卧治十年卒于官','Quiet governance in Huaiyang','虽被外放淮阳太守仍不忘忧国进言，治郡政清民安，元鼎五年卒于任。','Governed Huaiyang with calm integrity until his death in office in 112 BCE.']],
+      [-125,'政','“社稷之臣”汲黯：在铁腕雄主面前挺直脊梁','Pillar of the state: standing straight before Emperor Wu','一个时代是否真正气象宏大，不仅看它有多少开疆拓土的名将，更看它容不容得下一个敢当面说真话的汲黯。从矫诏开仓到面斥君王，汲黯替两汉士大夫立下了“道高于势”的精神标尺。','An empire’s true greatness is measured not only by its conquerors, but by whether it can tolerate a Ji An who speaks truth to supreme power.',wiki('史記/卷120')],
+      ['约前160年','前112年']);
+    life('sanghongyang','桑弘羊','Sang Hongyang','xihan',-152,-80,'汉武财政大管家 · 均输平准 · 《盐铁论》','Western Han fiscal architect of salt-iron monopolies & the Salt-Iron Debates',['桑大夫'],
+      ['《史记·平准书》与《汉书·食货志》',wiki('漢書/卷024下')],wiki('鹽鐵論'),print('Sang_Hongyang.jpg',295,215,370,705,800),
+      '桑弘羊，洛阳商人之子，西汉最具开创性的理财家与政治经济学家。十三岁因惊人的心算能力入宫侍中，汉武帝征伐匈奴、通西域致财政告急时，桑弘羊出任治粟都尉、大司农，系统推行盐铁官营、酒类专卖、均输（官府统筹各地贡物调运）与平准（京师平抑物价），在“民不益赋而天下用饶”的情况下撑起大汉万里边防。汉昭帝始元六年（前81年），已任御史大夫的桑弘羊在长安盐铁会议上以一人之力舌战六十余位儒家贤良文学，针锋相对辩论国家干预与自由放任，这场辩论后来由桓宽整理为世界经济思想史奇书《盐铁论》。前80年卷入燕王旦案遇害。',
+      'Merchant’s son turned Western Han fiscal mastermind (152–80 BCE) who built state salt-iron monopolies and price-stabilization bureaus to fund Emperor Wu’s campaigns, and defended state economics in the classic 81 BCE Salt and Iron Debates.',
+      '两千年前的《盐铁论》辩论，为什么今天读起来依然像现代经济学交锋？','桑弘羊站在国家安全与财政统筹立场，主张由政府掌握盐铁等关键资源以抗匈奴、抑豪强兼并；儒生们则抨击官营铁器质次价高、“与民争利”。国家干预还是市场自由？这场前81年的长安辩论整整领先世界经济思想史两千年！','The 81 BCE debate pitted Sang Hongyang’s defense of state monopolies for national defense against Confucian critiques of inefficient bureaucracy—anticipating modern state-vs-market economics by two millennia.',
+      [[-110,'长安','任治粟都尉推行均输平准与盐铁官营','Launching salt-iron monopolies & price bureaus','在长安统筹全国盐铁官营与均输平准，既充实边防军费又平抑物价、打击豪商囤积。','Rolled out nationwide salt-iron monopolies and state price-stabilization bureaus from Chang’an.'],
+       [-81,'长安','盐铁会议舌战六十余儒生成《盐铁论》','The 81 BCE Salt and Iron Debates','以御史大夫身份在长安盐铁会议独辩群儒，留下中国最早的系统经济政策辩论实录。','Defended Han fiscal statecraft against over sixty scholars in Chang’an’s famous Salt and Iron Debates.'],
+       [-80,'长安','卷入燕王旦上官桀政变案遇害','Fall in the 80 BCE palace crisis','因与霍光政见不合卷入上官桀、燕王旦密谋，元凤元年事败遇害。','Executed in 80 BCE after clashing with regent Huo Guang during a court conspiracy.']],
+      [-81,'政','两千年前的宏观经济大辩论：桑弘羊与《盐铁论》','A macroeconomic debate 2,100 years ago: Sang Hongyang','卫青、霍去病在漠北驰骋的背后，是桑弘羊在长安算盘上筹措的亿万粮饷。前81年的长安盐铁会议，第一次把“政府与市场的边界”摆上帝国殿堂公开辩论，回声直抵今天。','Behind Wei Qing and Huo Qubing’s steppe victories stood Sang Hongyang’s fiscal machinery—and his 81 BCE Chang’an debate still echoes in modern economics.',wiki('漢書/卷024下')],
+      ['前152年','前80年']);
+    life('gengyan','耿弇','Geng Yan','donghan',3,58,'伯昭 · 云台二十八将 · 有志者事竟成','Eastern Han general who pacified Qi & inspired “Where there is a will, there is a way”',['耿伯昭','好畤侯'],
+      ['《后汉书·耿弇列传》',wiki('後漢書/卷19')],wiki('後漢書/卷22'),print('耿弇（東漢演義評）.jpg',185,205,175,544,800),
+      '耿弇，字伯昭，扶风茂陵（今陕西兴平）人，东汉开国名将，位列“云台二十八将”第四。二十一岁时在河北毅然投奔尚处困境的刘秀，力主征发渔阳、上谷精锐突骑奠定东汉平定河北的根基，并提前提出平定东方齐地的宏伟方略。建武五年（29年）奉命东征割据齐地的张步，他先声东击西智取祝阿、临淄，继而在临淄城下身中流矢仍挥刀斩断箭杆带伤死战，以少胜多大破张步二十万大军。刘秀亲赴劳军，感叹“将军前在南阳建此大策，常以为落落难合，有志者事竟成也”！一生平定四十六郡、三百余城，未尝一挫，永平元年（58年）善终。',
+      'Brilliant Eastern Han commander (3–58 CE), ranked fourth among the Twenty-Eight Generals of Cloud Terrace, who pacified Qi while wounded at Linzi and inspired Emperor Guangwu’s immortal saying “Where there is a will, there is a way.”',
+      '成语“有志者事竟成”真的是汉光武帝夸奖耿弇的话吗？','千真万确！《后汉书·耿弇列传》明载：二十出头的耿弇早在南阳就向刘秀规划了平定北方的蓝图，当时众人觉得好高骛远；五年后耿弇果真以奇谋大破张步平定齐地，刘秀当众盛赞“有志者事竟成也”！','Yes—the Book of Later Han records Emperor Guangwu coining the exact phrase in 29 CE when Geng Yan fulfilled the bold strategic blueprint he had proposed years earlier.',
+      [[24,'涿州','河北投奔刘秀征发渔阳上谷突骑','Joining Liu Xiu & rallying northern cavalry','二十一岁追随刘秀奔走幽冀，促成上谷、渔阳突骑归附，扭转刘秀河北危局（标涿州）。','Joined Liu Xiu in Hebei and helped mobilize elite northern cavalry to secure his base.',['24年 · 幽冀投刘秀（标涿州）','24 CE; Hebei']],
+       [29,'临淄','声东击西负伤破张步获赞“有志者事竟成”','Pacifying Qi at Linzi','攻祝阿、袭临淄，大腿中箭仍断矢督战大破张步二十万大军，光武帝赞“有志者事竟成”。','Outmaneuvered Zhang Bu at Linzi and fought on after snapping an arrow in his thigh, pacifying Qi.'],
+       [58,'洛阳','功成退让封好畤侯永平元年善终','Honored retirement in Luoyang','一生平四十六郡未尝一败，功成主动辞去大将军印绶以朝请奉朝，年五十六卒。','Retired gracefully after conquering 46 commanderies without defeat, dying peacefully in 58 CE.']],
+      [29,'史','“有志者事竟成”：临淄城下的断箭名将','Where there is a will, there is a way: the wounded victor of Linzi','二十一岁画下平定天下的大略，二十六岁中箭断矢横扫齐地，功成后又主动交还兵权安然善终。耿弇不仅给中文世界留下了“有志者事竟成”的千古名言，更写就了东汉云台名将最完美的智勇答卷。','Drafting a grand campaign at twenty-one, winning wounded at twenty-six, and retiring unscathed—Geng Yan left both a timeless proverb and a flawless military record.',wiki('後漢書/卷19')],
+      ['3年','58年']);
+    life('genggong','耿恭','Geng Gong','donghan',32,100,'伯宗 · 疏勒拜井 · 十三将士归玉门','Eastern Han frontier hero of the Shule siege & the Thirteen Returning to Yumen',['耿伯宗','戊己校尉'],
+      ['《后汉书·耿弇列传（附耿恭）》',wiki('後漢書/卷19')],wiki('後漢書/卷88'),print('疏勒拜泉.jpg',95,380,355,555,800),
+      '耿恭，字伯宗，扶风茂陵人，云台名将耿弇之侄，东汉西域边塞史上最悲壮的铁血英雄。永平十七年（74年）任戊己校尉率数百汉军屯驻西域车师后部金蒲城。次年北匈奴大举反扑，杀西域都护陈睦并率两万骑兵重围耿恭于天山北麓的疏勒城（今新疆奇台一带）。匈奴绝其水源，城中穿井十五丈不得水，耿恭整衣向井再拜祈祷，俄而飞泉奔涌，全军大呼万岁；随后粮尽援绝、明帝驾崩，耿恭率将士煮铠甲弓弩、食其筋革，宁死不降，斩匈奴劝降使者于城上。建初元年（76年）范羌率援军冒雪接应，耿恭率残部边战边退，三个月后抵玉门关时仅余十三人，衣屦穿决、形容枯槁，史称“十三将士归玉门”。',
+      'Eastern Han frontier commander (c. 32–100 CE) who held Shule Garrison north of the Tianshan against 20,000 Xiongnu troops—praying over a dry well until water gushed and boiling armor leather for food—before leading thirteen ragged survivors back to Yumen Pass in 76 CE.',
+      '耿恭死守的“疏勒城”，是今天南疆喀什的疏勒县吗？','很多读者容易混淆！据《后汉书》与史地考证，耿恭驻守的是天山北麓车师后部的“疏勒城”（以傍疏勒水得名，在今新疆奇台县一带），而班超同期镇守的才是南疆喀什古疏勒国——一北一南，共同守住了东汉西域天山防线！','A crucial geographic distinction: Geng Gong’s Shule Garrison stood north of the Tianshan in modern Qitai (named after a local stream), while Ban Chao operated south of the mountains near Kashgar.',
+      [[75,'疏勒城','孤军死守车师后部疏勒城拜井出泉','Holding Shule Garrison & the miracle well','以数百汉兵抗击北匈奴两万大军，穿井十五丈整衣拜泉得水，煮铠弩食筋革绝不投降。','Defied 20,000 besiegers in northern Xinjiang, finding water in a 15-zhang well and refusing surrender even while boiling armor leather.'],
+       [76,'玉门关','冒雪血战突围“十三将士归玉门”','Thirteen survivors reach Yumen Pass','与援军范羌会合后冒大雪血战归汉，抵玉门关时仅存十三人，中郎将郑众亲为沐浴易衣。','Fought through blizzards with relief troops until thirteen gaunt survivors reached Yumen Pass in 76 CE.'],
+       [83,'洛阳','归汉封骑都尉晚年卒于家','Return to Luoyang & quiet passing','朝廷嘉其节操比之苏武，拜骑都尉、长水校尉，后因直性遭免归乡，约100年卒于家（标洛阳）。','Honored alongside Su Wu as a model of loyalty before passing quietly around 100 CE.',['约83年 · 归朝受封（标洛阳）','c. 83 CE; Luoyang']]],
+      [76,'史','十三将士归玉门：天山风雪里最滚烫的大汉孤忠','Thirteen warriors at Yumen Pass: loyalty forged in Tianshan snow','当衣衫褴褛、形容枯槁的十三位幸存者跌跌撞撞走出风雪、踏入玉门关的那一刻，连身经百战的护关将士都失声痛哭。在青衫舆图打开卫星地形看天山北麓的苍茫戈壁，便更懂这份绝境不屈的千钧重量。','When thirteen frostbitten survivors stumbled through the snow into Yumen Pass, hardened garrison officers wept—their defiance against the Tianshan wastes remains unforgettable.',wiki('後漢書/卷19')],
+      ['约32年','约100年']);
+
+    path('建安大儒、曹魏算学与魏晋玄风 · 卢植、刘徽、王弼与郭璞','Han–Wei–Jin scholars, math & Xuanxue (175–324 CE)','卢植涿郡授徒刘备并孤身斥董卓、刘徽注《九章》创割圆术求徽率、王弼二十四岁开正始玄风、郭璞注经江东斥王敦就义。','Scholar-general Lu Zhi, mathematician Liu Hui’s circle-cutting method, Xuanxue prodigy Wang Bi and commentator-poet Guo Pu.');
+    life('luzhi','卢植','Lu Zhi','donghan',139,192,'子干 · 尚书 · 刘备之师 · 斥董卓','Eastern Han Confucian master, general & teacher of Liu Bei who defied Dong Zhuo',['卢子干','卢尚书'],
+      ['《后汉书·卢植列传》',wiki('後漢書/卷64')],wiki('三國志/卷32'),print('至聖先賢半身像_冊-103-盧植.jpg',140,235,295,574,800),
+      '卢植，字子干，涿郡涿县（今河北涿州）人，东汉末年著名经学家、军事家与名臣，“海内大儒”。早年与郑玄同师大儒马融，性格刚毅豪迈、能饮酒一石，虽身在马融绛帐却目不斜视。返乡涿郡讲学时，少年刘备与公孙瓒皆拜入其门下。中平元年（184年）黄巾起义爆发，卢植任北中郎将连破张角主力、围之于广宗，正欲攻克之际，因不肯行贿前来视察的小黄门左丰遭诬陷免官下狱。189年董卓入洛阳大会百官欲废少帝，满座慑于刀斧噤若寒蝉，唯有尚书卢植独起抗辩，几遭杀身之祸。后辞官隐居上谷军都山，初平三年（192年）卒，曹操北征乌桓过涿郡曾专门遣使祭墓赞其“名著海内，学为儒宗，士之楷模，国之桢干”。',
+      'Renowned Eastern Han scholar-general (139–192 CE) who studied beside Zheng Xuan, taught young Liu Bei in Zhuozhou, was framed for refusing to bribe a eunuch during the Yellow Turban campaign, and stood alone in court to defy Dong Zhuo’s deposition of the emperor.',
+      '曹操后来为什么专门派人去祭拜政见不同的卢植墓？','卢植虽曾直斥董卓、又是刘备恩师，但一生清正刚直、学通古今，死时嘱咐儿子用粗布薄葬于土穴不置棺椁；连枭雄曹操也由衷敬重他“士之楷模，国之桢干”的风骨，特命涿郡官府修墓致祭。','Even Cao Cao—rival of Lu Zhi’s pupil Liu Bei—ordered honors at Lu Zhi’s austere grave, praising him as “the pillar of the state and model of all scholars.”',
+      [[175,'涿州','师从马融归涿郡设馆授徒刘备','Teaching classics to young Liu Bei','与郑玄同出马融门下，返涿郡讲经传道，少年刘备、公孙瓒皆执弟子礼。','Returned from Ma Rong’s academy to teach classics in Zhuozhou, mentoring young Liu Bei.',['约175年 · 涿郡讲学','c. 175 CE; Zhuozhou']],
+       [184,'广宗','围张角于广宗拒贿宦官遭诬下狱','Siege of Guangzong & eunuch framing','率军连破黄巾围张角于广宗，因拒贿小黄门左丰反遭谗言槛车征还。','Cornered Yellow Turban leader Zhang Jue at Guangzong before being framed for refusing a eunuch’s bribe.'],
+       [189,'洛阳','董卓议废少帝满朝噤声独起抗辩','Defying Dong Zhuo alone in Luoyang','百官慑于董卓兵威不敢出声，唯有卢植慷慨引经据典力斥废帝，后隐居上谷至192年卒。','Stood alone in Luoyang’s court to oppose Dong Zhuo’s coup before retiring to the mountains until his death in 192.']],
+      [189,'史','孤身抗董卓与涿郡授徒：东汉最后一位经世大儒','Standing alone against Dong Zhuo: Eastern Han’s last great Confucian','既能执经讲学教出刘备，又能披甲破黄巾，更敢在董卓的刀锋下独自站起来说“不”。卢植身上浓缩了东汉士林最令人敬仰的“文武兼资、临大节而不可夺”的气节。','Scholar, teacher of Liu Bei, victorious general, and the sole voice to defy Dong Zhuo’s blades—Lu Zhi embodied the finest spirit of Eastern Han.',wiki('後漢書/卷64')],
+      ['139年','192年']);
+    life('liuhui','刘徽','Liu Hui','sanguo',225,295,'魏晋算圣 · 《九章算术注》 · 割圆术','Supreme Cao Wei mathematician who proved the Nine Chapters & invented circle-cutting for pi',['刘子徽','徽率'],
+      ['《晋书·律历志》与《九章算术注》',wiki('晉書/卷016')],wiki('九章算術'),print('Liu_hui.jpg',95,40,490,675,800),
+      '刘徽，三国曹魏末年至西晋初年最伟大的数学家，籍贯传统多考为齐鲁淄乡（今山东邹平、临淄一带）。曹魏景元四年（263年），刘徽完成划时代巨著《九章算术注》九卷及《重差》（后单行名《海岛算经》）。他打破中国古代数学偏重实用算法的传统，首次引入严密的演绎推理与极限思想：独创“割圆术”从圆内接正六边形逐次倍增至正192边形与正3072边形，算得圆周率近似值 `3.1416`（世称“徽率”），提出“割之弥细，所失弥少，割之又割，以至于不可割，则与圆周合体而无所失矣”的微积分萌芽思想，并为两百年后祖冲之算至七位小数铺平道路。',
+      'Greatest mathematician of Wei–Jin China (c. 225–295 CE) whose 263 CE commentary on The Nine Chapters on the Mathematical Art introduced rigorous geometric proof and the infinite-limit “circle-cutting” method, computing pi to 3.1416.',
+      '刘徽的“割圆术”和两百年后祖冲之的圆周率是什么关系？','祖冲之把圆周率精确到小数点后七位（3.1415926—3.1415927），所用的核心数学方法正是刘徽在263年发明的“割圆术”与不等式夹逼原理——刘徽是真正搭建起中国古典数学理论大厦的奠基人！','Zu Chongzhi’s famed seven-digit pi two centuries later was computed directly using Liu Hui’s 263 CE circle-cutting limit method and inequality bounds.',
+      [[255,'淄川','潜心研习《九章算术》探求几何证明','Studying the Nine Chapters in Shandong','自幼研读《九章算术》，不满于只给公式不给证明，立志以“析理以辞，解体用图”补全数学推理（标淄川）。','Dedicated himself to supplying rigorous geometric proofs for China’s classical mathematical canon.',['约255年 · 齐鲁研算（标淄川）','c. 255 CE; Shandong']],
+       [263,'洛阳','景元四年成《九章算术注》创割圆术','Completing the 263 CE commentary','曹魏景元四年撰成《九章算术注》，首创割圆术算得徽率3.1416，并证阳马、鳖臑体积原理。','Completed his epochal commentary in 263 CE, pioneering limits via circle-cutting and 3D volume dissection.'],
+       [275,'洛阳','撰《海岛算经》完善重差测量几何','Sea Island Mathematical Manual','将《重差》独立成《海岛算经》，以两次、三次测望推算远山海岛高远，惠及历代测绘。','Systematized double-difference surveying in his Sea Island Manual, advancing Chinese cartography and engineering.',['约275年 · 成《海岛算经》（标洛阳）','c. 275 CE; Luoyang']]],
+      [263,'科','“割之弥细，所失弥少”：263年的微积分极限曙光','Cutting ever finer until nothing is lost: 263 CE’s dawn of limits','公元263年正是司马昭伐蜀、三国风云剧变的一年；就在战火纷飞的同一时刻，刘徽在案头用正多边形无限逼近圆周，用“割之又割，以至于不可割”写下了人类数学史上最早的极限思想华章之一。','In the very year Wei armies marched on Shu, Liu Hui sat quietly inscribing finer and finer polygons—capturing the mathematical concept of limits with breathtaking clarity.',wiki('晉書/卷016')],
+      ['约225年','约295年']);
+    life('wangbi','王弼','Wang Bi','sanguo',226,249,'辅嗣 · 正始玄学宗师 · 得意忘象','Brilliant Wei–Jin philosopher (226–249) who founded Xuanxue before dying at 24',['王辅嗣'],
+      ['《三国志·钟会传》裴注引何劭《王弼传》',wiki('三國志/卷28')],wiki('周易略例'),print('至聖先賢半身像_冊-107-王弼.jpg',115,260,305,566,800),
+      '王弼，字辅嗣，山阳高平（今山东邹城、微山一带）人，三国曹魏正始年间最耀眼的哲学天才，魏晋玄学（“贵无”派）主要奠基人。十余岁即好《老子》，通辩能言；弱冠之年赴洛阳拜见吏部尚书何晏，何晏惊叹“仲尼称后生可畏，若斯人者，可与言天人之际乎”，遂罢免自己旧稿、专推王弼《老子注》。王弼以短短二十四载人生，写下划时代的《老子注》《周易注》《周易略例》与《论语释疑》，扫除汉代繁琐谶纬象数，提出“以无为本”“得象忘言，得意忘象”的哲思方法，被唐代《五经正义》采为《周易》官方标准注本，影响中国哲学与美学逾千年。正始十年（249年）秋因疠疾英年早逝。',
+      'Dazzling Cao Wei philosophical prodigy (226–249 CE) who revolutionized Chinese metaphysics before age twenty-four through his commentaries on the Laozi and Book of Changes, founding Wei–Jin Xuanxue.',
+      '只活了二十四岁的王弼，为什么能成为唐代官方《周易》标准注家？','两汉学者解《易经》常陷入琐碎占卜与神秘灾异；二十来岁的王弼一举扫除迷雾，用“言—象—意”三层哲学结构（得意忘象）把《周易》和《老子》提升到纯粹本体论与美学高度，连几百年后的唐太宗修《五经正义》都公认无出其右！','Sweeping away centuries of arcane Han omen-lore, twenty-something Wang Bi reframed the Book of Changes as pure ontology and philosophy of meaning—so lucidly that Tang emperors made his commentary the official imperial standard.',
+      [[244,'洛阳','弱冠诣洛阳见何晏论《老子》惊四座','Astounding He Yan in Luoyang','十余岁即精研老庄，入洛阳与何晏论道，何晏叹为“可与言天人之际”，名动正始朝堂。','Wowed senior minister He Yan in Luoyang in his late teens with his luminous grasp of the Laozi.',['约244年 · 洛阳见何晏','c. 244 CE; Luoyang']],
+       [247,'洛阳','著《老子注》《周易注》倡“得意忘象”','Commentaries on Laozi & Book of Changes','以“以无为本”“得意忘象”完成《周易注》《老子注》，奠定魏晋玄学哲学巅峰。','Authored his landmark commentaries on the Book of Changes and Laozi, inaugurating Wei–Jin Xuanxue.',['约247年 · 著《周易注》《老子注》','c. 247 CE; Luoyang']],
+       [249,'洛阳','正始十年高平陵之变同年秋染疾早逝','Early death at age 24','高平陵政变后何晏遇害，王弼被免官，同年秋染疠疾卒于洛阳，年仅二十四岁。','Died of epidemic illness in Luoyang in autumn 249 CE at just twenty-four, leaving an immortal philosophical legacy.']],
+      [247,'文','二十四岁的哲学流星：王弼与“得意忘象”','A philosophical meteor at twenty-four: Wang Bi & forgetting the image','在短暂的二十四年生命里，王弼完成了无数白发经师穷尽一生未能完成的思想跃迁。从“得意忘象”到“圣人有情而无累”，他不仅开启了魏晋风度的精神觉醒，更深刻塑造了中国山水诗画“意在言外”的千年美学。','In twenty-four brief years, Wang Bi unlocked the intellectual liberation of Wei–Jin thought and shaped a millennium of Chinese aesthetics built on meaning beyond words.',wiki('三國志/卷28')],
+      ['226年','249年']);
+    life('guopu','郭璞','Guo Pu','dongjin',276,324,'景纯 · 《尔雅注》《山海经注》 · 游仙诗','Eastern Jin scholar, commentator on the Classic of Mountains and Seas & poet',['郭景纯','郭弘农'],
+      ['《晋书·郭璞传》',wiki('晉書/卷072')],wiki('山海經'),print('Guo_Pu.jpg',240,45,200,600,800),
+      '郭璞，字景纯，河东闻喜（今山西闻喜）人，两晋之交最博学的训诂学家、文学家与方术名士。西晋末年洞察乱兆，携亲友数十家南渡长江，在东晋初年深得王导、晋元帝器重，任著作佐郎、尚书郎。他博通古文奇字与地理博物，撰成《尔雅注》《山海经注》《方言注》《穆天子传注》，几乎凭一己之力让《山海经》等先秦奇书得以可读可传；文学上作雄浑壮阔的《江赋》与十四首《游仙诗》，被钟嵘《诗品》列为中兴第一。太宁二年（324年）权臣王敦企图谋反，命郭璞占卜，郭璞明知必死仍直言“无成”“公若起事，祸将不久”，怒斥叛逆后从容就义于建康南冈，年四十九。',
+      'Brilliant Eastern Jin philologist and poet (276–324 CE) whose commentaries preserved the Erya and Classic of Mountains and Seas, famed for his Rhapsody on the Yangtze and Wandering Immortals poems before defying rebel warlord Wang Dun to his death.',
+      '如果没有郭璞做注，今天的《山海经》会是什么样子？','《山海经》成书于先秦，遍布上古怪字、绝迹地名与奇禽异兽；正是郭璞在东晋初年逐条考证山川物产、古今异名，写下流传至今最权威的《山海经注》，才让后世得以读懂这部中华上古神话与地理百科！','Packed with archaic characters and forgotten place names, the Classic of Mountains and Seas remained intelligible to later centuries largely thanks to Guo Pu’s exhaustive annotations.',
+      [[307,'闻喜','洞察永嘉之乱前兆率亲友南渡江东','Fleeing northern chaos from Wenxi','西晋末预见中原将乱，果断携亲友数十家自河东闻喜南下渡江，保全士族文脉。','Foresaw the impending collapse of Western Jin and led dozens of kin safely south across the Yangtze.',['约307年 · 自闻喜南渡','c. 307 CE; Wenxi']],
+       [318,'建康','寓建康成《山海经注》《尔雅注》《江赋》','Master commentaries & verse in Jiankang','在建康佐晋元帝与王导，完成《尔雅注》《山海经注》并作《江赋》《游仙诗》，文名冠江左。','Completed his landmark commentaries and celebrated Rhapsody on the Yangtze in Eastern Jin’s capital Jiankang.',['约318年 · 建康著述赋诗','c. 318 CE; Jiankang']],
+       [324,'建康','直言斥王敦谋逆从容就义于南冈','Martyrdom defying Wang Dun','王敦起兵叛乱命其占卜，郭璞正言答“无成”，并坦然受刑于建康南冈，王敦平后追赠弘农太守。','Refused to flatter rebel Wang Dun with a favorable omen, calmly accepting execution in Jiankang in 324 CE.']],
+      [324,'文','注《山海经》与斥王敦：游仙诗人背后的铮铮铁骨','Annotating ancient myths & defying a warlord: Guo Pu’s iron spine','世人读郭璞《游仙诗》常以为他只爱神仙方术与山水隐逸，殊不知在权臣王敦的屠刀面前，正是这位貌似飘逸的文士毫不退缩地喊出“祸将不久”，用四十九岁的鲜血守护了东晋士人的最后尊严。','Far from an escapist dreamer of immortals, Guo Pu looked warlord Wang Dun in the eye and spoke fatal truth—matching encyclopedic erudition with steel courage.',wiki('晉書/卷072')],
+      ['276年','324年']);
   }
 
 
