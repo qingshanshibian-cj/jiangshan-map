@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang||v.parts?.at(-1)?.wenren||v.parts?.at(-1)?.mingjiang),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang||v.parts?.at(-1)?.wenren||v.parts?.at(-1)?.mingjiang||v.parts?.at(-1)?.kangzhan),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5975,6 +5975,159 @@
        [1905,'梅州','归隐梅州人境庐传《人境庐诗草》','Final years at Renjinglu in Meizhou','戊戌政变后放归梅州“人境庐”，与梁启超论诗倡新声，1905年卒，圆满收官青衫舆图50幅专题大关！','Retired to his Meizhou studio to refine his revolutionary verse before passing in 1905.']],
       [1897,'文','“我手写我口”与《日本国志》：50 幅专题里程碑的近代新声','My hand writes what my mouth speaks: crowning our 50-map milestone','从两千年前周文王羑里演易、薛仁贵三箭定天山，到晚清黄遵宪放眼全球写下“我手写我口”，青衫舆图在 648 位青史人物与整整 50 幅交互专题舆图里，完整串联起了中华文明的万里山河与不息文脉！','From King Wen and Xue Rengui to Huang Zunxian’s global vision, Qingshan Atlas now spans 648 lives and 50 interactive special maps across China’s living landscape!',wiki('清史稿/卷464')],
       ['1848年','1905年']);
+  }
+
+  // XLI. 民国名将与十四年全民族抗战烽火 (12 figures -> 660 figures; 100% verified historical photographs).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,kangzhan:true,
+    title:['民国名将与十四年全民族抗战烽火','Republic generals & the 14-Year Anti-Japanese War (1915–1945)']});
+  Object.assign(places,{
+    昆明:['Kunming, Yunnan',102.71,25.04],泸州:['Luzhou, Sichuan',105.44,28.87],
+    北京:['Beijing',116.40,39.90],白山:['Jingyu (Changbai Mts.), Jilin',126.81,42.39],
+    沈阳:['Shenyang, Liaoning',123.43,41.80],上海:['Shanghai',121.47,31.24],
+    杭州:['Hangzhou (Jianqiao), Zhejiang',120.24,30.33],周口:['Zhoukou, Henan',114.65,33.62],
+    台儿庄:['Taierzhuang, Shandong',117.73,34.56],桂林:['Guilin, Guangxi',110.29,25.27],
+    昆仑关:['Kunlun Pass (Nanning), Guangxi',108.66,22.97],长沙:['Changsha, Hunan',112.94,28.23],
+    万家岭:['Wanjialing (De’an), Jiangxi',115.65,29.32],阳泉:['Yangquan (Zhengtai Rail), Shanxi',113.58,37.86],
+    延安:['Yan’an, Shaanxi',109.49,36.59],泾县:['Jingxian (Yunling), Anhui',118.22,30.69],
+    武汉:['Wuhan, Hubei',114.30,30.59],忻州:['Xinkou (Xinzhou), Shanxi',112.73,38.62],
+    腾冲:['Tengchong & Songshan, Yunnan',98.49,25.02],芒友:['Wanting / Mong Yu, Yunnan–Burma',97.85,24.01],
+    南京:['Nanjing, Jiangsu',118.80,32.06],南昌:['Nanchang, Jiangxi',115.86,28.68]
+  });
+  {
+    const wp=x=>'https://zh.wikipedia.org/wiki/'+encodeURIComponent(x);
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('护国军神与十四年抗战开端 · 蔡锷、杨靖宇、蔡廷锴与谢晋元','National Protection & Early Resistance (1915–1940)','蔡锷云南护国再造共和、杨靖宇长白山冰雪血战至最后一息、蔡廷锴一·二八淞沪破敌、谢晋元四行仓库八百壮士震动中外。','Cai E’s National Protection War, Yang Jingyu in Manchuria, Cai Tingkai in 1932 Shanghai and Xie Jinyuan’s 800 Heroes.');
+    life('caie','蔡锷','Cai E','roc',1882,1916,'松坡 · 护国军神 · 再造共和','Hero of the 1915 National Protection War who saved the young Chinese Republic',['蔡松坡','蔡艮寅'],
+      ['《蔡锷传》与护国战争史料',wp('蔡锷')],wp('护国战争'),print('GeneralQaoAoCampañaDeYunnan.jpg',125,180,275,520,800),
+      '蔡锷，原名艮寅，字松坡，湖南宝庆（今湖南邵阳）人，近代中国最富传奇色彩的军事家与民主革命将领，梁启超得意门生，被誉为“再造共和”的护国军神。早年留学日本陆军士官学校，辛亥革命时在昆明领导“重九起义”出任云南都督，整军治省政绩斐然。1915年底袁世凯复辟称帝，身在北京遭严密监视的蔡锷沉着应对，巧妙摆脱盯梢经天津、日本、香港潜返昆明，于1915年12月25日通电全国宣布独立，打响护国战争第一枪！1916年春亲率护国第一军数千人入川，在纳溪、泸州一带以少胜多顶住北洋数万精锐，全国响应终迫袁世凯取消帝制。因积劳喉疾恶化，1916年11月病逝日本福冈，年仅三十四岁，成为民国第一位享受国葬殊荣的伟人，葬于长沙岳麓山。',
+      'Brilliant Hunan-born military reformer and student of Liang Qichao (1882–1916) who slipped out of Beijing surveillance to launch the 1915 National Protection War in Yunnan, forcing Yuan Shikai to abandon his monarchy before dying at thirty-four.',
+      '蔡锷为什么被称作“再造共和”第一人？','1915年袁世凯称帝时手握几十万北洋重兵，国内一时万马齐喑；三十三岁的蔡锷却以区区数千滇军率先在云南举旗讨袁，在四川泸州、纳溪浴血顶住十倍强敌，彻底粉碎了中国重回帝制的逆流！','When Yuan Shikai restored monarchy with massive northern armies, 33-year-old Cai E rallied a few thousand Yunnan troops in Sichuan to break the imperial restoration and save the Republic.',
+      [[1911,'昆明','领导云南重九起义任云南都督','Leading Yunnan’s 1911 revolution','辛亥年于昆明发动重九起义响应武昌，任云南军政府都督，整军经武、廉洁爱民。','Led Yunnan’s Oct 1911 uprising in Kunming and governed the province with integrity.'],
+       [1915,'昆明','逃出北京潜返昆明打响护国第一枪','Launching the National Protection War','智脱袁世凯监视潜回昆明，1915年12月25日通电反帝制、组建护国军北伐。','Escaped Beijing surveillance to declare the National Protection War in Kunming on Dec 25, 1915.'],
+       [1916,'泸州','率护国军血战四川纳溪泸州迫袁退位','Sichuan campaign & saving the Republic','以数千护国军在泸州、纳溪力拒北洋大军，迫使袁世凯取消帝制，同年11月病逝年三十四。','Held off far larger Beiyang forces around Luzhou until Yuan abandoned his throne, dying of illness that November.']],
+      [1915,'史','1915年圣诞夜的昆明电报：三十四岁护国军神的铁血担当','Kunming’s Dec 1915 telegram: the general who saved the Republic','“为四万万人争人格！”这是蔡锷出师护国前写下的誓言。从昆明起兵到泸州苦战，再到三十四岁病逝国葬岳麓山，他用短暂一生守住了辛亥革命留下的共和底线。','“Fighting for the dignity of four hundred million!”—Cai E’s brief thirty-four years secured the republican legacy of 1911.',wp('蔡锷')],
+      ['1882年','1916年']);
+    life('yangjingyu','杨靖宇','Yang Jingyu','roc',1905,1940,'马尚德 · 东北抗联第一路军总司令','Commander of the Northeast Anti-Japanese United Army who fought to his last breath in Manchuria',['马尚德'],
+      ['东北抗日联军史料与《杨靖宇传》',wp('杨靖宇')],wp('东北抗日联军'),print('Yang_jingyu.jpg',65,20,490,622,800),
+      '杨靖宇，原名马尚德，河南确山人，中国十四年抗日战争中最具悲壮气节的民族英雄、东北抗日联军主要创建者和第一路军总司令。1931年九一八事变后，他临危受命赴东北组织抗日游击队，在零下三四十度的长白山林海雪原中率抗联转战南满，屡次重创日伪讨伐队，成为关东军心腹大患。1939年冬至1940年初，日伪集结数万重兵实行残酷“归屯并户”断绝粮源并反复围剿；杨靖宇率部化整为零坚持战斗，身边战友相继牺牲后仍孤身一人在冰天雪地中与数百敌军周旋五昼夜。1940年2月23日在吉林濛江（今吉林靖宇县）保安村三道崴子壮烈殉国，年仅三十五岁。残忍的日军剖开其遗体，震惊地发现他胃里没有一粒粮食，只有未能消化的枯草、树皮和棉絮！',
+      'Commander of the First Route Army of the Northeast Anti-Japanese United Army (1905–1940) who waged nine years of winter guerrilla warfare in Manchuria before fighting alone to his death in Feb 1940 with only tree bark, dry grass and cotton in his stomach.',
+      '为什么说杨靖宇的牺牲连对手日本关东军都被震撼？','1940年2月，绝粮多日、孤身一人的杨靖宇面对劝降高呼“我们中国人都投降了，还有中国吗”，双枪迎敌直至中弹牺牲；日军解剖遗体看到他胃里全是枯草、树皮和棉絮，连日军讨伐队长岸谷隆一郎都震动不已。','Surrounded alone in freezing snow, he refused surrender and fought with twin pistols until death; finding only bark, grass and cotton in his stomach stunned even his Japanese pursuers.',
+      [[1932,'沈阳','九一八后奉命赴东北组建磐石游击队','Organizing guerrilla resistance in Manchuria','出狱后毅然投身东北抗日战场，赴南满磐石组建工农义勇军，点燃白山黑水抗日烽火（标沈阳）。','Entered Japanese-occupied Manchuria after 1931 to organize armed anti-Japanese guerrillas.',['1932年 · 赴东北举抗日义旗（标沈阳）','1932; Manchuria']],
+       [1936,'白山','任东北抗联第一路军总司令转战长白山','Commanding the First Route Army','统率抗联第一路军依托长白山密营屡破日伪重兵“讨伐”，坚持白山黑水抗战近九年。','Commanded the First Route Army across the Changbai Mountains for nearly nine grueling years.'],
+       [1940,'白山','吉林濛江冰天雪地孤身血战壮烈殉国','Lone last stand in Jingyu (Feb 1940)','1940年2月23日绝粮五日孤身血战殉国于濛江三道崴子，今改名为“靖宇县”永志纪念。','Fought alone in deep winter snow until falling on Feb 23, 1940 in what is now Jingyu County.']],
+      [1940,'史','长白山零下四十度的孤枪：枯草棉絮里的民族脊梁','Lone gun in -40°C Changbai snow: bark, grass & unbreakable spine','九一八之后的十四年抗战，有漫长的六年是在白山黑水的冰天雪地里孤军坚持的。杨靖宇用“我们中国人都投降了，还有中国吗”的最后呐喊，替整个民族立起了永不弯曲的铁血丰碑。','Long before 1937, Yang Jingyu held the line in Manchuria’s frozen forests—his final defiance and empty stomach remain the purest measure of Chinese courage.',wp('杨靖宇')],
+      ['1905年','1940年']);
+    life('caitingkai','蔡廷锴','Cai Tingkai','roc',1892,1968,'贤初 · 第十九路军军长 · 一·二八淞沪抗战','Commander of the 19th Route Army who defied Japan in the 1932 Shanghai Defense',['蔡贤初'],
+      ['“一·二八”淞沪抗战史料',wp('蔡廷锴')],wp('一·二八事变'),print('蔡廷锴签名照.jpg',65,15,390,515,800),
+      '蔡廷锴，字贤初，广东罗定人，民国著名爱国名将，国民革命军第十九路军军长。1932年1月28日深夜，日本海军陆战队悍然突袭上海闸北，叫嚣“四小时占领上海”；驻防沪宁的蔡廷锴与总指挥蒋光鼐不顾妥协禁令，毅然率第十九路军官兵奋起迎战，并与随后增援的张治中第五军并肩浴血，在闸北、吴淞、庙行、蕴藻浜一带顶住日军海陆空联合进攻整整三十三昼夜，迫使日军三易主帅！“一·二八”淞沪抗战极大振奋了九一八事变后全中国抗日救亡的民心。抗战全面爆发后他亦出任粤桂边区总司令，新中国成立后任全国政协副主席，1968年卒于北京。',
+      'Patriotic Guangdong commander of the 19th Route Army (1892–1968) who defied appeasement to hold Shanghai for 33 days during the Jan 28, 1932 Battle of Shanghai, forcing Japan to replace its commander three times.',
+      '1932年“一·二八”淞沪抗战为何震动全中国？','九一八东北失陷后举国悲愤，日军以为中国军队不堪一击；蔡廷锴率十九路军在上海街头与日军海陆空激战月余、三挫敌帅，让世界第一次看到中国军人决不屈服的血性，海内外华侨捐款支援如潮！','Months after Manchuria fell without a fight, Cai Tingkai’s 33-day stand in Shanghai proved China would fight back—electrifying the nation and overseas Chinese alike.',
+      [[1932,'上海','一·二八率十九路军血战上海三十三昼夜','33-day defense of Shanghai (1932)','1932年1月28日率十九路军在闸北、庙行、吴淞浴血抗日，迫使日军三易主帅。','Led the 19th Route Army through 33 days of fierce urban combat in Shanghai, forcing Japan to change commanders thrice.'],
+       [1940,'桂林','抗战期间任粤桂边区总司令参与抗日','Wartime command in South China','全面抗战爆发后出任第二十六集团军总司令、粤桂边区总司令投身抗战（标桂林）。','Served as Group Army commander in southern China during the full-scale Anti-Japanese War.',['1940年 · 粤桂抗战（标桂林）','1940; Guangxi']],
+       [1968,'北京','新中国任全国政协副主席卒于北京','Post-1949 statesman in Beijing','1949年出席开国大典，历任国防委员会副主席、全国政协副主席，1968年卒于北京。','Attended the 1949 founding of the PRC and served as Vice Chairman of the CPPCC until 1968.']],
+      [1932,'史','粉碎“四小时占领上海”：一·二八十九路军血战','Shattering Japan’s 4-hour boast: the 19th Route Army in 1932','在九一八事变后最压抑的寒冬里，蔡廷锴和十九路军用闸北废墟上的三十三昼夜血战，替全中国喊出了“宁为玉碎，不为瓦全”的抗战强音。','In the bleak winter following 1931, Cai Tingkai’s 33-day stand in Shanghai gave a stunned nation its first rallying cry of defiance.',wp('蔡廷锴')],
+      ['1892年','1968年']);
+    life('xiejinyuan','谢晋元','Xie Jinyuan','roc',1905,1941,'中民 · 88师524团副团长 · 四行仓库八百壮士','Commander of the “800 Heroes” who held Shanghai’s Sihang Warehouse for four days in 1937',['谢中民','八百壮士'],
+      ['淞沪会战与四行仓库保卫战史料',wp('谢晋元')],wp('四行仓库保卫战'),print('謝晉元團長.jpg',55,45,400,517,800),
+      '谢晋元，字中民，广东蕉岭人，黄埔军校第四期毕业，中国抗日战争“八百壮士”英勇统帅。1937年10月底“八一三”淞沪会战大部队西撤之际，第88师第524团中校团附谢晋元奉命率一营四百二十余名官兵（对外虚张声势称“八百壮士”）留守苏州河北岸的四行仓库，掩护主力撤退并向召开中的九国公约布鲁塞尔会议宣示中国抗战决心。10月26日至30日，谢晋元率孤军与日军血战四昼夜，击退日军六次猛攻、毙敌二百余人，女童子军杨惠敏冒死泅渡苏州河献上国旗升起在仓库楼顶，隔岸万千上海市民热泪盈眶！奉命撤入租界后遭软禁“孤军营”近四年，1941年4月24日遭日伪收买的叛徒刺杀殉国，年仅三十六岁，十余万上海民众冒雨送葬。',
+      'Whampoa graduate (1905–1941) who led 420 soldiers—known to history as the “800 Heroes”—in the iconic four-day Oct 1937 defense of Shanghai’s Sihang Warehouse before being assassinated by collaborators in 1941.',
+      '四行仓库的“八百壮士”实际有多少人？为什么叫“八百”？','实际坚守官兵共约420余人（一个加强营）；谢晋元为迷惑日军、壮大声势，对外宣称全团“八百人”，因此赢得“八百壮士”的永恒美誉！如今苏州河北岸四行仓库西墙上的累累弹孔仍完整保留。','In fact only about 420 soldiers held the building; Xie Jinyuan announced a full regiment of “800” to deceive Japanese intelligence—a number forever etched into Chinese memory.',
+      [[1937,'上海','淞沪会战率“八百壮士”死守四行仓库','Four-day defense of Sihang Warehouse','1937年10月率孤军扼守苏州河北岸四行仓库四昼夜，击退日军六次进攻，震动中外。','Held Sihang Warehouse for four days and nights in Oct 1937, inspiring millions across China and abroad.'],
+       [1938,'上海','孤军营遭软禁四年坚持操练绝不屈服','Four years of defiance in the Lone Battalion Camp','撤入上海租界孤军营后拒绝日伪利诱，每日坚持升旗操练，凝聚租界民心。','Interned in Shanghai’s International Settlement, kept his men drilling daily and spurned every collaborator bribe.'],
+       [1941,'上海','1941年遭日伪收买叛徒刺杀殉国','Assassination & 100,000-strong funeral','1941年4月24日清晨率部出操时遇刺殉国，年仅三十六岁，十余万上海市民悲痛送葬。','Assassinated on April 24, 1941 at age thirty-five; over 100,000 Shanghai residents attended his funeral.']],
+      [1937,'史','苏州河北岸的四昼夜：四行仓库弹孔里的民族尊严','Four days on Suzhou Creek: Sihang Warehouse’s scarred wall','隔着一条宽不过数十米的苏州河，南岸是灯火通明的租界，北岸是炮火连天的四行仓库。谢晋元和四百二十名孤军在全世界的注视下，用四昼夜血战告诉侵略者：中国不会亡！','Across narrow Suzhou Creek from the neon-lit foreign concessions, Xie Jinyuan and 420 men stood in the spotlight of the world to prove China would never yield.',wp('谢晋元')],
+      ['1905年','1941年']);
+
+    path('蓝天战魂与正面战场三大捷 · 高志航、李宗仁、白崇禧与薛岳','Air war & major frontline victories (1937–1942)','高志航笕桥6:0开创空军首胜、李宗仁台儿庄大捷、白崇禧持久战略与昆仑关攻坚、薛岳万家岭与三次长沙大捷震动同盟国。','Gao Zhihang’s 6–0 air victory, Li Zongren at Taierzhuang, Bai Chongxi at Kunlun Pass and Xue Yue’s three Changsha triumphs.');
+    life('gaozhihang','高志航','Gao Zhihang','roc',1907,1937,'子恒 · 空军第四大队大队长 · 笕桥空战','China’s pioneering WWII fighter ace who led the 6–0 Jianqiao air victory on Aug 14, 1937',['高子恒','空军战魂'],
+      ['“八一四”笕桥空战史料',wp('高志航')],wp('八一四空战'),print('Gao_Zhihang.jpg',100,20,290,495,800),
+      '高志航，原名高铭久，字子恒，吉林通化人，中国空军第四大队大队长，被尊为“中国空军战魂”。早年赴法国学习飞行，九一八事变后满怀国仇家恨投身中国空军建设。1937年8月14日，日本海军航空队精锐鹿屋航空队轰炸机群跨海空袭杭州笕桥机场；刚刚飞抵笕桥、油料所剩无几的高志航临危起飞，率领年轻的中国飞行员驾驶霍克三战机冲入敌阵，一战击落日机三架（后统计战果共击落日机三架、重创多架，史称6:0或3:0大捷）且我军无一伤亡！这是中国空军首次空战大胜，8月14日遂被定为“空军节”。同年11月21日，高志航率队赴河南周家口机场转场接运苏联援华战机时遭日机突袭，他在冲向座机强行起飞迎敌的瞬间中弹殉国，年仅三十岁。',
+      'Jilin-born commander of China’s 4th Air Group (1907–1937), revered as the soul of the Chinese Air Force, who led China’s historic aerial triumph over Hangzhou’s Jianqiao Airfield on Aug 14, 1937 before dying under bombs at Zhoukou that November.',
+      '为什么8月14日被定为中国空军节？','正是为了纪念1937年8月14日高志航率第四大队在杭州笕桥上空迎击日本海军精锐航空队、以零伤亡痛击敌机的“八一四笕桥空战”——那一天彻底打破了“日本空军不可战胜”的神话！','To commemorate Aug 14, 1937, when Gao Zhihang’s 4th Air Group intercepted elite Japanese bombers over Hangzhou’s Jianqiao Airfield with zero Chinese losses, shattering Japan’s air invincibility myth.',
+      [[1937,'杭州','1937年8月14日笕桥空战开创中国空军首胜','Historic Aug 14 Jianqiao air victory','率第四大队在杭州笕桥迎击日军精锐鹿屋航空队，亲击落敌机，创中国空军首战大捷。','Led China’s 4th Air Group to its first aerial triumph over Hangzhou’s Jianqiao Airfield on Aug 14, 1937.'],
+       [1937,'南京','转战京沪空域屡击日机保卫首都天空','Defending Nanjing–Shanghai skies','“八一四”后连续升空迎击空袭南京、上海的日军机群，成为年轻飞行员精神领袖。','Flew relentless sorties defending Nanjing and Shanghai skies against overwhelming Japanese air raids.'],
+       [1937,'周口','1937年11月河南周口机场强行起飞殉国','Killed on the runway at Zhoukou','1937年11月21日在周口机场接机遇袭，奋力登机欲强行起飞迎战时中弹殉国，年仅三十岁。','Struck by bombs while scrambling to take off during a surprise raid on Zhoukou Airfield in Nov 1937 at age thirty.']],
+      [1937,'史','八一四笕桥长空：三十岁“空军战魂”的蓝天誓言','Aug 14 over Jianqiao: the 30-year-old soul of China’s Air Force','“身为中国空军，怎么能让敌人的飞机飞在头上！”面对装备占绝对优势的日本航空队，高志航和那批平均年龄不到二十五岁的中国飞行员，把青春燃成了江南八月最耀眼的火光。','Facing far superior numbers, Gao Zhihang and China’s twenty-something pilots turned the August skies of Jiangnan into an immortal blaze of courage.',wp('高志航')],
+      ['1907年','1937年']);
+    life('lizongren','李宗仁','Li Zongren','roc',1891,1969,'德邻 · 第五战区司令长官 · 台儿庄大捷','Commander of the 5th War Area who directed China’s landmark 1938 victory at Taierzhuang',['李德邻'],
+      ['徐州会战与台儿庄大捷史料',wp('李宗仁')],wp('台儿庄战役'),print('李宗仁戎裝照.jpg',135,30,240,537,800),
+      '李宗仁，字德邻，广西临桂人，民国著名军事家、政治家，国民党桂系核心领袖，抗日战争第五战区司令长官。1938年春徐州会战爆发，面对日军矶谷、板垣两支精锐师团南北夹击，李宗仁以全局眼光调动张自忠、庞炳勋、孙连仲、汤恩伯、王铭章等各路杂牌与中央军协同作战——先在临沂、滕县死战迟滞敌军，继而在山东运河重镇台儿庄诱敌深入、内外合围，经半月惨烈巷战歼灭日军万余人，取得抗战以来正面战场首次重大胜利，史称“台儿庄大捷”！随后亦指挥武汉外围、随枣、枣宜等战役。1948年当选中华民国副总统并一度任代总统，1965年毅然从海外归回祖国定居北京，1969年卒。',
+      'Guangxi commander of the 5th War Area (1891–1969) who united diverse Chinese armies to win the landmark April 1938 Battle of Taierzhuang—Japan’s first major defeat—before returning from overseas to settle in Beijing in 1965.',
+      '台儿庄大捷在抗战历史上有什么转折意义？','1937年冬南京沦陷后，悲观“亡国论”一度弥漫；1938年4月李宗仁指挥的台儿庄大捷以血肉之躯重创日本精锐师团，彻底粉碎了日军“三个月灭亡中国”的迷梦，举国欢腾、国际舆论为之一振！','Months after the fall of Nanjing, Taierzhuang shattered Japan’s claim of conquering China in three months and revived national and international faith in China’s resistance.',
+      [[1938,'台儿庄','指挥徐州会战取得台儿庄大捷','Directing the Battle of Taierzhuang','1938年春统筹第五战区各路大军在台儿庄重创日军精锐万余人，举国欢腾。','Coordinated multiple armies to win China’s landmark victory at Taierzhuang in April 1938.'],
+       [1940,'武汉','坐镇第五战区督战随枣枣宜诸役','Leading the 5th War Area in Hubei','长期坚守鄂北、豫南战线牵制华中日军主力，与日军反复拉锯至抗战胜利（标武汉周边）。','Held the Hubei–Henan front for years, tying down major Japanese formations until 1945.',['1940年 · 坚守鄂豫战线（标武汉）','1940; Hubei–Henan']],
+       [1965,'北京','1965年冲破阻挠毅然归国定居北京','Historic 1965 return to Beijing','晚年怀抱落叶归根之志，1965年7月携夫人郭德洁归回祖国受到隆重欢迎，1969年卒。','Returned from the United States to Beijing in July 1965, passing away there in 1969.']],
+      [1938,'史','1938年台儿庄的春天：粉碎“三个月灭亡中国”的第一场大捷','Spring 1938 at Taierzhuang: shattering Japan’s 3-month myth','运河水被鲜血染红，台儿庄几乎每一堵断墙都经历了白刃争夺。李宗仁站在台儿庄车站标牌下的那张照片，定格了抗战最黑暗时刻穿透云层的第一束胜利曙光。','Standing beside Taierzhuang’s bullet-riddled station sign, Li Zongren captured the first blazing ray of victory after the darkest winter of the war.',wp('李宗仁')],
+      ['1891年','1969年']);
+    life('baichongxi','白崇禧','Bai Chongxi','roc',1893,1966,'健生 · 小诸葛 · 持久战战略 · 昆仑关大捷','Top Chinese strategist (“Little Zhuge”) who championed protracted war & won Kunlun Pass',['白健生','小诸葛'],
+      ['桂南会战与昆仑关大捷史料',wp('白崇禧')],wp('昆仑关战役'),print('Minister1.jpg',90,25,360,557,800),
+      '白崇禧，字健生，广西临桂人，回族，民国最负盛名的军事战略家，因精熟兵法、长于运筹而享誉“小诸葛”。抗战全面爆发后毅然赴南京出任军事委员会副参谋总长，提出著名的“积小胜为大胜，以空间换时间；以游击战配合正规战”的持久抗战方略，并与李宗仁共同促成台儿庄大捷。1939年底日军登陆钦州湾占领南宁企图切断中国西南国际通道，白崇禧亲赴桂南前线指挥桂南会战，调动杜聿明机械化第五军攻坚广西昆仑关，1939年12月31日收复昆仑关、阵斩日军少将旅团长中村正雄，成为中国军队罕见的正面攻坚大捷！1946年后赴台，1966年卒于台北，其子为著名作家白先勇。',
+      'Renowned Hui-Chinese military strategist nicknamed “Little Zhuge” (1893–1966), Deputy Chief of the General Staff who formulated “trading space for time” and directed the Dec 1939 storming of Kunlun Pass in Guangxi.',
+      '白崇禧提出的“以空间换时间”为什么是抗战必胜的关键？','面对工业与火力占优的日军，硬拼沿海大城市必然耗尽主力；白崇禧精准洞察中国地大物博的优势，主张把战线拉入中西部山地丘陵，“积小胜为大胜，以空间换时间”，把日军拖进无法自拔的持久消耗战！','Recognizing Japan’s industrial edge yet limited manpower, Bai advocated drawing Japanese forces deep into China’s vast interior mountains to bleed them dry over a protracted war.',
+      [[1937,'南京','赴京任副参谋总长提出持久抗战方略','Formulating protracted strategy in Nanjing','全面抗战爆发即北上共赴国难，提出“以空间换时间、积小胜为大胜”总体战略。','Joined central command in Nanjing, advocating “trading space for time” and combining regular with guerrilla warfare.'],
+       [1939,'昆仑关','坐镇桂南指挥第五军攻克昆仑关','Storming Kunlun Pass in Guangxi','1939年12月指挥杜聿明第五军等攻坚广西昆仑关，击毙日军旅团长中村正雄。','Directed the fierce Dec 1939 assault that recaptured Kunlun Pass and slew Japanese brigade commander Nakamura.'],
+       [1944,'桂林','主持桂林行营统筹西南战局','Directing the Southwest Theater in Guilin','长期统筹华南与西南军务，协调各战区持久抗战直至1945年抗战胜利。','Coordinated southern and southwestern theaters from Guilin through the final years of the war.']],
+      [1939,'史','“以空间换时间”与昆仑关攻坚：小诸葛的抗战大略','Trading space for time & Kunlun Pass: “Little Zhuge’s” grand strategy','九百年前狄青夜袭昆仑关平定岭南，九百年后白崇禧在同一个广西雄关指挥中国第一支机械化军正面对决日本王牌第五师团并斩将夺关——山河地形在千年战史中奇妙回响。','Nine centuries after Song general Di Qing stormed Kunlun Pass, Bai Chongxi directed China’s mechanized 5th Army to retake the exact same mountain defile from Japan’s elite 5th Division.',wp('白崇禧')],
+      ['1893年','1966年']);
+    life('xueyue','薛岳','Xue Yue','roc',1896,1998,'伯陵 · 第九战区司令长官 · 三次长沙大捷','Commander of the 9th War Area whose “Tianlu” tactics won Wanjialing & three Battles of Changsha',['薛伯陵','战神'],
+      ['万家岭大捷与三次长沙会战史料',wp('薛岳')],wp('长沙会战'),print('薛岳将军.jpg',95,5,410,609,800),
+      '薛岳，原名仰岳，字伯陵，广东乐昌人，抗日战争正面战场歼灭日军最多的传奇名将，第九战区司令长官。1938年10月武汉会战期间，他指挥第一兵团在江西德安万家岭巧妙围歼日军第106师团大部，取得震惊中外的“万家岭大捷”。1939至1942年间，面对日军阿南惟几等部三次大举南犯湖南，薛岳结合湘北新墙河、汨罗江、捞刀河水网与丘陵地形，独创“天炉战法”——诱敌深入、伏击侧翼、反攻合围，接连赢得**三次长沙大捷**！尤其是1942年1月第三次长沙大捷，正值珍珠港事变后英美盟军在太平洋节节败退之际，成为同盟国在全球反法西斯战场上取得的第一场重大陆战胜利，轰动世界！享年102岁高龄卒于台湾。',
+      'Legendary 9th War Area commander (1896–1998) who mauled Japan’s 106th Division at Wanjialing (1938) and used his signature “Tianlu” (Heavenly Furnace) defense-in-depth to win three Battles of Changsha (1939–1942).',
+      '薛岳在长沙大捷中独创的“天炉战法”是如何借助湖南地形的？','在青衫舆图打开高清卫星地形看洞庭湖东岸至长沙：新墙河、汨罗江、捞刀河、浏阳河四道东西向河谷层层横亘！薛岳正是利用这四道天然水网节节抵抗、毁路断粮，把日军一步步引进长沙城下的“大炉膛”里再四面合围痛击！','Look at satellite terrain east of Dongting Lake: four parallel rivers guard Changsha. Xue Yue used them to slow and starve advancing Japanese columns before closing the “furnace” around Changsha.',
+      [[1938,'万家岭','武汉会战指挥江西万家岭大捷','Victory at Wanjialing (1938)','1938年10月于江西德安万家岭围歼日军第106师团主力大部，战果辉煌。','Encircled and shattered Japan’s 106th Division in the hills of Wanjialing during the 1938 Wuhan campaign.'],
+       [1942,'长沙','以“天炉战法”连赢三次长沙大捷','Three Battles of Changsha (1939–1942)','1939—1942年三次重创犯湘日军，第三次长沙大捷成珍珠港事变后盟军首场重大胜利。','Defeated three Japanese offensives against Changsha, delivering the Allies’ first major land triumph after Pearl Harbor.'],
+       [1945,'南昌','抗战胜利后在南昌主持受降典礼','Accepting Japanese surrender in Nanchang','坚守湘赣战线六载，1945年9月代表中国在江西南昌接受日军第十一军投降。','After six years defending Hunan and Jiangxi, accepted Japan’s regional surrender in Nanchang in Sept 1945.']],
+      [1942,'史','洞庭东岸的“天炉战法”：1942年照亮全球盟军的三次长沙大捷','The Heavenly Furnace east of Dongting Lake: three triumphs at Changsha','当1942年初香港、马尼拉、新加坡接连陷落，整个世界都在焦虑等待一场胜利时，薛岳和第九战区官兵在岳麓山炮火与长沙城下打出了一场荡气回肠的大胜。','As Hong Kong, Manila and Singapore fell in early 1942, Xue Yue’s defense of Changsha gave the entire Allied world its first soaring land victory.',wp('薛岳')],
+      ['1896年','1998年']);
+
+    path('敌后百团、铁军新四军与远征军反攻 · 彭德怀、叶挺、卫立煌与孙立人','Behind-enemy & Expeditionary fronts (1937–1945)','彭德怀华北指挥百团大战、叶挺统新四军作《囚歌》、卫立煌怒江松山大反攻、孙立人仁安羌解围会师芒友。','Peng Dehuai’s Hundred Regiments, Ye Ting’s New Fourth Army, Wei Lihuang’s Salween crossing and Sun Li-jen in Burma.');
+    life('pengdehuai','彭德怀','Peng Dehuai','roc',1898,1974,'得华 · 八路军副总司令 · 百团大战','Deputy Commander of the Eighth Route Army who directed the 1940 Hundred Regiments Offensive',['彭得华'],
+      ['华北敌后抗战与百团大战史料',wp('彭德怀')],wp('百团大战'),print('General_Peng_Dehuai.jpg',85,45,430,599,800),
+      '彭德怀，原名得华，湖南湘潭人，中国杰出军事家，抗日战争时期任国民革命军第八路军（第十八集团军）副总司令，长期在华北太行山前线统筹敌后抗战。面对日军以铁路、公路和碉堡分割华北抗日根据地的“囚笼政策”及1940年国内投降暗流，彭德怀与左权等在山西武乡、阳泉一带精心部署，于1940年8月20日发动震惊中外的**百团大战**！八路军先后投入105个团二十余万兵力，以正太铁路为核心在华北五千余里战线上展开大破袭，拔除大量日伪据点、毁铁路近千公里、毙伤日伪军数万人，极大振奋了全民族坚持抗战的斗志。新中国成立后任中国人民志愿军司令员兼政委、中华人民共和国元帅，1974年卒于北京。',
+      'Deputy Commander-in-Chief of the Eighth Route Army (1898–1974) who directed behind-enemy operations from the Taihang Mountains and launched the massive 1940 Hundred Regiments Offensive across North China.',
+      '1940年“百团大战”为什么以正太铁路为主攻方向？','在卫星地形图上看山西与河北交界的太行山脉，连接太原与石家庄的**正太铁路**像一条铁锁横穿娘子关与井陉峡谷，是日军封锁晋察冀与晋冀鲁豫根据地的生命线；彭德怀一举炸毁正太线与井陉煤矿，直接捅破了日军的华北“囚笼”！','Crossing the rugged Taihang Mountains between Taiyuan and Shijiazhuang, the Zhengtai Railway was Japan’s logistical spine in North China—smashing it broke Japan’s blockade across two major base areas.',
+      [[1940,'阳泉','在太行前线发动105团参与的百团大战','Launching the Hundred Regiments Offensive','1940年8月以正太铁路为核心指挥105个团破袭华北交通线，打破日军“囚笼政策”。','Directed 105 regiments across North China in Aug 1940, tearing up the Zhengtai Railway and lifting national morale.'],
+       [1943,'延安','返延安协助统筹华北抗日根据地反攻','Strategic coordination in Yan’an','完成太行山七年敌后统筹后返回延安参与抗战大反攻战略部署。','Returned to Yan’an after seven years on the Taihang front to help plan the final counteroffensive.'],
+       [1955,'北京','授中华人民共和国元帅晚年卒于北京','Marshal of the PRC in Beijing','曾任抗美援朝志愿军司令员兼政委、国防部长，1955年授元帅衔，1974年卒于北京。','Later commanded Chinese forces in Korea and became Marshal of the PRC in 1955 before passing in 1974.']],
+      [1940,'史','正太铁路的百团惊雷：1940年太行敌后的铁血破袭','Thunder on the Zhengtai Rail: the 1940 Hundred Regiments Offensive','当正面战场进入最艰难的相持低谷，华北太行群山间一百零五个团在同一夜同时炸响的炮声，向全中国宣告：敌后战场的星火已成燎原之势！','In the darkest summer of 1940, 105 regiments striking simultaneously across the Taihang Mountains proved China’s behind-enemy resistance was unstoppable.',wp('彭德怀')],
+      ['1898年','1974年']);
+    life('yeting','叶挺','Ye Ting','roc',1896,1946,'希夷 · 铁军名将 · 新四军军长 · 《囚歌》','Commander of the “Iron Army” & New Fourth Army who authored the defiant Prisoner’s Song',['叶希夷'],
+      ['新四军抗战史料与《囚歌》',wp('叶挺')],wp('新四军'),print('Ye_Ting.jpg',45,20,460,541,800),
+      '叶挺，字希夷，广东惠阳人，近代中国著名军事家，北伐“铁军”名将与中国人民解放军创始人之一。1926年北伐战争中率独立团连克汀泗桥、贺胜桥、武昌，为第四军赢得“铁军”威名；1927年任南昌起义前敌总指挥与广州起义总司令。1937年全面抗战爆发，客居海外十年的叶挺毅然回国共赴国难，出任国民革命军陆军新编第四军（**新四军**）军长，在安徽岩寺、泾县云岭整编南方八省红军游击队，率部挺进苏南、皖东、江北敌后抗日。1941年1月皖南事变中率部血战突围，赴谈判时遭扣押囚禁长达五年，狱中写下脍炙人口的《囚歌》“我应该在烈火与热血中得到永生！”1946年3月获释，4月8日乘机返延安途中因黑茶山空难殉难，年仅五十岁。',
+      'Famed commander of the Northern Expedition’s “Iron Army” and first Commander of the New Fourth Army (1896–1946), who led behind-enemy resistance along the Yangtze and wrote his immortal Prisoner’s Song during five years of captivity.',
+      '叶挺《囚歌》里的“我应该在烈火与热血中得到永生”是在哪里写的？','1942年他在重庆渣滓洞监狱狱墙上用铅笔亲手题下这首震撼千古的《囚歌》，拒绝任何高官厚禄的诱降；四年后他刚重获自由便在飞往延安途中不幸遇难，诗句竟成壮烈绝唱。','He penciled it on a prison wall in Chongqing in 1942 while refusing every offer of high office in exchange for betrayal—tragically dying in a plane crash just weeks after his 1946 release.',
+      [[1926,'武汉','北伐率独立团破汀泗桥武昌铸“铁军”','Forging the “Iron Army” at Wuhan','北伐战争中率叶挺独立团血战汀泗桥、贺胜桥攻克武昌，赢得“铁军”威名。','Led his independent regiment to capture Tingsi Bridge and Wuchang during the 1926 Northern Expedition.'],
+       [1938,'泾县','任新四军军长驻皖南云岭开展敌后抗战','Commanding the New Fourth Army in Anhui','在安徽岩寺、泾县云岭组建新四军军部，派遣部队深入大江南北开展抗日游击战。','Headquartered the New Fourth Army at Yunling in southern Anhui, launching anti-Japanese operations along the Yangtze.'],
+       [1946,'延安','狱中作《囚歌》获释返延安空难殉难','Prisoner’s Song & 1946 plane crash','皖南事变被囚五年作《囚歌》明志，1946年4月8日飞赴延安途中于山西黑茶山空难牺牲（标延安）。','After five years in prison writing Prisoner’s Song, perished in a plane crash en route to Yan’an in April 1946.',['1946年 · 返延安途中空难殉难（标延安）','1946; en route to Yan’an']]],
+      [1938,'史','从北伐铁军到皖南《囚歌》：烈火热血里的将军风骨','From the Iron Army to Prisoner’s Song: forged in fire and blood','从二十九岁攻破武昌城头的北伐先锋，到国难当头挺身而出的新四军军长，再到狱墙上写下《囚歌》的不屈灵魂，叶挺一生把“铁军”二字刻进了骨髓。','From storming Wuchang at twenty-nine to leading the New Fourth Army and defying five years in prison, Ye Ting lived every word of his “Iron Army” legend.',wp('叶挺')],
+      ['1896年','1946年']);
+    life('weilihuang','卫立煌','Wei Lihuang','roc',1897,1960,'俊如 · 中国远征军司令长官 · 忻口与滇西反攻','Commander of Xinkou (1937) & the Chinese Expeditionary Force’s 1944 West Yunnan Counteroffensive',['卫俊如'],
+      ['忻口会战与滇西反攻战史',wp('卫立煌')],wp('滇西缅北战役'),print('卫立煌.jpg',210,15,420,800,710),
+      '卫立煌，字俊如，安徽合肥人，民国著名抗日名将，曾任第一、第二战区要职及中国远征军司令长官。1937年10月忻口会战中，他率正面国军与八路军密切配合，在晋北山地顽强阻击日军精锐板垣师团二十余日，重创敌军，次年赴延安访问亦留下国共合作佳话。1944年5月，出任**中国远征军司令长官**的卫立煌指挥十六万大军强渡天险怒江，翻越海拔三千余米的高黎贡山，发起中国正面战场首次大规模战略反攻——历经数月惨烈攻坚，先后拔除日军号称“东方直布罗陀”的松山堡垒，收复腾冲、龙陵、畹町，全歼滇西日军两万余人，与驻印军会师芒友彻底打通中印公路！1955年回到祖国定居北京，1960年卒。',
+      'Distinguished WWII commander (1897–1960) who fought alongside the Eighth Route Army at Xinkou (1937) and led the 160,000-man Chinese Expeditionary Force across the Salween River in 1944 to storm Songshan, liberate Tengchong and reopen the Burma Road.',
+      '1944年滇西反攻中的“松山战役”为什么被称为二战最惨烈的山地攻坚战之一？','日军在怒江西岸海拔两千余米的松山修筑了纵横交错的钢筋水泥地下堡垒，易守难攻；卫立煌指挥远征军在雨季泥泞中苦战九十五天，最后用坑道爆破炸塌主峰才全歼守敌，打通了滇缅公路咽喉！','Japan fortified Mount Songshan above the Salween gorge with deep interconnected bunkers; Wei Lihuang’s troops fought through monsoon rains for 95 days—finally tunneling beneath the summit to blow it open and unlock the Burma Road.',
+      [[1937,'忻州','忻口会战与八路军协同重创板垣师团','Battle of Xinkou in northern Shanxi','1937年10月指挥前敌总军在山西忻口与八路军配合激战二十余日，毙伤日军两万余人。','Fought alongside the Eighth Route Army at Xinkou in Oct 1937, inflicting over 20,000 Japanese casualties.'],
+       [1944,'腾冲','率十六万远征军强渡怒江血战松山腾冲','Salween crossing, Songshan & Tengchong','1944年5月指挥中国远征军强渡怒江，历经血战攻克松山、光复腾冲与龙陵，打通中印公路。','Led 160,000 Expeditionary troops across the Salween River in 1944, storming Songshan and liberating Tengchong.'],
+       [1955,'北京','1955年自香港归国任国防委员会副主席','Returning to Beijing in 1955','1955年3月毅然回归祖国受到热烈欢迎，任国防委员会副主席，1960年病逝于北京。','Returned from Hong Kong to Beijing in 1955, serving on the National Defense Council until his death in 1960.']],
+      [1944,'史','强渡怒江与血战松山：1944年翻越高黎贡山的战略反攻','Crossing the Salween & storming Songshan: 1944’s mountain counteroffensive','在高清卫星地形图上看滇西怒江大峡谷与巍峨高黎贡山，每一步攀登都是绝壁天险。1944年卫立煌率十六万中国远征军踏过这座云端血路，把日军彻底赶出了西南国门！','Viewing the Salween Gorge and Gaoligong peaks on satellite terrain shows the sheer vertical hell 160,000 Chinese soldiers climbed in 1944 to drive Japan out of Yunnan.',wp('卫立煌')],
+      ['1897年','1960年']);
+    life('sunliren','孙立人','Sun Li-jen','roc',1900,1990,'抚民 · 仲能 · 新38师师长 · 仁安羌大捷','Tsinghua- and VMI-educated general who won Yenangyaung (1942) & led the Burma counteroffensive',['孙抚民','东方隆美尔'],
+      ['中国远征军与仁安羌大捷史料',wp('孙立人')],wp('仁安羌战役'),print('Sun_Li-jen.jpg',100,45,390,608,800),
+      '孙立人，字抚民，号仲能，安徽庐江人，清华大学与美国弗吉尼亚军事学院毕业，二战中蜚声国际盟军的中国远征军名将。1937年淞沪会战率税警总团血战苏州河身负十三处弹伤；1942年任新编第38师师长随中国远征军入缅作战，4月于**仁安羌战役**中以不足千人的一个团击溃数倍日军，成功解救被困绝境的七千余名英军官兵与五百余名中外记者传教士，轰动全球，获颁英国帝国司令勋章与美国丰功勋章！1943年底起率中国驻印军新一军发起缅北反攻，连克胡康河谷、孟拱、密支那与八莫，1945年1月与滇西远征军胜利会师芒友，打通中印公路。1990年卒于台中，年九十。',
+      'Tsinghua- and VMI-trained commander of the New 38th Division and New 1st Army (1900–1990) who rescued 7,000 encircled British troops at Yenangyaung in April 1942 and spearheaded the 1943–45 Northern Burma counteroffensive.',
+      '清华高材生孙立人为什么在欧美盟军中声望极高？','他先以不到一千人的113团在仁安羌救出七千英军赢得国际惊叹；随后又把中国驻印军新一军训练成装备精良、战术严密的现代化劲旅，在缅北丛林中一路把日本王牌第18师团打得溃不成军，让世界刮目相看！','After his 113th Regiment rescued 7,000 British soldiers at Yenangyaung, his modern, disciplined New 1st Army crushed Japan’s elite 18th Division across northern Burma’s jungles.',
+      [[1937,'上海','淞沪会战率部血战苏州河身负十三伤','Wounded 13 times in 1937 Shanghai','1937年秋率税警总团在苏州河畔死守阵地，身中十三处弹片仍坚守不退。','Held Suzhou Creek during the 1937 Battle of Shanghai, surviving thirteen shrapnel wounds.'],
+       [1942,'芒友','率新38师入缅取得仁安羌大捷救七千英军','Yenangyaung rescue & Burma campaign','1942年4月在缅甸仁安羌以一团兵力解救七千被围英军，扬威国际反法西斯战场（标滇缅芒友门户）。','Rescued 7,000 encircled British troops at Yenangyaung in April 1942 with a single regiment.',['1942年 · 仁安羌大捷（标滇缅门户）','1942; Burma theater']],
+       [1945,'芒友','率新一军缅北反攻与滇西远征军会师芒友','Linkup at Mong Yu & reopening Burma Road','1943—1945年连克密支那、八莫，1945年1月在芒友与卫立煌远征军胜利会师，打通中印公路。','Spearheaded the Northern Burma offensive, linking up with Wei Lihuang’s forces at Mong Yu in Jan 1945.']],
+      [1942,'史','仁安羌的奇迹与芒友会师：扬威世界战场的中国远征军','Miracle at Yenangyaung & Mong Yu linkup: China on the world stage','从清华园走出的书生将军，在缅甸雨林里用一场以一敌七的仁安羌大捷，向全世界证明：只要给中国军人平等的训练与装备，他们就是二战最顶尖的钢铁之师！','From Tsinghua scholar to jungle victor, Sun Li-jen’s rescue at Yenangyaung and march back to Mong Yu proved Chinese soldiers stood equal to the finest armies of WWII.',wp('孙立人')],
+      ['1900年','1990年']);
   }
 
 

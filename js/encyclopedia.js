@@ -1276,5 +1276,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Guangxi veterans Liu Yongfu (Paper Bridge) and Feng Zicai (Zhennan Pass) led China’s most celebrated victories of the Sino-French War.',url:'https://zh.wikisource.org/wiki/清史稿/卷463'},
   {year:1897,who:['huangzunxian','liangqichao','tansitong'],kind:'新政',title:'长沙时务学堂：黄遵宪、谭嗣同与梁启超',
     body:'1897年黄遵宪署理湖南按察使，与谭嗣同、梁启超在长沙共办时务学堂、南学会与保卫局，把湖南建成戊戌变法前夜最具活力的维新重镇。',
-    en:'In 1897 Changsha, Huang Zunxian partnered with Tan Sitong and Liang Qichao to launch the School of Current Affairs and Hunan’s pioneering reforms.',url:'https://zh.wikisource.org/wiki/清史稿/卷464'}
+    en:'In 1897 Changsha, Huang Zunxian partnered with Tan Sitong and Liang Qichao to launch the School of Current Affairs and Hunan’s pioneering reforms.',url:'https://zh.wikisource.org/wiki/清史稿/卷464'},
+  {year:1938,who:['lizongren','baichongxi','zhangzizhong'],kind:'徐州',title:'台儿庄大捷：李宗仁、白崇禧与张自忠的临沂徐州协同',
+    body:'1938年春徐州会战中，李宗仁统筹全局、白崇禧运筹帷幄，张自忠先在山东临沂大破板垣师团斩断日军增援，最终在台儿庄取得正面战场首次重大胜利。',
+    en:'In spring 1938 Li Zongren and Bai Chongxi coordinated Zhang Zizhong’s victory at Linyi with the decisive encirclement at Taierzhuang.',url:'https://zh.wikipedia.org/wiki/%E5%8F%B0%E5%84%BF%E5%BA%84%E6%88%98%E5%BD%B9'},
+  {year:1940,who:['pengdehuai','zuoquan'],kind:'太行',title:'太行敌后并肩：彭德怀与左权指挥百团大战',
+    body:'1940年8月八路军副总司令彭德怀与副参谋长左权在太行前线并肩指挥105个团发起百团大战，以正太铁路为核心重挫日军华北“囚笼政策”。',
+    en:'In Aug 1940 Peng Dehuai and Deputy Chief of Staff Zuo Quan jointly directed the 105-regiment offensive across North China from the Taihang Mountains.',url:'https://zh.wikipedia.org/wiki/%E7%99%BE%E5%9B%A2%E5%A4%A7%E6%88%98'},
+  {year:1945,who:['weilihuang','sunliren'],kind:'远征',title:'滇缅山河会师：卫立煌与孙立人打通中印公路',
+    body:'1944—1945年卫立煌率滇西远征军血战松山腾冲，孙立人率中国驻印军新一军反攻缅北，两军于1945年1月胜利会师芒友，彻底打通中印抗战生命线。',
+    en:'In Jan 1945 Wei Lihuang’s Yunnan Expeditionary Force linked up with Sun Li-jen’s India-based New 1st Army at Mong Yu to reopen the Burma–Ledo Road.',url:'https://zh.wikipedia.org/wiki/%E6%BB%87%E8%A5%BF%E7%BC%85%E5%8C%97%E6%88%98%E5%BD%B9'}
 );
