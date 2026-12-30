@@ -789,8 +789,8 @@ body,#scrubber-dock {background:#f7fafc}
 }
 
 /* Display Mode Switcher: Warm Eye-Care (sepia) & Ink Night (dark) */
-#act-theme[data-theme-mode="sepia"] {background:#efe1c4;color:#6e4710;border-color:#c9a86a}
-#act-theme[data-theme-mode="dark"] {background:#1d354d;color:#d6ecff;border-color:#3b6388}
+#nav-bar #act-theme[data-theme-mode="sepia"] {background:#efe1c4;color:#6e4710;border-color:#c9a86a}
+#nav-bar #act-theme[data-theme-mode="dark"] {background:#1d354d;color:#e6f3ff;border-color:#4b7aa6}
 
 /* 1. Warm Eye-Care Parchment Mode (护眼暖纸) */
 html[data-theme="sepia"] {
@@ -808,6 +808,13 @@ html[data-theme="sepia"] #atlas-svg:not(.satellite-active) #ocean-bg {fill:#cfd9
 html[data-theme="sepia"] #atlas-svg:not(.satellite-active) .neighbor-shape {fill:#e5dac4;stroke:#c8b89b}
 html[data-theme="sepia"] #nav-bar .action-btn,
 html[data-theme="sepia"] #start-guide,
+html[data-theme="sepia"] #gesture-guide,
+html[data-theme="sepia"] #scale-bar-box,
+html[data-theme="sepia"] #scrubber-Bubble,
+html[data-theme="sepia"] .year-stepper,
+html[data-theme="sepia"] .year-stepper input,
+html[data-theme="sepia"] .step-nav-btn,
+html[data-theme="sepia"] .play-speed-btn,
 html[data-theme="sepia"] #map-key,
 html[data-theme="sepia"] #milestone-balloon,
 html[data-theme="sepia"] #genealogy-card,
@@ -823,7 +830,17 @@ html[data-theme="sepia"] #milestone-list li,
 html[data-theme="sepia"] .cj-person,
 html[data-theme="sepia"] .cj-map-card,
 html[data-theme="sepia"] .cj-note,
+html[data-theme="sepia"] .cj-stop,
+html[data-theme="sepia"] .cj-pin,
 html[data-theme="sepia"] .cj-badge .cj-link {background:#f6efe0;border-color:#d6c7aa;color:#2c2218}
+html[data-theme="sepia"] #nav-bar #act-theme[data-theme-mode="sepia"] {background:#e8d6b2;color:#5c380a;border-color:#c29c59}
+html[data-theme="sepia"] #scrubber-Bubble::after {border-top-color:#f6efe0}
+html[data-theme="sepia"] .cj-feature,
+html[data-theme="sepia"] .cj-book-actions button,
+html[data-theme="sepia"] .cj-routes .cj-link,
+html[data-theme="sepia"] .cj-topics .cj-link,
+html[data-theme="sepia"] .cj-sameyear,
+html[data-theme="sepia"] .cj-world {background:#ebe0c9;border-color:#cbb58e;color:#4a3319}
 html[data-theme="sepia"] #nav-bar .action-btn:hover,
 html[data-theme="sepia"] #milestone-list li:hover,
 html[data-theme="sepia"] #milestone-list li.is-current,
@@ -890,6 +907,12 @@ html[data-theme="dark"] #atlas-svg:not(.satellite-active) .journey-track-halo {s
 html[data-theme="dark"] #atlas-svg:not(.satellite-active) .journey-chevron {stroke:rgba(10,16,24,.92)}
 html[data-theme="dark"] #nav-bar .action-btn,
 html[data-theme="dark"] #start-guide,
+html[data-theme="dark"] #gesture-guide,
+html[data-theme="dark"] #scale-bar-box,
+html[data-theme="dark"] #scrubber-Bubble,
+html[data-theme="dark"] .year-stepper,
+html[data-theme="dark"] .step-nav-btn,
+html[data-theme="dark"] .play-speed-btn,
 html[data-theme="dark"] #map-key,
 html[data-theme="dark"] #milestone-balloon,
 html[data-theme="dark"] #genealogy-card,
@@ -905,10 +928,24 @@ html[data-theme="dark"] #milestone-list li,
 html[data-theme="dark"] .cj-person,
 html[data-theme="dark"] .cj-map-card,
 html[data-theme="dark"] .cj-note,
+html[data-theme="dark"] .cj-stop,
+html[data-theme="dark"] .cj-pin,
 html[data-theme="dark"] .cj-badge .cj-link {background:#192430;border-color:#2b3d50;color:#e3ddd2}
+html[data-theme="dark"] #scrubber-Bubble {box-shadow:0 4px 14px rgba(0,0,0,.48)}
+html[data-theme="dark"] #scrubber-Bubble::after {border-top-color:#192430}
+html[data-theme="dark"] #inp-year,
+html[data-theme="dark"] .year-stepper input {background:transparent;color:#eef5fc}
+html[data-theme="dark"] .year-stepper .unit-label {color:#a9b8c8}
+html[data-theme="dark"] .step-nav-btn:hover,
+html[data-theme="dark"] .play-speed-btn:hover:not(:disabled),
+html[data-theme="dark"] .play-speed-btn.is-custom-speed {background:#233548;color:#8ccdff;border-color:#3b5a78}
+html[data-theme="dark"] #crown-open {background:#3d3118;color:#ffd98a}
+html[data-theme="dark"] #moment-open {background:#1d6460;color:#eef9f8}
+html[data-theme="dark"] #crown-side {background:#1d2b3a;border:1px solid #2e4359;color:#e3ddd2}
 html[data-theme="dark"] .search-input-wrap input {color:#e3ddd2}
 html[data-theme="dark"] .search-input-wrap input::placeholder {color:#7f94aa}
-html[data-theme="dark"] #nav-bar .action-btn {color:#7cc0f7}
+html[data-theme="dark"] #nav-bar .action-btn {color:#8bc8fa}
+html[data-theme="dark"] #nav-bar #act-theme[data-theme-mode="dark"] {background:#213d59;color:#edf6ff;border-color:#5084b5}
 html[data-theme="dark"] #nav-bar .action-btn:hover,
 html[data-theme="dark"] #milestone-list li:hover,
 html[data-theme="dark"] #milestone-list li.is-current,
@@ -921,6 +958,30 @@ html[data-theme="dark"] #genealogy-lore:has(.cj-badge) :is(.pass-lore-range,.pas
 html[data-theme="dark"] .cj-near-head,
 html[data-theme="dark"] .cj-near-person,
 html[data-theme="dark"] #era-people {color:#d8e7f5}
+html[data-theme="dark"] .cj-feature,
+html[data-theme="dark"] .cj-book-actions button,
+html[data-theme="dark"] .cj-routes .cj-link,
+html[data-theme="dark"] .cj-topics .cj-link,
+html[data-theme="dark"] .cj-world-actions .cj-link,
+html[data-theme="dark"] .cj-near-head .cj-link,
+html[data-theme="dark"] .cj-sea-tabs .cj-link {background:#1d2e3f;color:#82c9ff;border-color:#2f4860}
+html[data-theme="dark"] .cj-feature:hover,
+html[data-theme="dark"] .cj-book-actions button:hover,
+html[data-theme="dark"] .cj-pin:hover,
+html[data-theme="dark"] .cj-stop:hover,
+html[data-theme="dark"] .cj-person .cj-link:hover {background:#263c52}
+html[data-theme="dark"] .cj-sameyear,
+html[data-theme="dark"] .cj-world,
+html[data-theme="dark"] .cj-parts {background:#182432;border-color:#2c4054;color:#e3ddd2}
+html[data-theme="dark"] .cj-parts .cj-link {color:#9ad2e0}
+html[data-theme="dark"] .cj-parts [aria-pressed=true],
+html[data-theme="dark"] .cj-sea-tabs [aria-pressed=true],
+html[data-theme="dark"] .cj-routes [aria-pressed=true] {background:#1c6670;color:#fff}
+html[data-theme="dark"] .cj-link.cj-text-link,
+html[data-theme="dark"] #people .cj-library,
+html[data-theme="dark"] .cj-verse-genres .cj-link {background:#2d2518;color:#f2c97d;border:1px solid #4a3c24}
+html[data-theme="dark"] .cj-verse-genres [aria-pressed=true] {background:#8c5a13;color:#fff;border-color:#a86e1c}
+html[data-theme="dark"] .cj-person .cj-link {background:#16202b;color:#7ec8ff;border-color:#2a3c4f}
 html[data-theme="dark"] #people,
 html[data-theme="dark"] .cj-reader,
 html[data-theme="dark"] .cj-book,
