@@ -577,6 +577,40 @@ h2 {
 #atlas-svg.satellite-active .settlement-dot {
   stroke: #0b1622;
 }
+#atlas-svg.satellite-active .journey-track-halo {
+  stroke: rgba(8, 16, 26, 0.88);
+  stroke-width: 6.4px;
+}
+#atlas-svg.satellite-active .journey-track-halo.is-focus {
+  stroke: rgba(8, 16, 26, 0.94);
+  stroke-width: 7.8px;
+}
+#atlas-svg.satellite-active .journey-track-upcoming.is-special {
+  stroke: #ffd166;
+  stroke-width: 2.35px;
+  stroke-dasharray: 5.5 4.2;
+  opacity: 0.94;
+}
+#atlas-svg.satellite-active .journey-track-passed.is-special {
+  stroke: #ff9f43;
+  stroke-width: 2.7px;
+  opacity: 0.95;
+}
+#atlas-svg.satellite-active .journey-track-focus.is-special {
+  stroke: #ff5e4d;
+  stroke-width: 3.6px;
+  opacity: 1;
+}
+#atlas-svg.satellite-active .journey-dir-mark.is-special {
+  color: #ffd166 !important;
+}
+#atlas-svg.satellite-active .journey-dir-mark.is-special.is-focus {
+  color: #ff5e4d !important;
+}
+#atlas-svg.satellite-active .journey-chevron {
+  stroke: rgba(8, 16, 26, 0.95);
+  stroke-width: 1.55px;
+}
 
 .terrain-edge-stop {
   stop-color: var(--water-fill);
@@ -3839,15 +3873,49 @@ html[lang="en"] #act-toggle-pane .tp-label {
   stroke-dasharray: 2.8 4.2;
 }
 
+.journey-track-upcoming.is-special {
+  stroke-width: 2.1px;
+  stroke-dasharray: 5.5 4;
+  opacity: 0.84;
+}
+
 .journey-track-passed {
   stroke-width: 2.15px;
   stroke-dasharray: 6.8 3.8;
   opacity: 0.86;
 }
 
+.journey-track-passed.is-special {
+  stroke-width: 2.5px;
+  stroke-dasharray: 8 3.6;
+  opacity: 0.92;
+}
+
 .journey-track-focus {
   stroke-width: 3.15px;
   opacity: 0.99;
+}
+
+.journey-track-focus.is-special {
+  stroke-width: 3.5px;
+  stroke-dasharray: 10 4.5;
+  animation: specialRouteFlow 1.6s linear infinite;
+}
+
+@keyframes specialRouteFlow {
+  from {
+    stroke-dashoffset: 29;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-track-focus.is-special {
+    animation: none;
+    stroke-dasharray: none;
+  }
 }
 
 .journey-dir-mark {
@@ -3862,6 +3930,10 @@ html[lang="en"] #act-toggle-pane .tp-label {
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.96;
+}
+
+.journey-dir-mark.is-upcoming .journey-chevron {
+  opacity: 0.86;
 }
 
 .journey-dir-mark.is-muted .journey-chevron {

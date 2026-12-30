@@ -6935,9 +6935,13 @@
 
       // 1. Render understated cartographic trajectory arcs + directional chevrons below pins
       // Render dimmed cross-era tracks first so the active era's track sits cleanly on top
-      const orderedTracks = allTracks
-        .slice()
-        .sort((a, b) => (isTrackDimmed(b.personIdx) ? 1 : 0) - (isTrackDimmed(a.personIdx) ? 1 : 0));
+      const isSpecialMap = Boolean(this.activePerson.profile && this.activePerson.profile.isSpecialMap);
+      const showRoutes = !isSpecialMap || this.showSpecialRoutes !== false;
+      const orderedTracks = showRoutes
+        ? allTracks
+            .slice()
+            .sort((a, b) => (isTrackDimmed(b.personIdx) ? 1 : 0) - (isTrackDimmed(a.personIdx) ? 1 : 0))
+        : [];
       for (const tr of orderedTracks) {
         const trEvs = tr.events || [];
         const segments = [];
@@ -6975,7 +6979,11 @@
             trCurIdx = curEv.personStepIdx !== undefined ? curEv.personStepIdx : curIdx;
           }
         }
-        this._renderCartographicTrajectory(segments, trCurIdx, tr.color || '#bd2d22', dimmed);
+        const trackColor =
+          (isSpecialMap && this.activePerson.profile.specialRouteColor) || tr.color || '#bd2d22';
+        this._renderCartographicTrajectory(segments, trCurIdx, trackColor, dimmed, {
+          isSpecialMap,
+        });
       }
 
       // Deduplicate city labels so repeated visits to the same city only print its name once
@@ -11298,6 +11306,14 @@
       return 0.72;
     }
 
+    toggleSpecialRoutes(force) {
+      this.showSpecialRoutes =
+        typeof force === 'boolean' ? force : !(this.showSpecialRoutes !== false);
+      this._renderPersonPinsOverlay();
+      this._renderPersonChronicleCard(true);
+      this._rescaleSvgTypography(true);
+    }
+
     _buildJourneySegmentInfo(c1, c2, viaCoords, curveBiasOffset = 0) {
       if (!c1 || !c2) return null;
       const geoPts = [c1, ...(viaCoords || []), c2];
@@ -11315,17 +11331,22 @@
         const bend = Math.max(9, Math.min(34, chord * 0.165)) + curveBiasOffset;
         const cx = (x1 + x2) * 0.5 - (dy / chord) * bend;
         const cy = (y1 + y2) * 0.5 + (dx / chord) * bend;
-        const t = 0.53;
-        const mt = 1 - t;
-        const mx = mt * mt * x1 + 2 * mt * t * cx + t * t * x2;
-        const my = mt * mt * y1 + 2 * mt * t * cy + t * t * y2;
-        const tx = 2 * mt * (cx - x1) + 2 * t * (x2 - cx);
-        const ty = 2 * mt * (cy - y1) + 2 * t * (y2 - cy);
+        const sampleAt = (t) => {
+          const mt = 1 - t;
+          const x = mt * mt * x1 + 2 * mt * t * cx + t * t * x2;
+          const y = mt * mt * y1 + 2 * mt * t * cy + t * t * y2;
+          const tx = 2 * mt * (cx - x1) + 2 * t * (x2 - cx);
+          const ty = 2 * mt * (cy - y1) + 2 * t * (y2 - cy);
+          return { x, y, angleDeg: (Math.atan2(ty, tx) * 180) / Math.PI };
+        };
+        const mid = sampleAt(0.53);
+        const marks = chord >= 145 ? [sampleAt(0.35), sampleAt(0.68)] : [mid];
         return {
           d: `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,
-          mx,
-          my,
-          angleDeg: (Math.atan2(ty, tx) * 180) / Math.PI,
+          mx: mid.x,
+          my: mid.y,
+          angleDeg: mid.angleDeg,
+          marks,
           chord,
         };
       }
@@ -11353,23 +11374,25 @@
           angleDeg = (Math.atan2(ty, tx) * 180) / Math.PI;
         }
       }
-      return { d, mx, my, angleDeg, chord };
+      return { d, mx, my, angleDeg, marks: [{ x: mx, y: my, angleDeg }], chord };
     }
 
-    _renderCartographicTrajectory(segments, curIdx, accentColor = '#bd2d22', dimmed = false) {
+    _renderCartographicTrajectory(segments, curIdx, accentColor = '#bd2d22', dimmed = false, opts = {}) {
       if (!this.grpJourney || !Array.isArray(segments) || !segments.length) return;
+      const isSpecial = Boolean(opts && opts.isSpecialMap);
+      const spCls = isSpecial ? ' is-special' : '';
       const applyDim = (el) => {
         if (dimmed && el && el.style) el.style.opacity = '0.32';
         return el;
       };
-      const appendChevron = (seg, cls) => {
+      const appendChevronAt = (pt, cls) => {
         const g = this._svgNode(
           'g',
           {
-            class: `journey-dir-mark${cls ? ' ' + cls : ''}`,
-            'data-x': seg.mx.toFixed(1),
-            'data-y': seg.my.toFixed(1),
-            'data-rot': seg.angleDeg.toFixed(1),
+            class: `journey-dir-mark${cls ? ' ' + cls : ''}${spCls}`,
+            'data-x': pt.x.toFixed(1),
+            'data-y': pt.y.toFixed(1),
+            'data-rot': pt.angleDeg.toFixed(1),
           },
           this.grpJourney
         );
@@ -11377,27 +11400,44 @@
         applyDim(g);
         this._svgNode(
           'path',
-          { d: 'M-4.5 -3.15L3.55 0L-4.5 3.15L-2.3 0Z', class: 'journey-chevron' },
+          {
+            d: isSpecial
+              ? 'M-5.4 -3.8L4.4 0L-5.4 3.8L-2.6 0Z'
+              : 'M-4.5 -3.15L3.55 0L-4.5 3.15L-2.3 0Z',
+            class: 'journey-chevron',
+          },
           g
         );
+      };
+      const appendSegmentChevrons = (seg, cls, placedList, minGap = 18) => {
+        const marks = isSpecial && Array.isArray(seg.marks) && seg.marks.length
+          ? seg.marks
+          : [{ x: seg.mx, y: seg.my, angleDeg: seg.angleDeg }];
+        for (const pt of marks) {
+          if (placedList && placedList.some(([px, py]) => Math.hypot(px - pt.x, py - pt.y) < minGap)) {
+            continue;
+          }
+          if (placedList) placedList.push([pt.x, pt.y]);
+          appendChevronAt(pt, cls);
+        }
       };
 
       if (curIdx < 0) {
         const fullD = segments.map((s) => s.d).join(' ');
-        applyDim(this._svgNode('path', { d: fullD, class: 'journey-track-halo' }, this.grpJourney));
+        applyDim(
+          this._svgNode('path', { d: fullD, class: `journey-track-halo${spCls}` }, this.grpJourney)
+        );
         applyDim(
           this._svgNode(
             'path',
-            { d: fullD, class: 'journey-track-thread', stroke: accentColor },
+            { d: fullD, class: `journey-track-thread${spCls}`, stroke: accentColor },
             this.grpJourney
           )
         );
         const placedMarks = [];
         for (const seg of segments) {
           if (seg.chord < 20) continue;
-          if (placedMarks.some(([px, py]) => Math.hypot(px - seg.mx, py - seg.my) < 15)) continue;
-          placedMarks.push([seg.mx, seg.my]);
-          appendChevron(seg, '');
+          appendSegmentChevrons(seg, '', placedMarks, 15);
         }
         return;
       }
@@ -11405,44 +11445,50 @@
       const passedSegs = segments.filter((s) => s.toIdx < curIdx);
       const passedD = passedSegs.map((s) => s.d).join(' ');
       const focusSeg = segments.find((s) => s.toIdx === curIdx) || null;
-      const upcomingD = segments.filter((s) => s.toIdx > curIdx).map((s) => s.d).join(' ');
+      const upcomingSegs = segments.filter((s) => s.toIdx > curIdx);
+      const upcomingD = upcomingSegs.map((s) => s.d).join(' ');
       const bgD = [passedD, upcomingD].filter(Boolean).join(' ');
       if (bgD) {
-        this._svgNode('path', { d: bgD, class: 'journey-track-halo' }, this.grpJourney);
+        this._svgNode('path', { d: bgD, class: `journey-track-halo${spCls}` }, this.grpJourney);
       }
       if (upcomingD) {
         this._svgNode(
           'path',
-          { d: upcomingD, class: 'journey-track-upcoming', stroke: accentColor },
+          { d: upcomingD, class: `journey-track-upcoming${spCls}`, stroke: accentColor },
           this.grpJourney
         );
+        if (isSpecial) {
+          const placedUp = [];
+          for (const seg of upcomingSegs) {
+            if (seg.chord < 20) continue;
+            appendSegmentChevrons(seg, 'is-upcoming', placedUp, 18);
+          }
+        }
       }
       if (passedD) {
         this._svgNode(
           'path',
-          { d: passedD, class: 'journey-track-passed', stroke: accentColor },
+          { d: passedD, class: `journey-track-passed${spCls}`, stroke: accentColor },
           this.grpJourney
         );
         const placedMuted = [];
         for (const seg of passedSegs) {
-          if (seg.chord < 26) continue;
-          if (placedMuted.some(([px, py]) => Math.hypot(px - seg.mx, py - seg.my) < 18)) continue;
-          placedMuted.push([seg.mx, seg.my]);
-          appendChevron(seg, 'is-muted');
+          if (seg.chord < (isSpecial ? 20 : 26)) continue;
+          appendSegmentChevrons(seg, 'is-muted', placedMuted, 18);
         }
       }
       if (focusSeg) {
         this._svgNode(
           'path',
-          { d: focusSeg.d, class: 'journey-track-halo is-focus' },
+          { d: focusSeg.d, class: `journey-track-halo is-focus${spCls}` },
           this.grpJourney
         );
         this._svgNode(
           'path',
-          { d: focusSeg.d, class: 'journey-track-focus', stroke: accentColor },
+          { d: focusSeg.d, class: `journey-track-focus${spCls}`, stroke: accentColor },
           this.grpJourney
         );
-        appendChevron(focusSeg, 'is-focus');
+        appendSegmentChevrons(focusSeg, 'is-focus', null, 0);
       }
     }
 

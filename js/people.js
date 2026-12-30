@@ -1976,7 +1976,6 @@
             titleEn:'['+pTagEn+'] '+(whoObj?whoObj.en:''),
             descZh:z,
             descEn:e,
-            skipInbound:true,
             specialWho:who,
             specialSource:src
           });
@@ -1985,9 +1984,12 @@
       if(!stops.length)return;
       const ys=stops.map(s=>s.year);
       const curFrame=frames[index];
+      const catInfo=specialMapsCatalog.find(item=>item.id===key);
+      const specialRouteColor=catInfo?.cat==='war'?'#c82820':catInfo?.cat==='sea'?'#0e6f7a':catInfo?.cat==='sci'?'#1f5fa8':'#b35414';
       const profile={
         key:'special_'+key+(phaseOnly?'_p'+index:''),
         isSpecialMap:true,
+        specialRouteColor,
         curatedStops:true,
         zh:meta.title[0],
         en:meta.title[1],
@@ -2153,7 +2155,6 @@
             titleEn:'['+(defence?dates:'Voyage #'+(ti+1))+'] '+enT,
             descZh:noteZh,
             descEn:noteEn,
-            skipInbound:true,
             specialWho:defence?'qijiguang':'zhenghe',
             specialSource:src
           });
@@ -2164,6 +2165,7 @@
       const profile={
         key:'special_'+(defence?'defence':'voyage'),
         isSpecialMap:true,
+        specialRouteColor:'#0e6f7a',
         curatedStops:true,
         zh:defence?'戚继光与东南海防图':'郑和七下西洋（大明启航港）',
         en:defence?'Qi Jiguang & Coastal Defence':'Zheng He’s Voyages (Ming Ports)',
@@ -2701,6 +2703,8 @@
         const sm=p.specialMeta||{};
         if(sm.reopen)bar.append(button(t(a,'‹ 返回专题弹窗','‹ Back to modal'),'cj-link',()=>sm.reopen()));
         if(sm.toggle)bar.append(button(sm.phaseOnly?t(a,'展开全专题（'+sm.totalPhases+' 幕）','Show all '+sm.totalPhases+' phases'):t(a,'仅看本幕','Current phase only'),'cj-link',()=>sm.toggle()));
+        const routesOn=a.showSpecialRoutes!==false;
+        bar.append(button(routesOn?t(a,'隐藏路线箭头','Hide route arrows'):t(a,'显示路线箭头','Show route arrows'),'cj-link'+(routesOn?' is-active':''),()=>a.toggleSpecialRoutes()));
         bar.append(button(t(a,'专题总览馆 · '+specialMapsCatalog.length+' 幅','All '+specialMapsCatalog.length+' maps'),'cj-link',()=>showMapsHub(a)));
         lore.prepend(bar);
         if(p.stops?.some(e=>e.period))lore.append(el('small','cj-disclaimer',t(a,
