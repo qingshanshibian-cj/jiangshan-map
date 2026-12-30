@@ -2035,7 +2035,7 @@
         this.svg.classList.toggle('satellite-active', this.satelliteMode);
         if (this.svg.style && this.svg.style.setProperty) {
           const z = 1000 / ((this.camera && this.camera.w) || 1000);
-          const satHydroFade = z <= 1.65 ? 1 : z >= 3.6 ? 0 : (3.6 - z) / (3.6 - 1.65);
+          const satHydroFade = z <= 2.0 ? 1 : z >= 6.0 ? 0.78 : 1 - ((z - 2.0) / 4.0) * 0.22;
           this.svg.style.setProperty('--sat-hydro-fade', satHydroFade.toFixed(3));
         }
       }
@@ -9982,9 +9982,9 @@
       this._typoDirty = false;
       const z = 1000 / this.camera.w;
       if (this.svg && this.svg.style && this.svg.style.setProperty) {
-        // In satellite mode, smoothly fade coarse vector rivers & modern lakes as zoom increases
-        // so real high-res satellite shorelines (Yangtze, Dongting, Poyang, Taihu) shine through cleanly.
-        const satHydroFade = z <= 1.65 ? 1 : z >= 3.6 ? 0 : (3.6 - z) / (3.6 - 1.65);
+        // Keep high-res 1:10m blue lakes & rivers clearly visible on satellite terrain at all zooms,
+        // only gently increasing translucency (1.0 -> 0.78) at deep zoom so terrain relief breathes through.
+        const satHydroFade = z <= 2.0 ? 1 : z >= 6.0 ? 0.78 : 1 - ((z - 2.0) / 4.0) * 0.22;
         this.svg.style.setProperty('--sat-hydro-fade', satHydroFade.toFixed(3));
       }
       const isNarrowMobile = vw <= 640;

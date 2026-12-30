@@ -551,25 +551,38 @@ h2 {
   stroke: rgba(255, 242, 206, 0.78);
 }
 #atlas-svg.satellite-active .hydro-river {
-  stroke: #7cd8ff;
-  stroke-opacity: calc(0.62 * var(--sat-hydro-fade, 1));
+  stroke: #56ceff;
+  stroke-opacity: calc(0.84 * var(--sat-hydro-fade, 1));
   transition: stroke-opacity 0.16s ease;
 }
+#atlas-svg.satellite-active .hydro-river.rank-trunk {
+  stroke: #40c4ff;
+  stroke-width: 2.15;
+  stroke-opacity: calc(0.95 * var(--sat-hydro-fade, 1));
+}
 #atlas-svg.satellite-active .hydro-river-casing {
-  stroke: rgba(8, 22, 36, 0.44);
-  stroke-opacity: calc(0.54 * var(--sat-hydro-fade, 1));
+  stroke: rgba(6, 20, 36, 0.62);
+  stroke-opacity: calc(0.75 * var(--sat-hydro-fade, 1));
   transition: stroke-opacity 0.16s ease;
 }
 #atlas-svg.satellite-active .hydro-lake {
-  fill: #5cc4f5;
-  fill-opacity: calc(0.28 * var(--sat-hydro-fade, 1));
-  stroke: #9be4ff;
-  stroke-opacity: calc(0.48 * var(--sat-hydro-fade, 1));
+  fill: #2aa7ee;
+  fill-opacity: calc(0.46 * var(--sat-hydro-fade, 1));
+  stroke: #9ce8ff;
+  stroke-width: 1.0;
+  stroke-opacity: calc(0.9 * var(--sat-hydro-fade, 1));
   transition: fill-opacity 0.16s ease, stroke-opacity 0.16s ease;
+}
+#atlas-svg.satellite-active .hydro-lake.rank-major {
+  fill: #229de6;
+  fill-opacity: calc(0.54 * var(--sat-hydro-fade, 1));
+  stroke: #b8f1ff;
+  stroke-width: 1.1;
+  stroke-opacity: calc(0.95 * var(--sat-hydro-fade, 1));
 }
 #atlas-svg.satellite-active .hydro-lake.is-paleo {
   fill: #5cc4f5;
-  fill-opacity: 0.18;
+  fill-opacity: 0.2;
   stroke: #b5ecff;
   stroke-opacity: 0.72;
   stroke-dasharray: 4 3;
