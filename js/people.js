@@ -389,7 +389,7 @@
       ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
       ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
       ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries'],
-      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing']
+      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing'],['边塞名将','Generals (50 Maps)']
     ];
     const partBands=[
       ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
@@ -406,6 +406,7 @@
       [...parts.children].forEach((b,j)=>{b.hidden=j<lo||j>hi;});
     }
     const grove=el('details','cj-poem cj-grove');
+    const mingjiangGroup=el('details','cj-poem cj-grove');
     const wenrenGroup=el('details','cj-poem cj-grove');
     const sanguo38Group=el('details','cj-poem cj-grove');
     const hanjinGroup=el('details','cj-poem cj-grove');
@@ -469,7 +470,8 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang);
+        mingjiangGroup.hidden=!start.mingjiang;
         wenrenGroup.hidden=!start.wenren;
         sanguo38Group.hidden=!start.sanguojiang;
         hanjinGroup.hidden=!start.hanjin;
@@ -493,7 +495,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -528,6 +530,14 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.mingjiang){
+        topicLinks.replaceChildren(chronicleLink(a,'tangsongjiang'),chronicleLink(a,'qingjiang'));
+        const mj40=[['lijing-630','guoziyi-757','yuefei-1140'],['qijiguang-1561','yuanchonghuan-1626','niangengyao-1724'],['fengzicai-1885','dengshichang-1894','liangqichao-1898']];
+        for(const id of mj40[i-currentBatch.route]||[]){
+          const entry=chapters.get(id),who=byKey.get(entry?.person);
+          if(entry&&who)panel.append(button(name(a,who)+' · '+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,who,entry)));
+        }
+      }
       if(currentBatch?.wenren){
         topicLinks.replaceChildren(chronicleLink(a,'mingwen'),chronicleLink(a,'qingwen'));
         const wr39=[['wangbo-675','wentingyun-858','xuwei-1566'],['fengmenglong-1620','yuanhongdao-1595','qianqianyi-1645'],['zhengbanqiao-1746','yuanmei-1748','luozhenyu-1915']];
@@ -789,6 +799,7 @@
       cast.before(parts,partTitle,topicLinks);
       for(const [box,label,keys] of [
         [grove,tr('竹林七贤 · 合读七人小传','Seven sages · all biographies'),['jikang','ruanji','shantao','wangrong','xiangxiu','liuling','ruanxian']],
+        [mingjiangGroup,tr('前后合读 · 边塞诗星、岳飞戚继光与近代志士','Related lives · Frontier poets, Yue Fei, Qi Jiguang & reformers'),['lijing','guoziyi','wangchangling','gaoshi','censhen','yuefei','xinqiji','xuda','changyuchun','qijiguang','sunchengzong','yuanchonghuan','niangengyao','fengzicai','dengshichang','liangqichao','tansitong']],
         [wenrenGroup,tr('前后合读 · 初唐四杰、晚明才子与清代文坛','Related lives · Early Tang Four, Ming & Qing literati'),['wangbo','luzhaolin','luobinwang','wentingyun','xuetao','xuwei','yuanhongdao','fengmenglong','guiyouguang','qianqianyi','nalanxingde','yuanmei','zhengbanqiao','gongzizhen','luozhenyu','wangguowei']],
         [sanguo38Group,tr('前后合读 · 三国君臣、五虎与赤壁群英','Related lives · Three Kingdoms lords, generals & advisors'),['caocao','liubei','sunquan','zhugeliang','zhouyu','lusu','luxun','guanyu','zhangfei','zhaoyun','xunyu','guojia','simayi','jiangwei','dengai']],
         [hanjinGroup,tr('前后合读 · 两汉将相、丝路使节与魏晋风度','Related lives · Han statesmen, Silk Road & Wei–Jin'),['xiaohe','zhangliang','zhoubo','jiayi','weiqing','huoqubing','suwu','zhangqian','banchao','mayuan','zhengxuan','caocao','liubei','zuchongzhi','jikang','wangxizhi']],
@@ -1832,7 +1843,9 @@
     weishu:{script:['js/sanguojiang.js','vSanguojiang','ATLAS_SANGUOJIANG'],people:['xunyou','jiaxu','xunyu','machao','pangtong','fazheng','huangzhong','xuhuang','lvmeng','liubei','zhugeliang'],title:['曹魏谋主与蜀汉定军山图','Wei strategists, Sichuan & Mt. Dingjun'],seal:['魏蜀','SHU'],peer:'jiangdong',tabs:{guandu:['官渡奇谋','200 CE'],tongguan:['潼关离间','211 CE'],yizhou:['凤雏入蜀','211–214 CE'],dingjun:['定军斩渊','219 CE'],fancheng:['徐晃解樊','219 CE']},intro:['200—219 · 串联官渡、许昌、潼关、广汉雒城、汉中定军山与襄阳樊城，读荀攸、贾诩、庞统、法正、马超、黄忠与徐晃。','Five pivotal Wei–Shu campaigns from Guandu and Tongguan to Pang Tong’s Sichuan march, Mt. Dingjun and Fancheng.']},
     jiangdong:{script:['js/sanguojiang.js','vSanguojiang','ATLAS_SANGUOJIANG'],people:['taishici','huanggai','zhouyu','ganning','zhangliao','lvmeng'],title:['赤壁火攻、合肥逍遥津与白衣渡江图','Red Cliffs, Xiaoyao Ford & White-Robe Crossing'],seal:['江东','WU'],peer:'weishu',tabs:{shenting:['神亭酣战','193–206 CE'],chibi:['赤壁火船','208 CE'],ruxu:['百骑劫营','213 CE'],xiaoyao:['逍遥止啼','207–215 CE'],baiyi:['白衣渡江','219 CE']},intro:['193—219 · 沿着北海、神亭岭、赤壁、濡须口、合肥逍遥津与荆州江陵，看太史慈、黄盖、甘宁、张辽与吕蒙的经典战局。','Five dramatic Yangtze–Huai campaigns uniting Taishi Ci, Huang Gai’s fire-ships, Gan Ning’s raid, Zhang Liao at Xiaoyao Ford and Lü Meng.']},
     mingwen:{script:['js/wenren.js','vWenren','ATLAS_WENREN'],people:['yangjiong','yuxuanji','yangshen','wangshizhen','lingmengchu','zhangdai'],title:['初唐四杰、滇南状元与晚明小品图','Early Tang Four, Yang Shen & Late-Ming Essays'],seal:['文苑','MING'],peer:'qingwen',tabs:{sijie:['四杰·玄机','675–868 CE'],shengan:['滇南升庵','1524–1559'],yanzhou:['太仓弇州','1555–1590'],erpai:['吴兴二拍','1627–1644'],taoan:['西湖看雪','1632–1665']},intro:['675—1665 · 从长安咸宜观、云南保山、太仓弇山园到吴兴书坊与西湖湖心亭，读杨炯、鱼玄机、杨慎、王世贞、凌濛初与张岱。','Five literary landmarks uniting Yang Jiong, Yu Xuanji, Yang Shen, Wang Shizhen, Ling Mengchu and Zhang Dai.']},
-    qingwen:{script:['js/wenren.js','vWenren','ATLAS_WENREN'],people:['wuweiye','wangyuyang','zhuyizun','jinnong','yaonai','liue'],title:['清代诗坛神韵、浙西桐城与扬州八怪图','Qing Poetics, Yangzhou Eight, Tongcheng & Lao Can'],seal:['清韵','QING'],peer:'mingwen',tabs:{meicun:['梅村圆圆','1651–1671'],yuyang:['南朱北王','1662–1709'],dongxin:['扬州冬心','1748–1763'],tongcheng:['泰山桐城','1774–1815'],laocan:['明湖老残','1903–1909']},intro:['1651—1909 · 串联太仓梅村、扬州红桥、嘉兴曝书亭、泰山日观峰、南京钟山书院与济南大明湖，读吴伟业、王士祯、朱彝尊、金农、姚鼐与刘鹗。','Five Qing cultural hubs tracing Wu Weiye, Wang Shizhen, Zhu Yizun, Jin Nong, Yao Nai and Liu E.']}
+    qingwen:{script:['js/wenren.js','vWenren','ATLAS_WENREN'],people:['wuweiye','wangyuyang','zhuyizun','jinnong','yaonai','liue'],title:['清代诗坛神韵、浙西桐城与扬州八怪图','Qing Poetics, Yangzhou Eight, Tongcheng & Lao Can'],seal:['清韵','QING'],peer:'mingwen',tabs:{meicun:['梅村圆圆','1651–1671'],yuyang:['南朱北王','1662–1709'],dongxin:['扬州冬心','1748–1763'],tongcheng:['泰山桐城','1774–1815'],laocan:['明湖老残','1903–1909']},intro:['1651—1909 · 串联太仓梅村、扬州红桥、嘉兴曝书亭、泰山日观峰、南京钟山书院与济南大明湖，读吴伟业、王士祯、朱彝尊、金农、姚鼐与刘鹗。','Five Qing cultural hubs tracing Wu Weiye, Wang Shizhen, Zhu Yizun, Jin Nong, Yao Nai and Liu E.']},
+    tangsongjiang:{script:['js/mingjiang.js','vMingjiang','ATLAS_MINGJIANG'],people:['xuerengui','liguangbi','yangye','muying','tanghe','qijiguang','xiongtingbi','luxiangsheng','yuanchonghuan','censhen'],title:['天山三箭、雁门杨业与大明海疆西南图','Tianshan, Yanmen Pass & Ming Frontier Defenses'],seal:['边塞','FORT'],peer:'qingjiang',tabs:{tianshan:['天山·太原','662–759 CE'],yanmen:['雁门杨业','980–986'],mingbian:['镇滇·海防','1381–1387'],liaodong2:['辽阳·巨鹿','1619–1639'],biansai:['千年防线','Across Eras']},intro:['662—1639 · 从天山、太原、雁门关、昆明、浙东五十九城到辽阳与巨鹿，读薛仁贵、李光弼、杨业、沐英、汤和、熊廷弼与卢象升。','Five frontier chapters tracing Xue Rengui, Li Guangbi, Yang Ye, Mu Ying, Tang He, Xiong Tingbi and Lu Xiangsheng.']},
+    qingjiang:{script:['js/mingjiang.js','vMingjiang','ATLAS_MINGJIANG'],people:['yuezhongqi','zhaohui','agui','liuyongfu','fengzicai','huangzunxian'],title:['紫光阁平疆、黑旗抗法与诗界革命图','Ziguangge Campaigns, Black Flags & Poetic Revolution'],seal:['元勋','HERO'],peer:'tangsongjiang',tabs:{qinghai:['岳公定青藏','1720–1749'],heishui:['兆惠黑水营','1758–1759'],ziguang:['阿桂伊犁','1760–1776'],heiqi:['黑旗守台南','1883–1895'],shijie:['诗界革命','1877–1905']},intro:['1720—1905 · 串联拉萨、西宁、莎车黑水营、伊犁、金川、钦州、台南与梅州人境庐，读岳钟琪、兆惠、阿桂、刘永福与黄遵宪（第50幅里程碑）。','Five late-imperial chapters spanning Tibet, Xinjiang, Sichuan, Taiwan and Guangdong—crowning our 50-map milestone.']}
   };
   function chronicleLink(a,key,at=0,stop=0,focusPerson=null,focusYear=null){
     return button(t(a,...chronicleMeta[key].title)+' ›','cj-tour cj-chronicle-open',()=>chronicle(a,key,at,stop,focusPerson,focusYear));
@@ -2446,10 +2459,12 @@
     {id:'weishu',cat:'war'},
     {id:'jiangdong',cat:'war'},
     {id:'feishui',cat:'war'},
+    {id:'tangsongjiang',cat:'war'},
     {id:'liaodong',cat:'war'},
     {id:'jiashen',cat:'war'},
     {id:'nanming',cat:'war'},
     {id:'kangqian',cat:'war'},
+    {id:'qingjiang',cat:'war'},
     {id:'jindai',cat:'war'},
     {id:'lianda',cat:'war'},
     {id:'rujia',cat:'thought'},

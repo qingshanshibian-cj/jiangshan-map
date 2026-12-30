@@ -1267,5 +1267,14 @@ window.ATLAS_CONNECTIONS.push(
     en:'Suzhou’s Feng Menglong (“Three Words”) and Huzhou’s Ling Mengchu (“Two Slaps”) together crowned China’s golden age of vernacular short fiction.',url:'https://zh.wikisource.org/wiki/初刻拍案驚奇'},
   {year:1680,who:['wangyuyang','zhuyizun'],kind:'诗坛',title:'南朱北王：康熙诗坛与词学的双峰辉映',
     body:'浙江嘉兴朱彝尊创浙西词派、编《词综》，山东新城王士祯倡“神韵说”主盟诗坛，二人康熙年间在京师与江南并称“南朱北王”，引领盛清文苑风气。',
-    en:'Jiaxing’s Zhu Yizun and Shandong’s Wang Shizhen—celebrated as “Southern Zhu and Northern Wang”—defined Kangxi-era poetry, ci lyrics and scholarship.',url:'https://zh.wikisource.org/wiki/清史稿/卷484'}
+    en:'Jiaxing’s Zhu Yizun and Shandong’s Wang Shizhen—celebrated as “Southern Zhu and Northern Wang”—defined Kangxi-era poetry, ci lyrics and scholarship.',url:'https://zh.wikisource.org/wiki/清史稿/卷484'},
+  {year:757,who:['guoziyi','liguangbi'],kind:'李郭',title:'安史中兴双柱：郭子仪力荐李光弼',
+    body:'安史之乱爆发前郭子仪与李光弼素有嫌隙，国难之际郭子仪抛开私怨力荐李光弼镇河东；随后李光弼以太原地道战与河阳大捷力挽狂澜，世称“李郭”。',
+    en:'Setting aside prior rivalry during the An Lushan Rebellion, Guo Ziyi championed Li Guangbi’s command—forming Tang’s legendary restoration duo.',url:'https://zh.wikisource.org/wiki/舊唐書/卷110'},
+  {year:1885,who:['fengzicai','liuyongfu'],kind:'抗法',title:'岭南双雄：冯子材镇南关与刘永福黑旗军',
+    body:'中法战争中广西钦州刘永福统黑旗军在纸桥大捷斩法将李威利，同乡老将冯子材率军于镇南关大捷击溃法军，岭南双雄共同改写了近代边防战局。',
+    en:'Guangxi veterans Liu Yongfu (Paper Bridge) and Feng Zicai (Zhennan Pass) led China’s most celebrated victories of the Sino-French War.',url:'https://zh.wikisource.org/wiki/清史稿/卷463'},
+  {year:1897,who:['huangzunxian','liangqichao','tansitong'],kind:'新政',title:'长沙时务学堂：黄遵宪、谭嗣同与梁启超',
+    body:'1897年黄遵宪署理湖南按察使，与谭嗣同、梁启超在长沙共办时务学堂、南学会与保卫局，把湖南建成戊戌变法前夜最具活力的维新重镇。',
+    en:'In 1897 Changsha, Huang Zunxian partnered with Tan Sitong and Liang Qichao to launch the School of Current Affairs and Hunan’s pioneering reforms.',url:'https://zh.wikisource.org/wiki/清史稿/卷464'}
 );

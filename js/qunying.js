@@ -31,7 +31,7 @@
     });
     const worldSites=key==='batu'||key==='yiheimishi';
     const literarySites=v.parts?.at(-1)?.yuanRoads && stops.every(s=>s.period);
-    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang||v.parts?.at(-1)?.wenren),
+    window.ATLAS_LORE_DATA.PERSON_PROFILES.push({key,zh,en,dynastyKey,span,courtesyZh,courtesyEn,aliases,tokens:[zh],stops,curatedStops:!!(v.parts?.at(-1)?.qinHan||v.parts?.at(-1)?.tang||v.parts?.at(-1)?.lateTang||v.parts?.at(-1)?.five||v.parts?.at(-1)?.songEra||v.parts?.at(-1)?.jingkang||v.parts?.at(-1)?.yashan||v.parts?.at(-1)?.yuanRoads||v.parts?.at(-1)?.mingRise||v.parts?.at(-1)?.yongle||v.parts?.at(-1)?.wanli||v.parts?.at(-1)?.jiashen||v.parts?.at(-1)?.nanming||v.parts?.at(-1)?.kangqian||v.parts?.at(-1)?.jindai||v.parts?.at(-1)?.minguo||v.parts?.at(-1)?.silkWomen||v.parts?.at(-1)?.liangdan||v.parts?.at(-1)?.baigong||v.parts?.at(-1)?.sijia||v.parts?.at(-1)?.wenyi||v.parts?.at(-1)?.xiqu||v.parts?.at(-1)?.yuelv||v.parts?.at(-1)?.xianqin||v.parts?.at(-1)?.lianghan||v.parts?.at(-1)?.liuchaosui||v.parts?.at(-1)?.tangshi||v.parts?.at(-1)?.songci||v.parts?.at(-1)?.shixue||v.parts?.at(-1)?.shangzhou||v.parts?.at(-1)?.zhanguobaijia||v.parts?.at(-1)?.hanjin||v.parts?.at(-1)?.sanguojiang||v.parts?.at(-1)?.wenren||v.parts?.at(-1)?.mingjiang),
       worldSites,
       siteMap:worldSites||literarySites||stops.some(s=>s.year < -403) || (v.parts?.at(-1)?.states===true && stops.every(s=>s.period))});
     v.bios.push({person:key,lead,url,extraUrl,bio,bioEn,question,note,noteEn,dates});
@@ -5822,6 +5822,159 @@
        [1909,'乌鲁木齐','因庚子买粮赈饥遭诬流放迪化病逝','Exile & death in Ürümqi','因1900年向俄军购太仓米平价救济京民遭政敌罗织流放新疆迪化，宣统元年卒于边塞。','Exiled to Ürümqi on fabricated charges after feeding starving Beijingers in 1900, dying there in 1909.']],
       [1903,'文','1903年的双重奇迹：一手《老残游记》，一手《铁云藏龟》','1903’s twin miracle: The Travels of Lao Can & first oracle bones','同一位晚清奇士，在1903年既用绝美文字写活了济南大明湖的白妞说书与时代沉痛，又亲手把三千年前商代甲骨文第一次印成书册推向世界——刘鹗的人生本身，就是一部比小说更跌宕的晚清史诗。','In the single year 1903, Liu E brought Jinan’s willow-shaded springs to literary life and published humanity’s first book of 3,000-year-old Shang oracle bones—a true late-Qing renaissance mind.',wiki('老殘遊記')],
       ['1857年','1909年']);
+  }
+
+  // XL. 历代边塞名将与晚清诗界革命 · 50 幅交互专题里程碑 (12 figures -> 648 figures; 100% verified historical portraits).
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,mingjiang:true,
+    title:['历代边塞名将与诗界革命（50 幅专题里程碑）','Frontier generals across dynasties & the Poetic Revolution (50-map milestone)']});
+  Object.assign(places,{
+    天山:['Tianshan Frontier, Xinjiang',88.12,43.80],辽阳:['Liaoyang, Liaoning',123.17,41.27],
+    长安:['Xi’an (Chang’an), Shaanxi',108.94,34.26],太原:['Taiyuan, Shanxi',112.55,37.87],
+    孟州:['Mengzhou (Heyang), Henan',112.79,34.91],徐州:['Xuzhou, Jiangsu',117.18,34.26],
+    雁门关:['Yanmen Pass (Daixian), Shanxi',112.87,39.19],朔州:['Shuozhou (Chenjiagu), Shanxi',112.43,39.33],
+    凤阳:['Fengyang, Anhui',117.56,32.87],宁波:['Ningbo, Zhejiang',121.55,29.87],
+    昆明:['Kunming, Yunnan',102.71,25.04],巨鹿:['Julu (Hebei)',115.04,37.22],
+    西宁:['Xining, Qinghai',101.78,36.62],拉萨:['Lhasa, Tibet',91.11,29.65],
+    成都:['Chengdu, Sichuan',104.07,30.67],莎车:['Yarkand (Shache), Xinjiang',77.25,38.41],
+    伊犁:['Yining (Ili), Xinjiang',81.32,43.92],北京:['Beijing',116.40,39.90],
+    阿坝:['Jinchuan (Aba), Sichuan',102.06,31.48],钦州:['Qinzhou, Guangxi',108.62,21.98],
+    台南:['Tainan, Taiwan',120.21,22.99],梅州:['Meizhou, Guangdong',116.12,24.29],
+    长沙:['Changsha, Hunan',112.94,28.23]
+  });
+  {
+    const life=(key,zh,en,dynastyKey,birth,death,courtesyZh,courtesyEn,aliases,leadPair,extraUrl,portrait,bio,bioEn,q,note,noteEn,stops,chapter,dates)=>{
+      const [lead,url]=leadPair;
+      const [cy,kind,ct,ce,body,bodyEn,src]=chapter;
+      const st=stops.find(s=>s[0]===cy);
+      const ctx=st[6]&&Array.isArray(st[6])?st[6]:[(cy<0?'前'+Math.abs(cy):cy)+'年 · '+st[1],(cy<0?Math.abs(cy)+' BCE':cy)+' · '+places[st[1]][0]];
+      person(key,zh,en,dynastyKey,[birth,death],courtesyZh,courtesyEn,aliases,url,lead,extraUrl,bio,bioEn,q,note,noteEn,portrait,stops,[cy,kind,ct,ce,ctx[0],ctx[1],body,bodyEn,src],dates);
+    };
+
+    path('大唐天山三箭、中兴双柱与北宋杨无敌 · 薛仁贵、李光弼、杨业与沐英','Tang–Song–Ming frontier legends (662–1392)','薛仁贵三箭定天山、李光弼地道守太原并称李郭、杨业雁门关大捷成杨家将原型、沐英平云南世镇西南二百年。','Xue Rengui’s three arrows at Tianshan, Li Guangbi at Taiyuan, Yang Ye at Yanmen Pass and Mu Ying in Yunnan.');
+    life('xuerengui','薛仁贵','Xue Rengui','tang',614,683,'礼 · 三箭定天山 · 安东都护','Legendary Tang frontier general famed for “Three Arrows Pacifying Tianshan”',['薛礼'],
+      ['《旧唐书·薛仁贵传》',wiki('舊唐書/卷83')],wiki('新唐書/卷111'),print('天山三箭.jpg',215,185,260,560,800),
+      '薛仁贵，名礼，字仁贵，绛州龙门（今山西河津）人，唐太宗、唐高宗两朝最富传奇色彩的名将。早年贫寒务农，贞观末应募征辽东，于安市城下身穿白袍手持方天画戟冲锋陷阵，令唐太宗大惊召见拔擢。龙朔二年（662年）率军赴天山讨伐九姓铁勒十余万众，阵前连发三箭射杀三员骁将，铁勒慑服下马请降，军中欢歌“将军三箭定天山，壮士长歌入汉关”！后又平高句丽任安东都护、永淳元年（682年）年近七旬仍出镇云州，脱盔示面便令突厥军惊溃大败。次年病逝，年七十。',
+      'Famed Tang general (614–683 CE) who rose from poor farmer to white-armored shock hero in Liaodong, won bloodless surrender at Tianshan with three arrows in 662, governed Goguryeo as Andong Protector, and routed Turks at age sixty-eight.',
+      '“将军三箭定天山”是正史记载还是小说演绎？','实打实载于《旧唐书·薛仁贵传》与《新唐书》！龙朔二年天山之战，铁勒派出数十名骁骑挑战，薛仁贵连发三箭连毙三人，其余敌军震慑下马投降，连这句军歌都是唐代正史原话！','Recorded verbatim in the Old Book of Tang: his three consecutive arrow kills stunned over 100,000 Tiele riders into immediate surrender, inspiring the army’s famous couplet.',
+      [[645,'辽阳','贞观征辽白衣持戟冲阵惊动唐太宗','White-armored charge in Liaodong','安市城之战白衣持戟单骑陷阵所向披靡，太宗望见召为游击将军（标辽阳）。','Charged enemy lines in white armor during Taizong’s Liaodong campaign, winning instant imperial promotion.'],
+       [662,'天山','天山连发三箭射杀敌将平定九姓铁勒','Three Arrows Pacifying Tianshan','奉诏讨铁勒于天山，三箭连毙三骁将，敌军下马请降，传唱“三箭定天山”。','Felled three enemy champions with three arrows at Tianshan, winning a bloodless surrender.'],
+       [682,'朔州','云州脱盔示面大破突厥翌年卒','Routing the Turks in Shanxi','年近七旬出任瓜州长史复镇云州，对阵突厥脱盔示面敌军惊溃，683年卒（标朔州云州）。','Removed his helmet at age sixty-eight to stun and rout invading Turks before passing in 683.',['682年 · 云州破突厥（标朔州）','682 CE; northern Shanxi']]],
+      [662,'史','“将军三箭定天山”：盛唐最意气风发的白衣战神','Three arrows pacifying Tianshan: Tang’s white-armored legend','从山西河津的贫寒农夫到令天山、辽东、云州诸部闻风丧胆的一代名将，薛仁贵用三支羽箭把盛唐开疆拓土的豪迈射进了千年传唱的军歌里。','Rising from humble Shanxi farmer to frontier legend, Xue Rengui shot Tang confidence straight into immortality with three arrows at Tianshan.',wiki('舊唐書/卷83')],
+      ['614年','683年']);
+    life('liguangbi','李光弼','Li Guangbi','tang',708,764,'临淮郡王 · 中兴第一战将 · 李郭','Tang military genius paired with Guo Ziyi who saved Tang during the An Lushan Rebellion',['李临淮'],
+      ['《旧唐书·李光弼传》',wiki('舊唐書/卷110')],wiki('新唐書/卷136'),print('唐临淮郡王李光弼.jpg',155,265,310,597,800),
+      '李光弼，契丹族（祖籍营州柳城），唐代中兴最杰出的军事家，与郭子仪齐名“李郭”，《新唐书》赞其战功推为“中兴第一”。安史之乱爆发后，经挚友郭子仪力荐出任河东节度使。至德二载（757年）史思明率十万叛军猛攻太原，李光弼以不足万人坚守五十余日，巧挖地道直通敌营塌陷敌阵、造巨型抛石机砸碎攻城器械，斩首数万大破史思明！乾元二年（759年）相州兵败后，他果断移守战略咽喉河阳三城（今河南孟州），以靴中藏刀的决绝死志与精妙战阵再破史思明精锐。晚年因遭宦官程元振、鱼朝恩谗害忧愤郁卒于徐州，年五十七。',
+      'Brilliant Khitan-born Tang strategist (708–764 CE) paired with Guo Ziyi, praised as “First in Tang’s Restoration” for breaking Shi Siming’s 100,000-man siege of Taiyuan with tunnels and winning the decisive Battle of Heyang.',
+      '郭子仪和李光弼原本关系不和，为什么郭子仪却极力推荐他？','安史之乱前两人虽素有嫌隙，但国难当头郭子仪深知唯独李光弼能独当河北一面，坦然向肃宗举荐；李光弼上任前曾忧虑郭子仪公报私仇，郭子仪却握着他的手泣言“今国乱主迁，非公不能东伐，岂怀私忿时耶！”成为唐史最动人的将相和。','Despite earlier friction, Guo Ziyi set aside all personal rivalry to recommend Li Guangbi as the sole commander capable of saving eastern Tang—a moving triumph of duty over ego.',
+      [[757,'太原','以不足万人地道战大破史思明十万','Tunnel warfare defense of Taiyuan','坚守太原五十余日，巧掘地道陷杀叛军、发抛石机摧毁攻城具，扭转安史战局。','Held Taiyuan for fifty days with fewer than 10,000 men, using tunnels and trebuchets to shatter Shi Siming’s 100,000 troops.'],
+       [759,'孟州','扼守河阳三城靴中藏刀再破史思明','Victory at Heyang’s Three Forts','相州兵败后力排众议退守河阳三城，以奇阵大破史思明精锐，保住洛阳与关中门户。','Fortified Heyang along the Yellow River and crushed Shi Siming’s elite cavalry to save Tang’s heartland.'],
+       [764,'徐州','遭宦官程元振鱼朝恩谗害郁卒徐州','Court slander & passing in Xuzhou','出镇临淮、徐州屡平江南叛乱，因宦官构陷不敢入朝，广德二年忧愤病逝于徐州。','Hounded by court eunuchs despite saving the dynasty, died in Xuzhou in 764 CE at fifty-six.']],
+      [757,'史','太原地道的烽火与“李郭”情谊：大唐中兴第一战将','Taiyuan’s tunnels & Tang’s greatest battlefield tactician','如果说郭子仪以宽厚气度维系了大唐半壁人心，那么李光弼则以冷峻如刀的军纪与太原、河阳两场奇迹般的以少胜多，在安史之乱最黑暗的时刻硬生生挡住了帝国崩塌的狂澜。','While Guo Ziyi rallied loyalty through magnanimity, Li Guangbi’s iron discipline and tactical miracles at Taiyuan and Heyang kept Tang from collapse.',wiki('舊唐書/卷110')],
+      ['708年','764年']);
+    life('yangye','杨业','Yang Ye','beisong',932,986,'杨继业 · 杨无敌 · 雁门大捷 · 陈家谷殉国','Northern Song frontier hero “Invincible Yang” & historical prototype of the Yang Family Generals',['杨继业','杨令公','杨无敌'],
+      ['《宋史·杨业传》',wiki('宋史/卷272')],wiki('續資治通鑑長編'),print('Yangye_1892.jpg',210,70,195,607,800),
+      '杨业，本名重贵，又名刘继业，麟州（今陕西神木）人，北宋初年最负盛名的抗辽名将，家喻户晓“杨家将”故事的真实历史原型。原仕北汉，太平兴国四年（979年）归宋后得宋太宗器重任代州刺史。次年（980年）辽军十万南侵雁门关，杨业率数千骑自小径绕出关北夹击辽军，大获全胜，从此辽军望见“杨”字旌旗即遁走，震慑称其为“杨无敌”。雍熙三年（986年）北伐失利，杨业提出稳健撤民之策反遭监军王侁嘲讽“君侯素号无敌，今见敌逗挠不战，得非有他志乎”！杨业悲愤明志孤军出战，约好潘美、王侁于朔州陈家谷口设伏接应；结果王侁擅自撤军，杨业血战至谷口不见一人，拊膺大恸，力竭身被数十创被俘，绝食三日殉国！',
+      'Famed Northern Song frontier general (d. 986), historical model for the Yang Family Generals, who routed 100,000 Liao riders at Yanmen Pass in 980 before being abandoned at Chenjiagu in 986 and starving himself to death in captivity.',
+      '正史里的“杨家将”真的像评书里那样一门孤忠吗？','《宋史·杨业传》记载：杨业战死陈家谷时，儿子杨延玉同时殉国，麾下百余将士无一生降；其子杨延昭（评书中的杨六郎）镇守河北边防二十余年令辽军不敢南下，孙杨文广亦为北宋名将——祖孙三代守边报国，正史比评书更加震撼！','The official History of Song confirms his son Yang Yanyu died beside him, his son Yang Yanzhao guarded the northern border for twenty years, and grandson Yang Wenguang continued the legacy—three real generations of frontier devotion.',
+      [[980,'雁门关','以数千骑绕出雁门北口大破十万辽军','Great victory at Yanmen Pass','太平兴国五年率精骑奇袭雁门关北口夹击辽军十万，杀辽驸马萧咄李，威名“杨无敌”。','Flanked 100,000 Liao invaders outside Yanmen Pass with a few thousand horsemen, earning the title “Invincible Yang.”'],
+       [986,'朔州','雍熙北伐陈家谷口血战被俘绝食殉国','Last stand at Chenjiagu (Shuozhou)','遭监军王侁逼迫孤军深入，血战至陈家谷口援兵尽撤，身被数十创被俘绝食三日殉国。','Abandoned by relief commanders at Chenjiagu, fought until wounded dozens of times and starved himself to death in captivity.'],
+       [986,'太原','宋太宗痛悼削王侁官追赠太尉大同节度使','Imperial mourning & Yang legacy','宋太宗闻讯震怒追赠太尉，录用其子杨延昭等五人，杨家将忠烈永垂青史（标晋北太原）。','Emperor Taizong punished the negligent officials and elevated his sons, cementing the Yang legacy.',['986年 · 朝廷追赠录用子孙（标晋北）','986; northern Shanxi']]],
+      [986,'史','陈家谷口的绝望与三日绝食：正史里比演义更悲壮的杨令公','Chenjiagu’s betrayal & three days without food: the true Yang Ye','当满身血污的杨业杀出重围赶到约定的陈家谷口，看到的却是空无一人的荒谷。他没有投降，也没有责骂逃兵，只是擦干血泪回头再战，用三日绝食把“杨无敌”三个字刻进了燕云风雪。','Reaching the rendezvous at Chenjiagu only to find his allies gone, Yang Ye turned back into the storm and chose starvation over surrender—making “Invincible Yang” eternal.',wiki('宋史/卷272')],
+      ['约932年','986年']);
+    life('muying','沐英','Mu Ying','ming',1344,1392,'文英 · 黔宁王 · 平云南世镇西南','Adopted son of Zhu Yuanzhang who pacified Yunnan & founded two centuries of Mu stewardship',['沐文英','黔宁王'],
+      ['《明史·沐英传》',wiki('明史/卷126')],wiki('明史/卷002'),print('沐英.jpg',190,155,175,530,800),
+      '沐英，字文英，濠州定远（今安徽定远）人，明太祖朱元璋义子，明初最杰出的西南开边名将与治理大家。八岁丧母流离被朱元璋夫妇收为义子，自幼熟读兵书、性格沉毅宽厚。洪武十四年（1381年）任征南右副将军随傅友德、蓝玉率三十万大军平定元梁王把匝剌瓦尔密据守的云南，战后受命留镇昆明。他在云南推行军民屯田百万亩、疏浚滇池水利、兴办学校劝课农桑、善待西南土司各族，使云南彻底融入中原版图。洪武二十五年（1392年）闻太子朱标病逝哀痛成疾卒于昆明，年仅四十八，追封黔宁王。此后沐氏子孙世镇云南长达二百六十余年，直至明亡！',
+      'Adopted son of Ming founder Zhu Yuanzhang (1344–1392) who helped conquer Yunnan in 1381 and stayed in Kunming to build irrigation, schools and military farms—founding 260 years of hereditary Mu family stewardship over China’s southwest.',
+      '沐氏家族为什么能世袭镇守云南整整两百六十多年？','因为沐英留镇云南后不仅平叛得力，更坚持屯田自给、兴修滇池水利、礼敬当地各族土司并推广文教，把云南治理得安稳富庶；直到南明永历末年，最后一代黔国公沐天波仍护送永历帝至缅甸殉国，真正与大明相终始！','Mu Ying’s blend of military farming, waterworks, schools and respectful relations with local chieftains anchored Yunnan so well that his descendants guarded it until the very last days of the Ming dynasty.',
+      [[1377,'西宁','西征吐蕃拓边数千里封西平侯','Western campaign & Marquis of Xiping','洪武十年任征西副将军大破吐蕃诸部、拓地数千里，受封西平侯（标青甘西宁）。','Led a sweeping western expedition across the Tibetan plateau, earning the title Marquis of Xiping.',['1377年 · 征西拓边（标西宁）','1377; Qinghai frontier']],
+       [1381,'昆明','随傅友德平定云南留镇昆明兴屯田','Pacifying & governing Yunnan','洪武十四年大破元梁王平定云南，旋即留镇昆明大兴屯田水利与文教，惠泽西南。','Helped conquer Yunnan in 1381 and remained in Kunming to build farms, canals and schools.'],
+       [1392,'昆明','哀痛太子朱标卒于昆明追封黔宁王','Passing in Kunming & lasting legacy','闻皇太子朱标薨恸哭吐血，同年卒于云南任所，年四十八，追封黔宁王，子孙世镇云南。','Died in Kunming at forty-eight, honored as Prince of Qianning as his family guarded Yunnan for 260 years.']],
+      [1381,'史','世镇云南二百六十年：大明西南边疆的奠基之功','260 years guarding Yunnan: anchoring Ming China’s southwest','明初开国功臣多陷党狱，沐英却以忠厚沉毅远镇彩云之南，用屯田、水利与书院把边疆变成了安宁家园——从洪武初年的沐英到南明末年的沐天波，沐氏一家竟陪伴大明走完了全部二百七十六年！','While court purges claimed many founders, Mu Ying turned Yunnan into a thriving homeland—his lineage faithfully serving the Ming from its dawn to its final twilight.',wiki('明史/卷126')],
+      ['1344年','1392年']);
+
+    path('大明海防、辽东督师与巨鹿血战 · 汤和、熊廷弼、卢象升与岳钟琪','Ming coastal forts, late-Ming martyrs & Yue Zhongqi (1387–1749)','汤和筑五十九座海防卫所城、熊廷弼三方布置守辽阳、卢象升巨鹿血战殉国、岳钟琪平藏定青海威震川西。','Tang He’s coastal forts, Xiong Tingbi at Liaoyang, Lu Xiangsheng’s last stand at Julu and Yue Zhongqi in Tibet & Qinghai.');
+    life('tanghe','汤和','Tang He','ming',1326,1395,'鼎臣 · 信国公 · 东瓯王 · 明初海防奠基人','Ming founding general who retired gracefully & built 59 coastal anti-pirate forts',['汤鼎臣','东瓯王'],
+      ['《明史·汤和传》',wiki('明史/卷126')],wiki('明史/卷003'),print('汤和.jpg',130,180,205,537,800),
+      '汤和，字鼎臣，濠州钟离（今安徽凤阳）人，明朝开国六公爵之一（信国公），朱元璋同乡发小，更是最早劝朱元璋投身郭子兴红巾军的引路人。他随朱元璋南征北战，平定张士诚、方国珍与四川明夏政权，战功赫赫却始终谦抑谨慎。当朱元璋流露猜忌宿将之意时，汤和最先主动上书乞骸骨交还兵权，成为明初功臣中极少数得以善终的智者！洪武二十年（1387年）六十二岁的汤和仍奉命巡视浙江、福建沿海，规划修建了五十九座海防卫所城，组建沿海防倭水陆体系，为后来戚继光平倭打下坚实根基。洪武二十八年（1395年）病逝凤阳，追封东瓯王。',
+      'Childhood friend and founding general of Zhu Yuanzhang (1326–1395) who wisely retired early to escape imperial purges and engineered fifty-nine coastal anti-pirate fortresses across Zhejiang and Fujian in 1387.',
+      '汤和和朱元璋从小一起长大，为什么偏偏只有他能安然善终？','汤和比朱元璋还大两岁，却从不居功自傲；洪武十八年他敏锐觉察皇帝猜忌武将，率先主动请辞兵权回家养老——朱元璋大喜，特在凤阳为他修大宅。一份懂得急流勇退的大智慧，既保全了全家，又让他晚年得以建成大明沿海五十九城！','Reading Zhu Yuanzhang’s growing suspicion of old generals early, Tang He voluntarily surrendered his military command—preserving his family and enabling his final service fortifying China’s coast.',
+      [[1352,'凤阳','邀发小朱元璋投红巾军开启大明霸业','Summoning Zhu Yuanzhang in Fengyang','早年从郭子兴起兵，写信劝诱同乡朱元璋投军，开启明朝开国伟业。','Recruited his childhood friend Zhu Yuanzhang into the Red Turban rebellion, setting Ming history in motion.'],
+       [1387,'宁波','巡视浙闽沿海修筑五十九座防倭卫城','Building 59 coastal forts in Zhejiang','六十二岁奉诏巡海，于浙江宁波至温台一带选址筑城五十九座、抽丁戍守，奠定明代海防。','Surveyed the Zhejiang–Fujian coast at sixty-one to construct 59 fortified anti-pirate garrisons.'],
+       [1395,'凤阳','主动解甲善终凤阳追封东瓯王','Graceful retirement & passing','晚年退居凤阳故里绝口不谈朝政，洪武二十八年善终，年七十，追封东瓯王。','Retired quietly to Fengyang away from court politics and died peacefully at sixty-nine in 1395.']],
+      [1387,'史','急流勇退与五十九座海防城：开国老将的双重智慧','Stepping back in time & 59 coastal forts: Tang He’s wisdom','在明初功臣纷纷殒命胡蓝之狱的血雨腥风里，汤和既用谦退保全了性命，更在花甲之年沿着东海海岸线垒起五十九座石城，替大明守住了二百年海疆。','Escaping Ming’s bloody founder purges through quiet humility, Tang He spent his sixties fortifying China’s eastern shoreline for two centuries to come.',wiki('明史/卷126')],
+      ['1326年','1395年']);
+    life('xiongtingbi','熊廷弼','Xiong Tingbi','ming',1569,1625,'飞百 · 芝冈 · 辽东经略 · 三方布置策','Brilliant late-Ming Liaodong commander framed & executed by the Wei Zhongxian faction',['熊飞百','熊经略'],
+      ['《明史·熊廷弼传》',wiki('明史/卷259')],wiki('明史/卷022'),print('Xiong_Tingbi.jpg',200,135,185,555,800),
+      '熊廷弼，字飞百，号芝冈，湖广江夏（今湖北武汉）人，万历二十六年（1598年）进士，明末最负盛名的军事战略家，“辽东三杰”之一。1619年萨尔浒惨败、辽东崩溃之际，熊廷弼临危受命出任辽东经略，冒雪巡视前线、严明军纪、深沟高垒修筑辽阳防御体系，竟使乘胜而来的努尔哈赤一年有余不敢轻犯辽阳！后因朝中党争遭排挤去职，辽阳、沈阳旋即沦陷；明熹宗急起复其再任经略，熊廷弼提出著名的“三方布置策”（广宁陆兵、登莱天津水师、山海关重兵三路牵制），却遭巡抚王化贞掣肘致广宁兵败。天启五年（1625年）遭魏忠贤阉党罗织罪名冤杀，传首九边，举朝痛惜。',
+      'Formidable late-Ming strategist (1569–1625) who stabilized Liaoyang after the 1619 Sarhu disaster and proposed the Three-Front Containment Strategy before being framed and executed by eunuch Wei Zhongxian’s faction.',
+      '熊廷弼提出的“三方布置策”高明在哪里？','他看穿后金骑兵野战强、缺水师且畏两面受敌的软肋，主张以广宁步骑正面固守、登莱与天津水师渡海袭扰后金腹地、山海关重兵策应，把后金死死锁在辽东——只可惜党争内耗毁掉了这份晚明最清醒的战略蓝图！','He spotted the Jurchens’ lack of a navy and vulnerability to multi-front pressure—proposing coordinated land and maritime forces from Guangning, Shandong/Tianjin and Shanhai Pass before court factionalism ruined it.',
+      [[1619,'辽阳','萨尔浒惨败后临危受命稳守辽阳','Stabilizing Liaoyang after Sarhu','出任辽东经略严军法、修濠堑、造火器，使努尔哈赤一年余不敢进犯辽阳。','Rebuilt discipline and fortifications at Liaoyang after Sarhu, halting Nurhaci’s advance for over a year.'],
+       [1621,'北京','辽沈沦陷后再起献“三方布置策”','Three-Front Containment Strategy','起复再任辽东经略，提出陆守广宁、海袭辽南、重镇山海关的“三方布置策”（标京师奏议）。','Returned to propose his visionary Three-Front land-and-sea containment strategy for the northeast.'],
+       [1625,'北京','遭魏忠贤阉党构陷冤杀传首九边','Framed & executed in Beijing','广宁兵败后遭魏忠贤党羽罗织“封疆失事”罪名斩于西市，传首九边，崇祯初方得昭雪。','Framed by Wei Zhongxian’s faction and executed in 1625; posthumously exonerated under Chongzhen.']],
+      [1619,'史','“三方布置策”与传首九边：被党争折断的晚明长城','Three-Front Strategy & tragic execution: late Ming’s broken shield','外敌本不可怕，可怕的是前方主帅用命稳住战线，后方朝堂却忙着党同伐异。熊廷弼之死不仅折断了辽东柱石，更敲响了晚明自毁长城的警钟。','Xiong Tingbi proved Nurhaci could be held—his execution at the hands of palace factionalism marked the tragedy of a dynasty dismantling its own defenders.',wiki('明史/卷259')],
+      ['1569年','1625年']);
+    life('luxiangsheng','卢象升','Lu Xiangsheng','ming',1600,1639,'建斗 · 忠肃 · 天雄军 · 巨鹿殉国','Scholar-general who forged the elite Tianxiong Army & died fighting at Julu in 1639',['卢建斗','卢忠肃'],
+      ['《明史·卢象升传》',wiki('明史/卷261')],wiki('明史/卷023'),print('盧象昇.jpg',100,210,315,523,800),
+      '卢象升，字建斗，南直隶宜兴（今江苏宜兴）人，天启二年（1622年）进士，明末最令人敬仰的文人名将。他虽出身翰林文士，却天生神力、善射能骑，任大名知府时招募壮士练成纪律严明、所向披靡的精锐“天雄军”，与将士同食粗粝、共卧冰雪，军民爱戴。崇祯十一年（1638年）清军大举入塞逼近京畿，卢象升督天下援兵力主死战，却遭主和派杨嗣昌与总监太监高起潜处处掣肘克扣粮草兵马。崇祯十一年腊月（1639年1月），卢象升率仅存五千疲卒在河北巨鹿贾庄遭数万清军重围，身披麻衣孝服（丁父忧未除）亲挥长刀血战半日，矢尽炮竭、身中四箭三刃壮烈殉国，年仅三十九岁！',
+      'Heroic late-Ming scholar-general (1600–1639) who trained the elite Tianxiong Army, shared every hardship with his soldiers, and died fighting to his last breath with 5,000 starving men against tens of thousands at Julu.',
+      '卢象升在巨鹿贾庄殉国前，为什么穿着白色麻衣上阵？','当时卢象升刚逢父亲去世正在守丧，因清军压境被朝廷夺情起复督师；他身披白色孝服骑白马冲阵，既是明志“移孝作忠”，更是向全军宣告自己已抱必死决心——战后百姓找到他的遗体时，手中还紧握着卷刃的战刀！','Mourning his father when recalled to fight the invasion, he rode a white horse in white mourning hemp to signal his resolve to die in battle—villagers found his body still clutching his notched blade.',
+      [[1633,'巨鹿','任大名知府组建精锐“天雄军”','Training the elite Tianxiong Army','在河北大名、巨鹿一带练就纪律严明的“天雄军”，与士兵同甘共苦，屡破流寇。','Built the disciplined Tianxiong Army in southern Hebei, sharing rations and snow with his men.'],
+       [1638,'北京','清军入塞力主死战遭杨嗣昌掣肘','Defying appeasers in Beijing','崇祯十一年冬奉诏勤王，力斥主和之议，却遭兵部尚书杨嗣昌夺去精兵、绝其粮饷。','Urged resolute defense against the 1638 Qing incursion while court rivals stripped away his troops and supplies.'],
+       [1639,'巨鹿','巨鹿贾庄五千残兵血战清军殉国','Heroic last stand at Julu','1639年1月于巨鹿贾庄遭清军数万重围，身被四箭三刃战死沙场，全军覆没无一降者。','Surrounded at Julu with 5,000 exhausted soldiers, fought until felled by four arrows and three blade wounds.']],
+      [1639,'史','白衣白马贾庄血战：明末文人督师的铁血绝唱','White mourning robes at Julu: late Ming’s fiercest scholar-general','三十九岁的江南文士，在粮绝援断、寒冬腊月的河北巨鹿荒原上，穿着孝服挥刀冲向数倍于己的八旗铁骑，打光了明末最后一支不屈野战精锐的精气神。','On a frozen Hebei plain in January 1639, thirty-eight-year-old scholar Lu Xiangsheng led his starving men in mourning robes into immortality.',wiki('明史/卷261')],
+      ['1600年','1639年']);
+    life('yuezhongqi','岳钟琪','Yue Zhongqi','qing',1686,1754,'东美 · 容斋 · 岳飞二十一世孙 · 宁远大将军','Foremost Han general of Qing China & 21st-generation descendant of Yue Fei',['岳东美','威信公'],
+      ['《清史稿·岳钟琪传》',wiki('清史稿/卷296')],wiki('清史稿/卷009'),print('岳钟琪像_清叶衍兰绘.png',200,25,165,579,800),
+      '岳钟琪，字东美，号容斋，四川成都人（祖籍甘肃临洮），南宋名将岳飞二十一世孙，康熙、雍正、乾隆三朝威名赫赫的汉人名将。康熙五十九年（1720年）任先锋率军入藏驱逐准噶尔、安抚藏地；雍正二年（1724年）与年羹尧协同平定青海罗卜藏丹津之乱，他仅率五千精骑昼夜奔袭千里，十五日即荡平青海，封三等威信公，官至川陕总督、宁远大将军，成为清代少见位极人臣的汉族统帅。后虽遭冤狱下狱十年，乾隆十三年（1748年）六十三岁复出提督四川，轻骑单车深入大金川受降，乾隆十九年（1754年）抱病平叛卒于重庆，谥襄勤。',
+      '21st-generation descendant of Yue Fei (1686–1754) and Qing China’s highest-ranking Han field commander, who marched into Lhasa in 1720, crushed the 1724 Qinghai revolt in fifteen days, and secured Jinchuan’s surrender at age sixty-two.',
+      '岳钟琪作为岳飞后人，在清朝当大将军是不是很受猜忌？','确实极不容易！当年反清志士曾静甚至派人送信劝他“替先祖岳飞报仇”，岳钟琪立刻上报雍正才化险为夷；即便如此，他仍因功高遭忌被囚禁十年，却在六十三岁复出平金川时毫不计较前嫌，展现大将胸襟。','Navigating intense court sensitivity as Yue Fei’s descendant—even enduring ten years of imprisonment—he still returned at sixty-two to pacify Jinchuan without bitterness.',
+      [[1720,'拉萨','康熙五十九年率先锋入藏驱逐准噶尔','Marching into Lhasa','任四川永宁协副将随军入藏，巧施招抚平定藏东、驱逐准噶尔，稳定西藏局势。','Spearheaded the 1720 expedition into Tibet, expelling Zunghar forces and stabilizing Lhasa.'],
+       [1724,'西宁','五千精骑十五日平定青海罗卜藏丹津','15-day lightning campaign in Qinghai','雍正二年率五千精兵冒雪奔袭青海湖西，十五日大破叛军十余万，封威信公。','Led 5,000 cavalry through winter snow to end the Qinghai uprising in just fifteen days.'],
+       [1748,'阿坝','六十三岁复出轻骑入大金川受降','Accepting Jinchuan’s surrender at 62','蒙冤出狱后受乾隆起复，仅携十三骑直入大金川营寨折服莎罗奔受降，1754年卒（标阿坝金川）。','Rode with just thirteen attendants into Jinchuan to accept surrender by sheer moral authority.']],
+      [1724,'史','十五日平青海：岳飞后裔的高原奔袭传奇','Fifteen days across Qinghai: Yue Fei’s descendant in the highlands','从青藏高原的寒风到川西大金川的险碉，岳钟琪把五千精骑用出了闪电般的穿透力，更用一生起落证明了名将真正的底气在于胸中韬略与坦荡担当。','From the Tibetan plateau to Jinchuan’s mountain forts, Yue Zhongqi paired lightning cavalry maneuvers with unshakable dignity.',wiki('清史稿/卷296')],
+      ['1686年','1754年']);
+
+    path('紫光阁平疆、黑旗保台与晚清诗界革命 · 兆惠、阿桂、刘永福与黄遵宪','Qing frontier unity, Black Flags & Poetic Revolution (1758–1905)','兆惠黑水营血战平定天山南北、阿桂伊犁屯田位冠紫光阁、刘永福黑旗军抗法守台南、黄遵宪倡“我手写我口”开启诗界革命——圆满达成 50 幅交互专题里程碑！','Zhaohui at Heishui Camp, Agui in Ili & Jinchuan, Liu Yongfu’s Black Flag Army and Huang Zunxian’s Poetic Revolution—crowning our 50-map milestone!');
+    life('zhaohui','兆惠','Zhaohui','qing',1708,1764,'和甫 · 一等武毅谋勇公 · 黑水营','Qing general who held Heishui Camp & unified Xinjiang under Emperor Qianlong',['乌雅兆惠','武毅谋勇公'],
+      ['《清史稿·兆惠传》',wiki('清史稿/卷313')],wiki('清史稿/卷012'),print('Jaohui.jpg',155,120,170,800,796),
+      '兆惠，乌雅氏，字和甫，满洲正黄旗人，清朝乾隆年间平定西北边疆的第一功臣，紫光阁功臣像前列元勋。乾隆二十至二十四年（1755—1759年）先后奉命出征平定准噶尔与大小和卓之乱。乾隆二十三年冬，兆惠仅率三千清军深入南疆叶尔羌（今新疆莎车）城外黑水（喀喇乌苏）畔，突遭敌军数万围困，断粮之际掘井得水、斩敌取铅弹反击，竟以三千孤军筑垒血战坚守整整三个月，直至次年春富德援军赶到内外夹击大破敌军，史称“黑水营之战”！随后一举平定喀什噶尔、叶尔羌，促成天山南北归入清朝版图并设伊犁将军。乾隆二十九年（1764年）卒，谥文襄。',
+      'Foremost Qing frontier commander of the Xinjiang campaigns (1708–1764) who held besieged Heishui Camp near Yarkand with 3,000 troops for three winter months before uniting northern and southern Xinjiang.',
+      '兆惠的“黑水营之战”为什么被乾隆帝亲笔题赞排在紫光阁功臣最前列？','三千清兵孤悬塔克拉玛干沙漠西缘、面对十倍敌军围困整整三个寒冬月，没有崩盘反而越战越勇——等援军一到便反杀平定全疆！这份绝境稳军心、定全局的胆略，堪称清代西北战史奇迹。','Cut off on the edge of the Taklamakan Desert with 3,000 men against tenfold odds for three winter months, Zhaohui kept morale unbroken until relief broke the siege and sealed Xinjiang’s unification.',
+      [[1756,'伊犁','率偏师北疆突围平定准噶尔残部','Campaigns across northern Xinjiang','自伊犁血战突围、重整北疆清军，彻底平定准噶尔叛乱，稳固北疆门户。','Fought out of encirclement in Ili and pacified the Zunghar frontier in northern Xinjiang.'],
+       [1758,'莎车','叶尔羌黑水营三千孤军血战坚守三月','Three-month siege of Heishui Camp','深入南疆莎车叶尔羌，以三千孤军坚守黑水营百日待援破围，平定大小和卓。','Held besieged Heishui Camp near Yarkand for three months with 3,000 men before routing enemy forces.'],
+       [1760,'北京','凯旋京师乾隆亲迎绘像紫光阁前列','Ziguangge triumph in Beijing','天山南北平定后凯旋北京，乾隆亲赴郊劳并赐一等武毅谋勇公、绘像紫光阁，1764年卒。','Welcomed triumphantly in Beijing by Emperor Qianlong and honored at the head of Ziguangge Hall.']],
+      [1758,'史','塔克拉玛干西缘的黑水营：奠定天山南北一统的百日血战','Heishui Camp on the desert rim: 100 days that unified Xinjiang','打开卫星地形看新疆莎车绿洲与苍茫昆仑雪山，便能真切感受当年兆惠三千孤军在万里之外坚守百日的险绝。此战奠定了此后两百六十余年天山南北一统的格局。','Viewing Yarkand oasis against the Kunlun peaks on satellite terrain reveals the stark isolation of Zhaohui’s 100-day stand that shaped modern Xinjiang.',wiki('清史稿/卷313')],
+      ['1708年','1764年']);
+    life('agui','阿桂','Agui','qing',1717,1797,'广庭 · 诚谋英勇公 · 紫阁元勋','Supreme Qing general & Grand Councilor who built Ili military farms and subdued Jinchuan',['章佳阿桂','紫阁元勋'],
+      ['《清史稿·阿桂传》',wiki('清史稿/卷318')],wiki('清史稿/卷014'),print('Agui.jpg',175,95,180,524,800),
+      '阿桂，章佳氏，字广庭，满洲正蓝旗人，乾隆朝最具战略眼光与综合才能的“出将入相”第一名臣，位列紫光阁诸次功臣像之首（“紫阁元勋”）。乾隆二十五年（1760年）平定新疆后，阿桂率先赴伊犁统筹大规模军垦屯田，彻底解决了万里西北驻军的粮饷难题，为设立伊犁将军府打下物质根基。乾隆三十八至四十一年（1773—1776年）临危受命任定西将军，面对川西大小金川险峻绝壁与坚固石碉，稳扎稳打、巧用火炮与穿插迂回，历时三年终克勒乌围与刮耳崖。回朝后入值军机处二十余年、位居首席军机大臣，极力抵制和珅擅权，嘉庆二年（1797年）善终，年八十一，谥文成。',
+      'Supreme soldier-statesman of Qianlong’s reign (1717–1797), “First Hero of Ziguangge,” who organized Ili’s frontier military farms, conquered Jinchuan’s mountain fortresses, and led the Grand Council for twenty years while resisting Heshen.',
+      '阿桂为什么既是乾隆朝第一战将，又是朝堂上唯一敢压制和珅的大臣？','阿桂平定新疆屯田、攻克大小金川、又多次亲赴河南黄河治理决口，军功与实干无人能及；他晚年身为首席军机大臣兼武英殿大学士，从不与和珅同流合污，连乾隆都敬重三分，堪称乾隆盛世最后的压舱石！','With unmatched victories in Xinjiang and Jinchuan plus Yellow River flood-control triumphs, Chief Grand Councilor Agui stood as the sole court pillar able to check Heshen’s corruption.',
+      [[1760,'伊犁','赴伊犁兴办军垦屯田稳固新疆后勤','Pioneering Ili military farming','平疆后主持伊犁大规模屯田筑城，解决西北万里驻军粮饷难题，奠定新疆长治久安。','Directed large-scale military farming and town-building in Ili to anchor Qing rule in Xinjiang.'],
+       [1776,'阿坝','任定西将军历三年攻克大小金川','Conquering Jinchuan’s mountain forts','面对川西险碉稳扎稳打，历时三年攻克勒乌围、刮耳崖，封一等诚谋英勇公（标阿坝金川）。','Overcame Sichuan’s formidable stone fortresses in 1773–1776 to earn the title First-Class Duke.'],
+       [1797,'北京','领军机处二十余年抵制和珅善终','Chief Grand Councilor in Beijing','入阁领首席军机大臣逾二十年，治黄河、抑和珅，享年八十一卒，谥文成。','Led the Grand Council for over two decades, checking Heshen and managing Yellow River works until passing at eighty.']],
+      [1760,'政','伊犁屯田与紫阁元勋：出将入相的盛清压舱石','Ili military farms & First Hero of Ziguangge: Qing’s steady anchor','打下疆土靠勇气，守住疆土靠制度与粮仓。阿桂在伊犁河谷开出的万顷良田，与他在金川绝壁上的坚韧、在军机处里对和珅的冷峻抵制一样，构成了一个帝国最稀缺的实干脊梁。','Winning a frontier takes courage; holding it takes grain and governance. Agui’s farms in the Ili Valley matched his battlefield grit and integrity at court.',wiki('清史稿/卷318')],
+      ['1717年','1797年']);
+    life('liuyongfu','刘永福','Liu Yongfu','qing',1837,1917,'渊亭 · 黑旗军统帅 · 纸桥大捷 · 誓守台南','Commander of the Black Flag Army, victor against France & defender of Tainan in 1895',['刘渊亭','黑旗将军'],
+      ['《清史稿·刘永福传》',wiki('清史稿/卷463')],wiki('黑旗軍'),print('劉永福.jpg',240,305,125,518,800),
+      '刘永福，原名义，字渊亭，广西钦州人（祖籍博白），清末著名反侵略民族英雄、黑旗军创始人与统帅。早年率天地会义军转战中越边境，因军旗绣北斗七星黑底而称“黑旗军”。1873年与1883年，黑旗军两度在越南河内城西纸桥设伏大破法军，先后击毙法军统帅安邺与李威利，震撼欧洲，中法战争中获清廷授记名提督，与冯子材镇南关大捷遥相呼应。1895年甲午战败、《马关条约》割让台湾之际，驻守台南的刘永福拒绝内渡，率黑旗军与台湾义民誓死抗击日军数月，粮尽弹绝方含泪离台。辛亥革命后曾任广东民团总长，1917年病逝钦州，年八十。',
+      'Famed anti-colonial hero and Black Flag Army commander from Guangxi (1837–1917) who defeated French forces twice at Paper Bridge (1873, 1883) and led the desperate 1895 defense of Tainan against Japanese occupation.',
+      '1895年《马关条约》割台后，刘永福在台南坚守了多久？','在清廷断绝一切接济、日军海陆夹击的绝境下，近六十岁的刘永福率黑旗军与台湾乡勇依托八卦山、嘉义、台南顽强苦战整整四个多月，直到弹尽粮绝、台南城破前夕才被迫离台——至今台南仍保留纪念他的“黑旗军”史迹！','Cut off from mainland aid, nearly sixty-year-old Liu and Taiwanese volunteers fought invading Japanese forces for over four months across central and southern Taiwan until ammunition and food ran dry.',
+      [[1883,'钦州','统黑旗军纸桥大捷斩法将李威利','Paper Bridge victory over France','自广西钦州起兵转战中越边疆，1883年纸桥设伏大破法军、阵斩主帅李威利（标钦州故里）。','Led the Black Flag Army from Guangxi to crush French troops at Paper Bridge in 1883.',['1883年 · 纸桥破法（标钦州）','1883; Guangxi–Vietnam border']],
+       [1895,'台南','甲午割台拒不内渡率黑旗军血守台南','Defending Tainan in 1895','《马关条约》后驻守台南誓与台湾共存亡，粮尽援绝仍孤军抗击日军四个多月。','Refused to abandon Taiwan in 1895, leading Black Flag troops and local militia in four months of fierce resistance.'],
+       [1917,'钦州','辛亥保境安民八十高龄病逝钦州','Final years in Qinzhou','晚年居钦州三宣堂仍心系国难，民国六年病逝，年八十。','Passed away at eighty in his Qinzhou residence in 1917, revered across China and Taiwan.']],
+      [1895,'史','从纸桥斩法将到孤守台南：黑旗军不屈的近代脊梁','From Paper Bridge to Tainan: the unyielding Black Flag Army','一杆黑底七星旗，既在1883年的越南纸桥打碎了法军不可战胜的神话，又在1895年的台南城下守住了中华民族宁折不弯的尊严。','A single black seven-star banner shattered colonial arrogance at Paper Bridge in 1883 and upheld national dignity in besieged Tainan in 1895.',wiki('清史稿/卷463')],
+      ['1837年','1917年']);
+    life('huangzunxian','黄遵宪','Huang Zunxian','qing',1848,1905,'公度 · 人境庐主人 · 诗界革命旗手','Late-Qing diplomat, reformer & pioneer of the “Poetic Revolution”',['黄公度','人境庐'],
+      ['《清史稿·文苑传》',wiki('清史稿/卷464')],wiki('日本國志'),print('Huang_Zun_Xian.jpg',220,25,305,670,800),
+      '黄遵宪，字公度，广东嘉应州（今广东梅州）人，晚清最富世界眼光的杰出诗人、外交家与维新政治家，被梁启超推为“诗界革命”第一旗手。少年即提出振聋发聩的“我手写我口，古岂能拘牵”，打破传统旧诗束缚，将轮船、电报、议院、甲午海战与海外见闻尽数写入雄浑诗篇。历任清廷驻日本参赞、驻美国旧金山总领事（力争保护华工权益）、驻英国参赞、驻新加坡总领事，潜心十年撰成四十卷《日本国志》，成为戊戌变法最重要的制度参考书！1897年署湖南按察使，在长沙大力推行新政、创办时务学堂与保卫局。戊戌政变后归隐梅州“人境庐”，1905年卒，留《人境庐诗草》传世。',
+      'Visionary late-Qing diplomat, reformer and pioneer of China’s Poetic Revolution (1848–1905), who served in Tokyo, San Francisco, London and Singapore, wrote the influential Treatises on Japan, and declared “My hand writes what my mouth speaks.”',
+      '黄遵宪的“我手写我口”怎样改变了中国诗歌？','过去旧诗动辄只许用唐宋典故，连“火车”“电报”“总统”都不敢入诗；黄遵宪却用古典诗体大胆书写美国总统选举、樱花盛开、甲午平壤悲歌与海外华工血泪，直接开启了从古典诗词迈向现代新文学的桥梁！','Defying centuries of archaic diction, he boldly wrote classical verse about steamships, telegraphs, U.S. elections and overseas Chinese laborers—bridging classical poetry and modern Chinese literature.',
+      [[1877,'梅州','出使日本十年著《日本国志》启维新','Diplomacy in Tokyo & Treatises on Japan','随何如璋出使日本任参赞，历十年成《日本国志》四十卷，后驻旧金山力护华工（标故里梅州）。','Served as diplomat in Tokyo and San Francisco, authoring the landmark 40-juan Treatises on Japan.',['1877年 · 梅州出使启维新','1877; from Meizhou']],
+       [1897,'长沙','署湖南按察使在长沙办时务学堂新政','Hunan New Policies in Changsha','与陈宝箴、谭嗣同、梁启超在长沙共推湖南新政，设时务学堂、南学会与近代警政保卫局。','Co-led Hunan’s bold 1897 reforms in Changsha alongside Tan Sitong and Liang Qichao.'],
+       [1905,'梅州','归隐梅州人境庐传《人境庐诗草》','Final years at Renjinglu in Meizhou','戊戌政变后放归梅州“人境庐”，与梁启超论诗倡新声，1905年卒，圆满收官青衫舆图50幅专题大关！','Retired to his Meizhou studio to refine his revolutionary verse before passing in 1905.']],
+      [1897,'文','“我手写我口”与《日本国志》：50 幅专题里程碑的近代新声','My hand writes what my mouth speaks: crowning our 50-map milestone','从两千年前周文王羑里演易、薛仁贵三箭定天山，到晚清黄遵宪放眼全球写下“我手写我口”，青衫舆图在 648 位青史人物与整整 50 幅交互专题舆图里，完整串联起了中华文明的万里山河与不息文脉！','From King Wen and Xue Rengui to Huang Zunxian’s global vision, Qingshan Atlas now spans 648 lives and 50 interactive special maps across China’s living landscape!',wiki('清史稿/卷464')],
+      ['1848年','1905年']);
   }
 
 
