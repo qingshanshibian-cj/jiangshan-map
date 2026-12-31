@@ -7016,6 +7016,7 @@ window.EN_LOCALE = {
     "精河": "Jinghe",
     "焉耆": "Yanqi",
     "阿图什": "Artux",
-    "承化": "Chenghua"
+    "承化": "Chenghua",
+    "西府": "Xifu (Hangzhou)"
   }
 };

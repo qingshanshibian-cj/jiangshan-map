@@ -7787,8 +7787,14 @@ window.DYNASTY_DATA = [
           },
           {
             "from": 589,
+            "until": 607,
             "zh": "杭州",
             "en": "Hangzhou"
+          },
+          {
+            "from": 607,
+            "zh": "余杭郡",
+            "en": "Yuhang Commandery"
           }
         ]
       },
@@ -10240,7 +10246,33 @@ window.DYNASTY_DATA = [
         "remark": "薛举西秦都城，唐武德二年平薛仁杲置兰州",
         "aliases": [
           "兰州",
-          "金城（兰州）"
+          "金城（兰州）",
+          "金城",
+          "金城郡"
+        ],
+        "eraNames": [
+          {
+            "until": 619,
+            "zh": "金城",
+            "en": "Jincheng"
+          },
+          {
+            "from": 619,
+            "until": 742,
+            "zh": "兰州",
+            "en": "Lanzhou"
+          },
+          {
+            "from": 742,
+            "until": 758,
+            "zh": "金城郡",
+            "en": "Jincheng Commandery"
+          },
+          {
+            "from": 758,
+            "zh": "兰州",
+            "en": "Lanzhou"
+          }
         ]
       },
       {
@@ -10255,6 +10287,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "上元",
           "升州（上元）"
+        ],
+        "eraNames": [
+          {
+            "until": 758,
+            "zh": "江宁",
+            "en": "Jiangning (Nanjing)"
+          },
+          {
+            "from": 758,
+            "zh": "升州",
+            "en": "Shengzhou (Nanjing)"
+          }
         ]
       },
       {
@@ -10695,7 +10739,7 @@ window.DYNASTY_DATA = [
         ]
       },
       {
-        "ancient": "金陵",
+        "ancient": "江宁府",
         "modern": "南京",
         "coord": [
           118.801,
@@ -10705,11 +10749,13 @@ window.DYNASTY_DATA = [
         "remark": "南唐都城",
         "aliases": [
           "江宁府",
-          "金陵（江宁府）"
+          "金陵（江宁府）",
+          "金陵",
+          "南京"
         ]
       },
       {
-        "ancient": "杭州",
+        "ancient": "西府",
         "modern": "杭州",
         "coord": [
           120.151,
@@ -10719,7 +10765,8 @@ window.DYNASTY_DATA = [
         "remark": "吴越都城",
         "aliases": [
           "西府",
-          "杭州（西府）"
+          "杭州（西府）",
+          "杭州"
         ]
       },
       {
@@ -11647,22 +11694,60 @@ window.DYNASTY_DATA = [
         "remark": "两浙路治所，苏轼两任杭州整浚西湖筑苏堤，号“东南第一州”"
       },
       {
-        "ancient": "江宁",
+        "ancient": "江宁府",
         "modern": "南京",
         "coord": [
           118.801,
           32.061
         ],
-        "remark": "975 年前为南唐都金陵"
+        "remark": "975 年前为南唐都金陵",
+        "eraNames": [
+          {
+            "until": 1018,
+            "zh": "升州",
+            "en": "Shengzhou"
+          },
+          {
+            "from": 1018,
+            "zh": "江宁府",
+            "en": "Jiangning Prefecture"
+          }
+        ],
+        "aliases": [
+          "江宁",
+          "升州"
+        ]
       },
       {
-        "ancient": "成都",
+        "ancient": "成都府",
         "modern": "成都",
         "coord": [
           104.071,
           30.571
         ],
-        "remark": "世界最早纸币“交子”"
+        "remark": "世界最早纸币“交子”",
+        "eraNames": [
+          {
+            "until": 981,
+            "zh": "成都府",
+            "en": "Chengdu Prefecture"
+          },
+          {
+            "from": 981,
+            "until": 1060,
+            "zh": "益州",
+            "en": "Yizhou (Chengdu)"
+          },
+          {
+            "from": 1060,
+            "zh": "成都府",
+            "en": "Chengdu Prefecture"
+          }
+        ],
+        "aliases": [
+          "成都",
+          "益州"
+        ]
       },
       {
         "ancient": "广州",
@@ -11840,6 +11925,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "平江府",
           "苏州（平江府）"
+        ],
+        "eraNames": [
+          {
+            "until": 1113,
+            "zh": "苏州",
+            "en": "Suzhou"
+          },
+          {
+            "from": 1113,
+            "zh": "平江府",
+            "en": "Pingjiang Prefecture"
+          }
         ]
       },
       {
@@ -12600,7 +12697,19 @@ window.DYNASTY_DATA = [
           32.201
         ],
         "tier": 2,
-        "remark": "两浙路重镇（政和三年升镇江府），王安石瓜洲渡江赋诗与沈括梦溪园所在地"
+        "remark": "两浙路重镇（政和三年升镇江府），王安石瓜洲渡江赋诗与沈括梦溪园所在地",
+        "eraNames": [
+          {
+            "until": 1113,
+            "zh": "润州",
+            "en": "Runzhou"
+          },
+          {
+            "from": 1113,
+            "zh": "镇江府",
+            "en": "Zhenjiang Prefecture"
+          }
+        ]
       }
     ],
     "phases": [
@@ -13040,7 +13149,7 @@ window.DYNASTY_DATA = [
     ],
     "settlements": [
       {
-        "ancient": "临安",
+        "ancient": "临安府",
         "modern": "杭州",
         "coord": [
           120.151,
@@ -13057,28 +13166,51 @@ window.DYNASTY_DATA = [
           },
           {
             "from": 1129,
-            "zh": "临安",
-            "en": "Lin'an"
+            "zh": "临安府",
+            "en": "Lin'an Prefecture"
           }
+        ],
+        "aliases": [
+          "临安",
+          "杭州"
         ]
       },
       {
-        "ancient": "建康",
+        "ancient": "建康府",
         "modern": "南京",
         "coord": [
           118.801,
           32.061
         ],
-        "remark": "南宋留都建康府及江南东路治所，拱卫行在临安之长江锁钥"
+        "remark": "南宋留都建康府及江南东路治所，拱卫行在临安之长江锁钥",
+        "eraNames": [
+          {
+            "until": 1129,
+            "zh": "江宁府",
+            "en": "Jiangning Prefecture"
+          },
+          {
+            "from": 1129,
+            "zh": "建康府",
+            "en": "Jiankang Prefecture"
+          }
+        ],
+        "aliases": [
+          "建康",
+          "江宁府"
+        ]
       },
       {
-        "ancient": "襄阳",
+        "ancient": "襄阳府",
         "modern": "襄阳",
         "coord": [
           112.121,
           32.011
         ],
-        "remark": "抗蒙六年之战"
+        "remark": "抗蒙六年之战",
+        "aliases": [
+          "襄阳"
+        ]
       },
       {
         "ancient": "鄂州",
@@ -13090,13 +13222,16 @@ window.DYNASTY_DATA = [
         "remark": "荆湖北路重镇，岳飞驻军鄂州北伐，南宋中游江防核心"
       },
       {
-        "ancient": "成都",
+        "ancient": "成都府",
         "modern": "成都",
         "coord": [
           104.071,
           30.571
         ],
-        "remark": "成都府路及四川制置司治所，统筹川陕抗金抗蒙军政中枢"
+        "remark": "成都府路及四川制置司治所，统筹川陕抗金抗蒙军政中枢",
+        "aliases": [
+          "成都"
+        ]
       },
       {
         "ancient": "钓鱼城",
@@ -14151,59 +14286,90 @@ window.DYNASTY_DATA = [
         "remark": "岭北行省治所"
       },
       {
-        "ancient": "杭州",
+        "ancient": "杭州路",
         "modern": "杭州",
         "coord": [
           120.151,
           30.271
         ],
         "align": "b",
-        "remark": "马可·波罗盛赞的“天城”"
+        "remark": "马可·波罗盛赞的“天城”",
+        "aliases": [
+          "杭州"
+        ]
       },
       {
-        "ancient": "泉州",
+        "ancient": "泉州路",
         "modern": "泉州",
         "coord": [
           118.681,
           24.871
         ],
-        "remark": "刺桐港"
+        "remark": "刺桐港",
+        "aliases": [
+          "泉州"
+        ]
       },
       {
-        "ancient": "集庆",
+        "ancient": "集庆路",
         "modern": "南京",
         "coord": [
           118.801,
           32.061
         ],
-        "remark": "江南诸道行御史台及集庆路治所，1356年朱元璋攻克改应天府"
+        "remark": "江南诸道行御史台及集庆路治所，1356年朱元璋攻克改应天府",
+        "eraNames": [
+          {
+            "until": 1329,
+            "zh": "建康路",
+            "en": "Jiankang Circuit"
+          },
+          {
+            "from": 1329,
+            "zh": "集庆路",
+            "en": "Jiqing Circuit"
+          }
+        ],
+        "aliases": [
+          "集庆",
+          "建康路"
+        ]
       },
       {
-        "ancient": "汴梁",
+        "ancient": "汴梁路",
         "modern": "开封",
         "coord": [
           114.311,
           34.801
         ],
-        "remark": "河南江北行省治所，控驭中原黄河水陆枢轴"
+        "remark": "河南江北行省治所，控驭中原黄河水陆枢轴",
+        "aliases": [
+          "汴梁"
+        ]
       },
       {
-        "ancient": "成都",
+        "ancient": "成都路",
         "modern": "成都",
         "coord": [
           104.071,
           30.571
         ],
-        "remark": "四川行省治所，元代西南军政与商贸都会"
+        "remark": "四川行省治所，元代西南军政与商贸都会",
+        "aliases": [
+          "成都"
+        ]
       },
       {
-        "ancient": "中庆",
+        "ancient": "中庆路",
         "modern": "昆明",
         "coord": [
           102.831,
           24.881
         ],
-        "remark": "云南行省治所"
+        "remark": "云南行省治所",
+        "aliases": [
+          "中庆"
+        ]
       },
       {
         "ancient": "萨迦",
@@ -14227,23 +14393,29 @@ window.DYNASTY_DATA = [
         "remark": "至元十八年置澎湖巡检司隶泉州路，中央首次于台澎设治"
       },
       {
-        "ancient": "广州",
+        "ancient": "广州路",
         "modern": "广州",
         "coord": [
           113.261,
           23.131
         ],
         "align": "l",
-        "remark": "江西行省广东道宣慰司治所，南海番舶贸易大港"
+        "remark": "江西行省广东道宣慰司治所，南海番舶贸易大港",
+        "aliases": [
+          "广州"
+        ]
       },
       {
-        "ancient": "辽阳",
+        "ancient": "辽阳路",
         "modern": "辽阳",
         "coord": [
           123.241,
           41.271
         ],
-        "remark": "辽阳行省治所"
+        "remark": "辽阳行省治所",
+        "aliases": [
+          "辽阳"
+        ]
       },
       {
         "ancient": "奉元路",
@@ -14286,7 +14458,7 @@ window.DYNASTY_DATA = [
         "remark": "甘肃行省治所"
       },
       {
-        "ancient": "太原",
+        "ancient": "冀宁路",
         "modern": "太原",
         "coord": [
           112.551,
@@ -14296,7 +14468,21 @@ window.DYNASTY_DATA = [
         "remark": "河东重镇",
         "aliases": [
           "冀宁路",
-          "太原（冀宁路）"
+          "太原（冀宁路）",
+          "太原",
+          "太原路"
+        ],
+        "eraNames": [
+          {
+            "until": 1305,
+            "zh": "太原路",
+            "en": "Taiyuan Circuit"
+          },
+          {
+            "from": 1305,
+            "zh": "冀宁路",
+            "en": "Jining Circuit (Taiyuan)"
+          }
         ]
       },
       {
@@ -15317,33 +15503,42 @@ window.DYNASTY_DATA = [
         "remark": "郑和下西洋起锚地"
       },
       {
-        "ancient": "苏州",
+        "ancient": "苏州府",
         "modern": "苏州",
         "coord": [
           120.581,
           31.301
         ],
-        "remark": "南直隶苏州府，全国赋税与丝绸棉纺工商业之冠"
+        "remark": "南直隶苏州府，全国赋税与丝绸棉纺工商业之冠",
+        "aliases": [
+          "苏州"
+        ]
       },
       {
-        "ancient": "杭州",
+        "ancient": "杭州府",
         "modern": "杭州",
         "coord": [
           120.151,
           30.271
         ],
         "align": "b",
-        "remark": "浙江承宣布政使司治所，运河钞关与东南丝茶商贸大都会"
+        "remark": "浙江承宣布政使司治所，运河钞关与东南丝茶商贸大都会",
+        "aliases": [
+          "杭州"
+        ]
       },
       {
-        "ancient": "广州",
+        "ancient": "广州府",
         "modern": "广州",
         "coord": [
           113.261,
           23.131
         ],
         "align": "l",
-        "remark": "广东承宣布政使司治所，南海海防与对外通商门户"
+        "remark": "广东承宣布政使司治所，南海海防与对外通商门户",
+        "aliases": [
+          "广州"
+        ]
       },
       {
         "ancient": "月港",
@@ -15356,25 +15551,31 @@ window.DYNASTY_DATA = [
         "remark": "隆庆开关后的对外贸易口岸"
       },
       {
-        "ancient": "武昌",
+        "ancient": "武昌府",
         "modern": "武汉",
         "coord": [
           114.311,
           30.591
         ],
-        "remark": "湖广承宣布政使司治所，楚王藩府驻地，九省通衢"
+        "remark": "湖广承宣布政使司治所，楚王藩府驻地，九省通衢",
+        "aliases": [
+          "武昌"
+        ]
       },
       {
-        "ancient": "成都",
+        "ancient": "成都府",
         "modern": "成都",
         "coord": [
           104.071,
           30.571
         ],
-        "remark": "四川承宣布政使司治所，蜀王藩府驻地，西南首府"
+        "remark": "四川承宣布政使司治所，蜀王藩府驻地，西南首府",
+        "aliases": [
+          "成都"
+        ]
       },
       {
-        "ancient": "西安",
+        "ancient": "西安府",
         "modern": "西安",
         "coord": [
           108.941,
@@ -15392,6 +15593,9 @@ window.DYNASTY_DATA = [
             "zh": "西安府",
             "en": "Xi'an Prefecture"
           }
+        ],
+        "aliases": [
+          "西安"
         ]
       },
       {
@@ -17268,14 +17472,17 @@ window.DYNASTY_DATA = [
         ]
       },
       {
-        "ancient": "江宁",
+        "ancient": "江宁府",
         "modern": "南京",
         "coord": [
           118.801,
           32.061
         ],
         "vanish": 1853,
-        "remark": "两江总督驻地（1853 年太平军攻占改称天京）"
+        "remark": "两江总督驻地（1853 年太平军攻占改称天京）",
+        "aliases": [
+          "江宁"
+        ]
       },
       {
         "ancient": "天京",
@@ -17294,70 +17501,91 @@ window.DYNASTY_DATA = [
         ]
       },
       {
-        "ancient": "江宁",
+        "ancient": "江宁府",
         "modern": "南京",
         "coord": [
           118.801,
           32.061
         ],
         "appear": 1864,
-        "remark": "两江总督驻地（1864 年湘军攻克天京复置）"
+        "remark": "两江总督驻地（1864 年湘军攻克天京复置）",
+        "aliases": [
+          "江宁"
+        ]
       },
       {
-        "ancient": "苏州",
+        "ancient": "苏州府",
         "modern": "苏州",
         "coord": [
           120.581,
           31.301
         ],
-        "remark": "江苏巡抚及江苏布政使驻地，乾隆《盛世滋生图》所绘天下繁华首府"
+        "remark": "江苏巡抚及江苏布政使驻地，乾隆《盛世滋生图》所绘天下繁华首府",
+        "aliases": [
+          "苏州"
+        ]
       },
       {
-        "ancient": "杭州",
+        "ancient": "杭州府",
         "modern": "杭州",
         "coord": [
           120.151,
           30.271
         ],
         "align": "b",
-        "remark": "浙江省会及杭州将军驻地，东南人文与商贸都会"
+        "remark": "浙江省会及杭州将军驻地，东南人文与商贸都会",
+        "aliases": [
+          "杭州"
+        ]
       },
       {
-        "ancient": "广州",
+        "ancient": "广州府",
         "modern": "广州",
         "coord": [
           113.261,
           23.131
         ],
         "align": "l",
-        "remark": "十三行，一口通商"
+        "remark": "十三行，一口通商",
+        "aliases": [
+          "广州"
+        ]
       },
       {
-        "ancient": "武昌",
+        "ancient": "武昌府",
         "modern": "武汉",
         "coord": [
           114.311,
           30.591
         ],
-        "remark": "1911 年武昌起义"
+        "remark": "1911 年武昌起义",
+        "aliases": [
+          "武昌"
+        ]
       },
       {
-        "ancient": "成都",
+        "ancient": "成都府",
         "modern": "成都",
         "coord": [
           104.071,
           30.571
         ],
-        "remark": "四川省会及四川总督、成都将军驻地，川藏交通大本营"
+        "remark": "四川省会及四川总督、成都将军驻地，川藏交通大本营",
+        "aliases": [
+          "成都"
+        ]
       },
       {
-        "ancient": "西安",
+        "ancient": "西安府",
         "modern": "西安",
         "coord": [
           108.941,
           34.341
         ],
-        "remark": "陕西省会及西安将军驻地，西北军政重镇"
+        "remark": "陕西省会及西安将军驻地，西北军政重镇",
+        "aliases": [
+          "西安"
+        ]
       },
       {
         "ancient": "伊犁",
