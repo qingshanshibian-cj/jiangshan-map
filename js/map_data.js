@@ -448,10 +448,16 @@ window.DYNASTY_DATA = [
           34.331
         ],
         "isCapital": true,
-        "remark": "秦都（前350孝公迁此）"
+        "remark": "秦都（前350孝公迁此）",
+        "capitalPeriods": [
+          [
+            -350,
+            -221
+          ]
+        ]
       },
       {
-        "ancient": "商丘",
+        "ancient": "睢阳",
         "modern": "商丘",
         "coord": [
           115.65,
@@ -459,7 +465,17 @@ window.DYNASTY_DATA = [
         ],
         "isCapital": true,
         "vanish": -286,
-        "remark": "宋国都城（前286齐湣王灭宋，魏得商丘）"
+        "remark": "宋国都城（古称商丘），前286年齐湣王灭宋，魏得其地",
+        "capitalPeriods": [
+          [
+            -403,
+            -286
+          ]
+        ],
+        "aliases": [
+          "商丘",
+          "宋都"
+        ]
       },
       {
         "ancient": "定陶",
@@ -517,7 +533,13 @@ window.DYNASTY_DATA = [
         ],
         "isCapital": true,
         "vanish": -225,
-        "remark": "魏国都城（前364迁此）"
+        "remark": "魏国都城（前364迁此）",
+        "capitalPeriods": [
+          [
+            -364,
+            -225
+          ]
+        ]
       },
       {
         "ancient": "新郑",
@@ -529,7 +551,13 @@ window.DYNASTY_DATA = [
         "isCapital": true,
         "align": "b",
         "vanish": -230,
-        "remark": "韩国都城（前375灭郑迁此）"
+        "remark": "韩国都城（前375灭郑迁此）",
+        "capitalPeriods": [
+          [
+            -375,
+            -230
+          ]
+        ]
       },
       {
         "ancient": "临淄",
@@ -551,7 +579,13 @@ window.DYNASTY_DATA = [
         "isCapital": true,
         "align": "l",
         "vanish": -278,
-        "remark": "楚国都城（前278白起拔郢）"
+        "remark": "楚国都城（前278白起拔郢）",
+        "capitalPeriods": [
+          [
+            -403,
+            -278
+          ]
+        ]
       },
       {
         "ancient": "寿春",
@@ -563,7 +597,13 @@ window.DYNASTY_DATA = [
         "isCapital": true,
         "appear": -241,
         "vanish": -223,
-        "remark": "楚国后期都城（前241迁此）"
+        "remark": "楚国后期都城（前241迁此）",
+        "capitalPeriods": [
+          [
+            -241,
+            -223
+          ]
+        ]
       },
       {
         "ancient": "蓟城",
@@ -584,7 +624,14 @@ window.DYNASTY_DATA = [
           34.461
         ],
         "align": "l",
-        "remark": "秦国旧都"
+        "remark": "秦国旧都",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            -403,
+            -384
+          ]
+        ]
       },
       {
         "ancient": "安邑",
@@ -594,7 +641,14 @@ window.DYNASTY_DATA = [
           35.121
         ],
         "align": "l",
-        "remark": "魏国旧都"
+        "remark": "魏国旧都",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            -403,
+            -365
+          ]
+        ]
       },
       {
         "ancient": "晋阳",
@@ -614,7 +668,14 @@ window.DYNASTY_DATA = [
         ],
         "tier": 2,
         "align": "l",
-        "remark": "韩国初都 · 后为颍川郡治"
+        "remark": "韩国初都 · 后为颍川郡治",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            -403,
+            -376
+          ]
+        ]
       },
       {
         "ancient": "陈郢",
@@ -624,7 +685,14 @@ window.DYNASTY_DATA = [
           33.781
         ],
         "vanish": -223,
-        "remark": "古陈国故都，楚襄王自郢东迁都此（前278—前241）"
+        "remark": "古陈国故都，楚襄王自郢东迁都此（前278—前241）",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            -278,
+            -242
+          ]
+        ]
       },
       {
         "ancient": "成都",
@@ -1052,7 +1120,7 @@ window.DYNASTY_DATA = [
           "liubang",
           "zhangliang"
         ],
-        "month": 3.0
+        "month": 3
       },
       {
         "year": -204,
@@ -2240,7 +2308,7 @@ window.DYNASTY_DATA = [
         ]
       },
       {
-        "ancient": "南昌",
+        "ancient": "豫章",
         "modern": "南昌",
         "coord": [
           115.891,
@@ -2250,7 +2318,8 @@ window.DYNASTY_DATA = [
         "remark": "豫章郡治",
         "aliases": [
           "豫章",
-          "南昌（豫章）"
+          "南昌（豫章）",
+          "南昌"
         ]
       },
       {
@@ -3047,7 +3116,7 @@ window.DYNASTY_DATA = [
           "liubei",
           "guanyu"
         ],
-        "month": 8.0
+        "month": 8
       },
       {
         "year": 198,
@@ -3442,7 +3511,7 @@ window.DYNASTY_DATA = [
         ]
       },
       {
-        "ancient": "南昌",
+        "ancient": "豫章",
         "modern": "南昌",
         "coord": [
           115.891,
@@ -3452,7 +3521,8 @@ window.DYNASTY_DATA = [
         "remark": "豫章郡治",
         "aliases": [
           "豫章",
-          "南昌（豫章）"
+          "南昌（豫章）",
+          "南昌"
         ]
       },
       {
@@ -4144,7 +4214,19 @@ window.DYNASTY_DATA = [
           34.041
         ],
         "align": "b",
-        "remark": "曹魏五都之一，汉献帝建安故都"
+        "remark": "曹魏五都之一，汉献帝建安故都",
+        "eraNames": [
+          {
+            "until": 221,
+            "zh": "许",
+            "en": "Xu"
+          },
+          {
+            "from": 221,
+            "zh": "许昌",
+            "en": "Xuchang"
+          }
+        ]
       },
       {
         "ancient": "邺城",
@@ -5607,7 +5689,10 @@ window.DYNASTY_DATA = [
         "year": 405,
         "headline": "谯纵据成都，蜀地形成谯蜀割据政权",
         "site": "成都",
-        "coord": [104.071, 30.571]
+        "coord": [
+          104.071,
+          30.571
+        ]
       },
       {
         "year": 407,
@@ -5633,7 +5718,10 @@ window.DYNASTY_DATA = [
         "year": 408,
         "headline": "刘敬宣由垫江进兵攻谯蜀，在黄虎受阻，粮尽退兵",
         "site": "垫江（今合川）",
-        "coord": [106.27, 29.99]
+        "coord": [
+          106.27,
+          29.99
+        ]
       },
       {
         "year": 410,
@@ -7650,7 +7738,19 @@ window.DYNASTY_DATA = [
             618
           ]
         ],
-        "remark": "隋东都（605年始建），运河与天下之中"
+        "remark": "隋东都（605年始建），运河与天下之中",
+        "eraNames": [
+          {
+            "until": 605,
+            "zh": "洛州",
+            "en": "Luozhou (Luoyang)"
+          },
+          {
+            "from": 605,
+            "zh": "东都洛阳",
+            "en": "Eastern Capital Luoyang"
+          }
+        ]
       },
       {
         "ancient": "江都",
@@ -7678,7 +7778,19 @@ window.DYNASTY_DATA = [
           30.271
         ],
         "align": "b",
-        "remark": "大运河南端"
+        "remark": "大运河南端",
+        "eraNames": [
+          {
+            "until": 589,
+            "zh": "钱唐",
+            "en": "Qiantang"
+          },
+          {
+            "from": 589,
+            "zh": "杭州",
+            "en": "Hangzhou"
+          }
+        ]
       },
       {
         "ancient": "成都",
@@ -7715,7 +7827,19 @@ window.DYNASTY_DATA = [
           118.801,
           32.061
         ],
-        "remark": "原陈都，隋平后降为县"
+        "remark": "原陈都，隋平后降为县",
+        "eraNames": [
+          {
+            "until": 589,
+            "zh": "建康",
+            "en": "Jiankang"
+          },
+          {
+            "from": 589,
+            "zh": "蒋州",
+            "en": "Jiangzhou"
+          }
+        ]
       },
       {
         "ancient": "敦煌",
@@ -7902,6 +8026,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "零陵",
           "永州（零陵）"
+        ],
+        "eraNames": [
+          {
+            "until": 589,
+            "zh": "零陵",
+            "en": "Lingling"
+          },
+          {
+            "from": 589,
+            "zh": "永州",
+            "en": "Yongzhou"
+          }
         ]
       },
       {
@@ -7976,7 +8112,19 @@ window.DYNASTY_DATA = [
           23.657
         ],
         "tier": 2,
-        "remark": "开皇十一年置潮州"
+        "remark": "开皇十一年置潮州",
+        "eraNames": [
+          {
+            "until": 591,
+            "zh": "义安",
+            "en": "Yi'an"
+          },
+          {
+            "from": 591,
+            "zh": "潮州",
+            "en": "Chaozhou"
+          }
+        ]
       },
       {
         "ancient": "循州",
@@ -8940,7 +9088,19 @@ window.DYNASTY_DATA = [
           104.071,
           30.571
         ],
-        "remark": "剑南道及成都府治所，安史之乱唐玄宗入蜀升为南京，号“扬一益二”"
+        "remark": "剑南道及成都府治所，安史之乱唐玄宗入蜀升为南京，号“扬一益二”",
+        "eraNames": [
+          {
+            "until": 757,
+            "zh": "益州",
+            "en": "Yizhou (Chengdu)"
+          },
+          {
+            "from": 757,
+            "zh": "成都府",
+            "en": "Chengdu Prefecture"
+          }
+        ]
       },
       {
         "ancient": "广州",
@@ -8975,7 +9135,19 @@ window.DYNASTY_DATA = [
             907
           ]
         ],
-        "remark": "李唐龙兴之地；开元十一年升为北都，河东节度使治所"
+        "remark": "李唐龙兴之地；开元十一年升为北都，河东节度使治所",
+        "eraNames": [
+          {
+            "until": 723,
+            "zh": "并州",
+            "en": "Bingzhou (Taiyuan)"
+          },
+          {
+            "from": 723,
+            "zh": "北都太原",
+            "en": "Northern Capital Taiyuan"
+          }
+        ]
       },
       {
         "ancient": "凉州",
@@ -9188,7 +9360,19 @@ window.DYNASTY_DATA = [
           26.081
         ],
         "tier": 2,
-        "remark": "福建观察使治所"
+        "remark": "福建观察使治所",
+        "eraNames": [
+          {
+            "until": 725,
+            "zh": "闽州",
+            "en": "Minzhou"
+          },
+          {
+            "from": 725,
+            "zh": "福州",
+            "en": "Fuzhou"
+          }
+        ]
       },
       {
         "ancient": "桂州",
@@ -9951,7 +10135,19 @@ window.DYNASTY_DATA = [
           24.871
         ],
         "tier": 2,
-        "remark": "景云二年（711年）改武荣州为泉州，唐代四大外贸海港之一"
+        "remark": "景云二年（711年）改武荣州为泉州，唐代四大外贸海港之一",
+        "eraNames": [
+          {
+            "until": 711,
+            "zh": "武荣州",
+            "en": "Wurongzhou"
+          },
+          {
+            "from": 711,
+            "zh": "泉州",
+            "en": "Quanzhou"
+          }
+        ]
       },
       {
         "ancient": "漳州",
@@ -10420,7 +10616,25 @@ window.DYNASTY_DATA = [
           34.801
         ],
         "isCapital": true,
-        "remark": "后梁、后晋、后汉、后周都城"
+        "remark": "后梁、后晋、后汉、后周都城",
+        "capitalPeriods": [
+          [
+            907,
+            922
+          ],
+          [
+            936,
+            960
+          ]
+        ],
+        "eraNames": [
+          {
+            "from": 923,
+            "until": 936,
+            "zh": "汴州",
+            "en": "Bianzhou (Kaifeng)"
+          }
+        ]
       },
       {
         "ancient": "洛阳",
@@ -10430,7 +10644,14 @@ window.DYNASTY_DATA = [
           34.621
         ],
         "align": "l",
-        "remark": "后唐都城"
+        "remark": "后唐都城",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            923,
+            936
+          ]
+        ]
       },
       {
         "ancient": "幽州",
@@ -11573,6 +11794,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "齐州",
           "济南府（齐州）"
+        ],
+        "eraNames": [
+          {
+            "until": 1116,
+            "zh": "齐州",
+            "en": "Qizhou"
+          },
+          {
+            "from": 1116,
+            "zh": "济南府",
+            "en": "Jinan Prefecture"
+          }
         ]
       },
       {
@@ -11716,6 +11949,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "青唐",
           "西宁州（青唐）"
+        ],
+        "eraNames": [
+          {
+            "until": 1104,
+            "zh": "鄯州",
+            "en": "Shanzhou"
+          },
+          {
+            "from": 1104,
+            "zh": "西宁州",
+            "en": "Xiningzhou"
+          }
         ]
       },
       {
@@ -11871,7 +12116,19 @@ window.DYNASTY_DATA = [
           23.112
         ],
         "tier": 2,
-        "remark": "绍圣元年苏轼贬惠州，“日啖荔枝三百颗”"
+        "remark": "绍圣元年苏轼贬惠州，“日啖荔枝三百颗”",
+        "eraNames": [
+          {
+            "until": 1020,
+            "zh": "祯州",
+            "en": "Zhenzhou"
+          },
+          {
+            "from": 1020,
+            "zh": "惠州",
+            "en": "Huizhou"
+          }
+        ]
       },
       {
         "ancient": "柳州",
@@ -12037,6 +12294,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "昌南",
           "景德镇（昌南）"
+        ],
+        "eraNames": [
+          {
+            "until": 1004,
+            "zh": "昌南镇",
+            "en": "Changnan Town"
+          },
+          {
+            "from": 1004,
+            "zh": "景德镇",
+            "en": "Jingdezhen"
+          }
         ]
       },
       {
@@ -12111,6 +12380,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "歙州",
           "徽州（歙州）"
+        ],
+        "eraNames": [
+          {
+            "until": 1121,
+            "zh": "歙州",
+            "en": "Shezhou"
+          },
+          {
+            "from": 1121,
+            "zh": "徽州",
+            "en": "Huizhou"
+          }
         ]
       },
       {
@@ -12767,7 +13048,19 @@ window.DYNASTY_DATA = [
         ],
         "isCapital": true,
         "align": "b",
-        "remark": "南宋行在"
+        "remark": "南宋行在",
+        "eraNames": [
+          {
+            "until": 1129,
+            "zh": "杭州",
+            "en": "Hangzhou"
+          },
+          {
+            "from": 1129,
+            "zh": "临安",
+            "en": "Lin'an"
+          }
+        ]
       },
       {
         "ancient": "建康",
@@ -12851,7 +13144,25 @@ window.DYNASTY_DATA = [
           116.401,
           39.901
         ],
-        "remark": "金都城"
+        "remark": "金都城",
+        "eraNames": [
+          {
+            "until": 1153,
+            "zh": "燕京",
+            "en": "Yanjing"
+          },
+          {
+            "from": 1153,
+            "until": 1272,
+            "zh": "中都",
+            "en": "Zhongdu"
+          },
+          {
+            "from": 1272,
+            "zh": "大都",
+            "en": "Dadu"
+          }
+        ]
       },
       {
         "ancient": "汴京",
@@ -12917,7 +13228,19 @@ window.DYNASTY_DATA = [
           28.681
         ],
         "tier": 2,
-        "remark": "江南西路治所"
+        "remark": "江南西路治所",
+        "eraNames": [
+          {
+            "until": 1165,
+            "zh": "洪州",
+            "en": "Hongzhou"
+          },
+          {
+            "from": 1165,
+            "zh": "隆兴府",
+            "en": "Longxing Prefecture"
+          }
+        ]
       },
       {
         "ancient": "潭州",
@@ -13028,7 +13351,19 @@ window.DYNASTY_DATA = [
           29.032
         ],
         "tier": 2,
-        "remark": "乾道元年升常德府，始得今名"
+        "remark": "乾道元年升常德府，始得今名",
+        "eraNames": [
+          {
+            "until": 1165,
+            "zh": "鼎州",
+            "en": "Dingzhou"
+          },
+          {
+            "from": 1165,
+            "zh": "常德府",
+            "en": "Changde Prefecture"
+          }
+        ]
       },
       {
         "ancient": "衡州",
@@ -13128,7 +13463,19 @@ window.DYNASTY_DATA = [
           25.831
         ],
         "tier": 2,
-        "remark": "绍兴二十三年改虔州为赣州；辛弃疾郁孤台词"
+        "remark": "绍兴二十三年改虔州为赣州；辛弃疾郁孤台词",
+        "eraNames": [
+          {
+            "until": 1153,
+            "zh": "虔州",
+            "en": "Qianzhou"
+          },
+          {
+            "from": 1153,
+            "zh": "赣州",
+            "en": "Ganzhou"
+          }
+        ]
       },
       {
         "ancient": "吉州",
@@ -14929,6 +15276,18 @@ window.DYNASTY_DATA = [
             1421,
             1644
           ]
+        ],
+        "eraNames": [
+          {
+            "until": 1403,
+            "zh": "北平府",
+            "en": "Beiping Prefecture"
+          },
+          {
+            "from": 1403,
+            "zh": "顺天府",
+            "en": "Shuntian Prefecture (Beijing)"
+          }
         ]
       },
       {
@@ -15021,7 +15380,19 @@ window.DYNASTY_DATA = [
           108.941,
           34.341
         ],
-        "remark": "陕西承宣布政使司治所，秦王藩府驻地，统驭西北九边军务"
+        "remark": "陕西承宣布政使司治所，秦王藩府驻地，统驭西北九边军务",
+        "eraNames": [
+          {
+            "until": 1369,
+            "zh": "奉元",
+            "en": "Fengyuan"
+          },
+          {
+            "from": 1369,
+            "zh": "西安府",
+            "en": "Xi'an Prefecture"
+          }
+        ]
       },
       {
         "ancient": "云南府",
@@ -15174,6 +15545,18 @@ window.DYNASTY_DATA = [
         "aliases": [
           "盛京",
           "沈阳（盛京）"
+        ],
+        "eraNames": [
+          {
+            "until": 1634,
+            "zh": "沈阳",
+            "en": "Shenyang"
+          },
+          {
+            "from": 1634,
+            "zh": "盛京",
+            "en": "Shengjing"
+          }
         ]
       },
       {
@@ -16870,7 +17253,19 @@ window.DYNASTY_DATA = [
           117.961,
           40.951
         ],
-        "remark": "避暑山庄"
+        "remark": "避暑山庄",
+        "eraNames": [
+          {
+            "until": 1733,
+            "zh": "热河",
+            "en": "Rehe (Jehol)"
+          },
+          {
+            "from": 1733,
+            "zh": "承德",
+            "en": "Chengde"
+          }
+        ]
       },
       {
         "ancient": "江宁",
@@ -17255,7 +17650,19 @@ window.DYNASTY_DATA = [
           30.692
         ],
         "tier": 2,
-        "remark": "雍正十三年升宜昌府；光绪二年开埠"
+        "remark": "雍正十三年升宜昌府；光绪二年开埠",
+        "eraNames": [
+          {
+            "until": 1735,
+            "zh": "夷陵州",
+            "en": "Yiling"
+          },
+          {
+            "from": 1735,
+            "zh": "宜昌府",
+            "en": "Yichang Prefecture"
+          }
+        ]
       },
       {
         "ancient": "宁国府",
@@ -18370,7 +18777,7 @@ window.DYNASTY_DATA = [
     "toYear": 1949,
     "focusYear": 1936,
     "tint": "#4f6d8f",
-    "seat": "南京",
+    "seat": "北京（1912–1927）· 南京（1927–1937/1946–1949）· 重庆（1937–1945）",
     "summary": "帝制终结，共和肇始。军阀混战、北伐、抗日战争与解放战争相继发生。图示 1936 年：东北为日本扶植的伪满洲国占据。",
     "milestones": [
       {
@@ -18646,7 +19053,17 @@ window.DYNASTY_DATA = [
           32.061
         ],
         "isCapital": true,
-        "remark": "国民政府首都"
+        "remark": "国民政府首都（1927—1937，1946—1949）",
+        "capitalPeriods": [
+          [
+            1927,
+            1937
+          ],
+          [
+            1946,
+            1949
+          ]
+        ]
       },
       {
         "ancient": "北平",
@@ -18655,7 +19072,26 @@ window.DYNASTY_DATA = [
           116.401,
           39.901
         ],
-        "remark": "1928 年改称北平"
+        "remark": "1912—1928年北洋政府首都（北京），1928年6月改称北平",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            1912,
+            1927
+          ]
+        ],
+        "eraNames": [
+          {
+            "until": 1928,
+            "zh": "北京",
+            "en": "Peking (Beijing)"
+          },
+          {
+            "from": 1928,
+            "zh": "北平",
+            "en": "Beiping"
+          }
+        ]
       },
       {
         "ancient": "上海",
@@ -18675,7 +19111,14 @@ window.DYNASTY_DATA = [
           29.561
         ],
         "align": "l",
-        "remark": "抗战陪都"
+        "remark": "抗战时期国民政府战时陪都（1937—1945）",
+        "isCapital": true,
+        "capitalPeriods": [
+          [
+            1937,
+            1945
+          ]
+        ]
       },
       {
         "ancient": "武汉",
@@ -18683,6 +19126,18 @@ window.DYNASTY_DATA = [
         "coord": [
           114.311,
           30.591
+        ],
+        "eraNames": [
+          {
+            "until": 1927,
+            "zh": "武昌",
+            "en": "Wuchang (Wuhan)"
+          },
+          {
+            "from": 1927,
+            "zh": "武汉",
+            "en": "Wuhan"
+          }
         ]
       },
       {
@@ -18714,15 +19169,32 @@ window.DYNASTY_DATA = [
         "remark": "1936 年西安事变"
       },
       {
-        "ancient": "新京",
+        "ancient": "长春",
         "modern": "长春",
         "coord": [
           125.321,
           43.821
         ],
-        "appear": 1932,
         "vanish": 1945,
-        "remark": "伪满洲国“首都”"
+        "remark": "1932—1945年伪满洲国称“新京”，抗战胜利后复称长春",
+        "eraNames": [
+          {
+            "until": 1932,
+            "zh": "长春",
+            "en": "Changchun"
+          },
+          {
+            "from": 1932,
+            "until": 1945,
+            "zh": "新京",
+            "en": "Hsinking (Changchun)"
+          },
+          {
+            "from": 1945,
+            "zh": "长春",
+            "en": "Changchun"
+          }
+        ]
       },
       {
         "ancient": "奉天",
@@ -18731,7 +19203,31 @@ window.DYNASTY_DATA = [
           123.431,
           41.801
         ],
-        "remark": "九一八事变"
+        "remark": "九一八事变",
+        "eraNames": [
+          {
+            "until": 1929,
+            "zh": "奉天",
+            "en": "Fengtian"
+          },
+          {
+            "from": 1929,
+            "until": 1931,
+            "zh": "沈阳",
+            "en": "Shenyang"
+          },
+          {
+            "from": 1931,
+            "until": 1945,
+            "zh": "奉天",
+            "en": "Fengtian"
+          },
+          {
+            "from": 1945,
+            "zh": "沈阳",
+            "en": "Shenyang"
+          }
+        ]
       },
       {
         "ancient": "昆明",
@@ -18899,7 +19395,7 @@ window.DYNASTY_DATA = [
         "remark": "1941年皖南事变后新四军于盐城重建军部"
       },
       {
-        "ancient": "怀化",
+        "ancient": "芷江",
         "modern": "怀化",
         "coord": [
           109.68,
@@ -19099,7 +19595,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "马鞍山",
+        "ancient": "当涂",
         "modern": "马鞍山",
         "coord": [
           118.497,
@@ -19189,7 +19685,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "商洛",
+        "ancient": "商县",
         "modern": "商洛",
         "coord": [
           109.94,
@@ -19297,7 +19793,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "黄山",
+        "ancient": "徽州",
         "modern": "黄山",
         "coord": [
           118.43,
@@ -19387,7 +19883,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "和田",
+        "ancient": "和阗",
         "modern": "和田",
         "coord": [
           79.92,
@@ -19402,7 +19898,19 @@ window.DYNASTY_DATA = [
           118.48,
           36.68
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1948,
+            "zh": "潍县",
+            "en": "Weixian"
+          },
+          {
+            "from": 1948,
+            "zh": "潍坊",
+            "en": "Weifang"
+          }
+        ]
       },
       {
         "ancient": "广元",
@@ -19468,7 +19976,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "陇南",
+        "ancient": "武都",
         "modern": "陇南",
         "coord": [
           104.92,
@@ -19537,7 +20045,19 @@ window.DYNASTY_DATA = [
           119.18,
           34.59
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1933,
+            "zh": "海州",
+            "en": "Haizhou"
+          },
+          {
+            "from": 1933,
+            "zh": "连云港",
+            "en": "Lianyungang"
+          }
+        ]
       },
       {
         "ancient": "无锡",
@@ -19621,7 +20141,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "十堰",
+        "ancient": "郧阳",
         "modern": "十堰",
         "coord": [
           110.78,
@@ -19645,7 +20165,19 @@ window.DYNASTY_DATA = [
           110.08,
           20.91
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1945,
+            "zh": "广州湾",
+            "en": "Kwangchow Wan"
+          },
+          {
+            "from": 1945,
+            "zh": "湛江",
+            "en": "Zhanjiang"
+          }
+        ]
       },
       {
         "ancient": "茂名",
@@ -19666,7 +20198,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "三亚",
+        "ancient": "崖县",
         "modern": "三亚",
         "coord": [
           109.18,
@@ -19879,7 +20411,19 @@ window.DYNASTY_DATA = [
           106.231,
           38.491
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1944,
+            "zh": "宁夏",
+            "en": "Ningxia (Yinchuan)"
+          },
+          {
+            "from": 1944,
+            "zh": "银川",
+            "en": "Yinchuan"
+          }
+        ]
       },
       {
         "ancient": "绍兴",
@@ -19960,7 +20504,19 @@ window.DYNASTY_DATA = [
           114.511,
           38.041
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1947,
+            "zh": "石门",
+            "en": "Shimen (Shijiazhuang)"
+          },
+          {
+            "from": 1947,
+            "zh": "石家庄",
+            "en": "Shijiazhuang"
+          }
+        ]
       },
       {
         "ancient": "合肥",
@@ -20026,7 +20582,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "海东",
+        "ancient": "乐都",
         "modern": "海东",
         "coord": [
           102.401,
@@ -20062,7 +20618,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "驻马店",
+        "ancient": "汝南",
         "modern": "驻马店",
         "coord": [
           114.361,
@@ -20098,7 +20654,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "呼和浩特",
+        "ancient": "归绥",
         "modern": "呼和浩特",
         "coord": [
           111.751,
@@ -20122,7 +20678,19 @@ window.DYNASTY_DATA = [
           103.211,
           35.601
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1928,
+            "zh": "导河",
+            "en": "Daohe"
+          },
+          {
+            "from": 1928,
+            "zh": "临夏",
+            "en": "Linxia"
+          }
+        ]
       },
       {
         "ancient": "朝阳",
@@ -20206,7 +20774,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "喀什",
+        "ancient": "喀什噶尔",
         "modern": "喀什",
         "coord": [
           75.991,
@@ -20224,7 +20792,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "巴彦淖尔",
+        "ancient": "五原",
         "modern": "巴彦淖尔",
         "coord": [
           107.401,
@@ -20269,7 +20837,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "周口",
+        "ancient": "淮阳",
         "modern": "周口",
         "coord": [
           114.881,
@@ -20307,7 +20875,7 @@ window.DYNASTY_DATA = [
         "remark": "中央苏区闽西核心区域，1929年红四军于上杭古田召开古田会议"
       },
       {
-        "ancient": "三明",
+        "ancient": "三元",
         "modern": "三明",
         "coord": [
           117.64,
@@ -20398,15 +20966,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "乌海",
-        "modern": "乌海",
-        "coord": [
-          106.821,
-          39.661
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "通辽",
         "modern": "通辽",
         "coord": [
@@ -20416,7 +20975,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "鄂尔多斯",
+        "ancient": "伊克昭盟",
         "modern": "鄂尔多斯",
         "coord": [
           109.781,
@@ -20434,7 +20993,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "乌兰察布",
+        "ancient": "集宁",
         "modern": "乌兰察布",
         "coord": [
           113.131,
@@ -20470,7 +21029,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "丹东",
+        "ancient": "安东",
         "modern": "丹东",
         "coord": [
           124.221,
@@ -20493,15 +21052,6 @@ window.DYNASTY_DATA = [
         "coord": [
           121.671,
           42.021
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "盘锦",
-        "modern": "盘锦",
-        "coord": [
-          122.071,
-          41.121
         ],
         "tier": 2
       },
@@ -20560,7 +21110,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "延边",
+        "ancient": "延吉",
         "modern": "延边",
         "coord": [
           129.511,
@@ -20596,24 +21146,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "双鸭山",
-        "modern": "双鸭山",
-        "coord": [
-          131.161,
-          46.651
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "大庆",
-        "modern": "大庆",
-        "coord": [
-          125.101,
-          46.591
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "伊春",
         "modern": "伊春",
         "coord": [
@@ -20628,15 +21160,6 @@ window.DYNASTY_DATA = [
         "coord": [
           130.321,
           46.801
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "七台河",
-        "modern": "七台河",
-        "coord": [
-          131.001,
-          45.771
         ],
         "tier": 2
       },
@@ -20731,15 +21254,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "淮北",
-        "modern": "淮北",
-        "coord": [
-          116.801,
-          33.961
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "铜陵",
         "modern": "铜陵",
         "coord": [
@@ -20794,7 +21308,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "淄博",
+        "ancient": "淄川",
         "modern": "淄博",
         "coord": [
           118.051,
@@ -20808,15 +21322,6 @@ window.DYNASTY_DATA = [
         "coord": [
           117.321,
           34.811
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "东营",
-        "modern": "东营",
-        "coord": [
-          118.671,
-          37.431
         ],
         "tier": 2
       },
@@ -20884,24 +21389,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "平顶山",
-        "modern": "平顶山",
-        "coord": [
-          113.191,
-          33.771
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "鹤壁",
-        "modern": "鹤壁",
-        "coord": [
-          114.301,
-          35.751
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "新乡",
         "modern": "新乡",
         "coord": [
@@ -20911,7 +21398,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "焦作",
+        "ancient": "修武",
         "modern": "焦作",
         "coord": [
           113.241,
@@ -20992,15 +21479,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "株洲",
-        "modern": "株洲",
-        "coord": [
-          113.131,
-          27.831
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "湘潭",
         "modern": "湘潭",
         "coord": [
@@ -21010,7 +21488,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "张家界",
+        "ancient": "大庸",
         "modern": "张家界",
         "coord": [
           110.481,
@@ -21037,7 +21515,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "湘西",
+        "ancient": "沅陵",
         "modern": "湘西",
         "coord": [
           109.741,
@@ -21136,15 +21614,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "防城港",
-        "modern": "防城港",
-        "coord": [
-          108.351,
-          21.691
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "钦州",
         "modern": "钦州",
         "coord": [
@@ -21208,29 +21677,11 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "三沙",
-        "modern": "三沙",
-        "coord": [
-          112.331,
-          16.831
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "自贡",
         "modern": "自贡",
         "coord": [
           104.771,
           29.341
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "攀枝花",
-        "modern": "攀枝花",
-        "coord": [
-          101.721,
-          26.581
         ],
         "tier": 2
       },
@@ -21298,7 +21749,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "阿坝",
+        "ancient": "松潘",
         "modern": "阿坝",
         "coord": [
           102.221,
@@ -21307,7 +21758,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "甘孜",
+        "ancient": "康定",
         "modern": "甘孜",
         "coord": [
           101.961,
@@ -21321,15 +21772,6 @@ window.DYNASTY_DATA = [
         "coord": [
           102.521,
           27.951
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "六盘水",
-        "modern": "六盘水",
-        "coord": [
-          104.831,
-          26.591
         ],
         "tier": 2
       },
@@ -21361,7 +21803,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "黔西南",
+        "ancient": "兴义",
         "modern": "黔西南",
         "coord": [
           104.901,
@@ -21370,7 +21812,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "黔东南",
+        "ancient": "镇远",
         "modern": "黔东南",
         "coord": [
           107.981,
@@ -21379,7 +21821,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "黔南",
+        "ancient": "都匀",
         "modern": "黔南",
         "coord": [
           107.521,
@@ -21451,7 +21893,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "西双版纳",
+        "ancient": "车里",
         "modern": "西双版纳",
         "coord": [
           100.801,
@@ -21460,7 +21902,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "德宏",
+        "ancient": "芒市",
         "modern": "德宏",
         "coord": [
           98.581,
@@ -21469,7 +21911,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "怒江",
+        "ancient": "泸水",
         "modern": "怒江",
         "coord": [
           98.861,
@@ -21478,7 +21920,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "迪庆",
+        "ancient": "中甸",
         "modern": "迪庆",
         "coord": [
           99.701,
@@ -21496,7 +21938,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "林芝",
+        "ancient": "工布江达",
         "modern": "林芝",
         "coord": [
           94.361,
@@ -21505,7 +21947,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "那曲",
+        "ancient": "那曲宗",
         "modern": "那曲",
         "coord": [
           92.051,
@@ -21520,7 +21962,19 @@ window.DYNASTY_DATA = [
           108.951,
           34.901
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1946,
+            "zh": "同官",
+            "en": "Tongguan"
+          },
+          {
+            "from": 1946,
+            "zh": "铜川",
+            "en": "Tongchuan"
+          }
+        ]
       },
       {
         "ancient": "咸阳",
@@ -21546,24 +22000,6 @@ window.DYNASTY_DATA = [
         "coord": [
           109.031,
           32.691
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "金昌",
-        "modern": "金昌",
-        "coord": [
-          102.191,
-          38.521
-        ],
-        "tier": 2
-      },
-      {
-        "ancient": "白银",
-        "modern": "白银",
-        "coord": [
-          104.141,
-          36.551
         ],
         "tier": 2
       },
@@ -21631,15 +22067,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "石嘴山",
-        "modern": "石嘴山",
-        "coord": [
-          106.381,
-          39.021
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "固原",
         "modern": "固原",
         "coord": [
@@ -21658,15 +22085,6 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "克拉玛依",
-        "modern": "克拉玛依",
-        "coord": [
-          84.891,
-          45.581
-        ],
-        "tier": 2
-      },
-      {
         "ancient": "昌吉",
         "modern": "昌吉",
         "coord": [
@@ -21676,7 +22094,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "博尔塔拉",
+        "ancient": "精河",
         "modern": "博尔塔拉",
         "coord": [
           82.071,
@@ -21685,7 +22103,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "巴音郭楞",
+        "ancient": "焉耆",
         "modern": "巴音郭楞",
         "coord": [
           86.151,
@@ -21694,7 +22112,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "克孜勒苏",
+        "ancient": "阿图什",
         "modern": "克孜勒苏",
         "coord": [
           76.171,
@@ -21721,7 +22139,7 @@ window.DYNASTY_DATA = [
         "tier": 2
       },
       {
-        "ancient": "阿勒泰",
+        "ancient": "承化",
         "modern": "阿勒泰",
         "coord": [
           88.141,
@@ -21736,7 +22154,19 @@ window.DYNASTY_DATA = [
           120.301,
           22.631
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1920,
+            "zh": "打狗",
+            "en": "Takao"
+          },
+          {
+            "from": 1920,
+            "zh": "高雄",
+            "en": "Kaohsiung"
+          }
+        ]
       },
       {
         "ancient": "台中",
@@ -22020,7 +22450,19 @@ window.DYNASTY_DATA = [
           40.841
         ],
         "align": "t",
-        "remark": "内蒙古自治区首府"
+        "remark": "内蒙古自治区首府",
+        "eraNames": [
+          {
+            "until": 1954,
+            "zh": "归绥",
+            "en": "Guisui (Hohhot)"
+          },
+          {
+            "from": 1954,
+            "zh": "呼和浩特",
+            "en": "Hohhot"
+          }
+        ]
       },
       {
         "ancient": "沈阳",
@@ -22280,7 +22722,19 @@ window.DYNASTY_DATA = [
           43.831
         ],
         "align": "r",
-        "remark": "新疆维吾尔自治区首府"
+        "remark": "新疆维吾尔自治区首府",
+        "eraNames": [
+          {
+            "until": 1954,
+            "zh": "迪化",
+            "en": "Dihua (Urumqi)"
+          },
+          {
+            "from": 1954,
+            "zh": "乌鲁木齐",
+            "en": "Urumqi"
+          }
+        ]
       },
       {
         "ancient": "台北",
@@ -22321,7 +22775,19 @@ window.DYNASTY_DATA = [
         ],
         "tier": 2,
         "align": "r",
-        "remark": "1980 年设经济特区"
+        "remark": "1980 年设经济特区",
+        "eraNames": [
+          {
+            "until": 1979,
+            "zh": "宝安",
+            "en": "Bao'an"
+          },
+          {
+            "from": 1979,
+            "zh": "深圳",
+            "en": "Shenzhen"
+          }
+        ]
       },
       {
         "ancient": "珠海",
@@ -22765,7 +23231,19 @@ window.DYNASTY_DATA = [
           118.43,
           29.87
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1987,
+            "zh": "徽州",
+            "en": "Huizhou"
+          },
+          {
+            "from": 1987,
+            "zh": "黄山",
+            "en": "Huangshan"
+          }
+        ]
       },
       {
         "ancient": "南通",
@@ -23116,7 +23594,8 @@ window.DYNASTY_DATA = [
           110.78,
           32.65
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1969
       },
       {
         "ancient": "郴州",
@@ -23161,7 +23640,19 @@ window.DYNASTY_DATA = [
           109.18,
           18.36
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1984,
+            "zh": "崖县",
+            "en": "Yaxian"
+          },
+          {
+            "from": 1984,
+            "zh": "三亚",
+            "en": "Sanya"
+          }
+        ]
       },
       {
         "ancient": "平凉",
@@ -23839,7 +24330,8 @@ window.DYNASTY_DATA = [
           106.821,
           39.661
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1976
       },
       {
         "ancient": "通辽",
@@ -23857,7 +24349,19 @@ window.DYNASTY_DATA = [
           109.781,
           39.611
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 2001,
+            "zh": "伊克昭盟",
+            "en": "Ih Ju League"
+          },
+          {
+            "from": 2001,
+            "zh": "鄂尔多斯",
+            "en": "Ordos"
+          }
+        ]
       },
       {
         "ancient": "呼伦贝尔",
@@ -23911,7 +24415,19 @@ window.DYNASTY_DATA = [
           124.221,
           40.131
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1965,
+            "zh": "安东",
+            "en": "Andong"
+          },
+          {
+            "from": 1965,
+            "zh": "丹东",
+            "en": "Dandong"
+          }
+        ]
       },
       {
         "ancient": "营口",
@@ -23938,7 +24454,8 @@ window.DYNASTY_DATA = [
           122.071,
           41.121
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1984
       },
       {
         "ancient": "铁岭",
@@ -24046,7 +24563,8 @@ window.DYNASTY_DATA = [
           125.101,
           46.591
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1959
       },
       {
         "ancient": "伊春",
@@ -24073,7 +24591,8 @@ window.DYNASTY_DATA = [
           131.001,
           45.771
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1970
       },
       {
         "ancient": "绥化",
@@ -24253,7 +24772,8 @@ window.DYNASTY_DATA = [
           118.671,
           37.431
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1982
       },
       {
         "ancient": "威海",
@@ -24325,7 +24845,8 @@ window.DYNASTY_DATA = [
           113.191,
           33.771
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1957
       },
       {
         "ancient": "鹤壁",
@@ -24451,7 +24972,19 @@ window.DYNASTY_DATA = [
           110.481,
           29.121
         ],
-        "tier": 2
+        "tier": 2,
+        "eraNames": [
+          {
+            "until": 1994,
+            "zh": "大庸",
+            "en": "Dayong"
+          },
+          {
+            "from": 1994,
+            "zh": "张家界",
+            "en": "Zhangjiajie"
+          }
+        ]
       },
       {
         "ancient": "益阳",
@@ -24649,7 +25182,8 @@ window.DYNASTY_DATA = [
           112.331,
           16.831
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 2012
       },
       {
         "ancient": "自贡",
@@ -24667,7 +25201,8 @@ window.DYNASTY_DATA = [
           101.721,
           26.581
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1965
       },
       {
         "ancient": "德阳",
@@ -24766,7 +25301,8 @@ window.DYNASTY_DATA = [
           104.831,
           26.591
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1978
       },
       {
         "ancient": "安顺",
@@ -25000,7 +25536,8 @@ window.DYNASTY_DATA = [
           102.191,
           38.521
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1981
       },
       {
         "ancient": "白银",
@@ -25009,7 +25546,8 @@ window.DYNASTY_DATA = [
           104.141,
           36.551
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1958
       },
       {
         "ancient": "甘南",
@@ -25081,7 +25619,8 @@ window.DYNASTY_DATA = [
           106.381,
           39.021
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1960
       },
       {
         "ancient": "固原",
@@ -25108,7 +25647,8 @@ window.DYNASTY_DATA = [
           84.891,
           45.581
         ],
-        "tier": 2
+        "tier": 2,
+        "appear": 1958
       },
       {
         "ancient": "昌吉",
