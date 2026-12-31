@@ -3595,6 +3595,17 @@
       return best;
     }
 
+    _isWarMilestone(m) {
+      if (!m) return false;
+      if (m.isWar !== undefined) return Boolean(m.isWar);
+      const txt = `${m.headline || ''} ${m.site || ''}`;
+      if (!txt.trim()) return false;
+      if (/杯酒释兵权|设军机房|隆庆开关|海上之盟|绍兴和议|蓝玉案|沙丘政变|遵义会议|黄埔军校|郑国渠|废昌邑王|诛灭诸吕|诛大将军窦宪|太康之治|罢交趾布政使司|变法|科举|大运河|丝绸之路|郑和下西洋|改革开放|加入世贸|开国大典/.test(txt)) {
+        return false;
+      }
+      return /之战|战役|大战|会战|之役|大捷|围城|攻陷|攻占|攻克|攻灭|攻破|破城|大破|大败|兵变|起义|北伐|南征|西征|东征|出征|远征|征伐|讨伐|平叛|叛乱|之乱|之变|事变|决战|海战|血战|保卫战|反攻|阻击|抗金|抗蒙|抗倭|抗清|抗战|抗美|起兵|入关|渡江|战争|屠城|坑杀|火烧|突袭|奇袭|夜袭|背水一战|合纵攻秦|攻赵|攻入|围破|袭克|破齐|破燕|破北匈奴|破北元|破潼关|破吐谷浑|平定准噶尔|平定云南|平定台州倭患|平定河湟|平定大理|发兵平西南夷|发兵灭越|灭宋|灭韩|灭赵|灭魏|灭楚|灭燕|灭齐|灭蜀|灭吴|灭陈|灭东突厥|灭西突厥|灭高昌|灭辽|灭西夏|灭后梁|灭后晋|灭前蜀|灭后蜀|灭南汉|灭北齐|灭北凉|灭胡夏|灭前赵|灭卫氏朝鲜|灭闽越|伐蜀|伐吴|伐宋|伐大宛|伐灭鲁国|兴兵讨燕|进兵攻|驱逐准噶尔|被突厥围困|苦守六年陷落|收复长安|克广州|克邯郸|克寿春|战殁|病逝五丈原|郑成功率部|长平|赤壁|官渡|淝水|夷陵|垓下|巨鹿|萨尔浒|崖山|台儿庄|淞沪|平型关|百团|土木|采石|郾城|靖难|白登|昆阳|漠北|玄武门|雅克萨|甲午|虎门|鸦片|八国联军|辽沈|淮海|平津|长津湖|珍宝岛/.test(txt);
+    }
+
     _renderMilestones(dynasty) {
       this.grpMilestones.innerHTML = '';
       const group = this._svgNode('g', {}, this.grpMilestones);
@@ -3602,14 +3613,22 @@
         const anchors = this._getMilestoneAnchors(dynasty, m);
         if (!anchors.length) return;
         const primarySiteIdx = this._defaultAnchorIndex(m, anchors, true);
+        const isWar = this._isWarMilestone(m);
         anchors.forEach((anc, siteIdx) => {
           if (!anc.coord) return;
           const [x, y] = this.projector.toScreen(anc.coord[0], anc.coord[1]);
           const isPrimary = siteIdx === primarySiteIdx;
+          const cls = [
+            'milestone-pin',
+            isPrimary ? '' : 'is-secondary-pin',
+            isWar ? 'is-war' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
           const pin = this._svgNode(
             'g',
             {
-              class: isPrimary ? 'milestone-pin' : 'milestone-pin is-secondary-pin',
+              class: cls,
               'data-x': x.toFixed(1),
               'data-y': y.toFixed(1),
               'data-lng': anc.coord[0].toFixed(3),
@@ -3620,9 +3639,21 @@
             },
             group
           );
-          this._svgNode('circle', { class: 'ev-hit', r: 7 }, pin);
+          this._svgNode('circle', { class: 'ev-hit', r: isWar ? 10 : 7 }, pin);
           this._svgNode('circle', { class: 'ev-ring', r: 7 }, pin);
           this._svgNode('polygon', { class: 'ev-core', points: '0,-3.9 3.9,0 0,3.9 -3.9,0' }, pin);
+          if (isWar) {
+            const warG = this._svgNode('g', { class: 'ev-war-badge' }, pin);
+            this._svgNode('circle', { class: 'war-wave', r: 9.2 }, warG);
+            this._svgNode('circle', { class: 'war-wave war-wave-2', r: 9.2 }, warG);
+            this._svgNode('circle', { class: 'war-disc', r: 8.2 }, warG);
+            const blades = this._svgNode('g', { class: 'war-blades' }, warG);
+            // Crossed sword (剑) & halberd (戟) emblem
+            this._svgNode('path', { d: 'M -4.0,4.0 L 3.8,-3.8 M -1.3,3.7 L -3.7,1.3' }, blades);
+            this._svgNode('polygon', { class: 'war-blade-tip', points: '4.5,-4.5 2.4,-3.9 3.9,-2.4' }, blades);
+            this._svgNode('path', { d: 'M 4.0,4.0 L -3.8,-3.8 M 1.3,3.7 L 3.7,1.3 M -1.8,-0.8 Q -4.3,-1.8 -3.5,-4.1' }, blades);
+            this._svgNode('polygon', { class: 'war-blade-tip', points: '-4.5,-4.5 -3.9,-2.4 -2.4,-3.9' }, blades);
+          }
         });
       });
       this._updateMilestoneStates(dynasty);
@@ -3934,8 +3965,9 @@
         const m = (dynasty.milestones || [])[idx];
         const effY = m ? this._clampYearToDynasty(dynasty, m.year) : Number(pin.dataset.year);
         const nextFuture = effY > this.year && idx !== activeIdx;
+        const isExactYear = effY === this.year || (m && m.year === this.year);
         const isCurrent = idx === activeIdx;
-        const isPast = effY <= this.year && !isCurrent;
+        const isPast = effY <= this.year && !isCurrent && !isExactYear;
         let isPastOccluded = false;
         if (isPast && canDist && !pin.classList.contains('is-secondary-pin')) {
           const pinCoord =
@@ -3957,7 +3989,8 @@
         pin.classList.toggle('is-past', isPast);
         pin.classList.toggle('is-past-occluded', isPastOccluded);
         pin.classList.toggle('is-current', isCurrent);
-        if (isCurrent) currentPins.push(pin);
+        pin.classList.toggle('is-exact-year', isExactYear);
+        if (isCurrent || isExactYear) currentPins.push(pin);
       });
       for (const pin of currentPins) {
         if (pin && pin.parentNode) pin.parentNode.appendChild(pin);
