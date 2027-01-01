@@ -5520,8 +5520,8 @@
         ? this.uiStr('title', 'Qingshan Atlas · Interactive Historical Atlas of China (403 BCE – Present)')
         : '青衫舆图 | 中国历史地图 · 人物行迹与古今地名 | 浮世青衫';
       let pageDesc = isEn
-        ? 'Explore 2,400+ years of Chinese history from the Warring States (403 BCE) to the present across 18 eras, 185 territory snapshots, 672 historical biographies, 54 interactive thematic maps, 922 dated readings, and 201 classical texts.'
-        : '交互式中国历史地图与672位历史人物百科（公元前403年战国至现代）：涵盖18个朝代185幅历史疆域与州道政区快照、672位青史人物行迹、54幅交互专题舆图、922篇按年读史与201篇全文诗文原典。';
+        ? 'Explore 2,400+ years of Chinese history from the Warring States (403 BCE) to the present across 18 eras, 185 territory snapshots, 684 historical biographies, 56 interactive thematic maps, 934 dated readings, and 202 classical texts.'
+        : '交互式中国历史地图与684位历史人物百科（公元前403年战国至现代）：涵盖18个朝代185幅历史疆域与州道政区快照、684位青史人物行迹、56幅交互专题舆图、934篇按年读史与202篇全文诗文原典。';
       let canonicalUrl = baseSiteUrl;
 
       if (this.activePerson) {

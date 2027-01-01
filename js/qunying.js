@@ -6258,6 +6258,141 @@
       ['生年未详，约1260年卒','Birth unknown, died c. 1260']);
   }
 
+  // XLIII. The same dated records feed the two lazy maps. A marker can represent
+  // a court decision, a printing site or an engineering project rather than a visit.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,skies:true,
+    title:['星辰大海·中华科技与远航先驱','Stars and seas · Science, engineering and navigation']});
+  {
+    Object.assign(places,{
+      同安故里:['Tong’an',118.15,24.73],汴京仪象台:['Kaifeng',114.35,34.8],
+      大都太史院:['Dadu',116.39,39.93],唐县故里:['Tang County',114.98,38.75],
+      北京观象台:['Beijing Observatory',116.43,39.91],京师历局:['Beijing calendar bureau',116.38,39.9],
+      仁和故里:['Renhe, Hangzhou',120.17,30.26],明清京师:['Beijing',116.39,39.91],京师刊图处:['Beijing',116.39,39.91],
+      吉水故里:['Jishui',115.13,27.21],宣城故里:['Xuancheng',118.76,30.94],德州运河:['Dezhou canal',116.29,37.45],
+      白茅堤一带:['Baimao area',115.56,34.82],黄陵冈一带:['Huanglinggang area',114.96,34.93],濠州城外:['Haozhou',117.61,32.9],
+      应天工部:['Nanjing',118.79,32.06],戴村坝:['Daicun Dam',116.38,35.93],南旺分水口:['Nanwang',116.48,35.54],
+      淮安河署:['Huai’an',119.03,33.59],中河宿迁段:['Middle Canal near Suqian',118.28,33.96],高家堰堤段:['Gaojiayan',118.87,33.33],
+      温州港口:['Wenzhou',120.68,28.01],真腊都城一带:['Angkor region',103.86,13.44],四明泊岸:['Siming, Ningbo',121.55,29.88],
+      泉州商港:['Quanzhou',118.61,24.89],泉州修志处:['Quanzhou gazetteer',118.59,24.91],南昌刊本:['Nanchang',115.86,28.68],
+      长乐候风处:['Changle',119.52,25.96],南京归航地:['Nanjing',118.74,32.08],金台寓所:['Beijing area',116.39,39.91]
+    });
+    const sources=v.skiesSources={
+      song:['《宋史》苏颂传','Song history 340','宋史/卷340'],
+      clock:['中国国家博物馆·水运仪象台图','National Museum of China','https://www.chnmuseum.cn/zp/zpml/201812/t20181218_26137.shtml'],
+      yuan:['《元史》历志','Yuan history 52','元史/卷052'],wx:['《元史》王恂传','Yuan history 164','元史/卷164'],
+      observatory:['北京市文物局·古观象台','Beijing Cultural Heritage Bureau','https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869848/2020092815373418108.pdf#page=57'],
+      verbiest:['《清史稿》南怀仁传','Qing history 272','清史稿/卷272'],
+      ricci:['北京外国语大学·利玛窦世界地图','Beijing Foreign Studies University','https://globalhistory.bfsu.edu.cn/info/1416/20473.htm'],
+      li:['故宫博物院·李之藻','Palace Museum','https://www.dpm.org.cn/court/figure/104041.html'],
+      luo:['中国科学院地理资源所·罗洪先','Institute of Geographic Sciences, CAS','https://www.igsnrr.cas.cn/cbkx/kpyd/dlxj/202009/t20200910_5692680.html'],
+      atlas:['中央研究院·广舆图馆藏著录','Academia Sinica atlas catalogue','https://ccts.sinica.edu.tw/catalog/detail.php?num=0371'],
+      mei:['宣城市文旅局·梅文鼎','Xuancheng cultural bureau','https://wlj.xuancheng.gov.cn/Content/show/1105458.html'],
+      dezhou:['《数学传播》梅文鼎研究','MathMedia · Mei Wending','https://www.math.sinica.edu.tw/media/pdf/d383/38309.pdf#page=6'],
+      jia:['《元史》贾鲁传','Yuan history 187','元史/卷187'],he:['《元史》河渠志','Yuan history 66','元史/卷066'],
+      canal:['《明史》宋礼传','Ming history 153','明史/卷153'],canals:['《明史》河渠志','Ming history 85','明史/卷85'],
+      jin:['《清史稿》靳辅传','Qing history 279','清史稿/卷279'],middle:['宿迁学院·大运河宿迁段','Suqian University','https://kyy.squ.edu.cn/info/1072/1722.htm'],
+      zhou:['周达观《真腊风土记》','Zhou Daguan on Cambodia','真臘風土記'],museum:['中国国家博物馆·真腊风土记','National Museum of China','https://www.chnmuseum.cn/zp/zpml/201812/t20181218_25219.shtml'],
+      ships:['上海社会科学院·汪大渊与海上丝路','Shanghai Academy of Social Sciences','https://www.sass.org.cn/2022/1226/c1201a495634/page.htm'],
+      islands:['汪大渊《岛夷志略》','Wang Dayuan on maritime regions','島夷誌略'],
+      gong:['巩珍《西洋番国志》自序','Gong Zhen’s preface','西洋番國志'],
+      fleet:['江苏郑和研究会·第七次远航','Zheng He Research Society','https://www.zhyjh.com/manag/35.html']
+    };
+    for(const item of Object.values(sources))item[2]=wiki(item[2]);
+    function life(id,zh,en,band,span,role,roleEn,aliases,refs,bio,bioEn,stops,essay,dates){
+      const [first,second]=refs.map(k=>sources[k]);
+      const [i,kind,title,titleEn,body,bodyEn]=essay;
+      const [year,site]=stops[i],idx=v.bios.length-v.parts.at(-1).portrait;
+      const [dateZh,dateEn]=stops[i][6]||[year+'年',String(year)];
+      const portrait={sheet:43,crop:[idx%4*362,Math.floor(idx/4)*362,362,1448,1086]};
+      person(id,zh,en,band,span,role,roleEn,aliases,first[2],first[0],second[2],bio,bioEn,
+        title,stops[i][4],stops[i][5],portrait,stops.map(row=>row.length===6?[...row,true]:row),
+        [year,kind,title,titleEn,dateZh+' · '+site,dateEn+' · '+places[site][0],body,bodyEn,null,site],dates);
+      const p=window.ATLAS_LORE_DATA.PERSON_PROFILES.at(-1);
+      p.curatedStops=true;
+      if(id==='zhoudaguan')p.siteMap=p.worldSites=true;
+    }
+    path('水轮与星轨','Water wheels and star paths','从苏颂的计时机构到王恂的历算，再看清初观象台如何更换量天的工具。','From Su Song’s clock to calendar tables and the instruments of Qing Beijing.');
+    life('susong','苏颂','Su Song','beisong',[1020,1101],'字子容 · 仪象与本草','Astronomical instruments and materia medica',['苏子容'],['clock','song'],
+      '苏颂是同安人，参与编修本草，晚年官至宰相。他与韩公廉等合作研制水运仪象台，把观测天体、演示天象和按时报时安排在同一座建筑里。《新仪象法要》留下了这座仪器的结构图。','Su Song worked on materia medica and led the team that designed a water-driven clock tower with Han Gonglian. His illustrated manual preserves its mechanisms.',
+      [[1020,'同安故里','从故里读起','Family origins','以同安标籍贯，不由此断定出生的宅址。','Tong’an represents the family’s home district.'],
+       [1086,'汴京仪象台','奉命考察仪器','Reviewing instruments','朝廷命苏颂考察新旧浑仪，图标取汴京。','Su reviewed existing instruments at court.'],
+       [1088,'汴京仪象台','水运仪象台研制','Developing the tower','国博图录系于元祐三年。设计、制作与成书分属不同阶段。','The museum dates the instrument to 1088. Design, construction and publication were distinct stages.']],
+      [2,'科','水轮怎样把流水变成刻度？','Turning flow into ticks','水注入轮上的受水壶。壶中水重达到一定程度，控制轮转的机构便放行一步，随即再次锁住。连续的水流由此变成一次次转动。传动系统把节拍送到不同楼层，观天、演示与报时各有装置。','A vessel filled until its weight released the wheel for one step. A lock stopped it again. Gearing distributed those discrete steps to different levels of the tower.']);
+    life('wangxun','王恂','Wang Xun','yuan',[1235,1281],'字敬甫 · 授时历推算','Calendar mathematician',['王敬甫'],['yuan','wx'],
+      '王恂是中山唐县人，早年研习天文、算术，曾讲学于东宫。元朝汇集南北历家改历，他与许衡、郭守敬等分工，主持推算，后任太史令。新历颁行之年，他因病去世。','Wang Xun taught at the crown prince’s court and led calculations for the new calendar alongside Xu Heng and Guo Shoujing.',
+      [[1235,'唐县故里','中山唐县','Home district','据本传籍贯标示今河北唐县。','The biography gives Tang County as his place of origin.'],
+       [1276,'元大都','受命改历','Calendar reform','新历筹议始于至元十三年。此处标大都，太史院尚未设立。','The reform began in Dadu before the establishment of the bureau.'],
+       [1280,'大都太史院','历成赐名','Naming the calendar','至元十七年冬至历成，次年颁行。','Completed at the winter solstice, it was promulgated the following year.']],
+      [2,'科','修成和颁行为什么差一年？','Completion and promulgation','《元史》历志把冬至历成、赐名授时和次年颁行分开记载。读这份年表，可以从观测、推算、审定一直追到新历如何成为民间使用的日历。王恂负责的推算，是把多地实测结果整理成可反复运用的规则。','The Yuan history distinguishes completion in 1280 from promulgation in 1281. Wang helped turn measurements into reusable rules for the calendar.']);
+    life('verbiest','南怀仁','Ferdinand Verbiest','qing',[1623,1688],'字敦伯 · 清初仪器监制','Jesuit astronomer in Qing service',['南敦伯','费迪南德·南怀仁'],['observatory','verbiest'],
+      '南怀仁来自欧洲佛兰德地区，是在清廷供职的耶稣会士。他参加历法争论，主持制造六件大型天文仪器。今天在北京古观象台读这些铜仪，仍可从环圈的朝向辨认不同的量角方法。','A Flemish Jesuit at the Qing court, Verbiest supervised six large bronze instruments. Their axes and graduated arcs preserve different ways of measuring angles.',
+      [[1668,'明清京师','历法复核','A calendar test','清廷命人实测以核验推算。图标取京师范围。','Observations in Beijing tested rival predictions.'],
+       [1669,'北京观象台','着手制仪','New instruments','新仪器的制造历时数年，有工匠参与铸造、加工与安装。','Craftspeople cast, finished and installed the instruments over several years.'],
+       [1673,'北京观象台','六仪制成','Six instruments','据北京文物资料采用1669至1673年制仪的纪年。','The Beijing heritage account dates their manufacture to 1669–73.']],
+      [2,'科','两座刻度圈为何倾角不同？','Why are the rings tilted?','地平坐标从当地地平面起算，赤道坐标则以天赤道为基准。两套坐标描述的是同一片天空。看地平经仪和赤道经纬仪时，先找到它们各自的基准面，再去读环上的度数。','The horizon and the celestial equator provide different reference planes for the same sky. Find the reference plane before reading an instrument’s scale.']);
+    path('把天地画在纸上','Heaven and earth on paper','从一幅世界地图、一部地图集和几何著作，观察翻译、比例与图形怎样帮助读者理解尺度。','A world map, a regional atlas and geometry treatises show how scholars communicated scale.');
+    life('lizhizao','李之藻','Li Zhizao','ming',[1565,1630],'字振之 · 数学与舆图','Mathematics and cartography',['李振之','李我存'],['ricci','li'],
+      '李之藻是浙江仁和人，与利玛窦合作刊印中文世界地图，参与数学著作的译编。明末朝廷开局修历时，徐光启推荐他参加工作。从地名译写到历书编译，他一直面对怎样把新知识讲给中文读者的问题。','Li helped publish Ricci’s Chinese world map and translate mathematical works. Xu Guangqi later recommended him for calendar reform.',
+      [[1565,'仁和故里','杭州仁和','Home district','今杭州一带标籍贯。','Renhe is now part of Hangzhou.'],
+       [1602,'京师刊图处','刊印世界地图','A world map in print','在北京支持刊印利玛窦《坤舆万国全图》。','Li supported the Beijing edition of Ricci’s world map.'],
+       [1629,'京师历局','参与修历','Calendar bureau','崇祯二年开局，李之藻应召参与编译。','Li joined the translation work for the new calendar.']],
+      [1,'科','一幅世界地图如何让人读懂？','Making a world map legible','凑近六幅相连的《坤舆万国全图》，可以看到经纬线与大片汉文说明。制图者既要安排大陆和海洋的位置，也要决定怎样翻译陌生地名、怎样向读者解释地球。李之藻参与刊刻，让这些选择随印本一起流传。','The six sheets combine a graticule with extensive Chinese explanations. Place-name translation and printing were as important to circulation as the geography itself.']);
+    life('luohongxian','罗洪先','Luo Hongxian','ming',[1504,1564],'字达夫 · 号念庵','Compiler of the Guangyu tu',['罗念庵','罗达夫'],['luo','atlas'],
+      '罗洪先是江西吉水人，嘉靖年间考中状元，离开朝廷后潜心问学。他以元代朱思本的《舆地图》为重要底本，分幅转绘、补充内容，编成《广舆图》。不同刊本保留了地图不断增修的痕迹。','Luo divided and augmented Zhu Siben’s earlier map to produce the Guangyu tu. Surviving editions document successive revisions.',
+      [[1504,'吉水故里','吉水罗氏','Jishui','以吉水标籍贯。','Jishui was Luo’s home district.'],
+       [1529,'明清京师','廷试第一','Palace examination','嘉靖八年，罗洪先廷试第一。标北京城。','Luo placed first in the palace examination.'],
+       [1541,'吉水故里','分幅转绘','Compiling the atlas','约在嘉靖二十年前后编绘，图标取故里概示。','Approximate compilation date. The point represents his home region.',['约1541年','c. 1541']]],
+      [2,'科','计里画方，先读哪一格？','Reading a grid','地图上每格代表的里数要从图注里找。沿东西、南北两向数格，能估计图上两点的直线距离。山道和河道往往曲折，行程还须另算。编绘年代与传世刻本刊刻时间也要分别核对。','Read the legend first. Grid offsets estimate separation, while roads and rivers bend. Compilation and printing dates also differ.']);
+    life('meiwending','梅文鼎','Mei Wending','qing',[1633,1721],'字定九 · 号勿庵','Astronomer and mathematician',['梅勿庵','梅定九'],['mei','dezhou'],
+      '梅文鼎是安徽宣城人，长期研习天文历算。他研读中国旧算书，也整理传入的欧洲数学，用图解讨论几何和测量。晚年康熙帝南巡回銮，在德州召见他，询问历算问题。','Mei studied Chinese and European mathematical texts. Geometric diagrams helped him compare methods. The Kangxi emperor met him at Dezhou.',
+      [[1633,'宣城故里','宣城家学','Xuancheng','标家乡宣城。','The point locates his home district.'],
+       [1689,'明清京师','北上讲学','Teaching in Beijing','梅文鼎到北京，在李光地家中教读。此点只标城市。','Mei taught in Li Guangdi’s household in Beijing.'],
+       [1705,'德州运河','舟中论算','An imperial audience','康熙帝在德州舟中召见梅文鼎。','The emperor received Mei aboard a boat at Dezhou.']],
+      [2,'科','把两种算法画在同一张纸上','Comparing methods by diagram','面对两种术语不同的几何方法，先画出它们讨论的图形，再找已知量和所求量。梅文鼎的《几何通解》正适合这样读。运河上的一次召见，让我们看到书斋里的数学怎样进入朝廷。','A diagram lets readers compare known and unknown lengths across different vocabularies. Mei’s geometry and his Dezhou audience connect study with court life.']);
+    path('引水、分水与避险','Guiding rivers and canals','白茅堤决口、南旺分水、中河避黄，三处工地面对三个不同的问题。','Follow a breach, a summit level and a diversion canal.');
+    life('jialu','贾鲁','Jia Lu','yuan',[1297,1353],'字友恒 · 河防','Yellow River engineer',['贾友恒'],['jia','he'],
+      '贾鲁是河东高平人，曾巡视山东受灾州县，调查河道和堤防。至正十一年，他主持黄河治理，组织疏浚与堵口。工程之外还有征发、口粮和运输等沉重负担，《元史》保留了朝臣对治河得失的争论。','Jia inspected flood damage in Shandong and directed the Yellow River works of 1351. The Yuan history also preserves arguments over the cost of mobilisation.',
+      [[1344,'白茅堤一带','河决白茅','Breach at Baimao','标决口事件，贾鲁巡视与拟策见于其后记载。','The breach preceded Jia’s survey and proposals.'],
+       [1351,'黄陵冈一带','疏塞并举','Dredging and closing breaches','贾鲁主持治河。图标概示黄陵冈工程区域，河道后来多次变化。','Huanglinggang represents part of the works on a shifting river.'],
+       [1353,'濠州城外','卒于军中','Death on campaign','贾鲁随军攻濠州期间病卒。','He died while on campaign at Haozhou.']],
+      [1,'科','堵住决口以前，水往哪里走？','Where will the river go?','如果出路不足，只把缺口堵上，水位仍可能继续抬高。贾鲁的方案把疏浚河槽与堵塞决口配合起来。再读河渠志所记的用工与物料，才能理解为什么朝廷既担心洪灾，也担心大规模征役。','Dredging made space for redirected flow. Labour and supply requirements explain why the court feared both the flood and the burden of the project.']);
+    life('songli','宋礼','Song Li','ming',[1404,1422],'字大本 · 工部尚书','Minister of Works',['宋大本'],['canal','canals'],
+      '宋礼是河南永宁人，永乐年间任工部尚书。奉命疏浚会通河时，他与金纯、周长等合作，采纳汶上白英的建议，引汶水到南旺，再向运河南北两段分水。地方知识由此进入跨区域的漕运工程。','Song Li worked with Jin Chun and Zhou Chang. Local adviser Bai Ying proposed bringing water to the high point at Nanwang to supply both arms of the canal.',
+      [[1404,'应天工部','任工部尚书','Minister of Works','永乐二年拜工部尚书，标当时京师南京。','Nanjing marks the seat of government.'],
+       [1411,'戴村坝','引汶入运','Diverting the Wen','采用白英建议，在汶水上游方向筑坝导水。今坝体历经改建。','The diversion works were rebuilt in later centuries.'],
+       [1411,'南旺分水口','分济南北','Supplying two reaches','南旺地势高，来水可分向南北。','The summit level fed the canal in both directions.']],
+      [2,'科','运河最高处的水从哪里来？','Water at the summit','水向低处流，南旺却恰好是运河的高处。先从别处把汶水引到这里，才有水可向两边分。《明史》记录南四北六的分水说，实际运行还要考虑来水、蓄水和过船耗水。','Water was brought to the summit before it could flow down either side. The recorded split was a management target subject to inflow, storage and lock usage.'],
+      ['生年未详，1422年卒','Birth unknown, died 1422']);
+    life('jinfu','靳辅','Jin Fu','qing',[1633,1692],'字紫垣 · 河道总督','Director of river conservancy',['靳紫垣'],['jin','middle'],
+      '靳辅任河道总督时，与幕僚陈潢共同筹划黄河、淮河和运河的治理。他们既要防洪，也要让漕船减少借道黄河的风险。中河开成前后，围绕征地、用工与实际成效，朝廷内外有过激烈争论。','Jin Fu and his adviser Chen Huang planned works across the Yellow, Huai and Grand Canal systems. Land, labour and navigation costs became subjects of debate.',
+      [[1677,'高家堰堤段','接掌河务','Taking office','康熙十六年接掌河务。高家堰为当时多处溃决的堤段之一。','The embankment was among those damaged when Jin took office.'],
+       [1686,'中河宿迁段','开辟中河','Work on the Middle Canal','图标取工程北段，工程延续数年。','The northern reach represents a project spanning several years.'],
+       [1688,'淮安河署','中河报成','Reporting completion','此处标河务管理区域。工程报成后，朝廷仍派员查勘。','The marker indicates the administrative region. Inspections followed the report.']],
+      [1,'科','给漕船另开一条水路','A separate channel for grain boats','过去一段运程需要借行黄河，险流与泥沙让行船费力。中河利用黄河北岸堤内的空间，把部分船流引入较可控的水道。查勘时还要看河宽、泄水以及对沿岸田地的影响。','A channel inside the northern embankment reduced exposure to the river. Inspectors also considered width, drainage and the effect on farmland.']);
+    path('海船归来，见闻成书','From ship to page','随使团、搭商船、入船队幕府，三位记录者怎样看港口、辨传闻？','An embassy, a merchant vessel and an expedition staff produced three very different accounts.');
+    life('zhoudaguan','周达观','Zhou Daguan','yuan',[1296,1297],'号草庭逸民 · 真腊见闻','Author of an account of Cambodia',['草庭逸民'],['zhou','museum'],
+      '周达观是温州人，随元朝使团出访真腊，在当地居留近一年。他把城郭、住宅、交易、交通等分别写成条目。《真腊风土记》既能与吴哥遗迹对读，也留下了一位外来观察者理解当地生活的局限。','Zhou travelled with a Yuan mission to Cambodia. His account covers houses, markets and transport as well as monuments, from a visitor’s point of view.',
+      [[1296,'温州港口','从温州开洋','Putting to sea','先离明州，再由温州港口开洋。','After leaving Mingzhou the party sailed out from Wenzhou.'],
+       [1296,'真腊都城一带','抵达真腊','Arrival in Cambodia','自记途中受逆风阻滞，秋七月始至。标吴哥区域。','Contrary winds delayed the mission until the seventh lunar month.'],
+       [1297,'四明泊岸','归泊四明','Homeward arrival','自记六月回舟，八月抵四明。','The return voyage ended at Siming in the eighth lunar month.']],
+      [1,'旅','一座城还有哪些史料？','What survives beyond stone?','石砌建筑更容易留存，木屋和市集却可能在雨季过后改变模样。周达观分条记录民居、买卖和舟楫，补足了遗址难以直接展示的部分。他所见有时间与地点的限制，书中转述也须与亲见区分。','Stone endures more readily than timber or a market stall. Zhou adds details that ruins cannot preserve, but second-hand reports require separate treatment.'],
+      ['生卒年未详，1296—1297年随使出访','Life dates unknown, mission 1296–97']);
+    life('wangdayuan','汪大渊','Wang Dayuan','yuan',[1330,1350],'字焕章 · 商舶见闻','Maritime writer',['汪焕章'],['ships','islands'],
+      '汪大渊是南昌人，元代随商舶出海，记录港口、物产、交易与当地风俗。他的海外见闻与泉州地方志的修纂相遇，后来又以《岛夷志略》流传。书中地名的现代比定，有些仍存在分歧。','Wang sailed with merchants and wrote about goods, exchange and local customs. His work circulated in connection with a Quanzhou gazetteer and later independently.',
+      [[1330,'泉州商港','乘商舶出海','A merchant voyage','常见年表把首次出航系于1330年，航期取约数。','A conventional approximate date for his first voyage.',['约1330年','c. 1330']],
+       [1349,'泉州修志处','见闻入志','A gazetteer project','吴鉴修《清源续志》，将海上见闻纳入地方知识。','Wu Jian’s local history drew on maritime knowledge.'],
+       [1350,'南昌刊本','故乡传刻','A separate edition','据通行说标南昌刊本。刊年不能用来推定作者卒年。','The edition is associated with Nanchang. It does not date Wang’s death.']],
+      [1,'旅','为什么泉州的地方志要写海外？','Why include foreign ports in a local history?','一座海港的生计延伸到航线另一端。读汪大渊笔下的港口，可以先找当地出产，再找往来商人带去的货物。地名即使暂难落图，货物流动仍能提示港口之间的关系。','Compare local products with imports. Even when the location of an old port is contested, the movement of goods reveals its trading connections.'],
+      ['生卒年未详，14世纪活跃','Active in the 14th century']);
+    life('gongzhen','巩珍','Gong Zhen','ming',[1431,1434],'号养素生 · 远航记录','Expedition chronicler',['养素生'],['gong','fleet'],
+      '巩珍自署金陵人，随郑和最后一次下西洋的船队远行，在总制幕府任事。他在《西洋番国志》自序中交代了消息如何得来，尤其强调通事的口译。船队的航程与作者亲历的地点须分别辨认。','Gong served on the final Zheng He expedition. His preface explains how interpreters provided information. A fleet itinerary cannot establish each traveller’s whereabouts.',
+      [[1431,'长乐候风处','船队候风','Waiting for the monsoon','长乐是船队停泊地，以船队行程作背景。','Changle marks the fleet’s staging area.'],
+       [1433,'南京归航地','船队归国','Fleet returns','第七次远航结束，南京标船队归航。','The marker represents the return of the fleet.'],
+       [1434,'金台寓所','为航海记作序','Preface in Beijing','自序署宣德九年孟春，金台取北京地区，寓所位置不详。','Gong dated his preface to early 1434 at Jintai. The lodging is not precisely located.']],
+      [2,'旅','通事怎样走进一本航海书？','Interpreters aboard ship','巩珍把见闻、询访和翻译都写进了自序。一次码头问答传到读者手里，可能已经经过当地讲述者、随船通事与执笔人三层转述。读书中不同地区的风物，先要问是谁在说话。','An account could pass from a local informant to an interpreter and then to the writer. Gong’s preface makes this chain visible.'],
+      ['生卒年未详，1431—1434年事迹可考','Documented 1431–34']);
+  }
+
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
     path.keys.sort((a,b)=>chapterYear(a)-chapterYear(b));

@@ -1303,3 +1303,16 @@ window.ATLAS_CONNECTIONS.push(
   {year:1253,who:['kublaikhan','duanxingzhi'],kind:'政局',title:'大理城中的政权更迭',
     body:'忽必烈率军南征，大理国王段兴智的处境随之改变。两人同属这一事件，不能据此断定当年相见。',en:'Khubilai’s campaign changed Duan’s position. A personal meeting is not implied.',url:'https://zh.wikisource.org/wiki/元史/卷166'}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:1276,who:['wangxun','guoshoujing','xuheng'],kind:'改历',title:'从旧历的偏差开始',
+    body:'至元十三年，许衡、王恂、郭守敬等奉命改历。推算与实测各有分工，数年后才有《授时历》。',en:'Xu Heng, Wang Xun and Guo Shoujing joined the reform that produced the Shoushi calendar.',url:'https://zh.wikisource.org/wiki/元史/卷052'},
+  {year:1431,who:['gongzhen','zhenghe','mahuan'],kind:'远航',title:'船队与两部见闻录',
+    body:'把巩珍和马欢的著作放在郑和第七次远航的背景下对读。同属船队不表示同乘一船。',en:'Gong and Ma wrote about the voyages. Membership of the fleet does not place them aboard the same vessel.',url:'https://www.zhyjh.com/manag/35.html'},
+  {year:1629,who:['lizhizao','xuguangqi'],kind:'改历',title:'协力修历',
+    body:'崇祯二年，徐光启主持修历，李之藻参与其事。两人此前都曾参与西方科学著作的译介。',en:'Li joined the calendar reform directed by Xu. Both had experience translating scientific works.',url:'https://www.dpm.org.cn/court/figure/104041.html'},
+  {year:1677,who:['jinfu','kangxi'],kind:'治河',title:'河道总督的任命',
+    body:'康熙十六年，靳辅受命总督河道。沿黄、淮和运河各段的治理方案，随后陆续呈报朝廷。',en:'Jin Fu was appointed to oversee river works under Kangxi.',url:'https://zh.wikisource.org/wiki/清史稿/卷279'},
+  {year:1705,who:['meiwending','kangxi'],kind:'历算',title:'德州舟中问答',
+    body:'康熙南巡回銮，召梅文鼎在德州舟中讨论数学。地图以运河河段概示。',en:'Kangxi discussed mathematics with Mei aboard a boat at Dezhou.',url:window.ATLAS_QUNYING.skiesSources.mei[2]}
+);

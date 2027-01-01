@@ -318,12 +318,12 @@ assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
 assert.equal(Object.keys(parallels).length,60);
-assert.equal(Object.keys(works).length,201);
+assert.equal(Object.keys(works).length,202);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,163);
-assert.equal(nine.bios.length,540);
+assert.equal(nine.paths.length,167);
+assert.equal(nine.bios.length,552);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -364,7 +364,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,115);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,127);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,672);
+assert.equal(people.size,684);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,672);
+assert.equal(people.size,684);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1319,3 +1319,23 @@ const poem42=works['奉和送金城公主适西蕃应制'];
 assert.equal(poem42.author,'李峤');
 assert.equal(poem42.lines.join('').match(/\p{Script=Han}/gu).length,40);
 assert(poem42.lines.at(-1).endsWith('空对小榆春。'));
+
+// XLIII · inspect all projected points, including approximate dates
+require('../js/skies.js');
+const skies43=window.ATLAS_SKIES;
+assert.deepEqual(nine.paths.slice(163).map(p=>p.keys.length),[3,3,3,3]);
+for(const key of ['skywatch','surveyworks']){
+  assert.equal(skies43[key].length,5);
+  for(const [,zh,en,rows] of skies43[key]){
+    assert(zh&&en);assert.equal(rows.length,3);
+    for(const [site,id,ref,z,e,y,period] of rows){
+      yearCheck(id,y);link(skies43.sources[ref][2]);
+      const [,,lon,lat]=skies43.places[site];
+      assert(lon>=73&&lon<=136&&lat>=18&&lat<=54);
+      assert(z.includes(String(y))&&e.includes(String(y)));
+      if(site!=='登封观星台')assert(people.get(id).stops.some(s=>s.ancientZh===site&&s.year===y));
+      if(id==='luohongxian')assert.equal(period[0],'约1541年');
+    }
+  }
+}
+assert.equal(works['旅夜书怀'].lines.join('').match(/\p{Script=Han}/gu).length,40);

@@ -1,5 +1,6 @@
 // Classical texts in simplified transcription with modern punctuation.
 window.ATLAS_VERSE = {
+  '旅夜书怀':{author:'杜甫',source:'https://zh.wikisource.org/wiki/旅夜書懷',lines:['细草微风岸，危樯独夜舟。','星垂平野阔，月涌大江流。','名岂文章著，官应老病休。','飘飘何所似？天地一沙鸥。'],note:'视线从岸草、桅杆移向平野与江流，星空愈显辽阔，孤舟愈显微小。末联把诗人的漂泊收在一只沙鸥身上。依维基文库本全录，标点从今。'},
   '己亥杂诗·其五':{author:'龚自珍',source:'https://zh.wikisource.org/wiki/己亥雜詩',lines:['浩荡离愁白日斜，吟鞭东指即天涯。','落红不是无情物，化作春泥更护花。'],note:'道光十九年（1839年）辞官南归出都时作，为《己亥杂诗》三百一十五首之第五首，依维基文库本全录。'},
   '己亥杂诗·其一二五':{author:'龚自珍',source:'https://zh.wikisource.org/wiki/己亥雜詩',lines:['九州生气恃风雷，万马齐喑究可哀。','我劝天公重抖擞，不拘一格降人材。'],note:'道光十九年（1839年）南归途经镇江所作，为《己亥杂诗》第一百二十五首，“人材”一作“人才”。'},
   '狱中题壁':{author:'谭嗣同',source:'https://zh.wikisource.org/wiki/獄中題壁',lines:['望门投止思张俭，忍死须臾待杜根。','我自横刀向天笑，去留肝胆两昆仑。'],note:'1898年戊戌政变被捕囚于刑部狱中题壁，依梁启超《饮冰室诗话》及维基文库通行本全录，另存早期抄本异文。'},
