@@ -1805,6 +1805,7 @@
       s.onerror=()=>reject(new Error('Failed to load '+relPath));
       document.body.append(s);
     });
+    p.catch(()=>lazyScripts.delete(relPath));
     lazyScripts.set(relPath,p);
     return p;
   }
@@ -2580,6 +2581,48 @@
 
   window.atlasPeople = {
     lifeSpan,moment,earlyMap,
+    battleLinks(a,host,year,entry){
+      const tr=(zh,en)=>t(a,zh,en);
+      const panel=el('div','ep-battle');
+      panel.addEventListener('click',e=>e.stopPropagation());
+      if(entry){
+        const cast=el('div','ep-cast');
+        cast.setAttribute('role','group');
+        cast.setAttribute('aria-label',tr('战事相关人物','Related biographies'));
+        for(const id of entry.people){
+          const person=byKey.get(id);
+          if(!person)continue;
+          const b=button(name(a,person),'ep-life',()=>{a.stopAutoplay();biography(a,person);});
+          b.prepend(face(a,person));
+          b.title=tr('读小传','Biography')+' · '+name(a,person);
+          cast.append(b);
+        }
+        panel.append(cast);
+      }
+      const actions=el('div','ep-actions');
+      if(entry?.topic){
+        const {topic,phase,stop}=entry,meta=chronicleMeta[topic];
+        const open=button(tr('战局专题 ›','Campaign ›'),'ep-campaign',async()=>{
+          a.stopAutoplay();
+          open.disabled=true;
+          try{
+            const data=await ensureScript(...meta.script);
+            if(!open.isConnected)return;
+            const index=data[topic].findIndex(frame=>String(frame[0])===phase);
+            if(!data[topic][index]?.[3][stop-1])throw new Error('Unknown campaign stop');
+            await chronicle(a,topic,index,stop-1);
+          }catch(error){
+            console.error(error);
+            open.textContent=tr('重新加载','Retry');
+          }finally{open.disabled=false;}
+        });
+        open.title=tr(...meta.title);
+        actions.append(open);
+      }
+      actions.append(button(tr('同年天下 ›','Same year ›'),'ep-year-link',()=>moment(a,year)));
+      panel.append(actions);
+      host.append(panel);
+    },
     addPortrait(a,host,key){
       if(portraits.has(key))host.prepend(face(a,byKey.get(key)));
     },

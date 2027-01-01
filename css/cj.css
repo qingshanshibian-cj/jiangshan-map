@@ -1023,3 +1023,17 @@ html[data-theme="dark"] #people-open {background:#1b5a8a}
 html[data-theme="dark"] #maps-open {background:#175a61;border-color:#26737b}
 html[data-theme="dark"] .band-cell {border-color:#263748;color:#b8c8d8}
 html[data-theme="dark"] .band-cell.is-active {color:#fff}
+
+/* Related biographies and precise campaign stops in the event balloon. */
+#milestone-balloon .ep-battle {border-top:1px solid var(--line);margin-top:6px;padding-top:5px}
+.ep-battle .ep-cast,.ep-battle .ep-actions {display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px}
+.ep-battle button {display:inline-flex;align-items:center;gap:5px;font:inherit;font-weight:600;color:inherit;background:none;cursor:pointer;border:0;border-radius:5px;padding:3px;min-height:28px}
+.ep-battle .cj-face {width:22px;font-size:13px}
+.ep-battle .ep-actions {justify-content:space-between;color:var(--brand)}
+.ep-battle .ep-campaign {color:#fff;background:#0d6469;padding-inline:9px}
+.ep-battle .ep-cast + .ep-actions {margin-top:4px}
+.ep-battle button:hover,.ep-battle button:focus-visible {text-decoration:underline;outline:1px solid currentColor}
+.ep-battle button:disabled {cursor:progress;opacity:.65}
+html[data-theme="dark"] .ep-battle .ep-actions {color:#91d3ff}
+@media (pointer:coarse) {.ep-battle button {min-height:34px}}
+#milestone-balloon .ep-place[aria-current="location"] {background:#0d6469;color:white;border-color:#0d6469}

@@ -841,8 +841,8 @@ window.EN_LOCALE = {
       "Beijing"
     ],
     "qing:1644": [
-      "Qing armies enter Shanhai Pass and make Beijing the capital",
-      "Shanhai Pass"
+      "Li Zicheng takes Beijing. The Qing cross Shanhai Pass and make Beijing their capital.",
+      "Shanhai Pass · Beijing"
     ],
     "qing:1645": [
       "Qing armies take Yangzhou and Nanjing, ending the Hongguang court; the queue edict sparks revolt",

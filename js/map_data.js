@@ -140,6 +140,7 @@ window.DYNASTY_DATA = [
       {
         "year": -353,
         "headline": "桂陵之战：齐孙膑、田忌“围魏救赵”，大破庞涓",
+        "battleLinks": [{"people":["sunbin"]}],
         "site": "桂陵（长垣）",
         "coord": [
           114.67,
@@ -149,6 +150,7 @@ window.DYNASTY_DATA = [
       {
         "year": -341,
         "headline": "马陵之战孙膑射杀庞涓；商鞅收河西，魏迁大梁",
+        "battleLinks": [{"people":["sunbin"]}, null],
         "site": "马陵 · 安邑",
         "coord": [
           115.42,
@@ -262,6 +264,7 @@ window.DYNASTY_DATA = [
       {
         "year": -279,
         "headline": "即墨之战：齐将田单摆“火牛阵”大破燕军，收复七十余城",
+        "battleLinks": [{"people":["tiandan"],"topic":"sigongzi","phase":"yanzhao","stop":2}, {"people":["tiandan"]}],
         "site": "即墨 · 临淄",
         "coord": [
           120.451,
@@ -294,6 +297,7 @@ window.DYNASTY_DATA = [
       {
         "year": -260,
         "headline": "长平之战：白起坑杀赵卒四十万，六国难独抗秦",
+        "battleLinks": [{"people":["baiqi"]}],
         "site": "长平（高平）",
         "coord": [
           112.92,
@@ -303,6 +307,7 @@ window.DYNASTY_DATA = [
       {
         "year": -257,
         "headline": "邯郸之战：魏信陵君“窃符救赵”合楚春申君大破秦军",
+        "battleLinks": [{"people":["xinlingjun","pingyuanjun"],"topic":"sigongzi","phase":"handan","stop":3}],
         "site": "邯郸",
         "coord": [
           114.481,
@@ -1101,6 +1106,7 @@ window.DYNASTY_DATA = [
       {
         "year": -207,
         "headline": "项羽巨鹿之战破釜沉舟；刘邦进逼咸阳",
+        "battleLinks": [{"people":["xiangyu"]}],
         "site": "巨鹿（平乡）",
         "coord": [
           115.031,
@@ -1125,6 +1131,7 @@ window.DYNASTY_DATA = [
       {
         "year": -204,
         "headline": "韩信于井陉背水一战灭赵，楚汉两军于荥阳、成皋持久相持",
+        "battleLinks": [{"people":["hanxin"]}, {"people":["liubang","xiangyu"]}],
         "site": "井陉 · 成皋",
         "coord": [
           113.89,
@@ -1778,6 +1785,7 @@ window.DYNASTY_DATA = [
       {
         "year": -121,
         "headline": "霍去病两次河西之战受降浑邪王，初置武威、酒泉郡",
+        "battleLinks": [{"people":["huoqubing"]}],
         "site": "焉支山（河西）",
         "coord": [
           101.001,
@@ -1793,6 +1801,7 @@ window.DYNASTY_DATA = [
       {
         "year": -119,
         "headline": "漠北之战，卫青破单于、霍去病封狼居胥",
+        "battleLinks": [{"people":["weiqing","huoqubing"]}],
         "site": "狼居胥山（肯特山）",
         "coord": [
           109.001,
@@ -2036,6 +2045,7 @@ window.DYNASTY_DATA = [
       {
         "year": 23,
         "headline": "昆阳之战，新朝覆亡",
+        "battleLinks": [{"people":["liuxiu"]}],
         "site": "昆阳",
         "coord": [
           113.301,
@@ -3137,6 +3147,7 @@ window.DYNASTY_DATA = [
       {
         "year": 200,
         "headline": "官渡之战：曹操奇袭乌巢焚粮，大破袁绍主力；孙策遇刺，孙权继立",
+        "battleLinks": [{"people":["caocao","yuanshao","xunyou"],"topic":"weishu","phase":"guandu","stop":1}, null],
         "site": "官渡 · 吴县",
         "coord": [
           114.001,
@@ -3187,6 +3198,7 @@ window.DYNASTY_DATA = [
       {
         "year": 208,
         "headline": "赤壁之战，孙权所遣诸军与刘备合力击败曹操",
+        "battleLinks": [{"people":["zhouyu","huanggai","caocao"],"topic":"jiangdong","phase":"chibi","stop":1}, {"people":["caocao","zhouyu"]}],
         "site": "赤壁 · 江陵",
         "coord": [
           113.901,
@@ -3207,6 +3219,7 @@ window.DYNASTY_DATA = [
       {
         "year": 211,
         "headline": "潼关之战：曹操渡渭离间大破马超、韩遂，平定关陇",
+        "battleLinks": [{"people":["machao","caocao","jiaxu"],"topic":"weishu","phase":"tongguan","stop":1}],
         "site": "潼关",
         "coord": [
           110.291,
@@ -3233,6 +3246,7 @@ window.DYNASTY_DATA = [
       {
         "year": 215,
         "headline": "曹操平汉中张鲁；孙刘湘水划界分荆州；张辽威震逍遥津",
+        "battleLinks": [{"people":["caocao"]}, null, {"people":["zhangliao","sunquan"],"topic":"jiangdong","phase":"xiaoyao","stop":2}],
         "site": "南郑 · 临湘 · 合肥",
         "coord": [
           112.971,
@@ -3257,6 +3271,7 @@ window.DYNASTY_DATA = [
       {
         "year": 219,
         "headline": "刘备取汉中称王；冬吕蒙白衣渡江袭荆州，关羽败亡",
+        "battleLinks": [{"people":["liubei","huangzhong","fazheng"],"topic":"weishu","phase":"dingjun","stop":2}, {"people":["guanyu","lvmeng"],"topic":"jiangdong","phase":"baiyi","stop":2}],
         "site": "汉中 · 麦城",
         "coord": [
           112.121,
@@ -3943,6 +3958,7 @@ window.DYNASTY_DATA = [
       {
         "year": 222,
         "headline": "夷陵之战，陆逊火烧连营大破刘备",
+        "battleLinks": [{"people":["luxun","liubei"]}],
         "site": "夷陵（宜昌）",
         "coord": [
           111.291,
@@ -3981,6 +3997,7 @@ window.DYNASTY_DATA = [
       {
         "year": 228,
         "headline": "诸葛亮首次北伐，马谡失街亭",
+        "battleLinks": [{"people":["zhugeliang"]}],
         "site": "街亭（秦安）",
         "coord": [
           105.901,
@@ -4008,6 +4025,7 @@ window.DYNASTY_DATA = [
       {
         "year": 234,
         "headline": "司马懿坚壁拒守百余日；诸葛亮病逝五丈原，蜀军退回汉中",
+        "battleLinks": [{"people":["zhugeliang","simayi"]}],
         "site": "五丈原（岐山）",
         "coord": [
           107.631,
@@ -5555,6 +5573,7 @@ window.DYNASTY_DATA = [
       {
         "year": 383,
         "headline": "淝水之战，谢安在建康主持政务，谢玄等在前线击败前秦军",
+        "battleLinks": [{"people":["xiexuan","fujian","xiean"]}],
         "site": "淝水（寿阳）",
         "coord": [
           116.781,
@@ -8370,6 +8389,7 @@ window.DYNASTY_DATA = [
       {
         "year": 621,
         "headline": "虎牢之战李世民擒窦建德、降王世充；李靖平萧铣",
+        "battleLinks": [{"people":["lishimin"]}, {"people":["lijing"]}],
         "site": "虎牢 · 江陵",
         "coord": [
           113.201,
@@ -8530,6 +8550,7 @@ window.DYNASTY_DATA = [
       {
         "year": 670,
         "headline": "大非川之战：薛仁贵护送吐谷浑复国败于吐蕃，吐谷浑入吐蕃",
+        "battleLinks": [{"people":["xuerengui"]}],
         "site": "大非川（青海共和）",
         "coord": [
           99.82,
@@ -11341,6 +11362,7 @@ window.DYNASTY_DATA = [
       {
         "year": 975,
         "headline": "曹彬率宋军攻克金陵，李煜降，南唐亡",
+        "battleLinks": [{"people":["caobin","liyu_nt"]}],
         "site": "金陵",
         "coord": [
           118.801,
@@ -11382,6 +11404,7 @@ window.DYNASTY_DATA = [
       {
         "year": 986,
         "headline": "雍熙北伐失利，杨业于陈家谷力战殉国",
+        "battleLinks": [{"people":["yangye"],"topic":"tangsongjiang","phase":"yanmen","stop":2}],
         "site": "朔州",
         "coord": [
           112.431,
@@ -12873,6 +12896,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1161,
         "headline": "金海陵王南侵，虞允文采石矶大捷",
+        "battleLinks": [{"people":["yuyunwen"]}],
         "site": "采石（马鞍山）",
         "coord": [
           118.461,
@@ -13066,6 +13090,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1259,
         "headline": "钓鱼城之战，蒙哥汗战死城下",
+        "battleLinks": [{"people":["wangjianhezhou","mongke"]}],
         "site": "钓鱼城（合川）",
         "coord": [
           106.281,
@@ -13140,6 +13165,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1279,
         "headline": "崖山海战，南宋亡",
+        "battleLinks": [{"people":["zhangshijie","luxiufu"]}],
         "site": "崖山",
         "coord": [
           113.101,
@@ -14034,6 +14060,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1279,
         "headline": "崖山海战灭南宋，元朝统一全国",
+        "battleLinks": [{"people":["zhangshijie","luxiufu"]}],
         "site": "崖山",
         "coord": [
           113.101,
@@ -14220,6 +14247,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1363,
         "headline": "鄱阳湖水战朱元璋大败陈友谅；张士诚称吴王、明玉珍于重庆称帝建夏",
+        "battleLinks": [{"people":["zhuyuanzhang","chenyouliang"]}],
         "site": "鄱阳湖",
         "coord": [
           116.151,
@@ -14249,6 +14277,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1368,
         "headline": "明大将军徐达、常遇春攻克大都，元顺帝北走上都，元亡",
+        "battleLinks": [{"people":["xuda","changyuchun"]}],
         "site": "大都（北京）",
         "coord": [
           116.391,
@@ -14984,6 +15013,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1368,
         "headline": "朱元璋于应天称帝建明；徐达北伐克大都，元廷北迁",
+        "battleLinks": [null, {"people":["xuda","changyuchun"]}],
         "site": "应天 · 大都",
         "coord": [
           118.801,
@@ -15194,6 +15224,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1449,
         "headline": "土木堡之变：瓦剌也先大破明军，俘明英宗",
+        "battleLinks": [{"people":["mingyingzong"]}],
         "site": "土木堡",
         "coord": [
           115.501,
@@ -15305,6 +15336,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1561,
         "headline": "戚继光率戚家军九战九捷，平定台州倭患",
+        "battleLinks": [{"people":["qijiguang"]}],
         "site": "台州",
         "coord": [
           121.401,
@@ -15369,6 +15401,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1619,
         "headline": "萨尔浒之战：明军分四路出师，三路战败，李如柏一路奉令撤回",
+        "battleLinks": [{"people":["yanghao","nurhaci"],"topic":"liaodong","phase":"1619","stop":2}],
         "site": "萨尔浒",
         "coord": [
           124.101,
@@ -15378,6 +15411,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1621,
         "headline": "沈辽之战：努尔哈赤连克沈阳、辽阳，后金迁都辽阳",
+        "battleLinks": [{"people":["nurhaci"],"topic":"liaodong","phase":"1621","stop":2}],
         "site": "辽阳",
         "coord": [
           123.17,
@@ -15387,6 +15421,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1626,
         "headline": "宁远大捷：袁崇焕等守城，努尔哈赤率后金军撤围",
+        "battleLinks": [{"people":["yuanchonghuan","nurhaci"],"topic":"liaodong","phase":"1626","stop":2}],
         "site": "宁远（兴城）",
         "coord": [
           120.721,
@@ -15440,6 +15475,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1644,
         "headline": "李自成破北京，明亡；清军入关",
+        "isWar": true,
         "site": "北京",
         "coord": [
           116.401,
@@ -16852,8 +16888,10 @@ window.DYNASTY_DATA = [
     "milestones": [
       {
         "year": 1644,
-        "headline": "清军入关，定都北京",
-        "site": "山海关",
+        "headline": "李自成攻入北京，清军入山海关，清廷定都北京",
+        "battleLinks": [{"people":["wusangui","dorgon","lizicheng"],"topic":"jiashen","phase":"4","stop":2}, {"people":["lizicheng","chongzhen"],"topic":"jiashen","phase":"3","stop":3}],
+        "site": "山海关 · 北京",
+        "siteCoords": [[119.751, 40.001], [116.401, 39.901]],
         "coord": [
           119.751,
           40.001
@@ -16863,6 +16901,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1645,
         "headline": "清军破扬州、南京，弘光政权覆灭；颁剃发令，江南抗清",
+        "battleLinks": [{"people":["hongguang","shikefa"],"topic":"nanming","phase":"hongguang","stop":3}],
         "site": "南京",
         "coord": [
           118.78,
@@ -16883,6 +16922,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1662,
         "headline": "吴三桂于昆明杀南明永历帝，李定国病逝，南明大陆抗清终结",
+        "isWar": false,
         "site": "云南府（昆明）",
         "coord": [
           102.831,
@@ -16942,6 +16982,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1685,
         "headline": "康熙命彭春、萨布素发起雅克萨之战，痛击沙俄侵略军",
+        "battleLinks": [{"people":["kangxi"],"topic":"kangqian","phase":"nerchinsk","stop":1}],
         "site": "雅克萨",
         "coord": [
           124.071,
@@ -17164,6 +17205,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1839,
         "headline": "林则徐于广东虎门海滩当众销毁鸦片两万余箱，虎门销烟",
+        "isWar": false,
         "site": "虎门（东莞）",
         "coord": [
           113.67,
@@ -17298,6 +17340,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1876,
         "headline": "左宗棠督办西征，刘锦棠等部收复迪化，南疆战事仍在继续",
+        "battleLinks": [{"people":["zuozongtang"]}],
         "site": "迪化（乌鲁木齐）",
         "coord": [
           87.621,
@@ -17317,6 +17360,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1885,
         "headline": "老将冯子材率军于镇南关大捷重创法军并克谅山，扭转中法战局",
+        "battleLinks": [{"people":["fengzicai"]}],
         "site": "镇南关（广西凭祥）",
         "coord": [
           106.75,
@@ -17335,6 +17379,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1894,
         "headline": "甲午战争爆发；黄海海战邓世昌驾“致远”舰壮烈殉国",
+        "battleLinks": [{"people":["dengshichang"]}],
         "site": "黄海大东沟",
         "coord": [
           123.601,
@@ -17344,6 +17389,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1895,
         "headline": "甲午战败，被迫签订《马关条约》割让台湾、澎湖",
+        "isWar": false,
         "site": "台湾府（台南）",
         "coord": [
           120.211,
@@ -19020,6 +19066,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1915,
         "headline": "蔡锷在云南起义，发起讨袁护国战争",
+        "battleLinks": [{"people":["caie"],"topic":"kangzhan2","phase":"huguo","stop":1}],
         "site": "昆明",
         "coord": [
           102.831,
@@ -19132,6 +19179,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1928,
         "headline": "北伐完成，定都南京",
+        "isWar": false,
         "site": "南京",
         "coord": [
           118.801,
@@ -19193,6 +19241,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1938,
         "headline": "台儿庄大捷与武汉会战，抗战进入相持阶段",
+        "battleLinks": [{"people":["lizongren"],"topic":"kangzhan1","phase":"fangyu","stop":1}, {"people":["baichongxi","xueyue"],"topic":"kangzhan1","phase":"fangyu","stop":3}],
         "site": "台儿庄 · 武汉",
         "coord": [
           117.731,
@@ -19212,6 +19261,7 @@ window.DYNASTY_DATA = [
       {
         "year": 1945,
         "headline": "抗日战争胜利，中国正式收回台湾全岛与澎湖列岛",
+        "isWar": false,
         "site": "台北 · 南京",
         "coord": [
           121.51,

@@ -3595,8 +3595,10 @@
       return best;
     }
 
-    _isWarMilestone(m) {
+    _isWarMilestone(m, siteIdx) {
       if (!m) return false;
+      // A single chronology entry can cover unrelated events at different sites.
+      if (m.battleLinks) return siteIdx == null ? m.battleLinks.some(Boolean) : !!m.battleLinks[siteIdx];
       if (m.isWar !== undefined) return Boolean(m.isWar);
       const txt = `${m.headline || ''} ${m.site || ''}`;
       if (!txt.trim()) return false;
@@ -3613,8 +3615,8 @@
         const anchors = this._getMilestoneAnchors(dynasty, m);
         if (!anchors.length) return;
         const primarySiteIdx = this._defaultAnchorIndex(m, anchors, true);
-        const isWar = this._isWarMilestone(m);
         anchors.forEach((anc, siteIdx) => {
+          const isWar = this._isWarMilestone(m, siteIdx);
           if (!anc.coord) return;
           const [x, y] = this.projector.toScreen(anc.coord[0], anc.coord[1]);
           const isPrimary = siteIdx === primarySiteIdx;
@@ -3844,6 +3846,12 @@
         return false;
       }
       const defCam = this._getDefaultCamera();
+      // A previous frontier event can leave a full-width camera panned off centre.
+      const needsReset = () => this.camera.w < defCam.w * 0.85 || anchors.some(({coord}) => {
+        const [x, y] = this.projector.toScreen(...coord);
+        const c = this.camera;
+        return x < c.x || x > c.x + c.w || y < c.y || y > c.y + c.h;
+      });
       const frameSingleCoord = (coord) => {
         if (!coord) return false;
         if (isMapChange) {
@@ -3859,7 +3867,7 @@
             });
             return true;
           }
-          if (this.camera.w < defCam.w * 0.85) {
+          if (needsReset()) {
             this.resetCamera();
             return true;
           }
@@ -3892,7 +3900,7 @@
         minY >= defCam.y + defCam.h * 0.14 &&
         maxY <= defCam.y + defCam.h * 0.86
       ) {
-        if (this.camera.w < defCam.w * 0.85) {
+        if (needsReset()) {
           this.resetCamera();
           return true;
         }
@@ -4157,13 +4165,31 @@
       const anchors = anchorsOpt || am.anchors || this._getMilestoneAnchors(amDyn, am.milestone);
       const anc = anchors[siteIdx];
       if (!anc || !anc.coord) return;
+      const changed = am.siteIdx !== siteIdx;
       am.siteIdx = siteIdx;
       am.anchorCoord = anc.coord;
+      if (changed && am.milestone.battleLinks) {
+        this._refreshBattleLinks(am.milestone, siteIdx);
+        this._measureMilestoneBalloonSize();
+        this._positionMilestoneBalloon();
+      }
       am.anchors = anchors;
       this.grpMilestones.querySelectorAll('.milestone-pin').forEach((n) => {
         const sameM = Number(n.dataset.idx) === am.idx;
         n.classList.toggle('is-anchor-pin', sameM && Number(n.dataset.siteIdx) === siteIdx);
       });
+    }
+
+    _refreshBattleLinks(m, siteIdx) {
+      this.milestoneBalloon.querySelector('.ep-battle')?.remove();
+      if (m.battleLinks && m.battleLinks.length > 1) {
+        this.milestoneBalloon.querySelectorAll?.('.ep-place').forEach(btn => {
+          btn.setAttribute('aria-current', Number(btn.dataset.siteIdx) === siteIdx ? 'location' : 'false');
+        });
+      }
+      if (this._isWarMilestone(m, siteIdx)) {
+        window.atlasPeople?.battleLinks?.(this, this.milestoneBalloon, m.year, m.battleLinks?.[siteIdx]);
+      }
     }
 
     openMilestoneBalloon(dynasty, m, opts = {}) {
@@ -4312,6 +4338,7 @@
       }
       this.milestoneBalloon.classList.remove('is-hidden', 'is-offscreen');
       if (this.locale === 'zh-tw') this._applyZhHantDom(this.milestoneBalloon);
+      this._refreshBattleLinks(m, siteIdx);
       this._measureMilestoneBalloonSize(estW, estH);
       const vf = this._id('viewport-frame');
       if (vf) vf.classList.add('has-open-milestone-balloon');

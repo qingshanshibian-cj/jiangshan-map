@@ -1267,3 +1267,26 @@ for(const frames of [kz41.kangzhan1,kz41.kangzhan2]){
     }
   }
 }
+
+// Each array follows siteCoords order. Null means the site has no battle.
+const battleTopics=[zg36,sg38,mj40,transition,nanming,kq,kz41];
+const battleEntries=window.DYNASTY_DATA.flatMap(d=>d.milestones.filter(m=>m.battleLinks));
+let battleSites=0,battleJumps=0;
+for(const m of battleEntries){
+  assert.equal(m.battleLinks.length,m.siteCoords?.length||1,m.site);
+  assert.equal(m.isWar,undefined,m.site);
+  for(const entry of m.battleLinks){
+    if(!entry)continue;
+    battleSites++;
+    assert(entry.people.length && new Set(entry.people).size===entry.people.length,m.site);
+    for(const id of entry.people)yearCheck(id,m.year);
+    if(!entry.topic)continue;
+    const frames=battleTopics.find(data=>Object.hasOwn(data,entry.topic))?.[entry.topic];
+    const row=frames?.find(f=>String(f[0])===entry.phase)?.[3][entry.stop-1];
+    assert(row && entry.people.includes(row[1]),m.site+' campaign target');
+    battleJumps++;
+  }
+}
+assert.equal(battleEntries.find(m=>m.year===200).battleLinks[1],null);
+assert.deepEqual(battleEntries.find(m=>m.year===1938).battleLinks.map(e=>e.stop),[1,3]);
+console.log('Battle links:',battleEntries.length,'events,',battleSites,'sites,',battleJumps,'campaign stops');
