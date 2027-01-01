@@ -318,12 +318,12 @@ assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
 assert.equal(Object.keys(parallels).length,60);
-assert.equal(Object.keys(works).length,200);
+assert.equal(Object.keys(works).length,201);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,159);
-assert.equal(nine.bios.length,528);
+assert.equal(nine.paths.length,163);
+assert.equal(nine.bios.length,540);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -364,7 +364,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,103);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,115);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,660);
+assert.equal(people.size,672);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,660);
+assert.equal(people.size,672);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1290,3 +1290,32 @@ for(const m of battleEntries){
 assert.equal(battleEntries.find(m=>m.year===200).battleLinks[1],null);
 assert.deepEqual(battleEntries.find(m=>m.year===1938).battleLinks.map(e=>e.stop),[1,3]);
 console.log('Battle links:',battleEntries.length,'events,',battleSites,'sites,',battleJumps,'campaign stops');
+
+// XLII. Both direct links and main-map projections use the individual stop years.
+require('../js/borderlands.js');
+const frontier42=window.ATLAS_BORDERLANDS;
+const b42=nine.parts.find(p=>p.borderlands);
+assert.deepEqual([b42.route,b42.portrait],[159,528]);
+assert.deepEqual(nine.paths.slice(159,163).map(p=>p.keys.length),[3,3,3,3]);
+const featured42=new Set();
+for(const [topic,keys] of Object.entries({northlands:['huangdu','chanyuan','hexia','ashihe','huining'],snowroad:['heyuan','luoxie','chiling','erhai','dali']})){
+  const frames=frontier42[topic];
+  assert.deepEqual(frames.map(f=>f[0]),keys);
+  for(const [,zh,en,rows] of frames){
+    assert(zh&&en&&rows.length===3);
+    for(const [site,id,ref,z,e,y] of rows){
+      yearCheck(id,y);
+      const [place,eng,x,yLat]=frontier42.places[site];
+      assert(place&&eng&&x>=90&&x<=128&&yLat>=23&&yLat<=47);
+      assert(z.startsWith(String(y))&&e.startsWith(String(y)));
+      link(frontier42.sources[ref][2]);
+      if(id!=='wencheng')assert(people.get(id).stops.some(s=>s.year===y&&s.ancientZh===place),site);
+      featured42.add(id);
+    }
+  }
+}
+assert(nine.bios.slice(528,540).every(b=>featured42.has(b.person)&&people.get(b.person).realm));
+const poem42=works['奉和送金城公主适西蕃应制'];
+assert.equal(poem42.author,'李峤');
+assert.equal(poem42.lines.join('').match(/\p{Script=Han}/gu).length,40);
+assert(poem42.lines.at(-1).endsWith('空对小榆春。'));

@@ -1287,3 +1287,19 @@ window.ATLAS_CONNECTIONS.push(
     body:'1944—1945年卫立煌率滇西远征军血战松山腾冲，孙立人率中国驻印军新一军反攻缅北，两军于1945年1月胜利会师芒友，彻底打通中印抗战生命线。',
     en:'In Jan 1945 Wei Lihuang’s Yunnan Expeditionary Force linked up with Sun Li-jen’s India-based New 1st Army at Mong Yu to reopen the Burma–Ledo Road.',url:'https://zh.wikipedia.org/wiki/%E6%BB%87%E8%A5%BF%E7%BC%85%E5%8C%97%E6%88%98%E5%BD%B9'}
 );
+
+// Frontier histories. These links include diplomacy and succession, not necessarily meetings.
+window.ATLAS_CONNECTIONS.push(
+  {year:640,who:['songtsen','ludongzan','lishimin'],kind:'遣使',title:'从赞普的委托到唐廷的答复',
+    body:'松赞干布遣禄东赞向唐太宗请婚。前往唐廷的人是禄东赞。',en:'Songtsen Gampo sent Gar Tongtsen to negotiate with Taizong.',url:'https://zh.wikisource.org/wiki/舊唐書/卷196上'},
+  {year:641,who:['wencheng','songtsen'],kind:'和亲',title:'河源相迎',
+    body:'文成公主入蕃，赞普远迎。史籍所记柏海的具体位置有不同解释。',en:'The ruler met Wencheng in the headwaters region. The identification of Bohai is disputed.',url:'https://zh.wikisource.org/wiki/新唐書/卷216上'},
+  {year:733,who:['jinchengprincess','tangxuanzong'],kind:'上书',title:'赤岭界碑的提议',
+    body:'金城公主向唐玄宗上言，建议在赤岭立碑定界。这封奏报说明公主参与了交涉。',en:'The princess proposed a boundary inscription to Xuanzong.',url:'https://zh.wikisource.org/wiki/唐會要/卷097'},
+  {year:748,who:['piluoge','geluofeng'],kind:'继位',title:'归义与阁罗凤',
+    body:'《新唐书》记归义去世后阁罗凤继位。归义是唐廷赐给皮逻阁的名字。',en:'Geluofeng succeeded Piluoge, known at the Tang court as Guiyi.',url:'https://zh.wikisource.org/wiki/新唐書/卷222上'},
+  {year:1004,who:['xiaochuo','yelulongxu','songzhenzong'],kind:'议和',title:'澶州前线的两座行营',
+    body:'萧绰与辽圣宗南下，宋真宗亲至澶州。两朝通过使者交换条件，议和延至公历1005年初。',en:'The courts exchanged envoys at Chanzhou. The negotiations extended into early 1005.',url:'https://zh.wikisource.org/wiki/遼史/卷14'},
+  {year:1253,who:['kublaikhan','duanxingzhi'],kind:'政局',title:'大理城中的政权更迭',
+    body:'忽必烈率军南征，大理国王段兴智的处境随之改变。两人同属这一事件，不能据此断定当年相见。',en:'Khubilai’s campaign changed Duan’s position. A personal meeting is not implied.',url:'https://zh.wikisource.org/wiki/元史/卷166'}
+);

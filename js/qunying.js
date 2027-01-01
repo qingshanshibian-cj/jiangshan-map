@@ -6131,6 +6131,133 @@
   }
 
 
+  // XLII. Each entry records the political affiliation separately from the timeline band.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,borderlands:true,
+    title:['万里边疆·多民族共书中华史','Many peoples, one history · From the steppe to the southwest']});
+  {
+    Object.assign(places,{
+      契丹皇都:['Khitan imperial city',119.38,43.98],扶余府:['Fuyu, near Nong’an',125.18,44.43],
+      岐沟关一带:['Qigou Pass area',115.89,39.38],澶州城下:['Chanzhou',115.03,35.71],
+      辽南京:['Liao southern capital',116.35,39.89],辽中京:['Liao central capital',118.87,41.53],
+      兴庆府城:['Xingqing',106.27,38.47],好水川一带:['Haoshuichuan region',106.1,35.61],宋廷汴京:['Song court, Kaifeng',114.35,34.8],
+      宁江州一带:['Ningjiang region',124.8,45.3],阿什河流域:['Ashi River basin',126.98,45.52],
+      辽上京临潢府:['Liao upper capital',119.38,43.98],金东京辽阳府:['Jin eastern capital',123.18,41.27],
+      金上京会宁府:['Jin upper capital',126.98,45.52],
+      松州城外:['Songzhou, Songpan',103.6,32.64],河源柏海一带:['Upper Yellow River lakes',97.45,34.92],
+      逻些一带:['Lhasa region',91.13,29.65],唐廷长安:['Tang court, Chang’an',108.94,34.26],
+      始平县:['Shiping, Xingping',108.49,34.3],赤岭一带:['Chiling, Riyue Pass area',101.09,36.4],
+      蒙舍诏故地:['Mengshe region',100.31,25.23],南诏太和城:['Taihe, Dali',100.19,25.64],
+      云南郡一带:['Yunnan commandery, Xiangyun',100.65,25.48],西洱河一带:['Erhai region',100.26,25.69],
+      大理都城一带:['Dali capital area',100.15,25.7],昆泽一带:['Kunze, Yiliang region',103.14,24.92]
+    });
+    const refs={
+      l2:['《辽史》卷二','遼史/卷2'],l14:['《辽史》卷十四','遼史/卷14'],
+      l71:['《辽史》卷七十一','遼史/卷71'],l39:['《辽史》地理志','遼史/卷39'],
+      xia:['《宋史》夏国传上','宋史/卷485'],j2:['《金史》太祖纪','金史/卷2'],j6:['《金史》卷六','金史/卷6'],j7:['《金史》卷七','金史/卷7'],
+      tang:['《旧唐书》吐蕃传上','舊唐書/卷196上'],tibet:['《新唐书》吐蕃传上','新唐書/卷216上'],
+      hui:['《唐会要》卷九十七','唐會要/卷097'],zhao:['《新唐书》南诏传上','新唐書/卷222上'],
+      yuan:['《元史》信苴日传','元史/卷166'],stele:['云南省图书馆《南诏德化碑》','https://www.ynscsp.cn/nd.jsp?id=3461']
+    };
+    function life(id,zh,en,band,realm,span,aliases,source,more,bio,bioEn,events,essay,dates){
+      const [lead,url]=refs[source];
+      const [role,...names]=aliases;
+      if (['辽太祖','辽圣宗','金太祖','金世宗','夏景宗','承天皇太后'].includes(role)) names.push(role);
+      const [index,kind,title,titleEn,body,bodyEn]=essay;
+      const [year,place]=events[index];
+      const i=v.bios.length-v.parts.at(-1).portrait;
+      const stops=events.map(([y,site,z,e,description,english])=>[y,site,z,e,description,english,true]);
+      const portrait={sheet:42,crop:[i%4*362,Math.floor(i/4)*362,362,1448,1086]};
+      person(id,zh,en,band,span,realm[0]+' · '+role,realm[1],names,url,lead,refs[more]?.[1]||more,
+        bio,bioEn,title,events[index][4],events[index][5],portrait,stops,
+        [year,kind,title,titleEn,year+'年 · '+place,year+' · '+places[place][0],body,bodyEn],dates);
+      const profile=window.ATLAS_LORE_DATA.PERSON_PROFILES.at(-1);
+      profile.realm=realm;
+      profile.curatedStops=true;
+    }
+    path('契丹的几座京城','Khitan capitals','从皇都到中京，看契丹文字、巡行朝廷与宋辽议和如何改变北方城市。','Writing, mobile courts and the diplomacy of the Liao capitals.');
+    life('abaoji','耶律阿保机','Yelü Abaoji','wudai',['契丹','Khitan ruler'],[872,926],['辽太祖','阿保机'],'l2','https://www.blzq.gov.cn/zjzq/blzqgk/202605/t20260529_2772088.html',
+      '耶律阿保机出自契丹迭剌部。成为部落联盟首领后，他逐渐把权力集中到皇族手中。营建皇都、命制文字和东征渤海，分别留下了城址、文献与政区变动三种线索。','Abaoji consolidated Khitan rule. A capital, a writing system and the conquest of Balhae left different records of his reign.',
+      [[918,'契丹皇都','营建皇都','Building the capital','今巴林左旗林东镇南的辽上京遗址，初建时称皇都。','The site south of Lindong was first known as the imperial city.'],
+       [920,'契丹皇都','始制契丹大字','A new script','《辽史》记神册五年始制大字。图标取皇都作制度背景，创制地点未详。','The capital represents the court. The place of invention is uncertain.'],
+       [926,'扶余府','东征归途','Return from Balhae','攻灭渤海后，阿保机在回师途中的扶余府去世，地望取今吉林农安一带。','He died at Fuyu on the return from Balhae.']],
+      [1,'政','为什么要造自己的文字？','Why create a script?','将部族名称、人名和政令写在文书上，是管理不同语言人群的一道难题。神册五年的纪事说的是契丹大字。后来另有契丹小字，两者的字形和记音方式有别。读一通辽代墓志，先要辨别它使用哪套文字。','Names and decrees had to travel across languages. The large and small Khitan scripts used different systems. Identifying the script is the first step in reading an epitaph.']);
+    life('xiaochuo','萧绰','Xiao Chuo','beisong',['辽','Liao empress dowager'],[953,1010],['承天皇太后','萧燕燕','萧太后'],'l71','l14',
+      '萧绰小字燕燕。景宗去世后，年幼的耶律隆绪即位，她临朝摄政，与耶律斜轸、韩德让等参决政事。她主持军政近三十年，其间经历了宋军北伐，也参与了澶州前线的议和。','Known as Yanyan, the regent governed with senior ministers during her son’s reign and took part in the negotiations at Chanzhou.',
+      [[986,'岐沟关一带','宋军东路败退','Song retreat','辽军在涿州以南追击宋军。标注战区，太后负责军政决策。','The point marks the battlefield associated with the regency.'],
+       [1004,'澶州城下','南下澶州','At Chanzhou','太后与圣宗南下，宋辽使者往返交涉。','The dowager and her son accompanied the campaign as envoys negotiated.'],
+       [1005,'辽南京','和议后的边境','After the treaty','燕京是辽朝经略南境的重镇。此点标和议影响的地区。','The marker shows a southern Liao centre affected by the peace.']],
+      [1,'政','两军对垒时，谁在谈判？','Who negotiated at the front?','宋使曹利用与辽使韩杞往返两营。决定能否停战的是两朝君臣，落实条件却要靠来回传书的人。澶州是两军相对之地，辽南京则是观察和议以后南北往来的另一扇窗口。','Cao Liyong and Han Qi carried proposals between the camps. Rulers set terms, but messengers made their exchange possible.'],
+      ['953—1010年初（统和二十七年十二月卒）','953–early 1010']);
+    life('yelulongxu','耶律隆绪','Yelü Longxu','beisong',['辽','Liao emperor'],[972,1031],['辽圣宗'],'l14','l39',
+      '耶律隆绪少年继位，前期由母亲萧绰摄政。他在位时，辽宋缔结澶渊之盟，辽又营建中京大定府。新城位于今天内蒙古宁城境内。几座京城各有所辖，皇帝和朝廷则依时节巡行。','Shengzong succeeded as a boy. His reign saw peace with Song and a new central capital alongside the itinerant court.',
+      [[986,'辽南京','燕地防线','The southern front','宋军北伐，燕京一线成为辽朝调兵重地。','The southern capital served the Liao defence.'],
+       [1004,'澶州城下','澶渊议和','Peace talks','景德元年十二月跨入公历1005年初，常见的两种年份来自历法差异。','The twelfth lunar month of Jingde 1 extended into early 1005.'],
+       [1007,'辽中京','营建中京','Central capital','辽在今宁城一带建中京大定府，连接北方腹地与燕地。','Dading rose near modern Ningcheng.']],
+      [1,'政','澶州与澶渊是两处战场吗？','Two names for one place','澶州又有澶渊郡之称。盟约沿用郡名，史书叙行军却常用州名。把州、郡两种称呼放回黄河两岸，就能看清宋辽使者如何在同一场战事中往返。','Chanyuan was a commandery name for Chanzhou. The treaty and the military accounts use different names for the same area.']);
+    path('贺兰山与白山黑水','Helan and the northeast','从兴庆府到会宁府，对读西夏与金的建国、外交和旧都记忆。','Read Western Xia and Jin through their capitals and diplomatic choices.');
+    life('liyuanhao','李元昊','Li Yuanhao','beisong',['西夏','Western Xia ruler'],[1003,1048],['夏景宗','元昊','嵬名曩霄'],'xia','宋史/卷486',
+      '元昊继承父亲李德明经营的河西与党项诸部，在兴庆府称帝，国号大夏。与宋连年交兵后，双方就称谓、岁赐和贸易达成安排。后世习称其国为西夏，也留下了大量西夏文文献。','Yuanhao proclaimed Great Xia at Xingqing. War with Song led to negotiations over titles, annual gifts and trade.',
+      [[1038,'兴庆府城','建号大夏','Great Xia','兴庆府在今银川一带，是元昊称帝的政治中心。','The capital lay near Yinchuan.'],
+       [1041,'好水川一带','好水川之战','Haoshuichuan','任福所率宋军在六盘山一带遭遇夏军，战败。坐标概示战区。','Song forces under Ren Fu were defeated in this region.'],
+       [1044,'宋廷汴京','庆历和议','A settlement','此处标宋廷接受和议的政治中心，元昊并未因此赴汴京。','Kaifeng marks the Song court, not a visit by Yuanhao.']],
+      [0,'政','一位君主的两套称号','Titles across a frontier','元昊在国内称帝，在宋夏往来的文书里又接受夏国主的名号。读到不同称谓，可以先看发文者和收文者。庆历和议把名分、物资和边市放在一起谈，边境居民的交易也受它影响。','Yuanhao used an imperial style at home and a negotiated title in Song correspondence. The settlement also shaped material exchanges and frontier trade.']);
+    life('aguda','完颜阿骨打','Wanyan Aguda','beisong',['金','Jin founder'],[1068,1123],['金太祖','完颜旻','阿骨打'],'j2','金史/卷1',
+      '完颜阿骨打以完颜部为中心联合女真诸部，起兵反辽，建立金朝。他率军攻取辽上京，金军此后继续西进。辽朝最终覆亡时，继位的金太宗完颜吴乞买已在位一年有余。','Aguda united Jurchen groups and founded Jin. The Liao capital fell during his reign, but Liao survived him.',
+      [[1114,'宁江州一带','起兵攻辽','Revolt against Liao','金军前身在松花江流域攻取宁江州。古城位置取区域示意。','The Jurchens captured Ningjiang in the Songhua basin.'],
+       [1115,'阿什河流域','建国号金','Founding Jin','阿骨打称帝，改元收国。用今阿城一带标示金初核心区。','The Ashi basin marks the early Jin heartland.'],
+       [1120,'辽上京临潢府','攻入辽上京','Taking the Liao capital','这里与阿保机当年营建的皇都是同一座城。','This was the imperial city founded under Abaoji.']],
+      [2,'史','攻下一座上京，辽朝就结束了吗？','Did losing a capital end Liao?','辽有多座京城，天祚帝也能带着随从和军队移动。金军攻下临潢府后，战争又延续数年。把1120年的破城与1125年天祚帝被俘分开，才能看清两朝交替的过程。','Liao had several capitals and a mobile court. Its upper capital fell in 1120, five years before the last emperor was captured.']);
+    life('wanyanyong','完颜雍','Wanyan Yong','nansong',['金','Jin emperor'],[1123,1189],['金世宗','完颜乌禄'],'j7','j6',
+      '完颜雍在辽阳即位，改元大定。在以中都为统治中心的同时，他恢复会宁府的上京名号，重视女真语言文字的传习，晚年还回到女真故地。他的年号“大定”沿用了近三十年。','Emperor Shizong took the throne at Liaoyang. He maintained Zhongdu while restoring the title of Shangjing to Huining and supporting Jurchen learning.',
+      [[1161,'金东京辽阳府','辽阳即位','Accession','海陵王南征期间，完颜雍在东京辽阳府即位。','Yong took the throne at the eastern capital.'],
+       [1173,'金上京会宁府','复上京之名','Restoring a title','大定十三年七月，朝廷恢复会宁府上京称号。','Huining regained its title in the seventh month.'],
+       [1184,'金上京会宁府','巡幸故地','Return north','大定二十四年，金世宗巡幸上京。与十一年前的改名分读。','The emperor visited the old capital eleven years later.']],
+      [1,'政','上京复名，朝廷迁回去了吗？','Did the court move back?','金中都在今北京，金上京在今哈尔滨阿城。恢复上京称号，给旧都重新赋予礼仪地位。看到史书中的复字，还要追问恢复的是称号、机构还是实际驻地。','Restoration gave Huining renewed ceremonial standing. The central administration remained at Zhongdu, in today’s Beijing.']);
+    path('河源与赤岭','River headwaters and Red Ridge','从请婚、迎亲到遣使求书，沿唐蕃交往的文献重读两位公主的时代。','Two generations of Tang–Tibetan diplomacy through envoys, marriage and books.');
+    life('songtsen','松赞干布','Songtsen Gampo','tang',['吐蕃','Tibetan sovereign'],[617,650],['赞普','弃宗弄赞','弄赞'],'tang','tibet',
+      '松赞干布在青藏高原扩展吐蕃的政治势力，与唐朝既有战事，也多次遣使往来。文成公主入蕃前后，两地之间往来的还有翻译人员、传递书信的使臣和前往长安求学的贵族子弟。','Songtsen Gampo expanded his realm on the plateau. Military conflict and diplomacy connected his court to Tang, as did students and interpreters.',
+      [[638,'松州城外','松州交兵','Fighting at Songzhou','吐蕃兵临松州，唐军应战。此地在今四川松潘。','Tang and Tibetan forces fought near modern Songpan.'],
+       [641,'河源柏海一带','迎接文成公主','Meeting Wencheng','唐史记载赞普亲迎于柏海、河源一带。地图仅概示黄河源区。','Tang accounts place the reception near the Yellow River headwaters.'],
+       [650,'逻些一带','赞普更替','Succession','以吐蕃政治中心标示政权交接。松赞干布卒地不据此点判定。','The political centre marks succession, not a place of death.']],
+      [1,'史','河源的一场迎亲','A reception at the headwaters','文成公主由江夏王李道宗护送。唐史把柏海与河源并提，让我们知道两方在高原相迎。史书没有写出沿途每一处驿站，图上也只标出相迎的大致区域。','Li Daozong escorted the princess. The chronicles locate the reception near the headwaters but do not supply a complete itinerary.'],
+      ['生年有异说，650年卒','Birth disputed, died 650']);
+    life('ludongzan','禄东赞','Gar Tongtsen','tang',['吐蕃','Tibetan chief minister'],[640,667],['大相','噶尔·东赞域松','东赞'],'tibet','tang',
+      '禄东赞是松赞干布倚重的使臣和大相。他入唐请婚，曾与唐太宗当面问答。赞普去世、幼主继位后，他又长期主持政务，参与吐蕃向青海方向的扩展。唐代史书也称他为东赞。','A senior envoy under Songtsen Gampo, Gar Tongtsen later administered the realm during a royal minority.',
+      [[640,'唐廷长安','入唐请婚','Marriage embassy','贞观十四年，禄东赞奉赞普之命携礼入唐。','The envoy brought gifts to the Tang court.'],
+       [641,'唐廷长安','唐廷授官','A Tang title','唐廷授禄东赞右卫大将军。使臣受衔与在唐任职应分开理解。','A title accorded an envoy need not imply permanent service.'],
+       [650,'逻些一带','辅佐幼主','A child ruler','据唐史，赞普之孙年幼，国事委于禄东赞。以逻些概示朝廷。','The minister assumed responsibility for government.']],
+      [0,'史','先到长安的使臣','The envoy came first','先有贞观十四年入唐请婚，次年才有文成公主出发。两年的记载分别回答了谁提出婚约、谁护送公主。把禄东赞与李道宗的角色分清，就能读懂双方使团在这次交往中的分工。','The embassy of 640 preceded the journey of 641. Gar Tongtsen negotiated for Tibet, while Li Daozong escorted the princess for Tang.'],
+      ['生年未详，667年卒','Birth unknown, died 667']);
+    life('jinchengprincess','金城公主','Princess Jincheng','tang',['唐与吐蕃','Tang and Tibet'],[710,740],['唐宗室女'],'tang','hui',
+      '金城公主是雍王李守礼之女，由唐中宗抚养，嫁给吐蕃赞普赤德祖赞。她在吐蕃生活多年，借使团往来传递书信、求取典籍，也向唐廷提出在赤岭立碑的建议。','Raised at the Tang court, Jincheng married Tride Tsuktsen. Her correspondence concerned books, envoys and the border at Chiling.',
+      [[710,'始平县','始平饯别','Farewell at Shiping','唐中宗送至始平，命从臣赋诗。古县在今陕西兴平一带。','The emperor ordered farewell poems at Shiping, near Xingping.'],
+       [730,'唐廷长安','托使求书','A request for books','使者入唐，转达公主求取《毛诗》《礼记》等书的请求。标注收信一方。','Envoys carried her request for classical texts to Chang’an.'],
+       [733,'赤岭一带','请立界碑','A proposed boundary marker','《唐会要》记开元二十一年公主上言请立碑，图标取提议中的地点。','The marker locates the proposed monument, not a visit.']],
+      [0,'诗','奉和送金城公主适西蕃应制','Li Jiao’s farewell to Princess Jincheng','李峤奉命赋诗，开篇借汉代写唐廷，把赐婚写成一道庄重的诏命。到第三联，镜头忽然贴近车中人，乐曲带出离愁，路尘沾上妆容。结尾的花树留在故园。读完这首送别诗，再看公主后来主动求书、上言立碑的记载，还能看到诗人当时未能写到的人生。','Li Jiao moves from an imperial command to dust settling on a traveller’s face. The flowering tree left behind fixes the moment of farewell. Her later letters reveal a much longer diplomatic career.'],
+      ['生年未详，约739—740年卒','Birth unknown, died c. 739–740']);
+    path('洱海边的城与碑','Cities and inscriptions by Erhai','在太和城遗址与大理故城之间，分辨南诏、大理两段不同的历史。','Compare Nanzhao and Dali through a capital, an inscription and a map.');
+    life('piluoge','皮逻阁','Piluoge','tang',['南诏','Nanzhao ruler'],[697,748],['云南王','蒙归义','皮罗阁'],'zhao','https://dalidaily.dlzrm.cn/pad/202511/19/content_75751.html',
+      '皮逻阁是蒙舍诏首领。洱海周围分布着多个称诏的地方政权，他凭借自身力量与唐廷支持逐渐兼并诸诏，把统治中心从巍山一带移向洱海西岸。唐廷赐他名归义。','Piluoge expanded Mengshe with Tang support, bringing rival polities together and moving his centre north to Lake Erhai.',
+      [[738,'蒙舍诏故地','从蒙舍诏说起','Origins in Mengshe','图标回看今巍山一带的根基。兼并六诏经历多年。','Weishan marks the original base of a prolonged expansion.'],
+       [738,'唐廷长安','册封云南王','Royal investiture','唐廷封皮逻阁为云南王，赐名归义。标注授封的朝廷。','The Tang court granted a royal title and the name Guiyi.'],
+       [739,'南诏太和城','移治太和','Move to Taihe','取开元二十七年迁治之说，城址在今大理太和村附近。','The move is commonly dated to 739.']],
+      [2,'政','南诏为什么要向北迁？','Why move north?','从巍山向北，越过山口便到洱海盆地。太和城依苍山、临洱海，便于联系湖岸聚落。把蒙舍诏故地和新治所放在一张图上，可以看见统治中心如何随着政治版图的变化移动。','Moving from Weishan to the western shore brought the court closer to settlements around the lake and to the territories it had incorporated.']);
+    life('geluofeng','阁罗凤','Geluofeng','tang',['南诏','Nanzhao ruler'],[712,779],['国王','阁逻凤','阁罗风'],'zhao','stele',
+      '阁罗凤继皮逻阁掌南诏。与唐朝地方官的冲突扩大为战争后，他转而与吐蕃结盟。太和城留下的《南诏德化碑》，记录了南诏王廷如何向后人解释这次涉及唐、蕃、南诏三方的转折。','Geluofeng allied with Tibet following conflict with Tang. The Dehua inscription preserves the Nanzhao court’s explanation of the break.',
+      [[750,'云南郡一带','与唐地方官决裂','Rupture with Tang officials','南诏攻云南郡，太守张虔陀死。古郡治所在今祥云一带。','Nanzhao attacked the commandery near modern Xiangyun.'],
+       [751,'西洱河一带','唐军败于洱海地区','A defeat near Erhai','鲜于仲通领军进攻南诏，唐军败退。古称西洱河的水域不宜只照现代河道来读。','The campaign of Xianyu Zhongtong ended in defeat near Erhai.'],
+       [766,'南诏太和城','立德化碑','Dehua inscription','碑立于太和城，记录战争缘起和南诏方面的解释。','The inscription presents the Nanzhao court’s account.']],
+      [2,'史','一场战争，两种讲法','Two accounts of a war','读《新唐书》时，先圈出地方官、边将和朝廷的不同决定。再到碑前，看南诏如何追述历次交涉。碑文有向后来者解释自身选择的用意，正因如此，它保留了另一方怎样理解这场战争。','Compare the decisions of officials in the Tang history with the court’s defence of its choices on stone. Each source speaks to a different audience.'],
+      ['约712—779年','c. 712–779']);
+    life('duanxingzhi','段兴智','Duan Xingzhi','nansong',['大理','Dali ruler'],[1251,1260],['末代国王','摩诃罗嵯'],'yuan','元史/卷121',
+      '段兴智是大理国末代君主。蒙古军进入云南后，他的身份从国王变为参与地方治理的段氏首领。他与亲属入觐，后来又献图并条陈治民立赋的办法。段氏得以继续参与云南地方事务。','The last king of Dali later served under Mongol rule. He presented a map and proposals for local administration and taxation.',
+      [[1253,'大理都城一带','蒙古军入大理','Mongol conquest','忽必烈奉命南征，蒙古军攻入大理。图标概示城址。','Khubilai’s army entered the capital.'],
+       [1254,'昆泽一带','昆泽被俘','Capture at Kunze','《元史》卷一二一记被擒于昆泽，地望取今云南宜良一带概示。','The Yuan history places the capture at Kunze, near modern Yiliang.'],
+       [1256,'大理都城一带','献地图与治民建议','Map and proposals','《元史》以丙辰记献图。此点指向图议所涉地区，入觐地点未据此确定。','The marker denotes the territory discussed, not the audience site.']],
+      [2,'政','一张地图怎样成为治理建议？','A map and a proposal','《元史》把献地图和条奏治民立赋之法记在一起。山川道路之外，治理者还要知道各地居民如何组织、赋税怎样征收。段兴智的经历让我们看到，大理国结束以后，段氏对地方事务的影响仍在延续。','The chronicle pairs a map with proposals for taxes and administration. Local expertise continued to matter after the kingdom fell.'],
+      ['生年未详，约1260年卒','Birth unknown, died c. 1260']);
+  }
+
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
     path.keys.sort((a,b)=>chapterYear(a)-chapterYear(b));

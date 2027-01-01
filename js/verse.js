@@ -1751,7 +1751,13 @@ window.ATLAS_VERSE = {
     const annotated=window.ATLAS_POEMS[r.title];
     if(annotated)works[r.title]={...annotated,author:annotated.author||people.get(r.person)};
   }
+  works['奉和送金城公主适西蕃应制']={
+    author:'李峤',source:'https://zh.wikisource.org/wiki/全唐詩/卷058',
+    lines:['汉帝抚戎臣，丝言命锦轮。','还将弄机女，远嫁织皮人。','曲怨关山月，妆消道路尘。','所嗟秾李树，空对小榆春。'],
+    note:'据《全唐诗》卷五十八全录，繁转简。李峤奉诏所作，诗中称谓带有唐代宫廷视角。'
+  };
   const related={
+    'jinchengprincess-710':['奉和送金城公主适西蕃应制'],
     'wangyangming-1508':['泛海'],
     'qijiguang-1563':['望阙台'],
     'mahuan-1431':['瀛涯胜览纪行诗'],

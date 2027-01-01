@@ -86,7 +86,7 @@
   const t = (a, zh, en) => a.locale === 'en' ? en : a._zh(zh);
   const name = (a,p) => t(a,p.zh,p.en);
   const desc = (a,p) => t(a,p.courtesyZh,p.courtesyEn);
-  const eraName = (a,p) => p.key==='mozi'?t(a,'春秋战国之际','Early Warring States'):p.dynastyKey==='chunqiu'?(p.span?.[1]<-1046?t(a,'商','Shang dynasty'):p.span?.[1]<-770?t(a,'西周','Western Zhou'):t(a,'春秋','Spring and Autumn era')):a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
+  const eraName = (a,p) => p.realm?t(a,...p.realm):p.key==='mozi'?t(a,'春秋战国之际','Early Warring States'):p.dynastyKey==='chunqiu'?(p.span?.[1]<-1046?t(a,'商','Shang dynasty'):p.span?.[1]<-770?t(a,'西周','Western Zhou'):t(a,'春秋','Spring and Autumn era')):a.dynastyName(a.dynasties.find(d => d.key === p.dynastyKey));
   const note = a => t(a,'人物卡使用历史照片、传世画像或示意插画。连线按史事地点顺序示意，部分事件仅与人物相关，不能据此认定本人到访或会面。','Portraits include historical photos and illustrative artwork. Connections show event locations, not verified journeys or meetings.');
   function face(a,p) {
     const {i,src,crop} = portraits.get(p.key) || {i:-1};
@@ -471,7 +471,7 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands);
         kangzhanGroup.hidden=!start.kangzhan;
         mingjiangGroup.hidden=!start.mingjiang;
         wenrenGroup.hidden=!start.wenren;
@@ -497,7 +497,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -532,6 +532,10 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.borderlands){
+        topicLinks.replaceChildren(chronicleLink(a,'northlands'),chronicleLink(a,'snowroad'));
+        panel.append(el('small','cj-volume-note',tr('按同时期的时间轴分段检索，政权见人物署名。地图标注史事关联地，含使者目的地与文书所指区域。','Search uses contemporary timeline bands. Labels give affiliations. Points can mark an envoy’s destination or a region discussed in a document.')));
+      }
       if(currentBatch?.kangzhan){
         topicLinks.replaceChildren(chronicleLink(a,'kangzhan1'),chronicleLink(a,'kangzhan2'));
         const kz41=[['zhangzizhong-1940','zuoquan-1942','daianlan-1942'],['zhangzizhong-1940','jiangjieshi-1937','meiyiqi-1938'],['zuoquan-1942','daianlan-1942','maozedong-1935']];
@@ -1571,8 +1575,8 @@
     if(idx<0)return[];
     return qy.bios.slice(qy.parts[idx].portrait,qy.parts[idx+1]?.portrait??qy.bios.length).map(b=>b.person);
   };
-  const femaleSet=new Set([...window.ATLAS_WOMEN.bios.map(b=>b.person),'wuzetian','fenghou','liuxijun','jieyou','fengliao','wangzhaojun','xiedaoyun','wencheng','huangdaopo','guandaosheng','wangzhenyi','wujianxiong','xifuren','lianghongyu','qinliangyu','linhuiyin','linqiaozhi','zhangailing','zhuowenjun','fuhao','xishi']);
-  const frontierSet=new Set([...window.ATLAS_HAN.bios.map(b=>b.person),...qyPartKeys('han').slice(0,9),'jianzhen','faxian','xuanzang','wencheng','wangzhaojun','ganying','chencheng','changshuhong','yeluchucai','marcopolo','yiheimishi','batu','zhenghe','wangjinghong','mahuan','feixin','qijiguang','yudayou','huzongxian','tanlun','xuxiake','zhengchenggong','shilang','linzexu','zuozongtang','fengzicai','kumarajiva']);
+  const femaleSet=new Set(['xiaochuo','jinchengprincess',...window.ATLAS_WOMEN.bios.map(b=>b.person),'wuzetian','fenghou','liuxijun','jieyou','fengliao','wangzhaojun','xiedaoyun','wencheng','huangdaopo','guandaosheng','wangzhenyi','wujianxiong','xifuren','lianghongyu','qinliangyu','linhuiyin','linqiaozhi','zhangailing','zhuowenjun','fuhao','xishi']);
+  const frontierSet=new Set([...qyPartKeys('borderlands'),...window.ATLAS_HAN.bios.map(b=>b.person),...qyPartKeys('han').slice(0,9),'jianzhen','faxian','xuanzang','wencheng','wangzhaojun','ganying','chencheng','changshuhong','yeluchucai','marcopolo','yiheimishi','batu','zhenghe','wangjinghong','mahuan','feixin','qijiguang','yudayou','huzongxian','tanlun','xuxiake','zhengchenggong','shilang','linzexu','zuozongtang','fengzicai','kumarajiva']);
   const sciSet=new Set([...qyPartKeys('liangdan'),...qyPartKeys('baigong').slice(0,7),'libing','huatuo','yixing','caixiang','tanqixiang','luban','zhangheng','cailun','zuchongzhi','lidaoyuan','shenkuo','guoshoujing','lishizhen','huangdaopo','wangzhenyi','wujianxiong','zhantianyou','zhangjian','houdebang','maoyisheng','lisiguang','zhukezhen','liangsicheng','linhuiyin','hualuogeng','jicheng']);
   const artSet=new Set([...qyPartKeys('baigong').slice(7),...qyPartKeys('wenyi').slice(7),...qyPartKeys('xiqu').filter(k=>!['shinaian','luoguanzhong','wuchengen','fengmenglong'].includes(k)),'xiaoyoumei','abing','caiyong','zhangsengyou','yushinan','luji','liugongquan','hezhizhang','caixiang','mifu','ligonglin','shenzhou','wenzhengming','xuwei','dongqichang','boya','wangxizhi','wangxianzhi','gukaizhi','zongbing','yanzhenqing','zhaomengfu','guandaosheng','zhuda','zhengbanqiao','jikang','ruanji','ruanxian','caiyan','guanhanqing','mazhiyuan','baipu','kongshangren']);
   const thoughtSet=new Set([...qyPartKeys('sijia'),...qyPartKeys('yuelv').filter(k=>!['xiaoyoumei','abing'].includes(k)),'zuoqiuming','fusheng','konganguo','yanguang','marong','yangxiong','caiyong','zhanghua','luji','luyun','ludeming','kongyingda','yixing','jianzhen','shaoyong','lvzuqian','chenliang','yeshi','chenyuan','chenyinke','lvsimian','qianmu','gujiegang','feixiaotong','tanqixiang','zhougong','yanhui','zengzi','zigong','zhouwenwang','likui','guiguzi','huishi','gongsunlong','lujia','sanghongyang','luzhi','liuhui','wangbi','guopu','mozi','mengzi','zhuangzi','lvbuwei','dongzhongshu','simaqian','bangu','banzhao','zhengxuan','chenshou','gehong','kumarajiva','huiyuan','fanye','liuxie','xiaotong','shenyue','xuanzang','hanyu','liuzongyuan','simaguang','songlian','wangyangming','huangzongxi','guyanwu','wangfuzhi','jiyun','weiyuan','yanfu','kangyouwei','liangqichao','caiyuanpei','wangguowei','chenduxiu','hushi','lidazhao','meiyiqi','zhangboling','wenyiduo','qianzhongshu']);
@@ -1810,6 +1814,16 @@
     return p;
   }
   const chronicleMeta={
+    northlands:{script:['js/borderlands.js','vBorderlands','ATLAS_BORDERLANDS'],
+      people:['abaoji','xiaochuo','yelulongxu','liyuanhao','aguda','wanyanyong'],
+      title:['长城南北·千年草原与中原','Steppe and plain across the Great Wall'],seal:['塞北','NORTH'],peer:'snowroad',
+      tabs:{huangdu:['契丹皇都','Khitan'],chanyuan:['澶渊','Chanyuan'],hexia:['西夏','Xia'],ashihe:['金初','Early Jin'],huining:['会宁','Huining']},
+      intro:['918—1184 · 从契丹皇都到女真故地，两座上京在哪里？沿着盟约、文书与旧城寻找答案。','918–1184 · Follow treaties, scripts and city sites to distinguish the two upper capitals.']},
+    snowroad:{script:['js/borderlands.js','vBorderlands','ATLAS_BORDERLANDS'],
+      people:['songtsen','ludongzan','wencheng','jinchengprincess','piluoge','geluofeng','duanxingzhi'],
+      title:['雪域天路·唐蕃交往与西南山河','Tibet, Tang and the southwest'],seal:['雪域','WEST'],peer:'northlands',
+      tabs:{heyuan:['河源','Headwaters'],luoxie:['逻些','Lhasa'],chiling:['赤岭','Chiling'],erhai:['洱海','Erhai'],dali:['大理','Dali']},
+      intro:['638—1256 · 从河源迎亲到大理献图。读一首送别诗，再听一方石碑讲述南诏的选择。','638–1256 · From a highland reception to a map of Dali, read a farewell poem and a Nanzhao inscription.']},
     liaodong:{script:['js/jiashen.js','vJiashen','ATLAS_TRANSITION'],years:[1619,1621,1626,1629,1631,1641,1642],people:['yanghao','nurhaci','maowenlong','sunchengzong','yuanchonghuan','huangtaiji','zudashou','dorgon','hongchengchou','wusangui'],title:['辽东攻防演变图','The Liaodong front'],seal:['辽东','NE'],peer:'jiashen',intro:['1619—1642 · 选年份看战场，点头像旁的编号切换地点。','Select a year, then choose a site.']},
     jiashen:{script:['js/jiashen.js','vJiashen','ATLAS_TRANSITION'],people:['lizicheng','shunzhi','chongzhen','dorgon','wusangui','hongguang','hongchengchou','zhangxianzhong','shikefa'],title:['甲申纪事 · 十二个月','1644 · Twelve lunar months'],seal:['甲申','1644'],peer:'liaodong',calendar:true,intro:['1644 · 按传统历法分月，岁末跨入公历1645年。','Lunar months. The last extends into Gregorian 1645.']},
     nanming:{script:['js/nanming.js','vNanming','ATLAS_NANMING'],people:['hongguang','shikefa','longwu','zhanghuangyan','yongli','qushisi','lidingguo','sunkewang'],title:['南明山河流亡图','Southern Ming courts & frontiers'],seal:['南明','SM'],peer:'taiwan',tabs:{hongguang:['弘光','Hongguang'],longwu:['隆武·鲁','Longwu/Lu'],yuegui:['绍武·永历','Shaowu/YL'],daxi:['桂林·联明','Guilin/SW'],burma:['昆明·缅甸','Burma']},intro:['1644—1662 · 按政权与阶段切换视角。闽浙、粤桂曾多朝并立，勿将不同朝廷驻地连成单人逃亡线。','Switch by court and phase. Rival regimes overlapped; sites are not one continuous escape track.']},
@@ -1877,7 +1891,7 @@
     const tr=(z,e)=>t(a,z,e),calendar=!!meta.calendar,frames=srcData[key];
     if(focusPerson){
       const hits=frames.flatMap(([date,,,rows],i)=>rows.map(([,who],j)=>({date,i,j,who}))).filter(x=>x.who===focusPerson);
-      const hit=hits.find(x=>key==='liaodong'&&x.date===focusYear)||hits[0];
+      const hit=hits.find(x=>(frames[x.i][3][x.j][5]??x.date)===focusYear)||hits[0];
       if(hit){index=hit.i;selected=hit.j;}
     }
     if(index<0||index>=frames.length)index=0;
@@ -1967,6 +1981,9 @@
         });
         const person=button(name(a,p)+' · '+tr('读小传','Life')+' ›','cj-link',()=>biography(a,p));
         detail.replaceChildren(el('strong','',(k+1)+' · '+tr(...srcData.places[siteId])),el('p','',tr(z,e)),person,cite(a,src[2],tr(...src)));
+        if(who==='jinchengprincess'&&rows[k][5]===710){
+          detail.append(button(tr('李峤 · 读全诗与赏析 ›','Full poem and commentary ›'),'cj-link',()=>read(a,p,chapters.get('jinchengprincess-710'))));
+        }
         prior.disabled=i===0&&k===0;next.disabled=i===frames.length-1&&k===rows.length-1;
         share.href='?'+key+'='+date+'&stop='+(k+1)+(['en','zh-tw'].includes(a.locale)?'&lang='+a.locale:'');
       }
@@ -1995,12 +2012,13 @@
       const stops=[];
       let focusIdx=0;
       chosenFrames.forEach(([d,zhF,enF,rows],fi)=>{
-        const rawYear=parseFrameYear(meta,d,zhF);
-        const mapYear=Math.max(a.minYear,Math.min(a.maxYear,rawYear));
+        const frameYear=parseFrameYear(meta,d,zhF);
         const realPhaseIdx=phaseOnly?index:fi;
         const pTagZh=period(d);
         const pTagEn=meta.calendar?'M'+d:meta.tabs?.[String(d)]?.[1]||String(d);
-        rows.forEach(([siteId,who,ref,z,e],rj)=>{
+        rows.forEach(([siteId,who,ref,z,e,pointYear],rj)=>{
+          const rawYear=Number.isInteger(pointYear)?pointYear:frameYear;
+          const mapYear=Math.max(a.minYear,Math.min(a.maxYear,rawYear));
           if(realPhaseIdx===index&&rj===selected)focusIdx=stops.length;
           const [placeZh,placeEn,lon,lat]=srcData.places[siteId];
           const whoObj=byKey.get(who);
@@ -2480,6 +2498,8 @@
     {id:'kangqian',cat:'war'},
     {id:'qingjiang',cat:'war'},
     {id:'jindai',cat:'war'},
+    {id:'northlands',cat:'war'},
+    {id:'snowroad',cat:'sea'},
     {id:'kangzhan1',cat:'war'},
     {id:'kangzhan2',cat:'war'},
     {id:'lianda',cat:'war'},
