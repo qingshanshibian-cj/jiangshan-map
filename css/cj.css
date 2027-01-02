@@ -1045,3 +1045,16 @@ html[data-theme="dark"] .ep-battle .ep-actions {color:#91d3ff}
 .qs-lab label {display:flex;align-items:center;gap:10px}
 .qs-lab input {min-width:60px;flex:1;accent-color:#267776;height:28px}
 .qs-lab output {font-weight:bold;font-variant-numeric:tabular-nums;text-align:center}
+
+.med-check {border-inline-start:3px solid #548e80;background:#699b8b12;border-radius:4px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.65}
+.med-check strong {display:block}
+.med-check button {margin:6px 8px 0 0;border:1px solid #689b9077;padding:6px 10px;border-radius:8px}
+.med-check button[aria-pressed=true] {color:white!important;background:#17635d!important}
+.med-check p {margin:6px 0 0}
+.med-check p:empty {margin:0}
+.med-check a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+.med-inset {border:1px solid #689b9077;border-radius:8px;margin:10px auto;padding:12px;font-size:14px;line-height:1.6}
+.med-inset summary {cursor:pointer;font-weight:600}
+.med-inset .cj-early-chart {max-width:640px;margin:12px auto}
+.med-inset .cj-early-pin[aria-pressed=true] {background:#a84326}
+.med-inset p {margin:6px 0}

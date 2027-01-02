@@ -389,7 +389,7 @@
       ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
       ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
       ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries'],
-      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing'],['边塞名将','Generals (50 Maps)'],['抗战将星','WWII Fronts']
+      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing'],['边塞名将','Generals (50 Maps)'],['抗战将星','WWII Fronts'],['万里边疆','Frontiers'],['星辰大海','Stars and seas'],['医道千秋','Medicine']
     ];
     const partBands=[
       ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
@@ -471,7 +471,7 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine);
         kangzhanGroup.hidden=!start.kangzhan;
         mingjiangGroup.hidden=!start.mingjiang;
         wenrenGroup.hidden=!start.wenren;
@@ -497,7 +497,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -532,6 +532,11 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.medicine){
+        topicLinks.replaceChildren(chronicleLink(a,'medline'),chronicleLink(a,'herbways'));
+        panel.append(el('small','cj-volume-note',tr('医史阅读 · 录入第700位人物。图点兼标文献所述地域、任地和刊书背景。古代病名和医说仅供历史阅读。','Medical history · 700 lives. Markers include places mentioned in texts and publishing contexts. Historical accounts are for study only.')));
+        if(i===currentBatch.route+2)panel.append(textButton(a,'寻隐者不遇'));
+      }
       if(currentBatch?.skies){
         topicLinks.replaceChildren(chronicleLink(a,'skywatch'),chronicleLink(a,'surveyworks'));
         if(i===currentBatch.route+3)panel.append(voyageLink(a,7),textButton(a,'旅夜书怀'),textButton(a,'六月二十日夜渡海'));
@@ -1818,6 +1823,16 @@
     return p;
   }
   const chronicleMeta={
+    medline:{script:['js/medicine.js','vMedicine','ATLAS_MEDICINE'],
+      people:['chunyuyi','huangfumi','chaoyuanfang','wangtaotang','wangweiyi','qianyi','zhuzhenheng','wuyouxing','wutang','wangqingren','wuliande'],
+      title:['杏林千秋·中国医学传承图谱','Passing on medical knowledge'],seal:['杏林','CARE'],peer:'herbways',
+      tabs:{cases:['诊籍','Cases'],bronze:['铜人','Bronze'],mentor:['师承','Mentors'],outbreak:['疫区','Outbreak'],records:['记录','Records']},
+      intro:['从仓公的诊籍到奉天的会议记录，医者如何让后人读懂自己的观察？每幕附一道史料辨读题。古代医说仅供医史阅读。','How did observations reach later readers? Compare case notes, bronze figures and conference records. Historical study only.']},
+    herbways:{script:['js/medicine.js','vMedicine','ATLAS_MEDICINE'],
+      people:['sujing','tangshenwei','husihui','zhaoxuemin','wuqijun','wangdayuan','gongzhen','mahuan','lishizhen'],
+      title:['本草山河·药物地理与丝路交流','Materia medica and Silk Road exchange'],seal:['本草','HERB'],peer:'medline',
+      tabs:{scroll:['敦煌','Texts'],pepper:['海路','Ports'],court:['贡茶','Tea'],regions:['产地','Origins'],leaf:['名实','Names']},
+      intro:['敦煌写本里的胡椒，海船上的香料，元廷书里的江南茶。看清产地、集散地与记述地点，避免把它们连成一条虚构的商路。','Compare Dunhuang texts, sea cargo and court tea records. Places of origin, exchange and writing are distinct.']},
     skywatch:{script:['js/skies.js','vSkies','ATLAS_SKIES'],
       people:['susong','wangxun','guoshoujing','lizhizao','xuguangqi','verbiest','meiwending'],
       title:['仰观天象·中国古代天文与历法','Reading the sky · Astronomy and calendars'],seal:['观天','SKY'],peer:'surveyworks',
@@ -1897,6 +1912,46 @@
       if(!chronicleMeta[key].people.includes(person))continue;
       container.append(chronicleLink(a,key,-1,-1,person,year));
     }
+  }
+  function tradeInset(a,{ports,sources},tr){
+    const box=el('details','med-inset');
+    box.append(el('summary','',tr('打开海路对照图 · 椒园、转运港与宋代船货','Open sea map · Gardens, markets and cargo')),
+      el('small','',tr('选一处查看史料。三处所据时代和货物不同，不连作同一航程。','Select a site. These sources concern different periods and goods, not a single voyage.')));
+    const chart=el('div','cj-early-chart'),canvas=el('canvas',''),nav=el('div','chron-list'),note=el('div','');
+    note.setAttribute('aria-live','polite');
+    canvas.width=780;canvas.height=318;
+    const ctx=canvas.getContext('2d');
+    ctx.translate(-60,-540);
+    box.append(chart,nav,note);
+    function showPort(i){
+      const pos=drawSites(ctx,ports,i,true,false,tr);
+      const [z,e,url]=sources[ports[i].ref];
+      note.replaceChildren(el('p','',tr(...ports[i].note)),cite(a,url,tr(z,e)));
+      if(!chart.childElementCount){
+        chart.append(canvas);
+        pos.forEach(([x,y],j)=>{
+          const title=(j+1)+' · '+tr(...ports[j].name);
+          const pin=button(String(j+1),'cj-early-pin',()=>showPort(j));
+          pin.setAttribute('aria-label',title);
+          pin.style.left=(x-60)/7.8+'%';pin.style.top=(y-540)/3.18+'%';
+          chart.append(pin);nav.append(button(title,'cj-link',()=>showPort(j)));
+        });
+      }
+      [...nav.children].forEach((b,j)=>{
+        b.setAttribute('aria-pressed',String(i===j));
+        chart.children[j+1].setAttribute('aria-pressed',String(i===j));
+      });
+    }
+    box.ontoggle=async()=>{
+      if(!box.open||chart.childElementCount)return;
+      try{
+        await ensureScript('js/coast.js','vCoast','ATLAS_COAST');
+        showPort(0);
+      }catch{
+        note.textContent=tr('海岸线加载失败，收起后重试。','Cannot load coastlines. Close and reopen to retry.');
+      }
+    };
+    return box;
   }
   async function chronicle(a,key,index=0,selected=0,focusPerson=null,focusYear=null){
     a.stopAutoplay();
@@ -1995,6 +2050,10 @@
         });
         const person=button(name(a,p)+' · '+tr('读小传','Life')+' ›','cj-link',()=>biography(a,p));
         detail.replaceChildren(el('strong','',(k+1)+' · '+tr(...srcData.places[siteId])),el('p','',tr(z,e)),person,cite(a,src[2],tr(...src)));
+        if(srcData.exercise){
+          const entry=forPerson(p).find(r=>r.year===rows[k][5]&&r.siteHint===siteId);
+          if(entry)detail.append(button(tr('延伸阅读 · ','Read · ')+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,p,entry)));
+        }
         if(who==='jinchengprincess'&&rows[k][5]===710){
           detail.append(button(tr('李峤 · 读全诗与赏析 ›','Full poem and commentary ›'),'cj-link',()=>read(a,p,chapters.get('jinchengprincess-710'))));
         }
@@ -2009,6 +2068,12 @@
         pins.push(pin);map.append(pin);
         list.append(button(label,'cj-link',()=>pick(k)));
       });
+      if(srcData.exercise){
+        page.querySelector('.med-check')?.remove();
+        stage.after(srcData.exercise(date,tr));
+        page.querySelector('.med-inset')?.remove();
+        if(date==='pepper'&&srcData.ports)stage.after(tradeInset(a,srcData,tr));
+      }
       pick(rows[j]?j:0);
     }
     function parseFrameYear(meta,date,zh){
@@ -2093,6 +2158,7 @@
     page.append(el('small','cj-volume-note',intro),tabs,caption,projectBar,stage,
       el('small','cj-volume-note',tr('编号为阅读顺序，引线指向地点，头像指关联人物。古地按今地概示，底图为现代中国省界，不表示当时疆域。','Numbers show reading order, portraits related people. Approximate sites on modern provincial outlines.')),
       chronicleLink(a,meta.peer),allHubBtn);
+    if(key==='herbways')page.append(textButton(a,'寻隐者不遇'),voyageLink(a,7));
     if(srcData.lab){
       page.insertBefore(srcData.lab(key,tr),projectBar);
       page.append(textButton(a,key==='skywatch'?'旅夜书怀':'六月二十日夜渡海'));
@@ -2521,6 +2587,7 @@
     {id:'kangqian',cat:'war'},
     {id:'qingjiang',cat:'war'},
     {id:'jindai',cat:'war'},
+    {id:'medline',cat:'science'}, {id:'herbways',cat:'science'},
     {id:'skywatch',cat:'science'}, {id:'surveyworks',cat:'science'},
     {id:'northlands',cat:'war'},
     {id:'snowroad',cat:'sea'},

@@ -1316,3 +1316,12 @@ window.ATLAS_CONNECTIONS.push(
   {year:1705,who:['meiwending','kangxi'],kind:'历算',title:'德州舟中问答',
     body:'康熙南巡回銮，召梅文鼎在德州舟中讨论数学。地图以运河河段概示。',en:'Kangxi discussed mathematics with Mei aboard a boat at Dezhou.',url:window.ATLAS_QUNYING.skiesSources.mei[2]}
 );
+
+window.ATLAS_CONNECTIONS.push(
+  {year:-167,who:['chunyuyi','hanwendi'],kind:'上书',title:'缇萦上书与文帝诏令',
+    body:'淳于意获罪，女儿缇萦上书。文帝下诏议除肉刑。纪年取《汉书·刑法志》，《史记》本传另有异文。',en:'The petition by Chunyu Yi’s daughter is dated here by the Hanshu. The Shiji differs.',url:'https://zh.wikisource.org/wiki/漢書/卷023'},
+  {year:659,who:['sujing','liji'],kind:'修书',title:'共同修订《新修本草》',
+    body:'苏敬上表建议校订本草，李勣等参与。苏颂在北宋回顾这一经过时写作苏恭、李世勣。',en:'Su Jing and Li Ji participated in the Tang revision later described by Su Song.',url:window.ATLAS_QUNYING.medicalSources.li2[2]},
+  {year:1027,who:['wangweiyi','songrenzong'],kind:'制器',title:'铜人呈入朝廷',
+    body:'王惟一参与研制的两具铜人铸成，由翰林医官院呈给宋仁宗，供教学与校验之用。',en:'The court medical office presented the two bronze teaching figures to Emperor Renzong.',url:window.ATLAS_QUNYING.medicalSources.wang0[2]}
+);

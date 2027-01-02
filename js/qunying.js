@@ -6393,6 +6393,187 @@
       ['生卒年未详，1431—1434年事迹可考','Documented 1431–34']);
   }
 
+  // XLIV. Dated texts often describe distant places. Keep them as separate
+  // event markers and retain a period label for undated biographical stops.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,medicine:true,
+    title:['医道千秋·悬壶济世与本草山河','Medicine through the ages · Physicians and materia medica']});
+  {
+    const refs=v.medicalSources={
+      chun0:["《史记·扁鹊仓公列传》","Records of the Grand Historian","https://zh.wikisource.org/zh-hant/史記/卷105"],
+      han0:["《汉书·刑法志》","History of Han","https://zh.wikisource.org/wiki/漢書/卷023"],
+      jin0:["《晋书·皇甫谧传》","History of Jin","https://zh.wikisource.org/wiki/晉書/卷051"],
+      huang0:["灵台县·皇甫谧与《针灸甲乙经》","Lingtai County","https://www.lingtai.gov.cn/zjlt/tscy/zyky/ZYCC/art/2022/art_c4192e1705ef46e0ae29bef1d577a570.html"],
+      chao21:["北京中医药大学博物馆·巢元方","BUCM Museum","https://bowuguan.bucm.edu.cn/kpzl/ysmt/36796.htm"],
+      wt2:["王焘《外台秘要方序》","Wang Tao’s preface","https://zh.wikisource.org/zh-hant/外台秘要方序"],
+      wt1:["《郡斋读书志》卷十五","Junzhai bibliography","https://zh.wikisource.org/zh-hant/郡齋讀書志/卷十五"],
+      wang0:["北京市中医药管理局·针灸铜人","Beijing TCM Administration","https://zyj.beijing.gov.cn/dwjlxxw/whcb/202207/t20220725_2778987.html"],
+      qss1:["《钱仲阳传》","Life of Qian Yi","https://zh.wikisource.org/wiki/小兒藥證真訣/錢仲陽傳"],
+      qian21:["中国医药信息查询平台·《小儿药证直诀》","Chinese medical bibliography","https://www.dayi.org.cn/classics/100054"],
+      tan0:["中国国家博物馆·《证类本草》","National Museum of China","https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254038.shtml"],
+      tang0:["上海市文旅局·珍贵古籍名录","Shanghai rare books","https://whlyj.sh.gov.cn/wbzx/20241224/3d0f9ebecad84e3b91fabe86c0ab6284.html"],
+      dan1:["《丹溪心法》所附传记","Danxi Xinfa","https://zh.wikisource.org/zh-hant/丹溪心法"],
+      zhu0:["浙江历史名人辞典·朱震亨","Zhejiang Archives","https://zjdy.zjdafw.gov.cn/art/2012/9/12/art_25_11347.html"],
+      su0:["北京市中医药管理局·唐代官修本草","Beijing TCM Administration","https://zyj.beijing.gov.cn/dwjlxxw/whcb/202205/t20220516_2711556.html"],
+      li2:["苏颂《苏魏公文集》卷六十五","Collected works of Su Song","https://zh.wikisource.org/zh-hant/蘇魏公文集_(四庫全書本)/卷65"],
+      hu0:["北京妇联·卫生防疫科普","Beijing Women’s Federation","https://study.bjwomen.gov.cn/thought/knowledge/2021/12/31/1849.shtml"],
+      diet0:["《饮膳正要·料物》","Yinshan Zhengyao · Spices","https://zh.wikisource.org/wiki/飲膳正要/料物"],
+      zhao0:["国家中医药博物馆·赵学敏","National Museum of TCM","https://www.nmtcm.cn/stars_detail/234.html"],
+      book0:["赵学敏《本草纲目拾遗》序","Zhao’s preface","https://zh.wikisource.org/zh/本草綱目拾遺/序"],
+      wuqi0:["云南地方志·吴其濬","Yunnan gazetteer","https://yndzj.gov.cn/yndzj/zts/ztcs/_302606/730593/index.html"],
+      qing0:["中国农业历史与文化·吴其濬","Agricultural history","https://agri-history.ihns.ac.cn/agriculturists/wqr.htm"],
+      wei0:["吴有性《温疫论》自序","Wu Youxing’s preface","https://zh.wikisource.org/wiki/溫疫論/自序"],
+      wu1:["苏州市地方志·苏州中医","Suzhou gazetteer","https://dfzb.suzhou.gov.cn/dfzb/szdq/202208/093bc3836fb9477e881225487ecc6ca1.shtml"],
+      wutang0:["淮安区政府·吴瑭","Huai’an District","https://www.zghaq.gov.cn/col/818_381266/art/17749728/17772772633675lMHIqpR.html"],
+      wutang3:["淮安政协·温病条辨","Huai’an historical studies","https://zx.huaian.gov.cn/col/14066_664815/art/m/16960896/1698044036821nBzpFhke.html"],
+      wy0:["王清任《医林改错》卷上","Correcting Medical Errors","https://zh.wikisource.org/zh-hant/醫林改錯/卷上"],
+      wy20:["中国医药信息查询平台·《医林改错》","Chinese medical bibliography","https://www.dayi.org.cn/classics/100089"],
+      wood1:["北京大学公共卫生学院·伍连德","Peking University","https://sph.pku.edu.cn/info/1039/4658.htm"],
+      wul1:["北京妇联·肺鼠疫与伍氏口罩","Beijing Women’s Federation","https://study.bjwomen.gov.cn/thought/knowledge/2021/12/17/1758.shtml"],
+      hai1:["《诸蕃志》卷下·乳香","Zhu Fan Zhi · Frankincense","https://zh.wikisource.org/zh-hant/諸蕃志/卷下"],
+      silk20:["《本草纲目》果之四·胡椒","Bencao Gangmu · Pepper","https://zh.wikisource.org/zh-hant/本草綱目/果之四"],
+      tea2:["《饮膳正要·诸般汤煎》","Yinshan Zhengyao · Tea","https://zh.wikisource.org/wiki/飲膳正要/諸般湯煎"],
+      ztea0:["《本草纲目拾遗》茶类","Zhao on tea","https://zh.wikisource.org/zh-hant/本草綱目拾遺"],
+      chtext0:["《诸病源候论》","Treatise on the Origins of Diseases","https://zh.wikisource.org/zh-hant/諸病源候論"],
+      land0:["敦煌文博会·敦煌科技史印迹","Dunhuang cultural expo","https://www.gswbj.gov.cn/a/2023/06/27/17620.html"],
+      sea20:["泉州市博物馆·海洋考古","Quanzhou Museum","https://www.qzbwg.cn/exhibitiondetil/2c908084753f6fda0175405d502603d6/"],
+      tan2:["国家中医药博物馆·唐慎微","National Museum of TCM","https://www.nmtcm.cn/ss/p/13.html"],
+      song0:["北京中医药大学博物馆·王惟一","BUCM Museum · Wang Weiyi","https://bowuguan.bucm.edu.cn/kpzl/ysmt/30248.htm"],
+      tian0:["中国医药信息查询平台·《温病条辨》","Wenbing Tiaobian","https://www.dayi.org.cn/classics/100051"]
+    };
+    const headings={
+      chunyuyi:['阳庆授业','Studying with Yang Qing','诊籍留存','Case records','缇萦上书','A petition'],
+      huangfumi:['安定籍贯','Family origins','徙居新安','Moving to Xin’an','编次旧籍','Collating sources'],
+      chaoyuanfang:['官修医书','Court compilation','江东水土','Jiangdong in the text','岭南水土','Lingnan in the text'],
+      wangtaotang:['馆阁阅书','At the academy','贬守房陵','Fangling post','自序记任地','A posting in the preface'],
+      wangweiyi:['图经刊行','Printed manual','铸成铜人','Bronze models','刻石立壁','Stone panels'],
+      qianyi:['郓州家世','Family origins','医名初显','Early practice','应召入京','Court service'],
+      tangshenwei:['蜀州世医','Medical family','移居华阳','Life in Huayang','大观重订','Revised edition'],
+      zhuzhenheng:['丹溪之名','The Danxi name','外出访师','Seeking a teacher','从罗知悌学','Study under Luo'],
+      sujing:['建议修书','Revision proposed','官书修成','Court edition','写本对读','Manuscript comparison'],
+      husihui:['末茶产地','Powdered tea','茶芽产地','Tea buds','进呈饮膳正要','Court presentation'],
+      zhaoxuemin:['引录茶名','Citing tea records','龙井采时','Harvest time','自序署年','Dated preface'],
+      wuqijun:['固始乡里','Native district','廷试第一','Palace examination','归里察物','Local observations'],
+      wuyouxing:['自序记山东','Shandong in the preface','自序记浙江','Zhejiang in the preface','温疫论成书','Publication'],
+      wutang:['山阳故里','Native county','京师行医','Medical practice','刊刻问世','Publication'],
+      wangqingren:['质疑旧图','Questioning diagrams','奉天见闻','Fengtian account','京邸署书','Signed in Beijing'],
+      wuliande:['军医教育','Medical teaching','东北防疫','Field investigation','主持国际会议','Chairing the conference']
+    };
+    function life(id,zh,en,era,span,role,roleEn,aliases,keys,bio,bioEn,rows,essay,dates){
+      const [index,title,titleEn,body,bodyEn]=essay;
+      const [year,site,english,,,,,period]=rows[index];
+      const [lead,,url]=refs[keys[0]],extra=refs[keys[1]][2];
+      const i=v.bios.length-v.parts.at(-1).portrait;
+      const portrait={sheet:44,crop:[i%4*313.5,Math.floor(i/4)*313.5,313.5,1254,1254]};
+      const stops=rows.map(([y,place,name,lon,lat,z,e,approx],j)=>{
+        places[place]=[name,lon,lat];
+        return [y,place,headings[id][2*j],headings[id][2*j+1],z,e,approx||true];
+      });
+      const [dz,de]=period||[year<0?'前'+(-year)+'年':year+'年',year<0?(-year)+' BCE':String(year)];
+      person(id,zh,en,era,span,role,roleEn,aliases,url,lead,extra,bio,bioEn,title,rows[index][5],rows[index][6],portrait,stops,
+        [year,'科',title,titleEn,dz+' · '+site,de+' · '+english,body,bodyEn,null,site],dates);
+      window.ATLAS_LORE_DATA.PERSON_PROFILES.at(-1).curatedStops=true;
+    }
+    path('诊籍与医书','Case notes and books','从一份诊籍到一部分类医书，观察医者怎样留下判断的依据。','Follow observations into case histories, classifications and reference books.');
+    life('chunyuyi','淳于意','Chunyu Yi','xihan',[-180,-167],'仓公 · 齐太仓令','Granary prefect of Qi',['仓公','太仓公'],['chun0','han0'],
+      '淳于意是齐国临淄人，做过太仓令。他向公乘阳庆学习医术。司马迁把他答诏时追述的诊疗经过写入列传，留下患者身份、病程、判断和结局，也记下了未能救治的病例。','A granary official in Qi, Chunyu Yi studied with Yang Qing. His replies preserved in the Shiji record patients, judgments and outcomes, including deaths.',
+      [[-180,'齐地临淄','Linzi',118.35,36.87,'高后八年，从同郡阳庆受学。以临淄标其乡里。','In 180 BCE he studied with Yang Qing. Linzi marks his district.'],
+       [-180,'齐都诊籍','Cases from Qi',118.32,36.86,'诊籍涉及齐地多户人家，个案各有先后。','The cases concern different households in Qi.',['西汉初年 · 诊籍','Early Western Han · cases']],
+       [-167,'汉廷长安','Han capital',108.86,34.34,'缇萦随父西行，上书请求救父。此年从《汉书》。','His daughter petitioned for him. The date follows the Hanshu.']],
+      [2,'同一封上书，为什么相差九年？','Why a nine-year difference?','《史记·扁鹊仓公列传》通行本文作文帝四年，《汉书·刑法志》把淳于公案与除肉刑诏系于文帝十三年。地图取后说，标前167年。列传中答诏追记的病例跨越多年，不能都算在这一年。','The Shiji gives Wen’s fourth year. The Hanshu ties the case to the penal reform in his thirteenth year, 167 BCE, used here. The cases span many years.'],['生卒年未详，西汉初年活动','Active in the early Western Han']);
+    life('huangfumi','皇甫谧','Huangfu Mi','xijin',[215,282],'字士安 · 号玄晏先生','Scholar and medical compiler',['玄晏先生'],['jin0','huang0'],
+      '皇甫谧以史传、文学和医学著述著称。随叔父家迁居新安，后来因病留心医书。他把散在几部典籍里的针灸论述重新编排，后世多称这部书为《针灸甲乙经》。','A historian and scholar raised in Xin’an, Huangfu Mi reorganized passages from earlier medical classics into the Zhenjiu Jiayi Jing.',
+      [[215,'安定朝那','Chaona district',107.5,35.06,'以今灵台一带标籍贯，古县治位置有讨论。','Modern Lingtai represents the district of origin.'],
+       [230,'弘农新安','Xin’an district',111.85,34.75,'随叔父迁居新安，取今豫西概示。','He moved with his uncle to western Henan.',['少年时','Youth']],
+       [259,'新安读书地','Xin’an region',111.87,34.74,'以居地联系编书，确切成书地点与年代未定。','His home region stands for the compilation.',['魏晋之际','Wei–Jin transition']]],
+      [2,'把分散的段落排到一起','Collating earlier works','把《素问》《针经》《明堂》中的相关段落按题目放在一起，重复处可以删并，互异处却需要判断。今天读《甲乙经》，既能看到早期医籍的片段，也要留意编者选择了怎样的次序。','Grouping passages from three earlier texts exposed repetition and disagreement. Their order also reflects editorial choices.']);
+    life('chaoyuanfang','巢元方','Chao Yuanfang','sui',[610,610],'隋代医家 · 病源与证候','Sui medical compiler',[],['chao21','chtext0'],
+      '巢元方生平资料很少。传统著录把五十卷《诸病源候论》归于他和同僚。全书按病类分门，重在讨论起因和表现。书中还保留了当时人对水土与疾病关系的解释。','Little is known about Chao. The fifty-volume treatise credited to his team classifies disorders and records historical ideas about environment and illness.',
+      [[610,'隋廷大兴城','Daxing',108.94,34.26,'大业六年编书。以隋都指代官修背景，具体书局未详。','The Sui capital represents court sponsorship, not a known workshop.'],
+       [610,'江东所记地域','Jiangdong region',118.78,32.05,'书中讨论脚气时提及江东。地图按大区示意。','Jiangdong is named in the text, not a confirmed visit.'],
+       [610,'岭南所记地域','Lingnan region',113.27,23.13,'同一条目又提岭南，标示文献中的地域。','Lingnan is another region described in the same passage.']],
+      [0,'一部医书怎样给疾病分类？','How to classify illness','查目录可以看到，一类病下面还有许多“候”。读者按表现寻找相近条目，再看作者如何解释原因。比如书里把脚气同江东、岭南的环境联系起来。古代病名涵盖的表现，不能直接套用今天的同名诊断。','Each category contains multiple patterns. The historical category jiaoqi linked to southern environments cannot be equated with a modern diagnosis by name.'],['生卒年未详，610年为著录年','Dates unknown · book dated 610']);
+    life('wangtaotang','王焘','Wang Tao','tang',[730,752],'唐代官员 · 医方辑佚','Tang official and compiler',[],['wt2','wt1'],
+      '王焘任职台阁，得以阅览大量医书。外任房陵、大宁时亲历旅途疾病，愈加看重散在各处的医药文献。他编成四十卷《外台秘要》，不少早期著作今天只能从引文中寻见。','Service in the imperial library and provincial posts informed Wang’s forty-volume Waitai Miyao. Its quotations preserve fragments of lost books.',
+      [[730,'唐弘文馆','Hongwen Academy',108.95,34.26,'曾在弘文馆接触旧籍，起讫年未详。','He consulted books at the academy.',['唐玄宗时','Reign of Xuanzong']],
+       [745,'房陵郡','Fangling',110.73,32.06,'自序记贬守房陵，今湖北房县。','The preface records a posting to Fangling.',['天宝年间','Tianbao era']],
+       [752,'大宁郡','Daning (Xi prefecture)',110.94,36.69,'自序又记移任大宁郡（今山西隰县一带，参见《旧唐书》卷三十九）。752年为序年，图取外任地。','The preface dated 752 mentions a transfer here.']],
+      [2,'沿引文找回一本失传的书','Recovering lost books','《外台秘要》一门之中往往并列多种书名。若其中一书已经亡佚，后人仍能从标明出处的段落追索它的内容。引文经过摘录和编排，能恢复多少原貌，需要拿别处保存的文字逐一比对。','Named excerpts can preserve a lost work. Comparing parallel quotations helps distinguish the source from later editing.'],['生卒年未详，唐玄宗时活动','Active during Xuanzong’s reign']);
+    path('铜人与师承','Models and mentors','铜人、病案、引书和传记，四种传承医术的途径。','Bronze figures, notes, quotations and biographies as forms of transmission.');
+    life('wangweiyi','王惟一','Wang Weiyi','beisong',[1026,1030],'北宋医官 · 针灸铜人','Song court physician',['王唯一'],['song0','wang0'],
+      '北宋天圣年间，王惟一奉命整理针灸文献，把文字、图样、铸像与石刻联系起来。各地学习者原先面对不同抄本，汴京的图经和铜人给他们提供了可以彼此核对的参照。','Wang coordinated a court project that translated a written manual into diagrams, bronze figures and inscriptions.',
+      [[1026,'汴京图经','Kaifeng manual',114.34,34.8,'《铜人腧穴针灸图经》刊行。','The illustrated manual appeared.'],
+       [1027,'翰林医官院','Court medical office',114.35,34.81,'两具铜人铸成，一具置于医官院。位置概示。','One of two bronze figures was kept at the medical office.'],
+       [1030,'大相国寺石壁','Xiangguo Temple',114.35,34.79,'寺中建成针灸图石壁。','The illustrated stone wall was completed.']],
+      [1,'为什么还需要一具铜人？','Why cast a bronze figure?','摊开一页图，只能同时看见身体的一面。绕铜人走一圈，正面、侧面和背面的关系才连续起来。图经便于携带，铜人便于共同指认，石壁可以长期展示。三种媒介解决了三种不同的教学难题。','A page shows one view. Walking around the figure connects front, side and back. The book travelled, the model supported shared inspection and the wall made the text durable.'],['生卒年未定，北宋天圣间活动','Active in the Tiansheng era']);
+    life('qianyi','钱乙','Qian Yi','beisong',[1032,1117],'字仲阳 · 儿科','Pediatrics',['钱仲阳'],['qss1','qian21'],
+      '钱乙长期诊视儿童，从山东走入北宋宫廷。今天人们认识他的诊疗思路，很大程度上靠门人收集整理的《小儿药证直诀》。传记记其生平，书中医案则让读者看到他如何追问病程。','Qian practised in Shandong and at court. A pupil compiled the notes through which much of his work in pediatrics survives.',
+      [[1060,'郓州乡里','Yunzhou',115.94,35.6,'郓州为家族居地，以今郓城一带概示。','His family lived in Yunzhou.',['北宋中期','Mid Northern Song']],
+       [1070,'山东行医地','Shandong',116.46,35.94,'传记称他先在山东知名，取东平一带示意。','His reputation grew in Shandong.',['入京以前','Before court service']],
+       [1080,'汴京医官','Kaifeng',114.35,34.8,'元丰年间因诊视长公主女入仕。','He entered service after attending a princess’s daughter.',['元丰年间','1078–1085']]],
+      [2,'医者说过的话，怎样成为一本书？','How practice became a book','《小儿药证直诀》传世本分论述、医案和方剂三卷。把医案与前卷对读，可以看到相似的描述怎样在具体情境中出现。宣和元年（1119）是后人整理成书的时间，不能当成钱乙亲笔定稿的年份。','The three sections cover theory, cases and formulas. The date 1119 belongs to the compilation by a pupil.'],['约11世纪至12世纪初，生卒年有异说','11th–early 12th century · dates disputed']);
+    life('tangshenwei','唐慎微','Tang Shenwei','beisong',[1080,1108],'字审元 · 证类本草','Compiler of the Zhenglei Bencao',['唐审元'],['tan2','tang0'],
+      '唐慎微来自蜀州，后在成都华阳行医。他将本草旧文、医方和经史笔记中有关药物的资料合在一起。此书又经官修重订，留下多种书名相近、内容有别的版本。','Tang worked in Huayang near Chengdu, assembling medical writings and quotations from histories. Court revisions circulated under different titles.',
+      [[1080,'蜀州故里','Shuzhou',103.67,30.63,'标蜀州乡里，家中世代行医。','His family practised medicine in Shuzhou.',['北宋后期','Late Northern Song']],
+       [1090,'成都华阳','Huayang',104.08,30.63,'元祐间到成都，居华阳。','He settled in Huayang during the Yuanyou era.',['元祐年间','1086–1094']],
+       [1108,'汴京官修本','Kaifeng court edition',114.35,34.8,'艾晟等重修本刊行。标朝廷，未据此推定唐氏行踪。','The court revision by Ai Sheng and colleagues appeared.']],
+      [2,'书名里的“大观”是谁加的？','Why does the title say Daguan?','唐慎微原书名《经史证类备急本草》。艾晟等重修本刊于大观二年，后又有政和年间的重订本。查一条药名时，先看手里的版本，再判断哪一层文字出自原编者，哪一层来自后来的校订。','The original compilation was revised in the Daguan era and again in Zhenghe. The edition matters when attributing an entry.'],['生卒年未详，北宋后期活动','Active in the late Northern Song']);
+    life('zhuzhenheng','朱震亨','Zhu Zhenheng','yuan',[1281,1358],'字彦修 · 丹溪翁','Scholar known as Danxi',['朱丹溪','丹溪翁'],['dan1','zhu0'],
+      '朱震亨家在义乌丹溪，早年从许谦问学，后来转而研医。他外出寻师，在武林遇到罗知悌。后世以“丹溪”称其人，也用它指称由门人和著作传播的学术传统。','Zhu studied with Xu Qian before seeking medical teachers. In Hangzhou he met Luo Zhiti. Danxi came to denote both the man and a wider tradition.',
+      [[1281,'义乌丹溪','Danxi, Yiwu',120.02,29.18,'以家乡标丹溪之号的由来。','His home gave him the name Danxi.'],
+       [1325,'建业访师','Jiankang',118.79,32.04,'传记记其访师经过建业，未得所求。','His search took him through Jiankang.',['访师途中','Search for teachers']],
+       [1326,'武林问学','Wulin',120.16,30.25,'回到武林后得知罗知悌，遂从学。','Back in Wulin he found Luo Zhiti.',['元代 · 从学年未详','Yuan · year uncertain']]],
+      [2,'怎样读一张师承图？','What is a lineage?','传记写朱震亨亲从罗知悌学习，又说罗氏旁通张从正、李杲诸家之说。前者可以连一条师生线，后者只说明读过或熟悉其学说。把两类关系分开，便不会让不同时代的人在图上相见。','The biography describes personal study under Luo and familiarity with earlier schools. Reading an author does not establish a meeting.'],['1281—1358年，卒年从《浙江历史名人辞典》','1281–1358 per Zhejiang Archives']);
+    path('山川入本草','Landscapes in books','从唐代征图到清人访草木，辨认书中地名的不同含义。','Distinguish places of production, collection, editing and publication.');
+    life('sujing','苏敬','Su Jing','tang',[657,659],'唐代本草学者 · 又作苏恭','Tang pharmacographer',['苏恭'],['su0','li2'],
+      '苏敬在部分文献中写作苏恭。他建议朝廷重修本草，与李勣等参与官修《新修本草》。书中有文字、药图及解释图像的图经，编书者面对的是各地异名和形态差异。','Su Jing, also called Su Gong, proposed revising the materia medica and joined Li Ji and others on an illustrated imperial compilation.',
+      [[657,'唐廷修书议','Tang court',108.95,34.26,'显庆二年建议修订旧本草，以长安代指朝廷。','Su proposed revision. Chang’an represents court sponsorship.'],
+       [659,'唐本草编修处','Tang compilation',108.97,34.26,'显庆四年《新修本草》修成，图标不指书局旧址。','The compilation was completed. The workshop site is unknown.'],
+       [659,'敦煌写本参照地','Dunhuang manuscripts',94.66,40.14,'敦煌医药文献可供对读。659为唐本草年，不能据此断定写本年代或苏敬到此。','Compare Dunhuang texts. 659 dates the Tang work, not a manuscript or visit.',['唐代本草与敦煌文献对读','Comparative reading']]],
+      [1,'两地同名，怎样比对？','When two regions share a name','地方送来的名称相同，叶片、根形却可能不同。图能保留形态，图经可以交代产地和特征，正文还要处理旧说。三部分并读，才能理解唐代编者为什么要把图像引入校书。','Images preserve form, captions describe origin and the text weighs older accounts. The three components helped editors compare local names.'],['生卒年未详，显庆间参与修书','Active in the Xianqing era']);
+    life('husihui','忽思慧','Hu Sihui','yuan',[1330,1330],'元代饮膳太医','Yuan court dietitian',[],['hu0','tea2'],
+      '忽思慧任元廷饮膳太医，进呈《饮膳正要》。书中既见宫廷饮食，也记录各地茶品、谷物和香料。透过条目可以看到，一个食材如何带着产地名称进入宫廷的知识体系。','Hu presented the Yinshan Zhengyao at the Yuan court. Its entries on tea, grains and spices retain names of production regions.',
+      [[1330,'湖州末茶','Huzhou',120.1,30.87,'书中把末茶与湖州联系起来，标产地。','The text associates powdered tea with Huzhou.'],
+       [1330,'庆元路茶芽','Qingyuan',121.55,29.87,'庆元路即今宁波一带，书中记当地进茶芽。','The book mentions tea buds from the Ningbo area.'],
+       [1330,'大都宫廷','Dadu court',116.39,39.92,'《饮膳正要》进呈。前两点是书中地名。','The work was presented at court. Earlier points are textual references.']],
+      [2,'从一盏茶辨认两条地理线索','Reading a cup of tea','翻到《诸般汤煎》，湖州与庆元路分别连着不同形态的茶。连起地名，可以讨论宫廷对地方物产的认识。书中没有给出每批茶经过的驿站，地图也就只标所记地点，保留中间的空白。','The tea entries distinguish Huzhou and Qingyuan products. They do not give a shipment itinerary or show that Hu visited either place.'],['生卒年未详，1330年进书','Life dates unknown · presented work in 1330']);
+    life('zhaoxuemin','赵学敏','Zhao Xuemin','qing',[1719,1805],'字恕轩 · 本草拾遗','Qing collector of materia medica',['赵恕轩'],['book0','ztea0'],
+      '钱塘人赵学敏关注医书之外流传的药名和地方经验，还编有《串雅》。他在《本草纲目拾遗》中补录李时珍以后见到的材料，既收旧书摘引，也留下当时的见闻。','Zhao collected local names and itinerant practitioners’ knowledge. His supplement to Li Shizhen combines reading with contemporary reports.',
+      [[1765,'长兴顾渚','Guzhu, Changxing',119.8,31.13,'茶条征引前人对顾渚等地茶品的比较。','The tea entries cite earlier comparisons involving Guzhu.',['书中所记 · 以序年为索引','Textual place · indexed by preface']],
+       [1765,'杭州龙井','Longjing',120.1,30.22,'书中记杭州龙井茶与采摘时间。','The text connects Longjing tea with harvest time.',['书中所记 · 以序年为索引','Textual place · indexed by preface']],
+       [1765,'钱塘双砚草堂','Qiantang',120.17,30.25,'自序署乾隆乙酉八月，草堂位置按钱塘概示。','Preface dated 1765. Qiantang represents his study.']],
+      [2,'序上的日期能说明什么？','What does a preface date?','乾隆乙酉是1765年。赵学敏在自序末尾留下时间、署名和草堂名，可以用来定位这篇序。全书此后仍有增补和传刻，不能把每一条材料的采集时间、刊印时间都写成同一年。','Zhao dated his preface in 1765. Additions and printing followed their own timelines. The date cannot be assigned to every observation.'],['清代钱塘人，生卒年有异说','Qing scholar from Qiantang · dates vary']);
+    life('wuqijun','吴其濬','Wu Qijun','qing',[1789,1847],'字季深 · 植物名实图考','Botanical illustrator and scholar',['吴其浚'],['wuqi0','qing0'],
+      '吴其濬是河南固始人，仕宦足迹遍及多省。他将实地所见、地方俗名、古书引文与图像一同记录。《植物名实图考》在他身后刊行，今天仍能读出不同地区认识草木的方式。','Wu documented local names, drawings, observations and classical references while serving across China. His illustrated study appeared posthumously.',
+      [[1789,'固始故里','Gushi',115.65,32.17,'以固始标籍贯。','Gushi was his native county.'],
+       [1817,'京师廷试','Beijing',116.39,39.92,'嘉庆二十二年中状元，授翰林院修撰。','He placed first in the palace examination.'],
+       [1821,'固始乡居','Gushi home region',115.67,32.19,'返乡守制，乡居期间留意草木。','During mourning at home he studied local plants.']],
+      [2,'一株草为什么要画下叶和花？','Why draw leaves and flowers?','方言中的同一个名字，换个山谷就可能指向另一种植物。若能同时看到枝叶怎样相连、花果长在哪里，就多了一组可供复核的线索。吴其濬去世后，陆应谷于1848年在山西刊行《植物名实图考》。','Branching, flowers and fruits help compare plants whose local names vary. Lu Yinggu published the work in Shanxi in 1848, after Wu’s death.']);
+    path('疫病与近代防疫','Epidemics and public health','从明末疫区的记录读到奉天会议，辨别亲见、转述和公共档案。','Read accounts of outbreaks alongside later public health records.');
+    life('wuyouxing','吴有性','Wu Youxing','ming',[1641,1642],'字又可 · 温疫论','Writer on epidemics',['吴又可'],['wei0','wu1'],
+      '吴有性是明末吴地医家。崇祯年间疫病流行，他质疑用既有伤寒理论解释所有时疫，写成《温疫论》。书中的“戾气”是他解释传染现象的概念，不能据此说他已经鉴定出某种病原体。','A late Ming physician from the Suzhou region, Wu questioned established explanations for epidemics. His concept of liqi was historical, not a laboratory identification.',
+      [[1641,'山东疫区','Shandong',117,36.67,'自序提及山东，省域示意，非作者行程。','The preface names Shandong. This is a regional marker.'],
+       [1641,'浙江疫区','Zhejiang',120.16,30.25,'自序也提到浙江，没有给出逐县疫情。','Zhejiang is also mentioned without county-level figures.'],
+       [1642,'吴中东山','Dongshan',120.4,31.07,'《温疫论》问世，以作者乡里标示。','His home region marks the publication of the treatise.']],
+      [2,'翻开自序，先看两个年份','Two dates in a preface','开篇记崇祯辛巳，即1641年，山东、浙江和南北两直隶多处疫病流行。次年书成。前一项是作者回顾灾情的时间，后一项是著述时间。地名能说明他关注哪些区域，却不足以绘制传播方向。','The preface looks back at outbreaks in 1641. The work dates to 1642. A list of affected regions cannot establish the direction of spread.'],['生卒年未定，明末活动','Active in the late Ming']);
+    life('wutang','吴瑭','Wu Tang','qing',[1758,1836],'号鞠通 · 温病条辨','Author of Wenbing Tiaobian',['吴鞠通'],['wutang0','wutang3'],
+      '吴瑭从淮安北上，在京城研读医籍、参与诊治。他把温病诸说整理为条文，以传统的上、中、下三焦安排全书。友人汪廷珍的鼓励与资助，帮助书稿走向刊印。','Wu moved from Huai’an to Beijing and arranged a treatise on warm disorders around the traditional three burners. Wang Tingzhen supported publication.',
+      [[1758,'淮安山阳','Shanyang',119.14,33.5,'以淮安府山阳县标故里。','Shanyang was his home district.'],
+       [1793,'京师时疫','Beijing',116.4,39.9,'乾隆五十八年京师疫病流行，吴瑭在京行医。','Wu practised during an outbreak in Beijing.'],
+       [1813,'京师问心堂本','Beijing scholarly circle',116.39,39.92,'《温病条辨》问世，以京师标活动地，非书坊定位。','The first edition appeared. Beijing marks his work, not the printing block site.']],
+      [2,'从催稿到刊刻，隔了多久？','From urging to print','1798年，汪廷珍催促同乡吴瑭把书写出来。到1813年，问心堂刻本才问世。相隔十五年的两件事，让我们看到编书还需要反复推敲、筹措经费和安排雕版。','Wang urged Wu to write in 1798. The Wenxintang edition appeared fifteen years later in 1813. Editing and financing also shaped medical publishing.']);
+    life('wangqingren','王清任','Wang Qingren','qing',[1768,1831],'字勋臣 · 医林改错','Author of Yilin Gaicuo',['王勋臣'],['wy0','wy20'],
+      '直隶玉田人王清任对传世脏腑图提出疑问。他把观察、询问所得与自己绘制的图像一并写入《医林改错》。他在书中也交代了哪些地方一直没能看清，读图时可以逐项核对。','Wang questioned inherited anatomical diagrams. He documented what he observed, what he heard and what remained unclear.',
+      [[1797,'滦州稻地镇','Daodi',118.18,39.53,'自述在稻地镇观察遗体，开始质疑旧图。','Wang describes observations at Daodi.'],
+       [1799,'奉天府','Fengtian',123.43,41.8,'书中记嘉庆四年在奉天府的见闻。','He records an episode in Fengtian.'],
+       [1830,'京邸知一堂','Beijing residence',116.4,39.92,'卷上署道光庚寅京邸知一堂。','He signed the work in Beijing in 1830.']],
+      [2,'一张图里有几种证据？','What supports a diagram?','读图前先读王清任的自述。他有时能走近观察，有时无法靠近，只好询问旁人。他在讨论膈膜时交代了这一困难。图中各部分的依据并不相同，书里的推断也有局限，不能用作现代解剖图。','Some details came from direct viewing and others from testimony. His discussion of the diaphragm makes that distinction explicit. This is a historical diagram.']);
+    life('wuliande','伍连德','Wu Lien-teh','roc',[1879,1960],'字星联 · 近代公共卫生','Public health physician',['伍星联','Wu Lien-teh'],['wood1','wul1'],
+      '伍连德生于槟榔屿，赴英国学医，后来受聘到天津任教。1910年冬，他赴哈尔滨参与东北鼠疫防控。次年主持奉天国际会议，推动各地调查者把观察、检验和行政措施放在一起讨论。','Born in Penang and trained in Britain, Wu taught in Tianjin, worked on the Manchurian plague outbreak and chaired the 1911 international conference in Mukden.',
+      [[1908,'天津军医学堂','Tianjin',117.2,39.13,'受聘到天津陆军军医学堂任职。','He joined the army medical college.'],
+       [1910,'哈尔滨傅家甸','Fujiadian',126.66,45.78,'12月抵哈尔滨，进入傅家甸调查疫情。','He reached Harbin in December to investigate the outbreak.'],
+       [1911,'奉天万国鼠疫研究会','Mukden conference',123.43,41.8,'4月主持奉天万国鼠疫研究会。','He chaired the international conference in April.']],
+      [2,'从一座城市的记录到国际会议','Local records at an international conference','从哈尔滨到奉天，改变的是材料的用途。现场人员需要了解病例集中在哪里、交通怎样联系各地；会议代表还要比较各地调查的方法。1911年的奉天会议把这些问题摆到同一张桌上，留下了可供追溯的会议记录。','Field teams needed local information. Delegates in Mukden also had to compare how investigators collected it. The conference proceedings preserve those debates.']);
+  }
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
     path.keys.sort((a,b)=>chapterYear(a)-chapterYear(b));
