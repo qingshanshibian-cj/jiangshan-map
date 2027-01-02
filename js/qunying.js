@@ -6574,6 +6574,137 @@
        [1911,'奉天万国鼠疫研究会','Mukden conference',123.43,41.8,'4月主持奉天万国鼠疫研究会。','He chaired the international conference in April.']],
       [2,'从一座城市的记录到国际会议','Local records at an international conference','从哈尔滨到奉天，改变的是材料的用途。现场人员需要了解病例集中在哪里、交通怎样联系各地；会议代表还要比较各地调查的方法。1911年的奉天会议把这些问题摆到同一张桌上，留下了可供追溯的会议记录。','Field teams needed local information. Delegates in Mukden also had to compare how investigators collected it. The conference proceedings preserve those debates.']);
   }
+  // XLV. The sheet follows insertion order. Coordinates denote associated
+  // districts, not the surveyed footprints of lost buildings.
+  v.parts.push({route:v.paths.length,portrait:v.bios.length,crafts:true,
+    title:['锦绣中华·百工巧艺与千年匠心','Crafts of China · Buildings, silk and ceramics']});
+  {
+    const refs=v.craftSources={
+      lj0:["故宫·营造法式","www.dpm.org.cn","https://www.dpm.org.cn/ancient/mingqing/149329.html?hl=%E5%AE%8B%E7%89%88%E4%B9%A6"],
+      lj3:["故宫·李诫","www.dpm.org.cn","https://www.dpm.org.cn/lemmas/244533.html"],
+      ku1:["上海民政·蒯祥","mzj.sh.gov.cn","https://mzj.sh.gov.cn/lnb-wsws/20200706/38af81b756094d60af1685d20c86df91.html"],
+      ku0:["苏州·香山帮匠人","dfzb.suzhou.gov.cn","https://dfzb.suzhou.gov.cn/dfzb/fzxh/201907/9d17927be2004b4883dad3479cf676d8.shtml"],
+      le1:["甘肃档案·样式雷图档","www.cngsda.net","https://www.cngsda.net/dhsz/37025.jhtml"],
+      le0:["人民大学·皇家园林","iqh.ruc.edu.cn","https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/wxda/355266add1cd4a9daaea3dd7d96b1fbf.htm"],
+      zhu0:["中央文史研究馆·朱启钤","www.counsellor.gov.cn","https://www.counsellor.gov.cn/2021-06/09/c_1211193601.htm"],
+      zq0:["江苏古籍珍本·营造法式","news.jschina.com.cn","https://news.jschina.com.cn/2023/qgdsh/jsgjzbxs/202312/t20231227_3340541.shtml"],
+      tong2:["东南大学·童寯","seuef.seu.edu.cn","https://seuef.seu.edu.cn/2010/0527/c22246a250995/page.htm"],
+      tt0:["广西大学·江南园林志","opac.gxu.edu.cn","https://opac.gxu.edu.cn/bookInfo_01d0054123.html"],
+      yang3:["东南大学·杨廷宝","history.seu.edu.cn","https://history.seu.edu.cn/2018/0404/c18669a212166/page.htm"],
+      yang1:["清华大学·清华图书馆","www.tsinghua.edu.cn","https://www.tsinghua.edu.cn/info/2116/81117.htm"],
+      zhao0:["台州地方志·赵汝适","tzsz.zjtz.gov.cn","https://tzsz.zjtz.gov.cn/art/2019/3/1/art_1229206684_54284983.html"],
+      zhao2:["《诸蕃志》与海外贸易","tzsz.zjtz.gov.cn","https://tzsz.zjtz.gov.cn/art/2015/5/11/art_1229142720_54040678.html"],
+      la1:["河南博物院·景德镇瓷","www.chnmus.net","https://www.chnmus.net/ch/scientific/achievement/academic_papers/details.html?id=615161173304561004"],
+      la2:["故宫·郎窑红梅瓶","www.dpm.org.cn","https://www.dpm.org.cn/collection/ceramic/227698.html"],
+      tang0:["故宫·唐英","www.dpm.org.cn","https://www.dpm.org.cn/lemmas/239362.html"],
+      ty0:["景德镇·陶成纪事碑","credit.jdz.gov.cn","https://credit.jdz.gov.cn/cms/content/queryOfPreview.action?contentId=23668"],
+      ca0:["故宫·曹寅","www.dpm.org.cn","https://www.dpm.org.cn/lemmas/241098.html"],
+      cao0:["《全唐诗》编纂","www.hebcdi.gov.cn","https://www.hebcdi.gov.cn/2017-04/13/content_6425557.htm"],
+      shen0:["江苏档案·沈寿","www.dajs.gov.cn","https://www.dajs.gov.cn/art/2017/2/3/art_120_9947.html"],
+      liu0:["常州市档案馆·刘国钧","dag.changzhou.gov.cn","https://dag.changzhou.gov.cn/html/daj/2009/HBKBIINB_0213/12974.html"],
+      liu1:["常州史志·刘国钧","fzg.changzhou.gov.cn","https://fzg.changzhou.gov.cn/html/fzg/2016/POBKOFQN_0628/32286.html"],
+      boat0:["南海一号沉船","www.gdwsw.gov.cn","https://www.gdwsw.gov.cn/qsws/content/post_33189.html"],
+      boat1:["泉州窑口与南海一号","www.quanzhou.gov.cn","https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/201601/t20160112_239865.htm"],
+      ship0:["水下考古与海上丝绸之路","www.nopss.gov.cn","https://www.nopss.gov.cn/n1/2019/1216/c219470-31507443.html"],
+      tong0:["东南大学·建筑人物","seuaa.seu.edu.cn","https://seuaa.seu.edu.cn/2014/0630/c12785a20518/pagem.htm"],
+      zhu1:["《营造法式》与学社","www.gzjjjc.gov.cn","https://www.gzjjjc.gov.cn/ljgzw/ljjy/lswh/content/post_221723.html"],
+      se1:["南通·沈寿与仿真绣","wgxj.nantong.gov.cn","https://wgxj.nantong.gov.cn/ntswgxj/upload/76abb920-c9ae-4d5c-9dc6-c3175f6afb7e.pdf#page=2"],
+      sc0:["漳州月港与太平洋贸易","www.fj.gov.cn","https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202606/t20260626_7168142.htm"],
+      si3:["中国社会科学网·大帆船贸易","www.cssn.cn","https://www.cssn.cn/skgz/bwyc/202310/t20231009_5689139.shtml"],
+      bj0:["清华校史馆·佛光寺调查","xsg.tsinghua.edu.cn","https://xsg.tsinghua.edu.cn/info/1003/2895.htm"],
+      sh21:["张謇生平大事年表","tsjyb.jsbc.edu.cn","https://tsjyb.jsbc.edu.cn/_upload/article/files/75/69/7346c62b453cbd4126bdc45fd5a0/e6056f66-0733-487a-8d60-5167bc85cd19.pdf#page=194"],
+      rl0:["中国人民大学·样式雷","iqh.ruc.edu.cn","https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/6542db9329304809b21926a483ee214e.htm"]
+    };
+    function craft(id,zh,en,era,span,role,roleEn,keys,bio,bioEn,rows,essay,dates){
+      const [j,title,titleEn,body,bodyEn]=essay;
+      const [year,site,siteEn,,,,,desc,descEn,period]=rows[j];
+      const [lead,,url]=refs[keys[0]],i=v.bios.length-v.parts.at(-1).portrait;
+      const portrait={sheet:45,crop:[i%4*362,Math.floor(i/4)*362,362,1448,1086]};
+      const stops=rows.map(([y,z,e,x,lat,h,he,d,de,when])=>{
+        places[z]=[e,x,lat];
+        return [y,z,h,he,d,de,when||true];
+      });
+      person(id,zh,en,era,span,role,roleEn,[],url,lead,refs[keys[1]][2],bio,bioEn,title,desc,descEn,portrait,stops,
+        [year,'科',title,titleEn,(period?.[0]||year+'年')+' · '+site,(period?.[1]||year)+' · '+siteEn,body,bodyEn,null,site],dates);
+      window.ATLAS_LORE_DATA.PERSON_PROFILES.at(-1).curatedStops=true;
+    }
+    path('匠作与图样','Rules and drawings','从汴京刊本到北京宫苑，追问图样怎样传到工地。','From a Song manual to drawings for palace projects.');
+    craft('lijiebuild','李诫','Li Jie','beisong',[1060,1110],'字明仲 · 将作监','Song building official',['lj0','lj3'],
+      '李诫在北宋将作监任职，参与京城多项营造工程。朝廷已有一部《营造法式》，他奉命重修，把不同工种的规矩、用料和工限编排在一起。书末保存的图样，让人可以循着构件名称去读图。','Li revised an existing building manual, bringing rules for trades, labour allowances, materials and drawings together.',
+      [[1092,'汴京将作监','Kaifeng',114.35,34.8,'调入将作监','Court service','入京任职，标汴京城区。','He joined the imperial building office.'],
+       [1097,'汴京修书处','Kaifeng court',114.36,34.8,'奉敕重修','Revision ordered','绍圣四年奉命重修，元符三年（1100）修毕。','Ordered in 1097 and completed in 1100.'],
+       [1103,'汴京颁书','Kaifeng edition',114.34,34.79,'镂版颁行','Issue in print','崇宁二年付梓。标朝廷颁书背景。','The court issued the manual in print.']],
+      [2,'同一座殿，木匠和管账人怎样读？','Two ways to read a hall','翻开大木作，先按图认出梁、柱和铺作，再看各部件的尺寸怎样相互配合。翻到功限和料例，问题就变成要用多少工、备多少料。一本书把工地上两种工作接在了一起。','A carpenter could compare members in the drawings. An administrator could turn the same parts into estimates of materials and labour.'],['约1060—1110年','c. 1060–1110']);
+    craft('kuaixiang','蒯祥','Kuai Xiang','ming',[1398,1481],'香山木匠 · 宫殿营建','Palace builder',['ku1','ku0'],
+      '蒯祥出身苏州香山木作世家，永乐年间到北京参与宫殿营建，后来又参与修建工程。后世常把他的名字与天安门相连。明代承天门经历灾毁和重建，辨认他的贡献要先分清各次工程。','A carpenter from Suzhou, Kuai worked on successive palace projects in Beijing. The gate associated with him was rebuilt several times.',
+      [[1398,'吴县香山','Xiangshan, Suzhou',120.42,31.23,'木作乡里','Home district','以太湖之滨香山标家乡。','Xiangshan marks his home region.'],
+       [1417,'北京宫城工地','Beijing palace',116.4,39.92,'北上营建','Palace works','据碑传所记，永乐十五年到北京参加营建。','Biographical records place him in Beijing in 1417.'],
+       [1420,'明北京宫城','Ming palace',116.39,39.91,'宫城告成','Project milestone','永乐十八年为宫殿工程节点，多批工匠共同参与。','The palace completion marks the work of many teams.']],
+      [2,'给一座城门署名有多难？','Who built a gate?','看一座门，先问眼前构件属于哪次工程。明代称承天门，清代重建后改称天安门。蒯祥参加了明代北京营建，至于每一座建筑由谁独自设计，碑传中的概括记载还不足以作答。','Today’s Tiananmen incorporates later work. Records of participation in the Ming palace do not establish sole authorship of a surviving gate.']);
+    craft('leitingchang','雷廷昌','Lei Tingchang','qing',[1845,1907],'样式雷 · 皇家园林','Qing imperial designer',['le1','rl0'],
+      '雷廷昌出自世代承办皇家营造的雷氏家族，随父雷思起参与圆明园重修设计，又为颐和园庆典绘制点景图样。家族留下的图档保存了选址、测绘和修改过程，也保留了一些未能实现的设想。','Lei worked with his father on Yuanmingyuan plans and prepared temporary festival designs for the Summer Palace.',
+      [[1873,'圆明园重修区','Yuanmingyuan',116.3,40.01,'父子奉命','Family commission','雷思起、雷廷昌奉命设计重修工程。','Father and son prepared rebuilding plans.'],
+       [1888,'清漪园旧址','Qingyiyuan',116.27,40,'园名更改','New name','清漪园改名颐和园，标工程背景。','The garden was renamed Yiheyuan.'],
+       [1894,'颐和园排云殿','Paiyun Hall',116.27,39.998,'万寿点景','Festival designs','排云殿举行庆典，雷廷昌为庆典设计点景。','Lei designed festival settings for the celebrations.']],
+      [2,'画出来的景物都留下来了吗？','How long did a design last?','殿宇可以使用多年，庆典的点景却可能只为几日而设。把图样中的装饰同今天的园景比较，遇到消失的部分，还得查它是否获准搭建、何时撤去。设计图首先记录了当时的打算。','A festival setting may last days. A drawing records intention. Approvals and removal records help establish what visitors saw.']);
+    path('访书与测园','Books and surveys','循着藏书、测绘与改建，看建筑史家怎样使用现场证据。','Follow books, garden surveys and campus extensions.');
+    craft('zhuqiqian','朱启钤','Zhu Qiqian','roc',[1872,1964],'中国营造学社 · 古建文献','Society founder',['zhu1','zq0'],
+      '朱启钤关心城市建设，也热心搜集古代营造文献。他在南京访得《营造法式》抄本，推动重印，后来组织中国营造学社。学社将校读古书与调查现存建筑结合，给跨地区测绘提供了组织支持。','Zhu promoted new editions of the Song manual and organized the Society for Research in Chinese Architecture.',
+      [[1919,'南京江南图书馆','Nanjing library',118.78,32.05,'访得抄本','Manuscript found','南北和谈期间在南京见到抄本。','He encountered a manuscript during peace negotiations.'],
+       [1929,'北平筹社','Beiping',116.39,39.92,'撰写缘起','Founding statement','撰写《中国营造学社缘起》。','He wrote a statement of purpose.'],
+       [1930,'北平营造学社','Society in Beiping',116.4,39.92,'组织学社','Society formed','组织中国营造学社并任社长。','He became president of the society.']],
+      [0,'一本宋书怎样重回工地？','A book returns to the building site','1919年朱启钤在南京看到抄本，后来又委托陶湘重刊。1925年陶本完成。读者可以拿着图样去现场找构件，再把实测比例带回来核对。抄本里的笔误和建筑历次修缮留下的差异，需要分别判断。','Tao Xiang completed a new edition in 1925. Differences between text and building may reflect either copying errors or later repairs.']);
+    craft('tongjun','童寯','Tong Jun','roc',[1900,1983],'建筑师 · 江南园林志','Architect and garden historian',['tong2','tt0'],
+      '童寯在建筑设计之余走访江南园林。他既拍摄园中的视野，也测绘水池、厅堂和廊道的相对位置。《江南园林志》保留了不少园林在战前的面貌，照片与平面图还能帮助今天的读者复原游园次序。','Tong paired photographs and measured plans to record Jiangnan gardens before the war.',
+      [[1900,'奉天城郊','Shenyang',123.44,41.81,'生于奉天','Birth','生于奉天城东郊。','Born near Shenyang.'],
+       [1932,'上海华盖事务所','Shanghai',121.47,31.23,'事务所执业','Architectural practice','与陈植、赵深合作开展设计。','He worked with Chen Zhi and Zhao Shen.'],
+       [1937,'苏州园林调查区','Suzhou gardens',120.62,31.32,'江南园林志成稿','Manuscript completed','以苏州标调查区域，1937年为成稿年。','Suzhou marks the survey area. 1937 dates the manuscript.']],
+      [2,'一扇漏窗，为什么要看两张图？','A window in two views','照片里能看清窗格框住的树石，平面图上才能找出人站在哪里、隔水还有多远。把照片放回图上的位置，沿廊再走几步，原本重叠的景物便会分开。《江南园林志》直到1963年才出版。','The photograph frames a view. The plan locates the viewer and shows how that view changes along a corridor. The book appeared in 1963.']);
+    craft('yangtingbao','杨廷宝','Yang Tingbao','roc',[1901,1982],'字仁辉 · 建筑设计','Architect and teacher',['yang1','yang3'],
+      '南阳人杨廷宝在清华求学，赴美学习建筑，归国后在基泰工程司从事设计，后来长期任教。他主持过清华图书馆扩建。面对已经使用多年的校园建筑，怎样让新旧空间彼此接续，是一道具体的设计题。','Yang trained at Tsinghua and in the US. His work included extending the existing library on the Tsinghua campus.',
+      [[1901,'南阳故里','Nanyang',112.53,33,'南阳出生','Birth','生于河南南阳。','Born in Nanyang.'],
+       [1921,'清华学校','Tsinghua',116.33,40,'毕业留学','Graduation','清华毕业后赴美留学。','He graduated and left for study abroad.'],
+       [1930,'清华图书馆','Tsinghua Library',116.326,40.001,'主持扩建','Library extension','主持图书馆第二期扩建设计。','He led the second phase of library design.']],
+      [2,'新馆如何接上旧馆？','Joining old and new','清华图书馆一期由墨菲设计。1930年杨廷宝接手扩建时，已有一座运转中的图书馆。看扩建平面，可以先沿读者的路径找入口和阅览室，再看书库怎样联系两期建筑。','Henry Murphy designed the first phase. Trace routes from the entrance to reading rooms and stacks to see how the extension connects.']);
+    path('海舶与窑火','Ships and kilns','从泉州的货物记录到景德镇的釉色与碑记。','Trace goods through port records, ceramics and inscriptions.');
+    craft('zhaorushi','赵汝适','Zhao Rugua','nansong',[1170,1231],'字伯可 · 市舶与诸蕃志','Maritime official',['zhao0','zhao2'],
+      '赵汝适是南宋宗室，出任福建路市舶提举，在泉州接触海外商人和贸易资料。他编成的《诸蕃志》分上下两卷，一卷记海外各地，一卷记物产。把货物名和地名对照，常能发现中间还有转运地。','Zhao compiled accounts of foreign regions and goods while serving in maritime administration at Quanzhou.',
+      [[1190,'临海赵氏','Linhai',121.12,28.85,'临海姻亲','Family ties','与临海陈氏结亲，标家族关联地。','Marriage connected him to a Linhai family.'],
+       [1224,'泉州市舶','Quanzhou customs',118.59,24.91,'提举市舶','Port office','任福建路市舶提举，标港城。','He took up a maritime appointment.'],
+       [1225,'泉州港城','Quanzhou',118.61,24.9,'诸蕃志成书','Maritime account','宝庆元年撰成《诸蕃志》。','The Zhu Fan Zhi was completed.']],
+      [2,'书里出现的港口，作者都去过吗？','Did the author sail to every port?','港口官员能从商人那里听到远方的消息。将《诸蕃志》的地理条目与物产条目合读，先问货物在哪里生产、在哪里交易，再问作者从谁那里听来。地图只把泉州列为他的任职地。','Interviews can carry information farther than the writer travelled. Separate production, exchange and the place where the account was compiled.']);
+    craft('langtingji','郎廷极','Lang Tingji','qing',[1705,1712],'江西巡抚 · 郎窑','Jiangxi governor',['la2','la1'],
+      '郎廷极任江西巡抚期间兼管景德镇陶务，后世所称的郎窑红因他得名。博物馆给器物定名时，会把釉色、器形和时代联系起来。督陶官留下了姓氏，窑场里参与拉坯、施釉和烧成的人往往没有留下姓名。','Lang supervised ceramic production as governor. His surname survives in Langyao red, while the workshop teams remain largely anonymous.',
+      [[1705,'江西巡抚驻地','Nanchang',115.89,28.68,'督陶任期起点','Office begins','以南昌标巡抚驻地。','Nanchang represents provincial administration.'],
+       [1705,'景德镇郎窑','Jingdezhen',117.2,29.29,'郎窑红釉','Red glaze','任期内的器物类型，不能据此给一件梅瓶断到某年。','The interval identifies a ware type, not an individual vase date.',['1705—1712年间','1705–1712']],
+       [1712,'景德镇御器厂区','Imperial workshops',117.21,29.29,'任期界限','Period boundary','据故宫著录取督陶时段终点。','End of the museum’s stated supervision period.']],
+      [1,'郎窑红为什么姓郎？','Why Langyao red?','从故宫所藏的郎窑红梅瓶看起。郎字联系督陶者，红字指向釉色，梅瓶说的是器形。一件器物的名称容纳了三层信息。要知道具体由谁拉坯、烧于哪一窑，还要寻找款识或窑址材料。','Lang refers to supervision, red to glaze and meiping to shape. An individual maker or firing needs additional evidence.'],['清康熙间 · 所列为督陶时段','Supervision period only']);
+    craft('tangying','唐英','Tang Ying','qing',[1682,1756],'字俊公 · 御窑与陶冶图说','Imperial kiln supervisor',['tang0','ty0'],
+      '唐英由宫廷来到景德镇参与御窑管理，后来管理关务并兼理窑务。他将仿古、试制和生产经验留在《陶成纪事碑》《陶冶图说》等材料里。把这些文字与实物对读，能看出御窑怎样记录不同品类。','Tang oversaw imperial kilns and customs. His inscription and illustrated account document ceramic types and workshop tasks.',
+      [[1728,'景德镇御窑','Jingdezhen',117.2,29.29,'到厂协理','Arrival','雍正六年到景德镇协理陶务。','He began assisting the imperial kilns.'],
+       [1735,'御窑碑记处','Imperial kiln district',117.21,29.29,'陶成纪事','Kiln inscription','御窑厂立《陶成纪事碑》，标厂区。','An inscription recorded production at the kilns.'],
+       [1736,'淮安关务','Huai’an',119.14,33.51,'兼理窑务','Customs duties','乾隆初先后管理淮安、九江关务，标起始阶段。','He took on customs duties while supervising the kilns.']],
+      [1,'一块碑与一本图说各记什么？','An inscription and an illustrated account','《陶成纪事碑》让人从品类入手，追问御窑曾经烧造什么。《陶冶图说》则把目光引向工序。一件器物从泥料到成品需要多次交接，把两份材料并排读，才能看见成品名目背后的人与工。','The inscription lists products. The illustrated text follows work stages. Together they reveal how many hands contributed to one object.']);
+    path('机杼与绣谱','Looms and stitches','从织造衙门到绣校、布厂，追踪手艺如何被记录与传授。','Follow textile work into schools, books and mills.');
+    craft('caoyin','曹寅','Cao Yin','qing',[1658,1712],'字子清 · 江宁织造','Imperial textile official',['ca0','cao0'],
+      '曹寅先后任苏州织造、江宁织造，参与宫廷所需丝织品的管理。他也奉命主持编刊《全唐诗》。同一位官员在不同材料里，有时与织造相连，有时与藏书、校雠和刻印相连，须按职事分别来看。','Cao administered weaving offices in Suzhou and Jiangning and supervised the compilation of the Complete Tang Poems.',
+      [[1690,'苏州织造','Suzhou',120.63,31.31,'出任苏州织造','Suzhou post','康熙二十九年任苏州织造。','He held the Suzhou post.'],
+       [1692,'江宁织造','Jiangning',118.79,32.04,'兼任江宁','Concurrent duties','兼任江宁织造。','He added Jiangning to his duties.'],
+       [1693,'江宁织造署区','Jiangning office',118.8,32.04,'专任江宁','Jiangning post','次年专任江宁，标今南京城区。','He served exclusively in Jiangning.']],
+      [1,'一纸任命能定位一匹绸吗？','Can an appointment locate a bolt of silk?','1692年曹寅兼任江宁织造，次年才专任江宁。若只看到官员姓名，便把这段时间的织物一概归入同一座城，就会遗漏两处职务重叠的事实。判断产地还得查织款、档案和传承记录。','Overlapping appointments make a name insufficient for attribution. Inscriptions and records can help locate production.']);
+    craft('shenshou','沈寿','Shen Shou','roc',[1874,1921],'号雪宧 · 仿真绣','Embroidery teacher',['shen0','se1'],
+      '苏州绣家沈寿以仿真绣闻名。她观察画面上的明暗和质感，用针的方向、丝线的颜色和疏密表现层次。到南通主持女工传习所之后，她又将经验口述给张謇，由张謇笔录整理成《雪宧绣谱》。','Shen taught embroidery at Nantong. Zhang Jian transcribed her explanations of thread, colour and stitch direction.',
+      [[1874,'吴县绣乡','Suzhou',120.62,31.31,'苏州故里','Home district','以苏州标故里。','Suzhou marks her origins.'],
+       [1914,'南通女工传习所','Nantong school',120.86,32.01,'受聘执教','Teaching','应张謇之聘到南通任所长。','Zhang Jian invited her to lead the school.'],
+       [1921,'南通绣艺传承地','Nantong',120.87,32.01,'绣艺流传','Legacy','沈寿去世，传习所继续传播绣艺。','Her school continued after her death.']],
+      [1,'绣一张脸，针脚往哪边走？','How can a stitch suggest volume?','试着转动一束丝线，反光也会跟着移动。绣人像时，除了换线色，还可以改变针脚走向，让面颊与鼻梁呈现不同的光泽。传习所让学生能当面看手势，后来口述成书又让这些经验走得更远。','Silk reflects light differently as it turns. Changes in stitch direction help model a face. Teaching and transcription both carried this knowledge forward.']);
+    craft('liuguojun','刘国钧','Liu Guojun','roc',[1887,1978],'常州实业家 · 纺织染','Textile industrialist',['liu0','liu1'],
+      '刘国钧从常州织布业起步，合办大纶布厂，又独资开办广益布厂，后来创办大成公司。把不同厂名放回时间轴，会看到织布、染整和纺纱逐渐在同一企业体系内衔接，也能分清创办与改名的年份。','Liu developed textile mills in Changzhou. Factory records distinguish founding dates from later changes of name and organization.',
+      [[1916,'常州东下塘','Dongxiatang',119.97,31.77,'合办大纶','Joint venture','与人合资开办大纶布厂。','He co-founded Dalun.'],
+       [1918,'常州广益布厂','Guangyi mill',119.96,31.78,'创办广益','Guangyi','独资开办广益布厂，图示常州城。','He established Guangyi in Changzhou.'],
+       [1930,'常州大成公司','Dacheng',119.95,31.78,'创办大成','Dacheng','创建大成公司，厂址按城区概示。','Dacheng was founded. The marker represents the city.']],
+      [2,'厂牌上的名字能给老照片断年吗？','Dating a mill photograph','常州档案记载，大成公司创办于1930年，1932年改名为大成纺织染股份有限公司。若照片上已出现完整新厂名，就有了一条判断拍摄时间的线索。还要确认那是当时拍下的招牌，还是后来添加的图注。','The company changed its name in 1932. A sign visible in the scene can help date a photograph, whereas a later caption may mislead.']);
+  }
   const chapterYear=id=>Number(id.slice(id.indexOf('-')+1));
   for(const path of v.paths){
     path.keys.sort((a,b)=>chapterYear(a)-chapterYear(b));

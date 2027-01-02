@@ -389,7 +389,7 @@
       ['近代启蒙','Late Qing & New Culture'],['民国抗战','Republic & Wartime'],['红妆丝路','Women & Silk Road'],
       ['两弹一星','PRC Science'],['医药百工','Medicine & Arts'],['儒道释思想','Three Teachings'],
       ['现代文艺','Modern Letters & Art'],['戏曲名著','Opera, Novels & Gardens'],['乐律典籍','Music & Libraries'],
-      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing'],['边塞名将','Generals (50 Maps)'],['抗战将星','WWII Fronts'],['万里边疆','Frontiers'],['星辰大海','Stars and seas'],['医道千秋','Medicine']
+      ['先秦霸业','Pre-Qin Hegemons'],['两汉建安','Han & Jian’an'],['两晋大隋','Jin to Sui'],['大唐诗星','Tang Poets'],['两宋八大家','Song Masters'],['吴门史学','Wumen & History'],['商周孔门','Shang–Zhou & Lu'],['战国百家','Warring States (600)'],['汉晋补遗','Han–Wei–Jin'],['三国将相','Three Kingdoms'],['唐明清文苑','Tang–Ming–Qing'],['边塞名将','Generals (50 Maps)'],['抗战将星','WWII Fronts'],['万里边疆','Frontiers'],['星辰大海','Stars and seas'],['医道千秋','Medicine'],['百工巧艺','Crafts']
     ];
     const partBands=[
       ['先秦汉晋 · 1–6','Early–Jin · 1–6',0,5],
@@ -471,7 +471,7 @@
         }
         const start=v.parts[n],end=v.parts[n+1];
         partTitle.textContent=start.title?tr(...start.title):tr('魏晋南北朝','The divided realm');
-        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine);
+        grove.hidden=!!(start.han||start.states||start.qinHan||start.tang||start.lateTang||start.five||start.songEra||start.jingkang||start.yashan||start.yuanRoads||start.mingRise||start.yongle||start.wanli||start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine||start.crafts);
         kangzhanGroup.hidden=!start.kangzhan;
         mingjiangGroup.hidden=!start.mingjiang;
         wenrenGroup.hidden=!start.wenren;
@@ -497,7 +497,7 @@
         kangqianGroup.hidden=!start.kangqian;
         nanmingGroup.hidden=!start.nanming;
         jiashenGroup.hidden=!start.jiashen;
-        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine);
+        topicLinks.hidden=!(start.jiashen||start.nanming||start.kangqian||start.jindai||start.minguo||start.silkWomen||start.liangdan||start.baigong||start.sijia||start.wenyi||start.xiqu||start.yuelv||start.xianqin||start.lianghan||start.liuchaosui||start.tangshi||start.songci||start.shixue||start.shangzhou||start.zhanguobaijia||start.hanjin||start.sanguojiang||start.wenren||start.mingjiang||start.kangzhan||start.borderlands||start.skies||start.medicine||start.crafts);
         wanliGroup.hidden=!start.wanli;
         oceanGroup.hidden=!start.yongle;
         riseGroup.hidden=!start.mingRise;
@@ -532,6 +532,10 @@
         panel.append(topics,el('small','cj-volume-note',tr(...vNote)));
       }
       const currentBatch=v.parts?.findLast(part=>part.route<=i);
+      if(currentBatch?.crafts){
+        topicLinks.replaceChildren(chronicleLink(a,'buildcraft'),chronicleLink(a,'silkware'));
+        panel.append(textButton(a,i-currentBatch.route===3?'蚕妇':'陶者'));
+      }
       if(currentBatch?.medicine){
         topicLinks.replaceChildren(chronicleLink(a,'medline'),chronicleLink(a,'herbways'));
         panel.append(el('small','cj-volume-note',tr('医史阅读 · 录入第700位人物。图点兼标文献所述地域、任地和刊书背景。古代病名和医说仅供历史阅读。','Medical history · 700 lives. Markers include places mentioned in texts and publishing contexts. Historical accounts are for study only.')));
@@ -1823,6 +1827,16 @@
     return p;
   }
   const chronicleMeta={
+    buildcraft:{script:['js/crafts.js','vCrafts','ATLAS_CRAFTS'],
+      people:['lijiebuild','kuaixiang','leitingchang','zhuqiqian','tongjun','yangtingbao','liangsicheng','linhuiyin'],
+      title:['营造千年·中国古建筑与匠师足迹','A millennium of Chinese architecture'],seal:['营造','ARCH'],peer:'silkware',
+      tabs:{book:['法式','Manual'],palace:['宫城','Palace'],garden:['园样','Plans'],survey:['测绘','Survey'],campus:['新旧','Campus']},
+      intro:['从汴京到北平，拿着一部宋书去看建筑。图上分列修书、工程、访书与实地调查的时间。','From Kaifeng to Beiping, compare a Song manual with buildings and field surveys.']},
+    silkware:{script:['js/crafts.js','vCrafts','ATLAS_CRAFTS'],
+      people:['zhaorushi','langtingji','tangying','caoyin','shenshou','liuguojun','zhangjian'],
+      title:['丝瓷天下·织造、陶瓷与东西贸易','Silk, ceramics and trade'],seal:['丝瓷','SILK'],peer:'buildcraft',
+      tabs:{loom:['织造','Silk'],cargo:['海贸','Ships'],red:['郎窑','Glaze'],kiln:['御窑','Kilns'],schools:['绣校','School']},
+      intro:['一件器物可以留下厂名、釉名或港名。在织造一幕横看太平洋，在海贸一幕辨认新安沉船的始发港和目的地。','Trace textiles and ceramics through offices and workshops. Open Ships to compare the ports and wreck site.']},
     medline:{script:['js/medicine.js','vMedicine','ATLAS_MEDICINE'],
       people:['chunyuyi','huangfumi','chaoyuanfang','wangtaotang','wangweiyi','qianyi','zhuzhenheng','wuyouxing','wutang','wangqingren','wuliande'],
       title:['杏林千秋·中国医学传承图谱','Passing on medical knowledge'],seal:['杏林','CARE'],peer:'herbways',
@@ -1913,10 +1927,28 @@
       container.append(chronicleLink(a,key,-1,-1,person,year));
     }
   }
-  function tradeInset(a,{ports,sources},tr){
+  function sourceExercise({prompts,sources},frame,tr){
+    const [q,en,a,ae,b,be,right,why,whyEn,ref]=prompts[frame];
+    const box=document.createElement('section'),head=document.createElement('strong'),reply=document.createElement('p');
+    box.className='med-check';head.textContent=tr('辨读 · ','Source check · ')+tr(q,en);
+    reply.setAttribute('aria-live','polite');box.append(head);
+    for(const [i,label] of [tr(a,ae),tr(b,be)].entries()){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='cj-link';btn.textContent=label;btn.setAttribute('aria-pressed','false');
+      btn.onclick=()=>{
+        for(const other of box.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===btn));
+        const [title,titleEn,url]=sources[ref],link=document.createElement('a');
+        link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=tr(title,titleEn)+' ↗';
+        reply.replaceChildren((i===right?tr('答对了。','Correct. '):tr('再看出处。','Check the source. '))+tr(why,whyEn)+' ',link);
+      };
+      box.append(btn);
+    }
+    box.append(reply);return box;
+  }
+  function tradeInset(a,{ports,sources,portTitle,portNote},tr){
     const box=el('details','med-inset');
-    box.append(el('summary','',tr('打开海路对照图 · 椒园、转运港与宋代船货','Open sea map · Gardens, markets and cargo')),
-      el('small','',tr('选一处查看史料。三处所据时代和货物不同，不连作同一航程。','Select a site. These sources concern different periods and goods, not a single voyage.')));
+    box.append(el('summary','',portTitle?tr(...portTitle):tr('打开海路对照图 · 椒园、转运港与宋代船货','Open sea map · Gardens, markets and cargo')),
+      el('small','',portNote?tr(...portNote):tr('选一处查看史料。三处所据时代和货物不同，不连作同一航程。','Select a site. These sources concern different periods and goods, not a single voyage.')));
     const chart=el('div','cj-early-chart'),canvas=el('canvas',''),nav=el('div','chron-list'),note=el('div','');
     note.setAttribute('aria-live','polite');
     canvas.width=780;canvas.height=318;
@@ -1989,7 +2021,7 @@
       const xs=sites.map(s=>s[2]),ys=sites.map(s=>s[3]);
       const x0=(Math.min(...xs)+Math.max(...xs))/2,y0=(Math.min(...ys)+Math.max(...ys))/2;
       const factor=Math.cos(y0*Math.PI/180);
-      const scale=Math.min(410,680/Math.max(.1,(Math.max(...xs)-Math.min(...xs))*factor),322/Math.max(.1,Math.max(...ys)-Math.min(...ys)));
+      const scale=Math.min(srcData.pacific?38:410,680/Math.max(.1,(Math.max(...xs)-Math.min(...xs))*factor),322/Math.max(.1,Math.max(...ys)-Math.min(...ys)));
       const xy=(x,y)=>[480+(x-x0)*scale*factor,270+(y0-y)*scale];
       ctx.fillStyle='#dfedf5';ctx.fillRect(0,0,960,540);
       ctx.fillStyle='#fff9ee';ctx.strokeStyle='#94aeb7';ctx.lineWidth=1.7;
@@ -2050,7 +2082,7 @@
         });
         const person=button(name(a,p)+' · '+tr('读小传','Life')+' ›','cj-link',()=>biography(a,p));
         detail.replaceChildren(el('strong','',(k+1)+' · '+tr(...srcData.places[siteId])),el('p','',tr(z,e)),person,cite(a,src[2],tr(...src)));
-        if(srcData.exercise){
+        if(srcData.prompts){
           const entry=forPerson(p).find(r=>r.year===rows[k][5]&&r.siteHint===siteId);
           if(entry)detail.append(button(tr('延伸阅读 · ','Read · ')+tr(entry.title,entry.en)+' ›','cj-link',()=>read(a,p,entry)));
         }
@@ -2068,11 +2100,12 @@
         pins.push(pin);map.append(pin);
         list.append(button(label,'cj-link',()=>pick(k)));
       });
-      if(srcData.exercise){
+      if(srcData.prompts){
         page.querySelector('.med-check')?.remove();
-        stage.after(srcData.exercise(date,tr));
+        stage.after(sourceExercise(srcData,date,tr));
         page.querySelector('.med-inset')?.remove();
-        if(date==='pepper'&&srcData.ports)stage.after(tradeInset(a,srcData,tr));
+        if(date==='loom'&&srcData.pacific)stage.after(tradeInset(a,srcData.pacific,tr));
+        if((date==='pepper'||date==='cargo')&&srcData.ports)stage.after(tradeInset(a,srcData,tr));
       }
       pick(rows[j]?j:0);
     }
@@ -2158,6 +2191,7 @@
     page.append(el('small','cj-volume-note',intro),tabs,caption,projectBar,stage,
       el('small','cj-volume-note',tr('编号为阅读顺序，引线指向地点，头像指关联人物。古地按今地概示，底图为现代中国省界，不表示当时疆域。','Numbers show reading order, portraits related people. Approximate sites on modern provincial outlines.')),
       chronicleLink(a,meta.peer),allHubBtn);
+    if(key==='buildcraft'||key==='silkware')page.append(textButton(a,'陶者'),textButton(a,'蚕妇'));
     if(key==='herbways')page.append(textButton(a,'寻隐者不遇'),voyageLink(a,7));
     if(srcData.lab){
       page.insertBefore(srcData.lab(key,tr),projectBar);
@@ -2410,7 +2444,8 @@
     }
     for(let y=540;y<858;y+=39) ctx.fillRect(60,y,780,1);
     // North-up Mercator sketch. Keep both axes at the same scale.
-    const xs=events.map(e=>e.coord[0]);
+    const pacific=world&&events.some(e=>e.coord[0]<-90)&&events.some(e=>e.coord[0]>110);
+    const xs=events.map(e=>e.coord[0]+(pacific&&e.coord[0]<0?360:0));
     const ys=events.map(e=>-Math.asinh(Math.tan(e.coord[1]*Math.PI/180))*180/Math.PI);
     const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
     const scale=Math.min(680/Math.max(dx,3),240/Math.max(dy,2));
@@ -2424,7 +2459,7 @@
         ctx.beginPath();
         for(const ring of polygon) {
           ring.forEach(([lon,lat],k)=>{
-            const x=450+(lon-cx)*scale;
+            const x=450+(lon+(pacific&&ring[0][0]<0?360:0)-cx)*scale;
             const y=699+(-Math.asinh(Math.tan(lat*Math.PI/180))*180/Math.PI-cy)*scale;
             if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
           });
@@ -2434,7 +2469,7 @@
       }
     }
     if(world){
-      const labels=cy < -30
+      const labels=pacific?[[188,3,'太平洋','Pacific Ocean']]:cy < -30
         ? [[34,42.5,'黑海','Black Sea'],[51,41.7,'里海','Caspian'],[72,49,'中亚草原','Central Asian steppe']]
         : [[87,-4,'印度洋','Indian Ocean'],[116,6,'南海','South China Sea']];
       ctx.font='24px sans-serif';
@@ -2587,6 +2622,7 @@
     {id:'kangqian',cat:'war'},
     {id:'qingjiang',cat:'war'},
     {id:'jindai',cat:'war'},
+    {id:'buildcraft',cat:'science'}, {id:'silkware',cat:'science'},
     {id:'medline',cat:'science'}, {id:'herbways',cat:'science'},
     {id:'skywatch',cat:'science'}, {id:'surveyworks',cat:'science'},
     {id:'northlands',cat:'war'},

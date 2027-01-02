@@ -318,12 +318,12 @@ assert.equal(fullStats.reduce((n,s)=>n+s.size,early.length),people.size);
 assert.equal(fullStats.reduce((n,s)=>n+s.total,0),2430);
 console.log('Same year:',Object.keys(parallels).length,'world years,',fullStats.length,'coverage periods');
 assert.equal(Object.keys(parallels).length,60);
-assert.equal(Object.keys(works).length,203);
+assert.equal(Object.keys(works).length,205);
 
 // New reading routes must use the same dated stops as the portrait map.
 const nine=window.ATLAS_QUNYING;
-assert.equal(nine.paths.length,171);
-assert.equal(nine.bios.length,568);
+assert.equal(nine.paths.length,175);
+assert.equal(nine.bios.length,580);
 const locs=nine.bios.flatMap(({person})=>{
   const p=people.get(person);
   const portrait=nine.portraits[person];
@@ -364,7 +364,7 @@ assert(stopAt('xunyu',200).eventOnly);
 assert(stopAt('wangrong',280).eventOnly);
 assert.deepEqual(stopAt('gaohuan',537).coord,stopAt('yuwentai',537).coord);
 assert.equal(new Set(['taokan','wenjiao','chijian'].map(k=>stopAt(k,328).ancientZh)).size,3);
-assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,143);
+assert.equal(nine.bios.filter(b=>nine.portraits[b.person].sheet).length,155);
 // A map background is not evidence of an event in that year.
 const laterBatches=nine.bios.slice(nine.parts[2].portrait).map(b=>people.get(b.person));
 const datedIndex=moment.index(laterBatches,new Map(laterBatches.map(p=>[p.key,p.stops])),nine.readings,[]);
@@ -756,7 +756,7 @@ require('../js/jindai.js');
 const jd=window.ATLAS_JINDAI;
 const jdPart=nine.parts.find(p=>p.jindai);
 assert.deepEqual([jdPart.route,jdPart.portrait],[84,255]);
-assert.equal(people.size,700);
+assert.equal(people.size,712);
 assert.deepEqual(nine.paths.slice(84,88).map(p=>p.keys.length),[4,4,3,4]);
 assert.deepEqual(jd.jindai.map(f=>f[0]),['yapian','zhennanguan','wuxu','jingzhang','xinhai']);
 assert.deepEqual(jd.qimeng.map(f=>f[0]),['tianyan','liuri','xinqingnian','beida','shanghai']);
@@ -992,7 +992,7 @@ const yl=window.ATLAS_YUELV;
 const ylPart=nine.parts.find(p=>p.yuelv);
 assert.deepEqual([ylPart.route,ylPart.portrait],[116,357]);
 assert.deepEqual(nine.paths.slice(116,120).map(p=>p.keys.length),[2,2,3,4]);
-assert.equal(people.size,700);
+assert.equal(people.size,712);
 assert.deepEqual(yl.yuelv.map(f=>f[0]),['qiyun','shenglv','xueyuan','erquan','guoge']);
 assert.deepEqual(yl.diancang.map(f=>f[0]),['tianlu','tianyige','jiagu','yinxu','hanfen']);
 for(const frames of [yl.yuelv,yl.diancang]){
@@ -1376,3 +1376,33 @@ for(const port of med44.ports){
   link(med44.sources[port.ref][2]);
   assert(port.coord.every(Number.isFinite)&&port.name.every(Boolean)&&port.note.every(Boolean));
 }
+
+// XLV · every map reference must match its profile and its source.
+require('../js/crafts.js');
+const crafts45=window.ATLAS_CRAFTS,featured45=new Set();
+assert.deepEqual(nine.paths.slice(171,175).map(p=>p.keys.length),[3,3,3,3]);
+for(const key of ['buildcraft','silkware']){
+  assert.equal(crafts45[key].length,5);
+  for(const [frame,zh,en,rows] of crafts45[key]){
+    assert(zh&&en);assert.equal(rows.length,3);
+    const q=crafts45.prompts[frame];
+    assert([0,1].includes(q[6])&&q.slice(0,6).every(Boolean)&&q[7]&&q[8]);
+    link(crafts45.sources[q[9]][2]);
+    for(const [site,id,ref,z,e,y,period] of rows){
+      yearCheck(id,y);link(crafts45.sources[ref][2]);featured45.add(id);
+      const stop=people.get(id).stops.find(s=>s.ancientZh===site&&s.year===y);
+      assert(z&&e&&stop,site);
+      assert.deepEqual(stop.coord,crafts45.places[site].slice(2));assert.deepEqual(stop.period,period);
+    }
+  }
+}
+for(const b of nine.bios.slice(568,580)){
+  assert(featured45.has(b.person),b.person);
+  assert.equal(nine.portraits[b.person].sheet,45);
+}
+assert.equal(crafts45.ports.length,3);
+assert.equal(crafts45.pacific.ports.length,2);
+for(const p of [...crafts45.ports,...crafts45.pacific.ports]){link(crafts45.sources[p.ref][2]);assert(p.coord.every(Number.isFinite));}
+assert.equal(works['陶者'].lines.join(''),'陶尽门前土，屋上无片瓦。十指不沾泥，鳞鳞居大厦。');
+assert.equal(works['蚕妇'].lines.join(''),'昨日入城市，归来泪满巾。遍身罗绮者，不是养蚕人。');
+console.log('XLV: 12 lives, 30 points, 10 questions and two full poems verified.');

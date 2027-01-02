@@ -64,24 +64,6 @@
     regions:['胡椒条出现海南，能确认哪一点？','What does the Hainan reference establish?','李时珍曾赴海南','Li visited Hainan','书中记有这个地名','The place is named',1,'条文所记地域和编者行程需要分别考证。','An author’s itinerary needs separate evidence.','silk20'],
     leaf:['1765年可从哪一处直接读出？','What dates the preface to 1765?','序末乾隆乙酉署年','Dated signature','每条材料的采集日期','Every collection date',0,'这是赵学敏写序的时间，各条资料另有来历。','The preface is dated. The entries have different histories.','book0']
   };
-  function exercise(frame,tr){
-    const [q,en,a,ae,b,be,right,why,whyEn,ref]=prompts[frame];
-    const box=document.createElement('section'),head=document.createElement('strong'),reply=document.createElement('p');
-    box.className='med-check';head.textContent=tr('辨读 · ','Source check · ')+tr(q,en);
-    reply.setAttribute('aria-live','polite');box.append(head);
-    for(const [i,label] of [tr(a,ae),tr(b,be)].entries()){
-      const btn=document.createElement('button');
-      btn.type='button';btn.className='cj-link';btn.textContent=label;btn.setAttribute('aria-pressed','false');
-      btn.onclick=()=>{
-        for(const other of box.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===btn));
-        const [title,titleEn,url]=sources[ref],link=document.createElement('a');
-        link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=tr(title,titleEn)+' ↗';
-        reply.replaceChildren((i===right?tr('答对了。','Correct. '):tr('再看出处。','Check the source. '))+tr(why,whyEn)+' ',link);
-      };
-      box.append(btn);
-    }
-    box.append(reply);return box;
-  }
   const ports=[
     {coord:[75.78,11.26],name:['古里','Calicut'],ref:'gong',
      note:['巩珍记古里山乡栽种胡椒，成熟后采摘、晒干，再由商户收买。图标取今印度科泽科德一带。','Gong describes pepper gardens, drying and purchases by merchants near present-day Kozhikode.']},
@@ -90,5 +72,5 @@
     {coord:[118.67,24.88],name:['后渚港','Houzhu'],ref:'sea20',
      note:['1974年泉州后渚港出土宋代海船，舱内发现香料药物。出土物能确认船货，单凭它还原不了每件货物的全程。','A Song ship unearthed at Houzhu in 1974 held aromatics and medicinal goods. The cargo alone cannot establish a full itinerary.']}
   ];
-  window.ATLAS_MEDICINE={ports,medline,herbways,places,sources,exercise,prompts};
+  window.ATLAS_MEDICINE={ports,medline,herbways,places,sources,prompts};
 })();

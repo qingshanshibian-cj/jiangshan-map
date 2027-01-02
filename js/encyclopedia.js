@@ -1325,3 +1325,6 @@ window.ATLAS_CONNECTIONS.push(
   {year:1027,who:['wangweiyi','songrenzong'],kind:'制器',title:'铜人呈入朝廷',
     body:'王惟一参与研制的两具铜人铸成，由翰林医官院呈给宋仁宗，供教学与校验之用。',en:'The court medical office presented the two bronze teaching figures to Emperor Renzong.',url:window.ATLAS_QUNYING.medicalSources.wang0[2]}
 );
+
+window.ATLAS_CONNECTIONS.push({year:1914,who:['shenshou','zhangjian'],kind:'传艺',title:'南通女工传习所',
+  body:'张謇聘沈寿主持女工传习所。此后沈寿口述绣艺，张謇笔录整理，留下《雪宧绣谱》。',en:'Zhang invited Shen to direct the school and later recorded her account of embroidery.',url:window.ATLAS_QUNYING.craftSources.shen0[2]});

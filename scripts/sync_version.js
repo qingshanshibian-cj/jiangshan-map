@@ -81,6 +81,7 @@ const LAZY_ATTR_ASSETS = [
   { attr: 'data-v-sanguojiang', datasetKey: 'vSanguojiang', relPath: 'js/sanguojiang.js' },
   { attr: 'data-v-wenren', datasetKey: 'vWenren', relPath: 'js/wenren.js' },
   { attr: 'data-v-mingjiang', datasetKey: 'vMingjiang', relPath: 'js/mingjiang.js' },
+  { attr: 'data-v-crafts', datasetKey: 'vCrafts', relPath: 'js/crafts.js' },
   { attr: 'data-v-medicine', datasetKey: 'vMedicine', relPath: 'js/medicine.js' },
   { attr: 'data-v-skies', datasetKey: 'vSkies', relPath: 'js/skies.js' },
   { attr: 'data-v-borderlands', datasetKey: 'vBorderlands', relPath: 'js/borderlands.js' },
